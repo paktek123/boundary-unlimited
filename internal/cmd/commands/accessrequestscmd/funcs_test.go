@@ -52,3 +52,23 @@ func TestExtraFlagsHandling(t *testing.T) {
 	require.True(t, extraFlagsHandlingFuncImpl(empty, nil, &none))
 	assert.Empty(t, none)
 }
+
+func TestStripControlChars(t *testing.T) {
+	cases := []struct {
+		name string
+		in   string
+		want string
+	}{
+		{name: "plain text unchanged", in: "incident 42", want: "incident 42"},
+		{name: "escape sequence loses ESC", in: "ok\x1b[2J\x1b[31mred", want: "ok[2J[31mred"},
+		{name: "newline and carriage return removed", in: "a\r\nb", want: "ab"},
+		{name: "unicode letters kept", in: "café", want: "café"},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			if got := stripControlChars(tc.in); got != tc.want {
+				t.Fatalf("stripControlChars(%q) = %q, want %q", tc.in, got, tc.want)
+			}
+		})
+	}
+}

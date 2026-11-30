@@ -10,7 +10,9 @@ import (
 	"fmt"
 	"math"
 	"strconv"
+	"strings"
 	"time"
+	"unicode"
 
 	"github.com/hashicorp/boundary/api"
 	"github.com/hashicorp/boundary/api/accessrequests"
@@ -214,7 +216,7 @@ func printItemTable(item *accessrequests.AccessRequest, resp *api.Response) stri
 		nonAttributeMap["Duration Seconds"] = item.DurationSeconds
 	}
 	if item.Justification != "" {
-		nonAttributeMap["Justification"] = item.Justification
+		nonAttributeMap["Justification"] = stripControlChars(item.Justification)
 	}
 	if item.DecidedBy != "" {
 		nonAttributeMap["Decided By"] = item.DecidedBy
@@ -242,4 +244,16 @@ func printItemTable(item *accessrequests.AccessRequest, resp *api.Response) stri
 		}
 	}
 	return base.WrapForHelpText(ret)
+}
+
+// stripControlChars removes control characters (including ESC) from untrusted
+// text before it is printed to a terminal, so terminal escape sequences cannot
+// be injected into an approver's output.
+func stripControlChars(in string) string {
+	return strings.Map(func(r rune) rune {
+		if unicode.IsControl(r) {
+			return -1
+		}
+		return r
+	}, in)
 }
