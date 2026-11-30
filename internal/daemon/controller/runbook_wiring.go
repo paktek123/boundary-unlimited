@@ -45,10 +45,12 @@ func (e runbookSysEmitter) Emit(ctx context.Context, ev runbooks.WriteEvent) err
 	return nil
 }
 
-// runbookReadDelete exposes only GetRunbook, ListRunbooks and DeleteRunbook of
-// the adapter. CreateRunbook and UpdateRunbook are deliberately not served
-// (they stay Unimplemented) until the pin-only create/update slice (#321) is
-// enabled; embedding the Unimplemented server guarantees that.
+// runbookReadDelete exposes GetRunbook, ListRunbooks, DeleteRunbook and the
+// pin-only CreateRunbook and UpdateRunbook of the adapter. Each of those calls
+// the adapter, which checks the explicit runbook grant (CreatePinned and
+// UpdatePinned check the create and update actions). Run and the other RPCs
+// stay Unimplemented: embedding the Unimplemented server guarantees that
+// (Refs #279).
 type runbookReadDelete struct {
 	pbs.UnimplementedRunbookServiceServer
 	inner *runbooks.GRPCService
@@ -61,6 +63,16 @@ func (r runbookReadDelete) GetRunbook(ctx context.Context, req *pbs.GetRunbookRe
 
 func (r runbookReadDelete) ListRunbooks(ctx context.Context, req *pbs.ListRunbooksRequest) (*pbs.ListRunbooksResponse, error) {
 	resp, err := r.inner.ListRunbooks(ctx, req)
+	return resp, toAPIStatusErr(err)
+}
+
+func (r runbookReadDelete) CreateRunbook(ctx context.Context, req *pbs.CreateRunbookRequest) (*pbs.CreateRunbookResponse, error) {
+	resp, err := r.inner.CreateRunbook(ctx, req)
+	return resp, toAPIStatusErr(err)
+}
+
+func (r runbookReadDelete) UpdateRunbook(ctx context.Context, req *pbs.UpdateRunbookRequest) (*pbs.UpdateRunbookResponse, error) {
+	resp, err := r.inner.UpdateRunbook(ctx, req)
 	return resp, toAPIStatusErr(err)
 }
 
@@ -111,7 +123,7 @@ func toAPIStatusErr(err error) error {
 	return apiStatusErr{api: api, st: st}
 }
 
-// newRunbookServer builds the get/list/delete-only runbook server. It returns
+// newRunbookServer builds the runbook server (get, list, delete and pin-only create/update). It returns
 // nil when any dependency is missing (fail closed: the API is not registered).
 func newRunbookServer(repo runbook.Repository, emit runbooks.Emitter, callers runbooks.CallerResolver) pbs.RunbookServiceServer {
 	if repo == nil || emit == nil || callers == nil {

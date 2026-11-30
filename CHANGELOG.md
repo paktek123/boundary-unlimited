@@ -385,6 +385,7 @@ fork, which is independent of HashiCorp.
 * worker: Supply the `sshFinalizeReporter` to the ssh recording install dependencies, so the startup event no longer names `reporter` as missing. The finalizer and the spec provider still do not exist, so the factory stays uninstalled and recording-required sessions are still refused. Refs #259.
 * docs: `docs/runbooks.md` now states that pin-only create/update exist in the gRPC adapter but are not served by the controller wrapper, that definitions are `unverified` and that run is always refused (Refs #321). Docs only.
 * access requests: Add `VerifiedActorResolver` (`internal/daemon/controller/handlers/accessrequests/verified_actor.go`), an `auth.Verify`-backed `ActorResolver`: the actor id comes from the verified result and `CanApprove` only from an explicit `approve` grant on the request scope (wildcards never qualify). Not registered in the controller yet (Refs #338).
+* runbooks: The controller now serves the pin-only `CreateRunbook` and `UpdateRunbook` RPCs (`internal/daemon/controller/runbook_wiring.go`). Each call is gated by the explicit `runbook` create or update grant (no wildcard coverage), and created or changed definitions are `unverified`, so run and approval refuse them. Run stays unimplemented. Refs #279.
 
 ## 0.21.3 (2026/04/28)
 
