@@ -176,3 +176,56 @@ func TestRunbookCreate_GrantRequired(t *testing.T) {
 		})
 	}
 }
+
+// TestRunbookUpdate_GrantRequired checks that the wrapper serves pin-only
+// update and that only an explicit runbook update grant allows it. A stale
+// version is refused even when the grant is present.
+func TestRunbookUpdate_GrantRequired(t *testing.T) {
+	ctx := context.Background()
+	repo := runbook.NewMemRepository()
+	seed := newRunbookServer(repo, noEmit{}, fixedCaller{c: runbooks.Caller{UserId: "u_1234567890", ACL: grantACL(t, "ids=*;type=runbook;actions=create")}})
+	created, err := seed.CreateRunbook(ctx, &pbs.CreateRunbookRequest{Item: pinnedItem()})
+	require.NoError(t, err)
+	id := created.GetItem().GetId()
+	version := created.GetItem().GetVersion()
+	require.NotEmpty(t, id)
+	require.NotZero(t, version)
+
+	updated := pinnedItem()
+	updated.Name = "restart-2"
+	updated.Version = version
+
+	for _, tc := range []struct {
+		name    string
+		grants  []string
+		version uint32
+		code    codes.Code
+	}{
+		{"no grants", nil, version, codes.PermissionDenied},
+		{"wildcard type", []string{"ids=*;type=*;actions=*"}, version, codes.PermissionDenied},
+		{"create only", []string{"ids=*;type=runbook;actions=create"}, version, codes.PermissionDenied},
+		{"explicit update, stale version", []string{"ids=*;type=runbook;actions=update"}, version + 100, codes.Unknown},
+		{"explicit update", []string{"ids=*;type=runbook;actions=update"}, version, codes.OK},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			caller := runbooks.Caller{UserId: "u_1234567890", ACL: grantACL(t, tc.grants...)}
+			srv := newRunbookServer(repo, noEmit{}, fixedCaller{c: caller})
+			item := pinnedItem()
+			item.Name = updated.Name
+			item.Version = tc.version
+			resp, err := srv.UpdateRunbook(ctx, &pbs.UpdateRunbookRequest{Id: id, Item: item})
+			if tc.code == codes.OK {
+				require.NoError(t, err)
+				assert.Equal(t, "restart-2", resp.GetItem().GetName())
+				assert.Empty(t, resp.GetItem().GetScriptSha256(), "updated definitions stay unverified")
+				return
+			}
+			require.Error(t, err)
+			if tc.code == codes.Unknown {
+				assert.NotEqual(t, codes.PermissionDenied, status.Code(err), "a stale version is not a grant failure")
+				return
+			}
+			assert.Equal(t, tc.code, status.Code(err))
+		})
+	}
+}
