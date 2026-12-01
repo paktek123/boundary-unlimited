@@ -391,6 +391,7 @@ fork, which is independent of HashiCorp.
 * targets: The boundary binary now links the `kubernetes` target subtype and its controller handler (`cmd/boundary/package_registry_oss.go`), so `kubernetes` targets can be created and updated through the API. Worker relay refuses every kubernetes session until #26 lands, so sessions stay fail closed. The guard test in `cmd/boundary/kube_unregistered_test.go` now allows only these two imports. Refs #336.
 * targets cli: `boundary targets create|update kubernetes` now rejects a non-positive or out-of-range `-session-max-seconds` duration instead of wrapping it, and the flag handling has table-driven tests (follow-up to review of #329).
 * targets: Add the ssh target host key policy storage fields (`host_key_policy_keys`, `host_key_policy_cas`) and the domain methods `HostKeyPolicy` / `SetHostKeyPolicy`. Migration 121 turns the migration 119 columns into one bounded, newline-joined text value per list and recreates `target_all_subtypes` so every target lookup reads the policy back. The policy is validated on write and again on read (no wildcards, at most 16 entries, no duplicates) and any inconsistent stored value is an error. No API accepts it yet.
+* targets: `ListTargets` now includes `kubernetes` targets. The list templates in `internal/target/query.go` had no `kubernetes_targets` branch, so kubernetes targets were silently dropped from every list page (Refs #336).
 
 ## 0.21.3 (2026/04/28)
 
