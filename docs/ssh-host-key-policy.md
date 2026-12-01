@@ -38,7 +38,7 @@ an empty or partial policy (`internal/target/ssh/host_key_policy.go`,
 * Each host CA entry must parse as a public key.
 * Both lists are replaced together, never merged. Surrounding whitespace in
   each entry is trimmed.
-* Errors are fixed strings. They never echo key text.
+* Errors never echo key text. They may name a count or a SHA-256 fingerprint.
 
 A policy with no keys and no CAs is "no policy". A consumer that needs a
 policy must refuse that case.
