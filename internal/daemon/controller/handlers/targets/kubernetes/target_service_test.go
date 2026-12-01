@@ -5,7 +5,6 @@ package kubernetes_test
 
 import (
 	"context"
-	"fmt"
 	"strings"
 	"sync/atomic"
 	"testing"
@@ -16,6 +15,7 @@ import (
 	credstatic "github.com/hashicorp/boundary/internal/credential/static"
 	"github.com/hashicorp/boundary/internal/credential/vault"
 	"github.com/hashicorp/boundary/internal/daemon/controller/auth"
+	"github.com/hashicorp/boundary/internal/daemon/controller/handlers"
 	"github.com/hashicorp/boundary/internal/daemon/controller/handlers/targets"
 	_ "github.com/hashicorp/boundary/internal/daemon/controller/handlers/targets/kubernetes"
 	"github.com/hashicorp/boundary/internal/db"
@@ -38,7 +38,6 @@ import (
 	"github.com/stretchr/testify/require"
 	"google.golang.org/genproto/protobuf/field_mask"
 	"google.golang.org/grpc/codes"
-	"google.golang.org/grpc/status"
 	"google.golang.org/protobuf/types/known/wrapperspb"
 )
 
@@ -179,7 +178,7 @@ func TestKubernetesTargetService_CRUD(t *testing.T) {
 		t.Run(tc.name, func(t *testing.T) {
 			_, err := s.CreateTarget(authCtx, &pbs.CreateTargetRequest{Item: tc.item})
 			require.Error(t, err)
-			assert.Equal(t, codes.InvalidArgument, status.Code(err), fmt.Sprint(err))
+			assert.ErrorIs(t, err, handlers.ApiErrorWithCode(codes.InvalidArgument))
 		})
 	}
 
@@ -191,5 +190,5 @@ func TestKubernetesTargetService_CRUD(t *testing.T) {
 		UpdateMask: &field_mask.FieldMask{Paths: []string{"attributes.default_port"}},
 	})
 	require.Error(t, err)
-	assert.Equal(t, codes.InvalidArgument, status.Code(err), fmt.Sprint(err))
+	assert.ErrorIs(t, err, handlers.ApiErrorWithCode(codes.InvalidArgument))
 }
