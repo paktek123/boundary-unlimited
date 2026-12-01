@@ -144,7 +144,6 @@ func TestKubernetesTargetService_CRUD(t *testing.T) {
 	assert.Equal(t, uint32(6443), got.GetItem().GetKubernetesTargetAttributes().GetDefaultPort().GetValue())
 
 	upd := newTarget(7443, 8080)
-	upd.Id = id
 	upd.Version = got.GetItem().GetVersion()
 	updated, err := s.UpdateTarget(authCtx, &pbs.UpdateTargetRequest{
 		Id:         id,
@@ -153,6 +152,10 @@ func TestKubernetesTargetService_CRUD(t *testing.T) {
 	})
 	require.NoError(t, err)
 	assert.Equal(t, uint32(7443), updated.GetItem().GetKubernetesTargetAttributes().GetDefaultPort().GetValue())
+
+	stored, err := s.GetTarget(authCtx, &pbs.GetTargetRequest{Id: id})
+	require.NoError(t, err)
+	assert.Equal(t, uint32(7443), stored.GetItem().GetKubernetesTargetAttributes().GetDefaultPort().GetValue())
 
 	list, err := s.ListTargets(authCtx, &pbs.ListTargetsRequest{ScopeId: proj.GetPublicId()})
 	require.NoError(t, err)
@@ -179,4 +182,14 @@ func TestKubernetesTargetService_CRUD(t *testing.T) {
 			assert.Equal(t, codes.InvalidArgument, status.Code(err), fmt.Sprint(err))
 		})
 	}
+
+	badUpd := newTarget(70000, 8080)
+	badUpd.Version = got.GetItem().GetVersion()
+	_, err = s.UpdateTarget(authCtx, &pbs.UpdateTargetRequest{
+		Id:         id,
+		Item:       badUpd,
+		UpdateMask: &field_mask.FieldMask{Paths: []string{"attributes.default_port"}},
+	})
+	require.Error(t, err)
+	assert.Equal(t, codes.InvalidArgument, status.Code(err), fmt.Sprint(err))
 }
