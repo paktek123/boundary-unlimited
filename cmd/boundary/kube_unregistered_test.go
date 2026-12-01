@@ -24,7 +24,10 @@ var kubernetesRegistrationAllowed = map[string]bool{
 }
 
 // TestKubernetesTargetNotRegistered guards the enforcement-first rule of
-// #336/#26.
+// #336/#26: the binary may link the kubernetes target handler (targets can be
+// created through the API), but no other kubernetes package may be imported
+// until the worker relay and session decoder (#26) exist, so sessions stay
+// fail closed and a new import is a deliberate, reviewed change.
 func TestKubernetesTargetNotRegistered(t *testing.T) {
 	fset := token.NewFileSet()
 	// Every non-test file of package main, so registration through any file is caught.
