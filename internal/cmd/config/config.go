@@ -228,6 +228,9 @@ type Config struct {
 	// absent). The secret is only a reference; see parsePolicyEngine.
 	PolicyEngine *policyhook.EngineConfig `hcl:"-"`
 
+	// AccessRequests is the optional access_requests stanza (nil when absent).
+	AccessRequests *AccessRequestsConfig `hcl:"-"`
+
 	// Plugin-related options
 	Plugins Plugins `hcl:"plugins"`
 
@@ -1193,6 +1196,10 @@ func Parse(d string) (*Config, error) {
 
 	if result.PolicyEngine, err = parsePolicyEngine(list); err != nil {
 		return nil, fmt.Errorf(`error parsing "policy_engine": %w`, err)
+	}
+
+	if result.AccessRequests, err = parseAccessRequests(list); err != nil {
+		return nil, err
 	}
 
 	// Enforcement-first: the access-request service does not consume a
