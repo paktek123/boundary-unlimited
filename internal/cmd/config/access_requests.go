@@ -76,7 +76,7 @@ func parseAccessRequests(root *ast.ObjectList) (*AccessRequestsConfig, error) {
 		MaxTTL  string `hcl:"max_ttl"`
 	}
 	if err := hcl.DecodeObject(&raw, items[0].Val); err != nil {
-		return nil, fmt.Errorf("access_requests: invalid block")
+		return nil, fmt.Errorf("access_requests: invalid block: %w", err)
 	}
 	cfg := &AccessRequestsConfig{Enabled: raw.Enabled}
 	if raw.MaxTTL != "" {
