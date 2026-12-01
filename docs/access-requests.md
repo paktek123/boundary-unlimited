@@ -54,6 +54,29 @@ and hide other users' requests once the API is registered.
   `-version`; without it the command reads the request first (check-and-set).
   `revoke` may be refused by the server until it is supported.
 
+## Configuration stanza (`access_requests`)
+
+The optional `access_requests` block is parsed at startup
+(`internal/cmd/config/access_requests.go`). It is disabled by default.
+
+```hcl
+access_requests {
+  enabled = true
+  max_ttl = "1h"
+}
+```
+
+| Key | Meaning |
+|---|---|
+| `enabled` | `false` by default. When `false` nothing is built and the API stays unregistered. |
+| `max_ttl` | Caps the approved duration. Required, and must be greater than zero, when `enabled` is `true`. |
+
+`default_ttl` and `require_justification` are rejected with a
+"not yet supported" error. No approval code enforces them yet, so accepting them
+would silently do nothing. Setting `enabled = true` does not yet make the API
+available: the controller does not call the policy builder until the API
+registration lands (#322).
+
 ## Not yet available
 
 The adapter relies on an `ActorResolver`. `VerifiedActorResolver`
