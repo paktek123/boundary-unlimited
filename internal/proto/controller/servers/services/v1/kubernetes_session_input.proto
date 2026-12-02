@@ -1,0 +1,30 @@
+// Copyright Boundary Unlimited contributors 2026
+// SPDX-License-Identifier: MIT
+
+syntax = "proto3";
+
+package controller.servers.services.v1;
+
+option go_package = "github.com/hashicorp/boundary/internal/gen/controller/servers/services;services";
+
+// KubernetesSessionInput is the kubernetes worker handler argument, carried in
+// the protocol_context of the session authorization. It holds only non-secret
+// values: the API server address, its public CA bundle and server name, and the
+// ids that bind the session to its connection. There is deliberately no
+// credential field; brokered credentials never travel in this message.
+message KubernetesSessionInput {
+  // session_id is the id of the authorized session.
+  string session_id = 10;
+  // connection_id is the id of the authorized connection; the worker refuses
+  // the session when it does not match the connection being proxied.
+  string connection_id = 20;
+  // target_id is the id of the target, used in reported events.
+  string target_id = 30;
+  // upstream_address is the resolved host:port of the API server.
+  string upstream_address = 40;
+  // upstream_ca_pem is the PEM CA bundle used to verify the API server. It is
+  // required; system roots are never used.
+  string upstream_ca_pem = 50;
+  // upstream_server_name is the name the API server certificate must be valid for.
+  string upstream_server_name = 60;
+}
