@@ -21,8 +21,11 @@ var ErrNoRecordingBucket = errors.New("worker: session has no storage bucket")
 // bucket for one session. Secret is held in memory only; the type redacts it
 // from any formatting so it cannot reach logs or events by accident.
 type SessionBucketRef struct {
-	BucketId string
-	Secret   []byte `json:"-"`
+	BucketId        string
+	BucketName      string
+	BucketPrefix    string
+	StoragePluginId string
+	Secret          []byte `json:"-"`
 }
 
 // String redacts the credential.
