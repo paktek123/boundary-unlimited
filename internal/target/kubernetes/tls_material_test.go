@@ -87,6 +87,8 @@ func TestValidateTLSServerName(t *testing.T) {
 		{"port refused", "kube.example.test:6443", true},
 		{"whitespace refused", "kube example.test", true},
 		{"ip literal has colon refused", "10.0.0.5:6443", true},
+		{"ipv4 literal refused", "10.0.0.5", true},
+		{"ipv6 literal refused", "::1", true},
 		{"empty label refused", "kube..example.test", true},
 		{"leading hyphen refused", "-kube.example.test", true},
 		{"trailing hyphen label refused", "kube-.example.test", true},

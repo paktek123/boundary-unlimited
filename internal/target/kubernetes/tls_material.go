@@ -8,6 +8,7 @@ import (
 	"context"
 	"crypto/x509"
 	"encoding/pem"
+	"net"
 	"strings"
 
 	"github.com/hashicorp/boundary/internal/errors"
@@ -73,7 +74,16 @@ func validateTLSServerName(ctx context.Context, name string) error {
 	if len(name) > maxTLSServerNameLength {
 		return fail("tls server name is longer than 253 characters")
 	}
-	for _, label := range strings.Split(name, ".") {
+	if net.ParseIP(name) != nil {
+		return fail("tls server name must not be an IP literal")
+	}
+	labels := strings.Split(name, ".")
+	if allNumeric(labels[len(labels)-1]) {
+		// A dotted-quad such as 10.0.0.5 is an IPv4 literal even though every
+		// label is a valid DNS label.
+		return fail("tls server name must not end in an all-numeric label")
+	}
+	for _, label := range labels {
 		switch {
 		case label == "":
 			return fail("tls server name has an empty label")
@@ -91,4 +101,17 @@ func validateTLSServerName(ctx context.Context, name string) error {
 		}
 	}
 	return nil
+}
+
+// allNumeric reports whether s is non-empty and made only of ASCII digits.
+func allNumeric(s string) bool {
+	if s == "" {
+		return false
+	}
+	for _, c := range s {
+		if c < '0' || c > '9' {
+			return false
+		}
+	}
+	return true
 }
