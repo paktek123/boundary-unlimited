@@ -395,6 +395,7 @@ fork, which is independent of HashiCorp.
 * config: Add the `access_requests` stanza (`internal/cmd/config/access_requests.go`). It is disabled by default; when enabled it requires a positive `max_ttl`. `default_ttl` and `require_justification` are rejected as not yet supported because no approval code enforces them yet. The policy builder (`newAccessRequestPolicy`) is not called by the controller yet, so the access-request API stays unregistered (Refs #400).
 * targets: `ListTargets` now includes `kubernetes` targets. The list templates in `internal/target/query.go` had no `kubernetes_targets` branch, so kubernetes targets were silently dropped from every list page (Refs #336).
 * kubernetes target: Add the TLS trust validators for the stored API server settings (`internal/target/kubernetes/tls_material.go`). `validateCACertificate` accepts only a non-empty PEM bundle of X.509 CERTIFICATE blocks that parse (no private keys, other PEM blocks or trailing data, at most 64 KiB); `validateTLSServerName` accepts only a plain DNS name (no wildcard, scheme, port or IP literal). Nothing calls them yet: the storage columns, domain fields and API (Refs #405) are not part of this slice.
+* kubernetes target: Add nullable `ca_certificate` and `tls_server_name` columns (migration 122) with sqltests for their bounds; nothing reads or writes them yet, so kubernetes sessions stay refused (Refs #405).
 
 ## 0.21.3 (2026/04/28)
 
