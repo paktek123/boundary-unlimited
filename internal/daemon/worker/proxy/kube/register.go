@@ -26,16 +26,12 @@ type SessionConfig struct {
 }
 
 // InputDecoder turns the handler argument of a session into a SessionConfig.
-// The proto message that carries the target data arrives with the controller
-// slice; until a decoder is installed every session is refused.
 type InputDecoder func(ctx context.Context, df proxy.DecryptFn, pb *anypb.Any) (SessionConfig, error)
 
-// decodeInput is the installed decoder. The default refuses everything: with
-// no decoder there is no CA and no server name, so nothing may be relayed.
-var decodeInput InputDecoder = func(ctx context.Context, _ proxy.DecryptFn, _ *anypb.Any) (SessionConfig, error) {
-	const op = "kube.defaultDecoder"
-	return SessionConfig{}, errors.New(ctx, errors.InvalidParameter, op, "kubernetes sessions are not yet supported: no session input decoder")
-}
+// decodeInput is the installed decoder. It is fail closed: a missing,
+// undecodable or incomplete KubernetesSessionInput refuses the session before
+// any byte is relayed.
+var decodeInput InputDecoder = decodeKubernetesSessionInput
 
 // handleProxy adapts the worker proxy Handler contract to Proxy.Relay. It
 // refuses the session, before any byte is relayed, when the input is missing,

@@ -19,9 +19,8 @@ import (
 // server name. Any missing or malformed field is an error, so the handler
 // refuses the session before any byte is relayed.
 //
-// It is not installed as the default decoder (see decodeInput in register.go):
-// the controller does not send this message yet, so every session stays
-// refused until that slice and the decoder installation land together.
+// It is installed as decodeInput in register.go. The controller does not send
+// this message yet, so kubernetes sessions stay refused until it does.
 func decodeKubernetesSessionInput(ctx context.Context, _ proxy.DecryptFn, pb *anypb.Any) (SessionConfig, error) {
 	const op = "kube.decodeKubernetesSessionInput"
 	if pb == nil {

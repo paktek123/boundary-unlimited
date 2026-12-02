@@ -5,7 +5,15 @@ package kube
 
 import (
 	"context"
+	"crypto/ecdsa"
+	"crypto/elliptic"
+	"crypto/rand"
+	"crypto/x509"
+	"crypto/x509/pkix"
+	"encoding/pem"
+	"math/big"
 	"testing"
+	"time"
 
 	services "github.com/hashicorp/boundary/internal/gen/controller/servers/services"
 	"github.com/stretchr/testify/assert"
@@ -13,14 +21,33 @@ import (
 	"google.golang.org/protobuf/types/known/anypb"
 )
 
-// validKubeInput uses a placeholder CA value; it is test data only.
-func validKubeInput() *services.KubernetesSessionInput {
+// testCAPEM generates a throwaway self-signed CA at test time.
+func testCAPEM(t *testing.T) string {
+	t.Helper()
+	key, err := ecdsa.GenerateKey(elliptic.P256(), rand.Reader)
+	require.NoError(t, err)
+	tmpl := &x509.Certificate{
+		SerialNumber:          big.NewInt(1),
+		Subject:               pkix.Name{CommonName: "kube-test-ca"},
+		NotBefore:             time.Now().Add(-time.Hour),
+		NotAfter:              time.Now().Add(time.Hour),
+		IsCA:                  true,
+		BasicConstraintsValid: true,
+		KeyUsage:              x509.KeyUsageCertSign,
+	}
+	der, err := x509.CreateCertificate(rand.Reader, tmpl, tmpl, &key.PublicKey, key)
+	require.NoError(t, err)
+	return string(pem.EncodeToMemory(&pem.Block{Type: "CERTIFICATE", Bytes: der}))
+}
+
+// validKubeInput uses a CA generated at test time; it is test data only.
+func validKubeInput(t *testing.T) *services.KubernetesSessionInput {
 	return &services.KubernetesSessionInput{
 		SessionId:          "s_test",
 		ConnectionId:       "sc_test",
 		TargetId:           "ttcp_test",
 		UpstreamAddress:    "10.0.0.5:6443",
-		UpstreamCaPem:      "fake-ca-pem",
+		UpstreamCaPem:      testCAPEM(t),
 		UpstreamServerName: "kube.example.test",
 	}
 }
@@ -33,12 +60,24 @@ func TestDecodeKubernetesSessionInput(t *testing.T) {
 		return a
 	}
 	t.Run("valid input decodes", func(t *testing.T) {
-		got, err := decodeKubernetesSessionInput(ctx, nil, anyOf(validKubeInput()))
+		in := validKubeInput(t)
+		got, err := decodeKubernetesSessionInput(ctx, nil, anyOf(in))
 		require.NoError(t, err)
 		assert.Equal(t, "sc_test", got.ConnectionId)
 		assert.Equal(t, "10.0.0.5:6443", got.Address)
-		assert.Equal(t, []byte("fake-ca-pem"), got.CAPEM)
+		assert.Equal(t, []byte(in.GetUpstreamCaPem()), got.CAPEM)
 		assert.Equal(t, "kube.example.test", got.ServerName)
+		// The decoded config must be accepted by kube.New.
+		_, err = New(ctx, got.Config)
+		assert.NoError(t, err)
+	})
+	t.Run("CA that is not PEM is refused by kube.New", func(t *testing.T) {
+		in := validKubeInput(t)
+		in.UpstreamCaPem = "fake-ca-pem"
+		got, err := decodeKubernetesSessionInput(ctx, nil, anyOf(in))
+		require.NoError(t, err)
+		_, err = New(ctx, got.Config)
+		assert.Error(t, err)
 	})
 	cases := []struct {
 		name   string
@@ -55,7 +94,7 @@ func TestDecodeKubernetesSessionInput(t *testing.T) {
 	}
 	for _, tc := range cases {
 		t.Run(tc.name, func(t *testing.T) {
-			in := validKubeInput()
+			in := validKubeInput(t)
 			tc.mutate(in)
 			_, err := decodeKubernetesSessionInput(ctx, nil, anyOf(in))
 			assert.Error(t, err)
