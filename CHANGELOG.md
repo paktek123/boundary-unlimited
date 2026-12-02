@@ -394,6 +394,7 @@ fork, which is independent of HashiCorp.
 * kubernetes worker: Add the `KubernetesSessionInput` proto (`internal/proto/controller/servers/services/v1/kubernetes_session_input.proto`, non-secret fields only) and a fail-closed decoder (`internal/daemon/worker/proxy/kube/session_input.go`) that rejects missing ids, an empty CA bundle, an empty server name or a non-`host:port` address. The decoder is installed as the worker's input decoder; the controller does not send this input yet, so kubernetes sessions stay refused until it does (Refs #396).
 * config: Add the `access_requests` stanza (`internal/cmd/config/access_requests.go`). It is disabled by default; when enabled it requires a positive `max_ttl`. `default_ttl` and `require_justification` are rejected as not yet supported because no approval code enforces them yet. The policy builder (`newAccessRequestPolicy`) is not called by the controller yet, so the access-request API stays unregistered (Refs #400).
 * targets: `ListTargets` now includes `kubernetes` targets. The list templates in `internal/target/query.go` had no `kubernetes_targets` branch, so kubernetes targets were silently dropped from every list page (Refs #336).
+* kubernetes target: Add nullable `ca_certificate` and `tls_server_name` columns (migration 122) with sqltests for their bounds; nothing reads or writes them yet, so kubernetes sessions stay refused (Refs #405).
 
 ## 0.21.3 (2026/04/28)
 
