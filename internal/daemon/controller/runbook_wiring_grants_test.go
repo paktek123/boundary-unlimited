@@ -204,7 +204,7 @@ func TestRunbookUpdate_GrantRequired(t *testing.T) {
 		{"no grants", nil, version, codes.PermissionDenied},
 		{"wildcard type", []string{"ids=*;type=*;actions=*"}, version, codes.PermissionDenied},
 		{"create only", []string{"ids=*;type=runbook;actions=create"}, version, codes.PermissionDenied},
-		{"explicit update, stale version", []string{"ids=*;type=runbook;actions=update"}, version + 100, codes.Unknown},
+		{"explicit update, stale version", []string{"ids=*;type=runbook;actions=update"}, version + 100, codes.Aborted},
 		{"explicit update", []string{"ids=*;type=runbook;actions=update"}, version, codes.OK},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
@@ -221,10 +221,6 @@ func TestRunbookUpdate_GrantRequired(t *testing.T) {
 				return
 			}
 			require.Error(t, err)
-			if tc.code == codes.Unknown {
-				assert.NotEqual(t, codes.PermissionDenied, status.Code(err), "a stale version is not a grant failure")
-				return
-			}
 			assert.Equal(t, tc.code, status.Code(err))
 		})
 	}
