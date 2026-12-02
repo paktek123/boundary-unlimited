@@ -31,11 +31,21 @@ func NewLookupSessionBucketLookup(fetch SessionLookupFunc) SessionBucketLookup {
 			return SessionBucketRef{}, ErrNoRecordingBucket
 		}
 		rb := resp.GetRecordingBucket()
-		if rb.GetStorageBucketId() == "" || len(rb.GetSecret()) == 0 {
+		// The non-secret descriptor is required too: a response without the
+		// bucket name, prefix or storage plugin cannot build the storage
+		// singleton, so the session is refused (fail closed).
+		if rb.GetStorageBucketId() == "" || len(rb.GetSecret()) == 0 ||
+			rb.GetBucketName() == "" || rb.GetStoragePluginId() == "" || rb.GetBucketPrefix() == "" {
 			return SessionBucketRef{}, ErrNoRecordingBucket
 		}
 		secret := make([]byte, len(rb.GetSecret()))
 		copy(secret, rb.GetSecret())
-		return SessionBucketRef{BucketId: rb.GetStorageBucketId(), Secret: secret}, nil
+		return SessionBucketRef{
+			BucketId:        rb.GetStorageBucketId(),
+			BucketName:      rb.GetBucketName(),
+			BucketPrefix:    rb.GetBucketPrefix(),
+			StoragePluginId: rb.GetStoragePluginId(),
+			Secret:          secret,
+		}, nil
 	}
 }

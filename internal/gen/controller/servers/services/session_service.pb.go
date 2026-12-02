@@ -90,6 +90,12 @@ type RecordingBucket struct {
 	state           protoimpl.MessageState `protogen:"open.v1"`
 	StorageBucketId string                 `protobuf:"bytes,10,opt,name=storage_bucket_id,json=storageBucketId,proto3" json:"storage_bucket_id,omitempty" class:"public"` // @gotags: `class:"public"`
 	Secret          []byte                 `protobuf:"bytes,20,opt,name=secret,proto3" json:"secret,omitempty" class:"secret"`                                            // @gotags: `class:"secret"`
+	// bucket_name is the non-secret name of the storage bucket.
+	BucketName string `protobuf:"bytes,30,opt,name=bucket_name,json=bucketName,proto3" json:"bucket_name,omitempty" class:"public"` // @gotags: `class:"public"`
+	// bucket_prefix is the non-secret key prefix used inside the bucket.
+	BucketPrefix string `protobuf:"bytes,40,opt,name=bucket_prefix,json=bucketPrefix,proto3" json:"bucket_prefix,omitempty" class:"public"` // @gotags: `class:"public"`
+	// storage_plugin_id is the id of the storage plugin that serves the bucket.
+	StoragePluginId string `protobuf:"bytes,50,opt,name=storage_plugin_id,json=storagePluginId,proto3" json:"storage_plugin_id,omitempty" class:"public"` // @gotags: `class:"public"`
 	unknownFields   protoimpl.UnknownFields
 	sizeCache       protoimpl.SizeCache
 }
@@ -136,6 +142,27 @@ func (x *RecordingBucket) GetSecret() []byte {
 		return x.Secret
 	}
 	return nil
+}
+
+func (x *RecordingBucket) GetBucketName() string {
+	if x != nil {
+		return x.BucketName
+	}
+	return ""
+}
+
+func (x *RecordingBucket) GetBucketPrefix() string {
+	if x != nil {
+		return x.BucketPrefix
+	}
+	return ""
+}
+
+func (x *RecordingBucket) GetStoragePluginId() string {
+	if x != nil {
+		return x.StoragePluginId
+	}
+	return ""
 }
 
 // LookupSessionResponse contains information necessary for a client to
@@ -993,11 +1020,15 @@ const file_controller_servers_services_v1_session_service_proto_rawDesc = "" +
 	"\n" +
 	"session_id\x18\n" +
 	" \x01(\tR\tsessionId\x12\x1b\n" +
-	"\tworker_id\x18\x14 \x01(\tR\bworkerId\"U\n" +
+	"\tworker_id\x18\x14 \x01(\tR\bworkerId\"\xc7\x01\n" +
 	"\x0fRecordingBucket\x12*\n" +
 	"\x11storage_bucket_id\x18\n" +
 	" \x01(\tR\x0fstorageBucketId\x12\x16\n" +
-	"\x06secret\x18\x14 \x01(\fR\x06secret\"\xf6\x05\n" +
+	"\x06secret\x18\x14 \x01(\fR\x06secret\x12\x1f\n" +
+	"\vbucket_name\x18\x1e \x01(\tR\n" +
+	"bucketName\x12#\n" +
+	"\rbucket_prefix\x18( \x01(\tR\fbucketPrefix\x12*\n" +
+	"\x11storage_plugin_id\x182 \x01(\tR\x0fstoragePluginId\"\xf6\x05\n" +
 	"\x15LookupSessionResponse\x12c\n" +
 	"\rauthorization\x18\n" +
 	" \x01(\v2=.controller.api.resources.targets.v1.SessionAuthorizationDataR\rauthorization\x12\x1d\n" +
