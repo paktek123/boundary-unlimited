@@ -21,6 +21,8 @@ const (
 	MaxSetBytes = 64 * 1024
 	// MaxRuleIDs caps the rule ids carried for one set.
 	MaxRuleIDs = 256
+	// MaxRuleIDBytes caps one rule id; ids flow into events.
+	MaxRuleIDBytes = 128
 )
 
 var hashRe = regexp.MustCompile(`^[0-9a-f]{64}$`)
@@ -39,7 +41,9 @@ type Verified struct {
 }
 
 // Verify checks in against the caps, the required kinds and the recomputed
-// hashes. It returns one Verified per set, or an error with a fixed message.
+// hashes. The required map must be derived by the caller from the target's
+// masking and guardrails requirements, never from the message itself: a nil or
+// empty map accepts a session that carries no rule sets. It returns one Verified per set, or an error with a fixed message.
 // The error never carries set contents, rule ids, hashes or patterns. A nil
 // input, a required kind that is missing, an unknown or duplicate kind, an
 // oversized set, a malformed hash and a hash mismatch each refuse the session.
@@ -80,6 +84,11 @@ func Verify(ctx context.Context, in *services.SessionRuleSets, required map[serv
 		}
 		if len(s.GetRuleIds()) > MaxRuleIDs {
 			return nil, fail("session rule set has too many rule ids")
+		}
+		for _, id := range s.GetRuleIds() {
+			if len(id) > MaxRuleIDBytes {
+				return nil, fail("session rule set has an oversized rule id")
+			}
 		}
 		if !hashRe.MatchString(s.GetSetHash()) {
 			return nil, fail("session rule set hash is malformed")

@@ -63,6 +63,11 @@ func TestVerify(t *testing.T) {
 			s.RuleIds = make([]string, MaxRuleIDs+1)
 			return s
 		}()}}, nil, recomputeSHA, 0, true},
+		{"oversized rule id", &services.SessionRuleSets{RuleSets: []*services.SessionRuleSet{func() *services.SessionRuleSet {
+			s := validSet(services.SessionRuleSet_KIND_MASKING, "m")
+			s.RuleIds = []string{strings.Repeat("r", MaxRuleIDBytes+1)}
+			return s
+		}()}}, nil, recomputeSHA, 0, true},
 		{"malformed hash", &services.SessionRuleSets{RuleSets: []*services.SessionRuleSet{func() *services.SessionRuleSet {
 			s := validSet(services.SessionRuleSet_KIND_MASKING, "m")
 			s.SetHash = "ABC"
