@@ -24,8 +24,13 @@ const maxSessionInputIdLength = 256
 // maxInjectedCredentialLength bounds the encrypted injected credential payload.
 const maxInjectedCredentialLength = 16 * 1024
 
-// maxInjectedCredentialFieldLength bounds the decrypted username and password.
+// maxInjectedCredentialFieldLength bounds the decrypted username and passphrase.
 const maxInjectedCredentialFieldLength = 1024
+
+// maxInjectedPrivateKeyLength bounds the decrypted PEM private key. It is
+// larger than the field bound so common RSA keys (about 1.7 KB for 2048 bits,
+// 3.2 KB for 4096 bits) are accepted; it stays below the payload cap.
+const maxInjectedPrivateKeyLength = 8 * 1024
 
 var decoderMu sync.RWMutex
 
@@ -156,7 +161,7 @@ func decodeInjectedCredential(ctx context.Context, df proxy.DecryptFn, enc []byt
 	case len(in.Passphrase) > 0 && len(in.PrivateKey) == 0:
 		return injectauth.Input{}, errors.New(ctx, errors.InvalidParameter, op, "ssh session input injected credential has a passphrase without a private key")
 	case len(in.Username) > maxInjectedCredentialFieldLength, len(in.Password) > maxInjectedCredentialFieldLength,
-		len(in.PrivateKey) > maxInjectedCredentialFieldLength, len(in.Passphrase) > maxInjectedCredentialFieldLength:
+		len(in.PrivateKey) > maxInjectedPrivateKeyLength, len(in.Passphrase) > maxInjectedCredentialFieldLength:
 		return injectauth.Input{}, errors.New(ctx, errors.InvalidParameter, op, "ssh session input injected credential field is too large")
 	}
 	// Fail closed early: the key and passphrase must produce auth methods now,
