@@ -9,8 +9,8 @@ Tracking: epic #2, issue #14. Design: [docs/rfc/ssh-session-recording.md](rfc/ss
 > (`internal/daemon/worker/ssh_recording_install.go`), but the factory is only
 > installed when every dependency is present, and the finalizer and the BSR
 > spec provider (KMS wrapper) are still missing, so it stays uninstalled and
-> recording-required sessions are refused (issues #289, #290, #291 are the
-> open pieces). This page describes what exists and the
+> recording-required sessions are refused (`sshRecordingDepsFor` on main
+> supplies only the scratch store and the reporter). This page describes what exists and the
 > properties the final feature must keep, so operators are not surprised by
 > them. It will be updated when recording can be enabled.
 
