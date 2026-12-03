@@ -5,6 +5,7 @@ package kubernetes
 
 import (
 	"context"
+	"crypto/x509"
 	"net"
 	"strconv"
 
@@ -13,12 +14,14 @@ import (
 	"google.golang.org/protobuf/types/known/anypb"
 )
 
-// maxSessionInputFieldLength mirrors the worker decoder's bound on ids and the
-// address (see internal/daemon/worker/proxy/kube). The round-trip test fails if
-// the decoder starts refusing what is built here.
+// maxSessionInputFieldLength bounds the ids, the upstream address and the server
+// name in this builder. It is this package's own limit: the worker decoder in
+// internal/daemon/worker/proxy/kube does not currently bound these fields, so
+// there is no round-trip guarantee between the two yet.
 const maxSessionInputFieldLength = 256
 
-// maxSessionInputCAPEMLength mirrors the 64 KiB stored bound on the CA bundle.
+// maxSessionInputCAPEMLength bounds the CA bundle; it matches the 64 KiB stored
+// bound on the target attribute.
 const maxSessionInputCAPEMLength = 64 * 1024
 
 // SessionInputArgs are the values from which the KubernetesSessionInput worker
@@ -31,6 +34,12 @@ type SessionInputArgs struct {
 	UpstreamAddress    string // host:port, resolved by the controller
 	UpstreamCAPEM      string // from the stored target attribute, never the client
 	UpstreamServerName string // from the stored target attribute, never the client
+}
+
+// caBundleParses reports whether the PEM bundle contains at least one X.509
+// certificate that parses. Error text never includes the bundle itself.
+func caBundleParses(pem string) bool {
+	return x509.NewCertPool().AppendCertsFromPEM([]byte(pem))
 }
 
 // BuildSessionInput builds the KubernetesSessionInput worker handler argument
@@ -61,6 +70,8 @@ func BuildSessionInput(ctx context.Context, a SessionInputArgs) (*anypb.Any, err
 		return fail("kubernetes target has no CA certificate: system roots are never used")
 	case len(a.UpstreamCAPEM) > maxSessionInputCAPEMLength:
 		return fail("kubernetes target CA certificate is too large")
+	case !caBundleParses(a.UpstreamCAPEM):
+		return fail("kubernetes target CA certificate is not a valid PEM certificate bundle")
 	case a.UpstreamServerName == "":
 		return fail("kubernetes target has no tls server name")
 	}

@@ -5,13 +5,44 @@ package kubernetes
 
 import (
 	"context"
+	"crypto/ecdsa"
+	"crypto/elliptic"
+	"crypto/rand"
+	"crypto/x509"
+	"crypto/x509/pkix"
+	"encoding/pem"
+	"math/big"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/hashicorp/boundary/internal/gen/controller/servers/services"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
+
+// testCAPEM returns a throwaway self-signed certificate generated at test time,
+// so the CA bundle parses like a real one. It is never used for trust.
+func testCAPEM() string {
+	key, err := ecdsa.GenerateKey(elliptic.P256(), rand.Reader)
+	if err != nil {
+		panic(err)
+	}
+	tmpl := &x509.Certificate{
+		SerialNumber:          big.NewInt(1),
+		Subject:               pkix.Name{CommonName: "kube-test-ca"},
+		NotBefore:             time.Now().Add(-time.Hour),
+		NotAfter:              time.Now().Add(time.Hour),
+		IsCA:                  true,
+		KeyUsage:              x509.KeyUsageCertSign,
+		BasicConstraintsValid: true,
+	}
+	der, err := x509.CreateCertificate(rand.Reader, tmpl, tmpl, &key.PublicKey, key)
+	if err != nil {
+		panic(err)
+	}
+	return string(pem.EncodeToMemory(&pem.Block{Type: "CERTIFICATE", Bytes: der}))
+}
 
 func validSessionInputArgs() SessionInputArgs {
 	return SessionInputArgs{
@@ -19,7 +50,7 @@ func validSessionInputArgs() SessionInputArgs {
 		ConnectionId:       "sc_1234567890",
 		TargetId:           "tkube_1234567890",
 		UpstreamAddress:    "kube.example.test:6443",
-		UpstreamCAPEM:      "-----BEGIN CERTIFICATE-----\ntest-only\n-----END CERTIFICATE-----\n",
+		UpstreamCAPEM:      testCAPEM(),
 		UpstreamServerName: "kube.example.test",
 	}
 }
@@ -49,6 +80,9 @@ func TestBuildSessionInput_FailsClosed(t *testing.T) {
 		{"no connection id", func(a *SessionInputArgs) { a.ConnectionId = "" }},
 		{"no target id", func(a *SessionInputArgs) { a.TargetId = "" }},
 		{"no ca bundle", func(a *SessionInputArgs) { a.UpstreamCAPEM = "" }},
+		{"unparseable ca bundle", func(a *SessionInputArgs) {
+			a.UpstreamCAPEM = "-----BEGIN CERTIFICATE-----\ntest-only\n-----END CERTIFICATE-----\n"
+		}},
 		{"oversized ca bundle", func(a *SessionInputArgs) { a.UpstreamCAPEM = strings.Repeat("a", maxSessionInputCAPEMLength+1) }},
 		{"no server name", func(a *SessionInputArgs) { a.UpstreamServerName = "" }},
 		{"address without port", func(a *SessionInputArgs) { a.UpstreamAddress = "kube.example.test" }},
