@@ -26,8 +26,10 @@ const (
 )
 
 // SshSessionInput is the ssh worker handler argument, carried in the
-// protocol_context of the session authorization. It holds only non-secret
-// values: there is deliberately no credential field.
+// protocol_context of the session authorization. Every field is non-secret
+// except injected_credential, which is an encrypted SshInjectedCredential that
+// only the worker can decrypt (DecryptFn). The field is optional: when empty
+// the session has no injected credential.
 type SshSessionInput struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// session_id is the id of the authorized session.
@@ -48,9 +50,12 @@ type SshSessionInput struct {
 	// recording_enabled is true when the session must be recorded.
 	RecordingEnabled bool `protobuf:"varint,70,opt,name=recording_enabled,json=recordingEnabled,proto3" json:"recording_enabled,omitempty"`
 	// expiration is when the session authorization ends.
-	Expiration    *timestamppb.Timestamp `protobuf:"bytes,80,opt,name=expiration,proto3" json:"expiration,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	Expiration *timestamppb.Timestamp `protobuf:"bytes,80,opt,name=expiration,proto3" json:"expiration,omitempty"`
+	// injected_credential is an SshInjectedCredential encrypted to the assigned
+	// worker. It is never logged or echoed in errors.
+	InjectedCredential []byte `protobuf:"bytes,90,opt,name=injected_credential,json=injectedCredential,proto3" json:"injected_credential,omitempty" class:"secret"` // @gotags: `class:"secret"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
 }
 
 func (x *SshSessionInput) Reset() {
@@ -139,11 +144,72 @@ func (x *SshSessionInput) GetExpiration() *timestamppb.Timestamp {
 	return nil
 }
 
+func (x *SshSessionInput) GetInjectedCredential() []byte {
+	if x != nil {
+		return x.InjectedCredential
+	}
+	return nil
+}
+
+// SshInjectedCredential is the plaintext of SshSessionInput.injected_credential.
+// It is only decrypted inside the worker and must never be logged.
+type SshInjectedCredential struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Username      string                 `protobuf:"bytes,10,opt,name=username,proto3" json:"username,omitempty" class:"secret"` // @gotags: `class:"secret"`
+	Password      string                 `protobuf:"bytes,20,opt,name=password,proto3" json:"password,omitempty" class:"secret"` // @gotags: `class:"secret"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SshInjectedCredential) Reset() {
+	*x = SshInjectedCredential{}
+	mi := &file_controller_servers_services_v1_ssh_session_input_proto_msgTypes[1]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SshInjectedCredential) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SshInjectedCredential) ProtoMessage() {}
+
+func (x *SshInjectedCredential) ProtoReflect() protoreflect.Message {
+	mi := &file_controller_servers_services_v1_ssh_session_input_proto_msgTypes[1]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SshInjectedCredential.ProtoReflect.Descriptor instead.
+func (*SshInjectedCredential) Descriptor() ([]byte, []int) {
+	return file_controller_servers_services_v1_ssh_session_input_proto_rawDescGZIP(), []int{1}
+}
+
+func (x *SshInjectedCredential) GetUsername() string {
+	if x != nil {
+		return x.Username
+	}
+	return ""
+}
+
+func (x *SshInjectedCredential) GetPassword() string {
+	if x != nil {
+		return x.Password
+	}
+	return ""
+}
+
 var File_controller_servers_services_v1_ssh_session_input_proto protoreflect.FileDescriptor
 
 const file_controller_servers_services_v1_ssh_session_input_proto_rawDesc = "" +
 	"\n" +
-	"6controller/servers/services/v1/ssh_session_input.proto\x12\x1econtroller.servers.services.v1\x1a\x1fgoogle/protobuf/timestamp.proto\"\xcb\x02\n" +
+	"6controller/servers/services/v1/ssh_session_input.proto\x12\x1econtroller.servers.services.v1\x1a\x1fgoogle/protobuf/timestamp.proto\"\xfc\x02\n" +
 	"\x0fSshSessionInput\x12\x1d\n" +
 	"\n" +
 	"session_id\x18\n" +
@@ -156,7 +222,12 @@ const file_controller_servers_services_v1_ssh_session_input_proto_rawDesc = "" +
 	"\x11recording_enabled\x18F \x01(\bR\x10recordingEnabled\x12:\n" +
 	"\n" +
 	"expiration\x18P \x01(\v2\x1a.google.protobuf.TimestampR\n" +
-	"expirationBQZOgithub.com/hashicorp/boundary/internal/gen/controller/servers/services;servicesb\x06proto3"
+	"expiration\x12/\n" +
+	"\x13injected_credential\x18Z \x01(\fR\x12injectedCredential\"O\n" +
+	"\x15SshInjectedCredential\x12\x1a\n" +
+	"\busername\x18\n" +
+	" \x01(\tR\busername\x12\x1a\n" +
+	"\bpassword\x18\x14 \x01(\tR\bpasswordBQZOgithub.com/hashicorp/boundary/internal/gen/controller/servers/services;servicesb\x06proto3"
 
 var (
 	file_controller_servers_services_v1_ssh_session_input_proto_rawDescOnce sync.Once
@@ -170,13 +241,14 @@ func file_controller_servers_services_v1_ssh_session_input_proto_rawDescGZIP() [
 	return file_controller_servers_services_v1_ssh_session_input_proto_rawDescData
 }
 
-var file_controller_servers_services_v1_ssh_session_input_proto_msgTypes = make([]protoimpl.MessageInfo, 1)
+var file_controller_servers_services_v1_ssh_session_input_proto_msgTypes = make([]protoimpl.MessageInfo, 2)
 var file_controller_servers_services_v1_ssh_session_input_proto_goTypes = []any{
 	(*SshSessionInput)(nil),       // 0: controller.servers.services.v1.SshSessionInput
-	(*timestamppb.Timestamp)(nil), // 1: google.protobuf.Timestamp
+	(*SshInjectedCredential)(nil), // 1: controller.servers.services.v1.SshInjectedCredential
+	(*timestamppb.Timestamp)(nil), // 2: google.protobuf.Timestamp
 }
 var file_controller_servers_services_v1_ssh_session_input_proto_depIdxs = []int32{
-	1, // 0: controller.servers.services.v1.SshSessionInput.expiration:type_name -> google.protobuf.Timestamp
+	2, // 0: controller.servers.services.v1.SshSessionInput.expiration:type_name -> google.protobuf.Timestamp
 	1, // [1:1] is the sub-list for method output_type
 	1, // [1:1] is the sub-list for method input_type
 	1, // [1:1] is the sub-list for extension type_name
@@ -195,7 +267,7 @@ func file_controller_servers_services_v1_ssh_session_input_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_controller_servers_services_v1_ssh_session_input_proto_rawDesc), len(file_controller_servers_services_v1_ssh_session_input_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   1,
+			NumMessages:   2,
 			NumExtensions: 0,
 			NumServices:   0,
 		},
