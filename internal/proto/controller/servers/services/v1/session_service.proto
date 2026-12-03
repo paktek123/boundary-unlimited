@@ -49,6 +49,12 @@ message LookupSessionRequest {
 message RecordingBucket {
   string storage_bucket_id = 10; // @gotags: `class:"public"`
   bytes secret = 20; // @gotags: `class:"secret"`
+  // bucket_name is the non-secret name of the storage bucket.
+  string bucket_name = 30; // @gotags: `class:"public"`
+  // bucket_prefix is the non-secret key prefix used inside the bucket.
+  string bucket_prefix = 40; // @gotags: `class:"public"`
+  // storage_plugin_id is the id of the storage plugin that serves the bucket.
+  string storage_plugin_id = 50; // @gotags: `class:"public"`
 }
 
 // LookupSessionResponse contains information necessary for a client to
