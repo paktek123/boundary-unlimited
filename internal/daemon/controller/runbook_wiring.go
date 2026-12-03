@@ -45,26 +45,38 @@ func (e runbookSysEmitter) Emit(ctx context.Context, ev runbooks.WriteEvent) err
 	return nil
 }
 
-// runbookReadDelete exposes only GetRunbook, ListRunbooks and DeleteRunbook of
-// the adapter. CreateRunbook and UpdateRunbook are deliberately not served
-// (they stay Unimplemented) until the pin-only create/update slice (#321) is
-// enabled; embedding the Unimplemented server guarantees that.
-type runbookReadDelete struct {
+// runbookWrapper exposes GetRunbook, ListRunbooks, DeleteRunbook and the
+// pin-only CreateRunbook and UpdateRunbook of the adapter. Each of those calls
+// the adapter, which checks the explicit runbook grant (CreatePinned and
+// UpdatePinned check the create and update actions). Run and the other RPCs
+// stay Unimplemented: embedding the Unimplemented server guarantees that
+// (Refs #279).
+type runbookWrapper struct {
 	pbs.UnimplementedRunbookServiceServer
 	inner *runbooks.GRPCService
 }
 
-func (r runbookReadDelete) GetRunbook(ctx context.Context, req *pbs.GetRunbookRequest) (*pbs.GetRunbookResponse, error) {
+func (r runbookWrapper) GetRunbook(ctx context.Context, req *pbs.GetRunbookRequest) (*pbs.GetRunbookResponse, error) {
 	resp, err := r.inner.GetRunbook(ctx, req)
 	return resp, toAPIStatusErr(err)
 }
 
-func (r runbookReadDelete) ListRunbooks(ctx context.Context, req *pbs.ListRunbooksRequest) (*pbs.ListRunbooksResponse, error) {
+func (r runbookWrapper) ListRunbooks(ctx context.Context, req *pbs.ListRunbooksRequest) (*pbs.ListRunbooksResponse, error) {
 	resp, err := r.inner.ListRunbooks(ctx, req)
 	return resp, toAPIStatusErr(err)
 }
 
-func (r runbookReadDelete) DeleteRunbook(ctx context.Context, req *pbs.DeleteRunbookRequest) (*pbs.DeleteRunbookResponse, error) {
+func (r runbookWrapper) CreateRunbook(ctx context.Context, req *pbs.CreateRunbookRequest) (*pbs.CreateRunbookResponse, error) {
+	resp, err := r.inner.CreateRunbook(ctx, req)
+	return resp, toAPIStatusErr(err)
+}
+
+func (r runbookWrapper) UpdateRunbook(ctx context.Context, req *pbs.UpdateRunbookRequest) (*pbs.UpdateRunbookResponse, error) {
+	resp, err := r.inner.UpdateRunbook(ctx, req)
+	return resp, toAPIStatusErr(err)
+}
+
+func (r runbookWrapper) DeleteRunbook(ctx context.Context, req *pbs.DeleteRunbookRequest) (*pbs.DeleteRunbookResponse, error) {
 	resp, err := r.inner.DeleteRunbook(ctx, req)
 	return resp, toAPIStatusErr(err)
 }
@@ -111,8 +123,9 @@ func toAPIStatusErr(err error) error {
 	return apiStatusErr{api: api, st: st}
 }
 
-// newRunbookServer builds the get/list/delete-only runbook server. It returns
-// nil when any dependency is missing (fail closed: the API is not registered).
+// newRunbookServer builds the runbook server (get, list, delete and pin-only
+// create/update). It returns nil when any dependency is missing (fail closed:
+// the API is not registered).
 func newRunbookServer(repo runbook.Repository, emit runbooks.Emitter, callers runbooks.CallerResolver) pbs.RunbookServiceServer {
 	if repo == nil || emit == nil || callers == nil {
 		return nil
@@ -125,7 +138,7 @@ func newRunbookServer(repo runbook.Repository, emit runbooks.Emitter, callers ru
 	if err != nil {
 		return nil
 	}
-	return runbookReadDelete{inner: g}
+	return runbookWrapper{inner: g}
 }
 
 // buildRunbookServer builds the DB-backed server. A failure is reported as a

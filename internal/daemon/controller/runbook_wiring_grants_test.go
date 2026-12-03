@@ -12,6 +12,7 @@ import (
 	pbs "github.com/hashicorp/boundary/internal/gen/controller/api/services"
 	"github.com/hashicorp/boundary/internal/perms"
 	"github.com/hashicorp/boundary/internal/runbook"
+	runbookpb "github.com/hashicorp/boundary/sdk/pbs/controller/api/resources/runbooks"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 	"google.golang.org/grpc"
@@ -37,8 +38,8 @@ func grantACL(t *testing.T, grants ...string) perms.ACL {
 
 // TestRunbookReadDelete_Grants checks, through the wrapper actually
 // registered in the controller, that each served RPC needs an explicit
-// `runbook` grant (wildcard type grants never cover runbooks) and that Create
-// and Update are never served. It uses the in-memory repository: the DB-backed
+// `runbook` grant (wildcard type grants never cover runbooks). Create has its
+// own test below. It uses the in-memory repository: the DB-backed
 // variant needs Postgres (see the PR description).
 func TestRunbookReadDelete_Grants(t *testing.T) {
 	ctx := context.Background()
@@ -85,10 +86,10 @@ func TestRunbookReadDelete_Grants(t *testing.T) {
 				assert.NoError(t, delErr)
 			}
 
-			_, err = srv.CreateRunbook(ctx, &pbs.CreateRunbookRequest{})
-			assert.Equal(t, codes.Unimplemented, status.Code(err))
-			_, err = srv.UpdateRunbook(ctx, &pbs.UpdateRunbookRequest{})
-			assert.Equal(t, codes.Unimplemented, status.Code(err))
+			// Create is served only with an explicit create grant (see
+			// TestRunbookCreate_GrantRequired); none of the cases above grant it.
+			_, err = srv.CreateRunbook(ctx, &pbs.CreateRunbookRequest{Item: pinnedItem()})
+			assert.Equal(t, codes.PermissionDenied, status.Code(err))
 		})
 	}
 }
@@ -131,4 +132,96 @@ func TestRunbookService_UnregisteredIsUnimplemented(t *testing.T) {
 
 	_, err = pbs.NewRunbookServiceClient(conn).GetRunbook(context.Background(), &pbs.GetRunbookRequest{Id: "rb_0000000001"})
 	assert.Equal(t, codes.Unimplemented, status.Code(err))
+}
+
+// pinnedItem is a valid pin-only runbook: full commit SHA and script path, no
+// script bytes.
+func pinnedItem() *runbookpb.Runbook {
+	return &runbookpb.Runbook{
+		ScopeId:     "global",
+		Name:        "restart",
+		Interpreter: "sh",
+		CommitSha:   "0123456789abcdef0123456789abcdef01234567",
+		ScriptPath:  "runbooks/restart.sh",
+	}
+}
+
+// TestRunbookCreate_GrantRequired checks that the wrapper serves pin-only
+// create and that only an explicit runbook create grant allows it.
+func TestRunbookCreate_GrantRequired(t *testing.T) {
+	ctx := context.Background()
+	for _, tc := range []struct {
+		name    string
+		grants  []string
+		allowed bool
+	}{
+		{"no grants", nil, false},
+		{"wildcard type", []string{"ids=*;type=*;actions=*"}, false},
+		{"read only", []string{"ids=*;type=runbook;actions=read,list"}, false},
+		{"explicit create", []string{"ids=*;type=runbook;actions=create"}, true},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			repo := runbook.NewMemRepository()
+			caller := runbooks.Caller{UserId: "u_1234567890", ACL: grantACL(t, tc.grants...)}
+			srv := newRunbookServer(repo, noEmit{}, fixedCaller{c: caller})
+			require.NotNil(t, srv)
+			resp, err := srv.CreateRunbook(ctx, &pbs.CreateRunbookRequest{Item: pinnedItem()})
+			if tc.allowed {
+				require.NoError(t, err)
+				assert.NotEmpty(t, resp.GetItem().GetId())
+				assert.Empty(t, resp.GetItem().GetScriptSha256(), "created definitions are unverified")
+			} else {
+				assert.Equal(t, codes.PermissionDenied, status.Code(err))
+			}
+		})
+	}
+}
+
+// TestRunbookUpdate_GrantRequired checks that the wrapper serves pin-only
+// update and that only an explicit runbook update grant allows it. A stale
+// version is refused even when the grant is present.
+func TestRunbookUpdate_GrantRequired(t *testing.T) {
+	ctx := context.Background()
+	repo := runbook.NewMemRepository()
+	seed := newRunbookServer(repo, noEmit{}, fixedCaller{c: runbooks.Caller{UserId: "u_1234567890", ACL: grantACL(t, "ids=*;type=runbook;actions=create")}})
+	created, err := seed.CreateRunbook(ctx, &pbs.CreateRunbookRequest{Item: pinnedItem()})
+	require.NoError(t, err)
+	id := created.GetItem().GetId()
+	version := created.GetItem().GetVersion()
+	require.NotEmpty(t, id)
+	require.NotZero(t, version)
+
+	updated := pinnedItem()
+	updated.Name = "restart-2"
+	updated.Version = version
+
+	for _, tc := range []struct {
+		name    string
+		grants  []string
+		version uint32
+		code    codes.Code
+	}{
+		{"no grants", nil, version, codes.PermissionDenied},
+		{"wildcard type", []string{"ids=*;type=*;actions=*"}, version, codes.PermissionDenied},
+		{"create only", []string{"ids=*;type=runbook;actions=create"}, version, codes.PermissionDenied},
+		{"explicit update, stale version", []string{"ids=*;type=runbook;actions=update"}, version + 100, codes.Aborted},
+		{"explicit update", []string{"ids=*;type=runbook;actions=update"}, version, codes.OK},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			caller := runbooks.Caller{UserId: "u_1234567890", ACL: grantACL(t, tc.grants...)}
+			srv := newRunbookServer(repo, noEmit{}, fixedCaller{c: caller})
+			item := pinnedItem()
+			item.Name = updated.Name
+			item.Version = tc.version
+			resp, err := srv.UpdateRunbook(ctx, &pbs.UpdateRunbookRequest{Id: id, Item: item})
+			if tc.code == codes.OK {
+				require.NoError(t, err)
+				assert.Equal(t, "restart-2", resp.GetItem().GetName())
+				assert.Empty(t, resp.GetItem().GetScriptSha256(), "updated definitions stay unverified")
+				return
+			}
+			require.Error(t, err)
+			assert.Equal(t, tc.code, status.Code(err))
+		})
+	}
 }
