@@ -141,12 +141,29 @@ func decodeInjectedCredential(ctx context.Context, df proxy.DecryptFn, enc []byt
 	if err := df(ctx, enc, plain); err != nil {
 		return injectauth.Input{}, errors.New(ctx, errors.InvalidParameter, "ssh.decodeInjectedCredential", "ssh session input injected credential could not be decrypted")
 	}
-	u, p := plain.GetUsername(), plain.GetPassword()
-	if u == "" || p == "" {
-		return injectauth.Input{}, errors.New(ctx, errors.InvalidParameter, "ssh.decodeInjectedCredential", "ssh session input injected credential is missing a username or password")
+	in := injectauth.Input{
+		Username:   plain.GetUsername(),
+		Password:   plain.GetPassword(),
+		PrivateKey: plain.GetPrivateKey(),
+		Passphrase: plain.GetPassphrase(),
 	}
-	if len(u) > maxInjectedCredentialFieldLength || len(p) > maxInjectedCredentialFieldLength {
-		return injectauth.Input{}, errors.New(ctx, errors.InvalidParameter, "ssh.decodeInjectedCredential", "ssh session input injected credential field is too large")
+	const op = "ssh.decodeInjectedCredential"
+	switch {
+	case in.Username == "":
+		return injectauth.Input{}, errors.New(ctx, errors.InvalidParameter, op, "ssh session input injected credential is missing a username")
+	case in.Password == "" && len(in.PrivateKey) == 0:
+		return injectauth.Input{}, errors.New(ctx, errors.InvalidParameter, op, "ssh session input injected credential has neither a password nor a private key")
+	case len(in.Passphrase) > 0 && len(in.PrivateKey) == 0:
+		return injectauth.Input{}, errors.New(ctx, errors.InvalidParameter, op, "ssh session input injected credential has a passphrase without a private key")
+	case len(in.Username) > maxInjectedCredentialFieldLength, len(in.Password) > maxInjectedCredentialFieldLength,
+		len(in.PrivateKey) > maxInjectedCredentialFieldLength, len(in.Passphrase) > maxInjectedCredentialFieldLength:
+		return injectauth.Input{}, errors.New(ctx, errors.InvalidParameter, op, "ssh session input injected credential field is too large")
 	}
-	return injectauth.Input{Username: u, Password: p}, nil
+	// Fail closed early: the key and passphrase must produce auth methods now,
+	// not when the upstream connection is attempted. The methods are discarded
+	// here and the errors are fixed reasons.
+	if _, _, err := injectauth.AuthMethods(in); err != nil {
+		return injectauth.Input{}, errors.New(ctx, errors.InvalidParameter, op, "ssh session input injected credential is unusable")
+	}
+	return in, nil
 }
