@@ -5,8 +5,12 @@ Tracking: epic #2, issue #14. Design: [docs/rfc/ssh-session-recording.md](rfc/ss
 > **Status: not available yet.** The worker-side building blocks are merged
 > as libraries, but nothing turns recording on. The API and CLI still refuse
 > `enable_session_recording` and `storage_bucket_id` on `ssh` targets
-> (issue #11), and the worker does not install the recording factory (issues
-> #243, #259, #289, #290, #291). This page describes what exists and the
+> (issue #11). The worker wiring that installs the recording factory is merged
+> (`internal/daemon/worker/ssh_recording_install.go`), but the factory is only
+> installed when every dependency is present, and the finalizer and the BSR
+> spec provider (KMS wrapper) are still missing, so it stays uninstalled and
+> recording-required sessions are refused (issues #289, #290, #291 are the
+> open pieces). This page describes what exists and the
 > properties the final feature must keep, so operators are not surprised by
 > them. It will be updated when recording can be enabled.
 
