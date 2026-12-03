@@ -1,0 +1,39 @@
+// Copyright Boundary Unlimited contributors 2026
+// SPDX-License-Identifier: MIT
+
+syntax = "proto3";
+
+package controller.servers.services.v1;
+
+option go_package = "github.com/hashicorp/boundary/internal/gen/controller/servers/services;services";
+
+// SessionRuleSets carries the masking and guardrail rule sets for one
+// authorized session, in the protocol context of the session authorization.
+// The rule source is server side only: the controller compiles the rule sets
+// and sends each one with its hash, and the worker verifies the hash before it
+// uses the set. Nothing here is a credential.
+message SessionRuleSets {
+  repeated SessionRuleSet rule_sets = 10;
+}
+
+// SessionRuleSet is one compiled rule set.
+message SessionRuleSet {
+  enum Kind {
+    KIND_UNSPECIFIED = 0;
+    // KIND_MASKING is the masking (DLP) rule set.
+    KIND_MASKING = 1;
+    // KIND_GUARDRAILS is the guardrails rule set.
+    KIND_GUARDRAILS = 2;
+  }
+  // kind says which evaluator the set belongs to.
+  Kind kind = 10;
+  // compiled_set is the serialized compiled rule set. The worker treats it as
+  // opaque until the hash check passes.
+  bytes compiled_set = 20;
+  // set_hash is the lowercase hex SHA-256 of compiled_set, as computed by the
+  // controller.
+  string set_hash = 30;
+  // rule_ids are the ids of the rules in the set, for events. They carry no
+  // pattern text.
+  repeated string rule_ids = 40;
+}
