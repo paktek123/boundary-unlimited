@@ -202,8 +202,10 @@ func HandleSession(ctx context.Context, conn net.Conn, cfg SessionConfig, opt ..
 	cred.PrivateKey = slices.Clone(cred.PrivateKey)
 	cred.Passphrase = slices.Clone(cred.Passphrase)
 	defer func() {
-		clear(cred.PrivateKey)
-		clear(cred.Passphrase)
+		// cred holds clones; cfg.Credential still holds the caller's slices,
+		// so clear both.
+		zeroInjectedCredential(&cfg.Credential)
+		zeroInjectedCredential(&cred)
 	}()
 
 	if err := cfg.Authorization.validate(ctx, time.Now()); err != nil {
@@ -308,4 +310,11 @@ func snapshotPolicy(p Policy) Policy {
 		AllowedGlobalRequests:   slices.Clone(p.AllowedGlobalRequests),
 		MaxChannels:             p.MaxChannels,
 	}
+}
+
+// zeroInjectedCredential overwrites the injected private key and passphrase
+// bytes so they do not outlive the session that used them.
+func zeroInjectedCredential(in *injectauth.Input) {
+	clear(in.PrivateKey)
+	clear(in.Passphrase)
 }
