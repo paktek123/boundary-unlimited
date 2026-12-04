@@ -404,6 +404,8 @@ fork, which is independent of HashiCorp.
 * kubernetes docs: `docs/kubernetes-target.md` now states that the worker session input decoder is installed and that sessions stay refused until the controller sends a `KubernetesSessionInput` (#397), replacing the outdated "decoder not installed" note (Refs #339).
 * worker ssh: `SshSessionInput` carries an optional encrypted `injected_credential` (an `SshInjectedCredential` with username and password, decrypted by the worker with the assigned `DecryptFn`). `DecodeSessionInput` installs it as `SessionConfig.Credential` and refuses the session when the payload is oversized, undecryptable, or missing a username or password; errors never echo the values. Nothing populates the field yet (the controller slice, #397-style follow-up for ssh, and the API still rejects the injected purpose), so no session is affected (Refs #418).
 
+* config: `access_requests.max_ttl` now has a hard ceiling of 7 days (`168h`). A larger value fails at startup with a configuration error; it is never clamped. Refs #426 (ceiling for #322).
+
 ## 0.21.3 (2026/04/28)
 
 ### New and Improved
