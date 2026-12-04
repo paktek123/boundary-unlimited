@@ -44,4 +44,9 @@ message SshSessionInput {
 message SshInjectedCredential {
   string username = 10; // @gotags: `class:"secret"`
   string password = 20; // @gotags: `class:"secret"`
+  // private_key is an OpenSSH or PEM private key; it may be used alone or
+  // together with password.
+  bytes private_key = 30; // @gotags: `class:"secret"`
+  // passphrase decrypts private_key; it is only valid with private_key.
+  bytes passphrase = 40; // @gotags: `class:"secret"`
 }
