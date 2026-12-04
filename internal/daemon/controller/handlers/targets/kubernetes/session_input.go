@@ -11,6 +11,7 @@ import (
 
 	"github.com/hashicorp/boundary/internal/errors"
 	"github.com/hashicorp/boundary/internal/gen/controller/servers/services"
+	"github.com/hashicorp/boundary/internal/target/kubernetes"
 	"google.golang.org/protobuf/types/known/anypb"
 )
 
@@ -44,8 +45,8 @@ func caBundleParses(pem string) bool {
 
 // BuildSessionInput builds the KubernetesSessionInput worker handler argument
 // and wraps it as the protocol context value. It fails closed: a missing id, a
-// bad address, an empty CA bundle (system roots are never used) or an empty
-// server name return an error and no message. Error text is a fixed reason and
+// bad address, an empty CA bundle (system roots are never used) or a server
+// name that is empty or not a plain DNS name return an error and no message. Error text is a fixed reason and
 // never contains the CA bundle or any other field value.
 //
 // It is not called by AuthorizeSession yet, so nothing is enabled by it.
@@ -74,6 +75,9 @@ func BuildSessionInput(ctx context.Context, a SessionInputArgs) (*anypb.Any, err
 		return fail("kubernetes target CA certificate is not a valid PEM certificate bundle")
 	case a.UpstreamServerName == "":
 		return fail("kubernetes target has no tls server name")
+	case kubernetes.ValidateTLSServerName(ctx, a.UpstreamServerName) != nil:
+		// Checked again on read: the stored value is not trusted blindly.
+		return fail("kubernetes target tls server name is not a valid DNS name")
 	}
 	host, port, err := net.SplitHostPort(a.UpstreamAddress)
 	if n, perr := strconv.ParseUint(port, 10, 16); err != nil || host == "" || perr != nil || n == 0 {

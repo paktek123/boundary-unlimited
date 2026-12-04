@@ -31,7 +31,7 @@ func TestSessionInput_RoundTripFromController(t *testing.T) {
 	cfg, err := decodeKubernetesSessionInput(ctx, nil, wire)
 	require.NoError(t, err)
 	assert.Equal(t, "sc_roundtrip1", cfg.ConnectionId)
-	assert.Equal(t, "10.0.0.1:6443", cfg.Config.Address)
-	assert.Equal(t, "kube.example.test", cfg.Config.ServerName)
-	assert.Equal(t, caPEM, cfg.Config.CAPEM)
+	assert.Equal(t, "10.0.0.1:6443", cfg.Address)
+	assert.Equal(t, "kube.example.test", cfg.ServerName)
+	assert.Equal(t, caPEM, cfg.CAPEM)
 }

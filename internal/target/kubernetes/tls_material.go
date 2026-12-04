@@ -60,6 +60,12 @@ func validateCACertificate(ctx context.Context, ca string) error {
 	return nil
 }
 
+// ValidateTLSServerName checks a stored tls server name with the same rules
+// applied when a target is written.
+func ValidateTLSServerName(ctx context.Context, name string) error {
+	return validateTLSServerName(ctx, name)
+}
+
 // validateTLSServerName checks that name is a plain DNS name (no scheme, port,
 // wildcard, IP literal or whitespace) that a TLS certificate can be verified
 // against.
