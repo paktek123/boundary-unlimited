@@ -10,8 +10,10 @@ import "google/protobuf/timestamp.proto";
 option go_package = "github.com/hashicorp/boundary/internal/gen/controller/servers/services;services";
 
 // SshSessionInput is the ssh worker handler argument, carried in the
-// protocol_context of the session authorization. It holds only non-secret
-// values: there is deliberately no credential field.
+// protocol_context of the session authorization. Every field is non-secret
+// except injected_credential, which is an encrypted SshInjectedCredential that
+// only the worker can decrypt (DecryptFn). The field is optional: when empty
+// the session has no injected credential.
 message SshSessionInput {
   // session_id is the id of the authorized session.
   string session_id = 10;
@@ -32,4 +34,14 @@ message SshSessionInput {
   bool recording_enabled = 70;
   // expiration is when the session authorization ends.
   google.protobuf.Timestamp expiration = 80;
+  // injected_credential is an SshInjectedCredential encrypted to the assigned
+  // worker. It is never logged or echoed in errors.
+  bytes injected_credential = 90; // @gotags: `class:"secret"`
+}
+
+// SshInjectedCredential is the plaintext of SshSessionInput.injected_credential.
+// It is only decrypted inside the worker and must never be logged.
+message SshInjectedCredential {
+  string username = 10; // @gotags: `class:"secret"`
+  string password = 20; // @gotags: `class:"secret"`
 }

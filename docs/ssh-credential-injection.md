@@ -39,11 +39,12 @@ The controller does not send this message yet. Merged so far, none of it enabled
   use). It is round-trip tested against the worker decoder, and tests assert
   the message has no credential-like field. `AuthorizeSession` does not call
   it (issue #347).
-* Migration 119 adds the `host_key_policy_keys` and `host_key_policy_cas`
-  columns to `target_ssh` (at most 16 entries each, bounded total size, empty
-  by default). No proto field, domain getter or API accepts a policy yet
-  (issues #362 and #364), so an `ssh` target still has no host key policy and
-  the decoder refuses every ssh session.
+* Migration 119 added the `host_key_policy_keys` and `host_key_policy_cas`
+  columns to `target_ssh`, and migration 121 turned them into bounded text
+  (at most 16 entries each, empty by default). The storage proto fields and the
+  domain getters `HostKeyPolicy` and `SetHostKeyPolicy` exist (issue #362). No
+  API accepts a policy yet (issue #364), so an `ssh` target still has no host
+  key policy and the decoder refuses every ssh session.
 
 ## Properties the feature keeps
 
@@ -56,9 +57,10 @@ The controller does not send this message yet. Merged so far, none of it enabled
   credential is sent; there is no "trust on first use" bypass.
 * **No secrets in errors or logs.** Passwords, passphrases and key bytes are
   never printed; callers zero their copies after use.
-* **Supported credential types:** `username_password`, `ssh_private_key`
-  (optional passphrase) and the Vault `vault-ssh-certificate` library
-  (planned, issue #8). `json` and `username_password_domain` are rejected.
+* **Worker-supported credential types** (none can be requested from a target
+  yet): `username_password`, `ssh_private_key` (optional passphrase) and the
+  Vault `vault-ssh-certificate` library (planned, issue #8). `json` and
+  `username_password_domain` are rejected.
 
 ## Worker authentication library (not yet reachable)
 
