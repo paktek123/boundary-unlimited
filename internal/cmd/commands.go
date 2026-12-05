@@ -28,6 +28,7 @@ import (
 	"github.com/hashicorp/boundary/internal/cmd/commands/managedgroupscmd"
 	"github.com/hashicorp/boundary/internal/cmd/commands/policiescmd"
 	"github.com/hashicorp/boundary/internal/cmd/commands/rolescmd"
+	"github.com/hashicorp/boundary/internal/cmd/commands/runbookscmd"
 	"github.com/hashicorp/boundary/internal/cmd/commands/scopescmd"
 	"github.com/hashicorp/boundary/internal/cmd/commands/server"
 	"github.com/hashicorp/boundary/internal/cmd/commands/sessionrecordingscmd"
@@ -1245,6 +1246,23 @@ func initCommands(ui, serverCmdUi cli.Ui, runOpts *RunOptions) {
 			}, nil
 		},
 
+		"runbooks": func() (cli.Command, error) {
+			return &runbookscmd.Command{
+				Command: base.NewCommand(ui, opts...),
+			}, nil
+		},
+		"runbooks read": wrapper.Wrap(func() wrapper.WrappableCommand {
+			return &runbookscmd.Command{
+				Command: base.NewCommand(ui, opts...),
+				Func:    "read",
+			}
+		}),
+		"runbooks delete": wrapper.Wrap(func() wrapper.WrappableCommand {
+			return &runbookscmd.Command{
+				Command: base.NewCommand(ui, opts...),
+				Func:    "delete",
+			}
+		}),
 		"access-requests": func() (cli.Command, error) {
 			return &accessrequestscmd.Command{
 				Command: base.NewCommand(ui, opts...),
