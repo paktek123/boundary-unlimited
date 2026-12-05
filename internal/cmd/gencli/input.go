@@ -717,6 +717,14 @@ var inputStructs = map[string][]*cmdInfo{
 			SkipFiltering:       true,
 		},
 	},
+	"runbooks": {
+		{
+			ResourceType: resource.Runbook.String(),
+			Pkg:          "runbooks",
+			StdActions:   []string{"read", "delete"},
+			HasId:        true,
+		},
+	},
 	"storagebuckets": {
 		{
 			ResourceType:         resource.StorageBucket.String(),
