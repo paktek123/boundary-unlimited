@@ -107,6 +107,19 @@ func (t *Target) VetForWrite(ctx context.Context, _ db.Reader, opType db.OpType,
 			return errors.New(ctx, errors.InvalidParameter, op, "missing name")
 		}
 	}
+	// The TLS trust fields are optional until a session needs them, but a value
+	// that is set must be valid: a bad CA bundle or server name is refused here
+	// rather than stored.
+	if t.CaCertificate != "" {
+		if err := validateCACertificate(ctx, t.CaCertificate); err != nil {
+			return err
+		}
+	}
+	if t.TlsServerName != "" {
+		if err := validateTLSServerName(ctx, t.TlsServerName); err != nil {
+			return err
+		}
+	}
 	return nil
 }
 
