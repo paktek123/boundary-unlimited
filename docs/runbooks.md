@@ -5,9 +5,13 @@ Tracking: epic #89, issues #260 and #279. Design: [docs/rfc/runbooks.md](rfc/run
 > **Status: read and delete only.** The controller serves `GetRunbook`,
 > `ListRunbooks` and `DeleteRunbook` (gRPC and the HTTP gateway) once this is
 > merged, each behind an explicit `runbooks` grant resolved through
-> `auth.Verify`. `CreateRunbook` and `UpdateRunbook` are not served
-> (`Unimplemented`), there is no CLI or worker execution, and running a
-> runbook always returns "not yet supported". If the repository, audit emitter
+> `auth.Verify`. `CreateRunbook` and `UpdateRunbook` are served pin-only
+> through the controller once this is merged: they require explicit `runbook`
+> create or update grants, store the definition as `unverified`, and never
+> return script bodies. The CLI has `boundary runbooks read` and
+> `boundary runbooks delete` (Refs #427); `create`, `update` and `list` have no
+> CLI yet because the SDK does not generate them (see the note below). There is
+> no worker execution, and running a runbook always returns "not yet supported". If the repository, audit emitter
 > or caller resolver cannot be built at startup the API is not registered and a
 > system event with a fixed reason is written. Design and tracking: issue #320.
 
@@ -42,15 +46,15 @@ Tracking: epic #89, issues #260 and #279. Design: [docs/rfc/runbooks.md](rfc/run
 ## Not yet available
 
 The gRPC adapter
-(`internal/daemon/controller/handlers/runbooks/grpc.go`) implements get, list
-and delete, which the controller registers (`runbook_wiring.go`), and pin-only
-`CreateRunbook` and `UpdateRunbook`. The controller wrapper deliberately does
-not serve create or update yet (they stay `Unimplemented` over the API). The
-adapter never returns script bodies. Create and update accept only the pin
+(`internal/daemon/controller/handlers/runbooks/grpc.go`) implements get, list,
+delete and pin-only `CreateRunbook` and `UpdateRunbook`. The controller
+registers all of them (`runbook_wiring.go`) and create and update are gated by
+explicit `runbook` create and update grants; a wildcard grant does not cover
+them. The adapter never returns script bodies. Create and update accept only the pin
 (`commit_sha`, a full 40 hex character commit, and `script_path`) plus
 metadata and parameter definitions; the stored definition is `unverified` (no
 `script_sha256`), changing the pin resets it to `unverified`, and
 `Service.Run` always returns "not yet supported", so an unverified definition
 can never be run. No production script fetcher exists (#279, #321). Still missing: the HTTP gateway, registration
 in the controller (caller and grant resolution, DB repository), the
-`boundary runbooks` CLI, worker execution and approval-gated runs.
+`boundary runbooks create|update|list` CLI commands, worker execution and approval-gated runs.

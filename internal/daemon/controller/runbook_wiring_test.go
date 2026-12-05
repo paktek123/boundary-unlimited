@@ -59,15 +59,6 @@ func TestRunbookSysEmitter(t *testing.T) {
 	assert.NotContains(t, got, "canary-param")
 }
 
-func TestRunbookReadDelete_CreateUpdateUnimplemented(t *testing.T) {
-	ctx := context.Background()
-	s := runbookReadDelete{}
-	_, err := s.CreateRunbook(ctx, &pbs.CreateRunbookRequest{})
-	assert.Equal(t, codes.Unimplemented, status.Code(err))
-	_, err = s.UpdateRunbook(ctx, &pbs.UpdateRunbookRequest{})
-	assert.Equal(t, codes.Unimplemented, status.Code(err))
-}
-
 type userNoGrants struct{}
 
 func (userNoGrants) Caller(context.Context) (runbooks.Caller, error) {

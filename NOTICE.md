@@ -33,9 +33,11 @@ files in:
 - `internal/event/httpsink`
 - `internal/event/sinkqueue`
 - `internal/event/netsink`
+- `internal/event/otlpjson`
 - in `internal/event`: `sink_network_config*.go`; in `internal/cmd/config`: `sink_network*.go`
 - `internal/daemon/worker/recording/{finalize,scratch,upload,bsrfs}`
 - `internal/daemon/worker/proxy/ssh` and `internal/daemon/worker/proxy/kube`
+- `internal/daemon/worker/proxy/rulesets` (session rule set verifier)
 - `internal/bsr/playback` and `internal/bsr/ssh/recorder`
 - in `internal/cmd/commands/connect`: `kube_credentials*.go`, `kubeconfig*.go`,
   `ssh_known_hosts*.go`, `ssh_pinned*.go` and the `kubecreds` package
