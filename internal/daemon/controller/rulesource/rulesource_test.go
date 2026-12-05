@@ -74,6 +74,15 @@ func TestEmptySourceRefusedAndKeepsPrevious(t *testing.T) {
 	assert.NoError(t, err)
 }
 
+func TestEmptyReloadRefusedAndKeepsPrevious(t *testing.T) {
+	h, err := NewHolder(fakeCompiler)
+	require.NoError(t, err)
+	require.NoError(t, h.Reload(map[services.SessionRuleSet_Kind][]byte{kindMask: []byte("good")}))
+	assert.ErrorIs(t, h.Reload(map[services.SessionRuleSet_Kind][]byte{}), ErrReloadRefused)
+	_, err = h.Get(kindMask)
+	require.NoError(t, err, "previous snapshot must still be served")
+}
+
 func TestGetReturnsCopies(t *testing.T) {
 	h, err := NewHolder(fakeCompiler)
 	require.NoError(t, err)

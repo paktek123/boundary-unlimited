@@ -66,6 +66,11 @@ func NewHolder(compile Compiler) (*Holder, error) {
 // current snapshot. Any failure keeps the previous snapshot and returns
 // ErrReloadRefused. The returned error never includes a source.
 func (h *Holder) Reload(sources map[services.SessionRuleSet_Kind][]byte) error {
+	// An empty reload would drop every previously loaded kind, so refuse it
+	// and keep the last good snapshot.
+	if len(sources) == 0 {
+		return ErrReloadRefused
+	}
 	next := &snapshot{sets: make(map[services.SessionRuleSet_Kind]Set, len(sources))}
 	for kind, src := range sources {
 		if len(src) == 0 {
