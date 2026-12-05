@@ -407,6 +407,7 @@ fork, which is independent of HashiCorp.
 * event sinks: Add `internal/event/otlpjson`, a library that encodes log records as an OTLP/HTTP JSON `ExportLogsServiceRequest` (string nanosecond timestamps, sorted attributes, bounded record count and size) and posts it over TLS only, refusing plain http, URLs with credentials, a nil client and any non-2xx reply with a fixed error that does not echo the collector body. Not wired: no `otlp` sink type exists yet, so nothing exports. Refs #57.
 
 * config: `access_requests.max_ttl` now has a hard ceiling of 7 days (`168h`). A larger value fails at startup with a configuration error; it is never clamped. Refs #426 (ceiling for #322).
+* rule sets: add `internal/daemon/controller/rulesource`, an in-memory holder of the compiled masking and guardrails rule sets. A reload compiles every source and replaces the snapshot only when all compile; otherwise the previous snapshot is kept and a fixed error is returned. Nothing calls it yet, so AuthorizeSession still sends no rule set and sessions that need one stay refused (Refs #410).
 
 ## 0.21.3 (2026/04/28)
 
