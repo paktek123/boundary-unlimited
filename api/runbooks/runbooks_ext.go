@@ -173,6 +173,8 @@ func (c *Client) Update(ctx context.Context, id string, item *Runbook, opt ...Op
 
 // List fetches one page of runbooks in scopeId. Use WithFilter,
 // WithListToken and WithPageSize to page through the results.
+// WithClientDirectedPagination and WithResourcePathOverride are not applied
+// by List and it always returns a single page.
 func (c *Client) List(ctx context.Context, scopeId string, opt ...Option) (*RunbookListResult, error) {
 	if scopeId == "" {
 		return nil, fmt.Errorf("empty scope_id value passed into List request")
