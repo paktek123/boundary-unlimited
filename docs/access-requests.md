@@ -18,9 +18,9 @@ Tracking: epic #3, issue #18. Design: [docs/rfc/access-requests.md](rfc/access-r
 | Service composing policy, audit events and notifications | `internal/accessrequest` (`service.go`) |
 | Grant overlay: approved, unexpired requests add exactly their approved grants for `authorize-session` | `internal/accessrequest/merge.go`, `internal/daemon/controller/handlers/targets/overlay_authorizer.go` |
 | Sweeper that audits and then expires overdue requests | `internal/accessrequest` (`sweeper.go`) |
-| gRPC adapter for the generated `AccessRequestServiceServer` (requester from the authenticated actor, visibility limited to requester or scope approver, version required for decisions, revoke refused); **not registered** in the controller | `internal/daemon/controller/handlers/accessrequests` |
+| gRPC adapter for the generated `AccessRequestServiceServer` (requester from the authenticated actor, visibility limited to requester or scope approver, version required for decisions, revoke refused). The controller registers it only when the `access_requests` stanza is enabled and valid (fail closed) | `internal/daemon/controller/handlers/accessrequests`, `internal/daemon/controller/accessrequest_server.go` |
 | `access-request` resource type and its explicit-only grants (`type=access-request;actions=create,list,read,cancel,approve,deny,revoke`); neither `type=*` nor `actions=*` ever covers it | `internal/types/resource`, `internal/perms` |
-| Go SDK client for the access-request API (create, read, list, approve, deny, cancel, revoke); the controller does not serve the API yet, so every call fails | `api/accessrequests` |
+| Go SDK client for the access-request API (create, read, list, approve, deny, cancel, revoke); the controller serves the API only when `access_requests` is enabled (see the stanza section) | `api/accessrequests` |
 | Notification fan-out and `notifier` config (the stanza is still refused at load) | `internal/notify`, [docs/notifier.md](notifier.md) |
 
 ## Rules the feature keeps
@@ -38,13 +38,12 @@ Tracking: epic #3, issue #18. Design: [docs/rfc/access-requests.md](rfc/access-r
 ## CLI and Go SDK (not usable yet)
 
 The `boundary access-requests` commands (`create`, `read`, `list`, `approve`,
-`deny`, `cancel`, `revoke`) and the Go SDK package `api/accessrequests` exist,
-but the controller does not register the access-request API (#322), so they do
-not work against any controller yet. Against a controller built from main,
-`GET /v1/access-requests` fails with a server error that wraps "not found", and
-every command reports that error. The CLI makes no authorization decision: the
-controller will enforce explicit `access-request` grants, refuse self-approval
-and hide other users' requests once the API is registered.
+`deny`, `cancel`, `revoke`) and the Go SDK package `api/accessrequests` exist.
+The controller registers the access-request API only when `access_requests` is
+enabled with a valid `max_ttl` (see below). With the stanza absent, the
+commands fail with a server error that wraps "not found". The CLI makes no
+authorization decision: the controller enforces explicit `access-request`
+grants, refuses self-approval and hides other users' requests.
 
 * `create` takes `-scope-id`, `-grant` (repeatable), `-duration-seconds` (an
   integer or a duration such as `1h`) and `-justification`. It has no name or
@@ -73,9 +72,15 @@ access_requests {
 
 `default_ttl` and `require_justification` are rejected with a
 "not yet supported" error. No approval code enforces them yet, so accepting them
-would silently do nothing. Setting `enabled = true` does not yet make the API
-available: the controller does not call the policy builder until the API
-registration lands (#322).
+would silently do nothing.
+
+With `enabled = true` and a valid `max_ttl`, the controller builds the
+access-request service over the database and registers the gRPC service and its
+HTTP gateway at startup (`internal/daemon/controller/accessrequest_server.go`).
+If the policy or any dependency cannot be built, the API stays unregistered and
+a system event gives a fixed reason. Each RPC still needs an explicit
+`access_requests:*` grant. No notifier is wired yet (#346), so no notification
+is sent; requests and approvals work without one (Refs #322).
 
 ## Not yet available
 
@@ -85,8 +90,7 @@ The adapter relies on an `ActorResolver`. `VerifiedActorResolver`
 result, anonymous and recovery-token callers are refused with one fixed error,
 and `CanApprove` is true only when the verified ACL holds an explicit `approve`
 grant of the form `ids=*;type=access-request;actions=approve` on the request's
-stored scope (wildcard type or action grants never qualify). It is not registered.
-Registration of the API in the controller is the key remaining work. Also
-missing: the HTTP gateway, the CLI (`boundary access-requests`), revoke,
-request creation through any endpoint, controller wiring of the notifier, and
-any UI.
+stored scope (wildcard type or action grants never qualify). The controller
+uses it when it registers the API (see the stanza above). Still missing: the
+notifier wiring (#346), the grant overlay on the same service instance (#262),
+revoke, and any UI.
