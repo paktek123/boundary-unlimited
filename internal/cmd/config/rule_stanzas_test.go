@@ -21,13 +21,14 @@ controller {
 // TestRuleSetStanzasAreRefused checks that masking_rules and guardrail_rules
 // fail the load instead of being silently ignored (enforcement-first, #411).
 func TestRuleSetStanzasAreRefused(t *testing.T) {
-	for _, block := range []string{
-		`masking_rules { rule "r" { pattern = "x" } }`,
-		`guardrail_rules { rule "r" { pattern = "x" } }`,
+	for _, tc := range []struct{ name, block string }{
+		{"masking_rules", `masking_rules { rule "r" { pattern = "x" } }`},
+		{"guardrail_rules", `guardrail_rules { rule "r" { pattern = "x" } }`},
 	} {
-		_, err := Parse(minimalControllerHCL + block)
-		require.Error(t, err, block)
-		assert.Contains(t, err.Error(), "not yet supported")
+		_, err := Parse(minimalControllerHCL + tc.block)
+		require.Error(t, err, tc.name)
+		// Naming the block guards against a swap of the two refusals.
+		assert.Contains(t, err.Error(), tc.name+": not yet supported")
 	}
 }
 
