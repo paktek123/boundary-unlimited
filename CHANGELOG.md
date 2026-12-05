@@ -407,6 +407,7 @@ fork, which is independent of HashiCorp.
 * event sinks: Add `internal/event/otlpjson`, a library that encodes log records as an OTLP/HTTP JSON `ExportLogsServiceRequest` (string nanosecond timestamps, sorted attributes, bounded record count and size) and posts it over TLS only, refusing plain http, URLs with credentials, a nil client and any non-2xx reply with a fixed error that does not echo the collector body. Not wired: no `otlp` sink type exists yet, so nothing exports. Refs #57.
 
 * config: `access_requests.max_ttl` now has a hard ceiling of 7 days (`168h`). A larger value fails at startup with a configuration error; it is never clamped. Refs #426 (ceiling for #322).
+* api: the runbooks client gains hand-written `Create`, `Update` and `List` (`api/runbooks/runbooks_ext.go`). Create and Update refuse an unpinned reference client-side and send only pin fields; `List` returns one page. The CLI does not use them yet. Refs #433.
 
 ## 0.21.3 (2026/04/28)
 
