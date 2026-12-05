@@ -404,6 +404,9 @@ fork, which is independent of HashiCorp.
 * kubernetes docs: `docs/kubernetes-target.md` now states that the worker session input decoder is installed and that sessions stay refused until the controller sends a `KubernetesSessionInput` (#397), replacing the outdated "decoder not installed" note (Refs #339).
 * worker ssh: `SshSessionInput` carries an optional encrypted `injected_credential` (an `SshInjectedCredential` with username and password, decrypted by the worker with the assigned `DecryptFn`). `DecodeSessionInput` installs it as `SessionConfig.Credential` and refuses the session when the payload is oversized, undecryptable, or missing a username or password; errors never echo the values. Nothing populates the field yet (the controller slice, #397-style follow-up for ssh, and the API still rejects the injected purpose), so no session is affected (Refs #418).
 * runbooks CLI: Add `boundary runbooks read` and `boundary runbooks delete` (`internal/cmd/commands/runbookscmd`), mirroring the generated CLI layout, with the `runbooks` entry in `internal/cmd/gencli/input.go`. Output shows the pinned reference and metadata only; the script body is never printed. `create`, `update` and `list` are not included because the SDK does not generate them yet (Refs #427).
+* event sinks: Add `internal/event/otlpjson`, a library that encodes log records as an OTLP/HTTP JSON `ExportLogsServiceRequest` (string nanosecond timestamps, sorted attributes, bounded record count and size) and posts it over TLS only, refusing plain http, URLs with credentials, a nil client and any non-2xx reply with a fixed error that does not echo the collector body. Not wired: no `otlp` sink type exists yet, so nothing exports. Refs #57.
+
+* config: `access_requests.max_ttl` now has a hard ceiling of 7 days (`168h`). A larger value fails at startup with a configuration error; it is never clamped. Refs #426 (ceiling for #322).
 
 ## 0.21.3 (2026/04/28)
 
