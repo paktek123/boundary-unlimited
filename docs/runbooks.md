@@ -8,8 +8,10 @@ Tracking: epic #89, issues #260 and #279. Design: [docs/rfc/runbooks.md](rfc/run
 > `auth.Verify`. `CreateRunbook` and `UpdateRunbook` are served pin-only
 > through the controller once this is merged: they require explicit `runbook`
 > create or update grants, store the definition as `unverified`, and never
-> return script bodies. There is no CLI or worker execution, and running a
-> runbook always returns "not yet supported". If the repository, audit emitter
+> return script bodies. The CLI has `boundary runbooks read` and
+> `boundary runbooks delete` (Refs #427); `create`, `update` and `list` have no
+> CLI yet because the SDK does not generate them (see the note below). There is
+> no worker execution, and running a runbook always returns "not yet supported". If the repository, audit emitter
 > or caller resolver cannot be built at startup the API is not registered and a
 > system event with a fixed reason is written. Design and tracking: issue #320.
 
@@ -55,4 +57,4 @@ metadata and parameter definitions; the stored definition is `unverified` (no
 `Service.Run` always returns "not yet supported", so an unverified definition
 can never be run. No production script fetcher exists (#279, #321). Still missing: the HTTP gateway, registration
 in the controller (caller and grant resolution, DB repository), the
-`boundary runbooks` CLI, worker execution and approval-gated runs.
+`boundary runbooks create|update|list` CLI commands, worker execution and approval-gated runs.
