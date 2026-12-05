@@ -406,6 +406,7 @@ fork, which is independent of HashiCorp.
 * event sinks: Add `internal/event/otlpjson`, a library that encodes log records as an OTLP/HTTP JSON `ExportLogsServiceRequest` (string nanosecond timestamps, sorted attributes, bounded record count and size) and posts it over TLS only, refusing plain http, URLs with credentials, a nil client and any non-2xx reply with a fixed error that does not echo the collector body. Not wired: no `otlp` sink type exists yet, so nothing exports. Refs #57.
 
 * config: `access_requests.max_ttl` now has a hard ceiling of 7 days (`168h`). A larger value fails at startup with a configuration error; it is never clamped. Refs #426 (ceiling for #322).
+* access requests API: the controller registers `AccessRequestService` only when the `access_requests` stanza is enabled and valid (`internal/daemon/controller/accessrequest_server.go`); otherwise it stays unregistered (fail closed). Every RPC still needs an explicit `access_requests:*` grant. No notifier is wired in this slice (see #346), so no notification is sent. Refs #322.
 
 ## 0.21.3 (2026/04/28)
 
