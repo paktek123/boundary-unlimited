@@ -12,6 +12,8 @@ Tracking: epic #89, issues #260 and #279. Design: [docs/rfc/runbooks.md](rfc/run
 > `boundary runbooks delete` (Refs #427); `create`, `update` and `list` have no
 > CLI yet because the SDK does not generate them (see the note below). There is
 > no worker execution, and running a runbook always returns "not yet supported". If the repository, audit emitter
+> return script bodies. There is no CLI or worker execution, and running a
+> runbook always returns "not yet supported". If the repository, audit emitter
 > or caller resolver cannot be built at startup the API is not registered and a
 > system event with a fixed reason is written. Design and tracking: issue #320.
 

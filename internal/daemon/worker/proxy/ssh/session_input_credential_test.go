@@ -5,6 +5,10 @@ package ssh
 
 import (
 	"context"
+	"crypto/ed25519"
+	"crypto/rand"
+	"crypto/rsa"
+	"encoding/pem"
 	"errors"
 	"strings"
 	"testing"
@@ -13,6 +17,7 @@ import (
 	"github.com/hashicorp/boundary/internal/gen/controller/servers/services"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
+	"golang.org/x/crypto/ssh"
 	"google.golang.org/protobuf/proto"
 )
 
@@ -76,6 +81,95 @@ func TestDecodeSessionInput_InjectedCredential(t *testing.T) {
 			// Errors are fixed reasons and never echo the secret values.
 			assert.NotContains(t, err.Error(), testInjectedPass)
 			assert.NotContains(t, err.Error(), testInjectedUser)
+		})
+	}
+}
+
+// testRSAPrivateKeyPEM returns a throwaway RSA private key generated at test
+// time. It is never used outside tests.
+func testRSAPrivateKeyPEM(t *testing.T, bits int) []byte {
+	t.Helper()
+	priv, err := rsa.GenerateKey(rand.Reader, bits)
+	require.NoError(t, err)
+	block, err := ssh.MarshalPrivateKey(priv, "")
+	require.NoError(t, err)
+	return pem.EncodeToMemory(block)
+}
+
+// testPrivateKeyPEM returns a throwaway ed25519 private key generated at test
+// time, optionally encrypted with passphrase. It is never used outside tests.
+func testPrivateKeyPEM(t *testing.T, passphrase string) []byte {
+	t.Helper()
+	_, priv, err := ed25519.GenerateKey(rand.Reader)
+	require.NoError(t, err)
+	var block *pem.Block
+	if passphrase == "" {
+		block, err = ssh.MarshalPrivateKey(priv, "")
+	} else {
+		block, err = ssh.MarshalPrivateKeyWithPassphrase(priv, "", []byte(passphrase))
+	}
+	require.NoError(t, err)
+	return pem.EncodeToMemory(block)
+}
+
+func TestDecodeSessionInput_InjectedPrivateKey(t *testing.T) {
+	ctx := context.Background()
+	const passphrase = "test-only-passphrase"
+	marshal := func(t *testing.T, c *services.SshInjectedCredential) []byte {
+		t.Helper()
+		b, err := proto.Marshal(c)
+		require.NoError(t, err)
+		return b
+	}
+	t.Run("unencrypted private key is installed", func(t *testing.T) {
+		key := testPrivateKeyPEM(t, "")
+		in := validInput(t)
+		in.InjectedCredential = marshal(t, &services.SshInjectedCredential{Username: testInjectedUser, PrivateKey: key})
+		cfg, _, err := DecodeSessionInput(ctx, fakeDecrypt, mustAny(t, in))
+		require.NoError(t, err)
+		assert.Equal(t, testInjectedUser, cfg.Credential.Username)
+		assert.Equal(t, key, cfg.Credential.PrivateKey)
+		assert.Empty(t, cfg.Credential.Password)
+	})
+	t.Run("rsa 2048 private key is installed", func(t *testing.T) {
+		key := testRSAPrivateKeyPEM(t, 2048)
+		in := validInput(t)
+		in.InjectedCredential = marshal(t, &services.SshInjectedCredential{Username: testInjectedUser, PrivateKey: key})
+		cfg, _, err := DecodeSessionInput(ctx, fakeDecrypt, mustAny(t, in))
+		require.NoError(t, err)
+		assert.Equal(t, key, cfg.Credential.PrivateKey)
+	})
+	t.Run("passphrase protected key with passphrase is installed", func(t *testing.T) {
+		key := testPrivateKeyPEM(t, passphrase)
+		in := validInput(t)
+		in.InjectedCredential = marshal(t, &services.SshInjectedCredential{Username: testInjectedUser, PrivateKey: key, Passphrase: []byte(passphrase)})
+		cfg, _, err := DecodeSessionInput(ctx, fakeDecrypt, mustAny(t, in))
+		require.NoError(t, err)
+		assert.Equal(t, []byte(passphrase), cfg.Credential.Passphrase)
+	})
+	for _, tc := range []struct {
+		name     string
+		c        *services.SshInjectedCredential
+		unusable bool
+	}{
+		{"passphrase without key", &services.SshInjectedCredential{Username: testInjectedUser, Passphrase: []byte(passphrase)}, false},
+		{"wrong passphrase for encrypted key", &services.SshInjectedCredential{Username: testInjectedUser, PrivateKey: testPrivateKeyPEM(t, passphrase), Passphrase: []byte("wrong-passphrase")}, true},
+		{"unparseable private key", &services.SshInjectedCredential{Username: testInjectedUser, PrivateKey: []byte("not a key " + testInjectedPass)}, true},
+		{"no password and no key", &services.SshInjectedCredential{Username: testInjectedUser}, false},
+		{"private key over the key bound", &services.SshInjectedCredential{Username: testInjectedUser, PrivateKey: make([]byte, maxInjectedPrivateKeyLength+1)}, false},
+	} {
+		t.Run("refused: "+tc.name, func(t *testing.T) {
+			in := validInput(t)
+			in.InjectedCredential = marshal(t, tc.c)
+			_, _, err := DecodeSessionInput(ctx, fakeDecrypt, mustAny(t, in))
+			require.Error(t, err)
+			assert.NotContains(t, err.Error(), testInjectedPass)
+			assert.NotContains(t, err.Error(), passphrase)
+			if tc.unusable {
+				// The key or passphrase was rejected by the auth method parse, not
+				// by an earlier size or shape check.
+				assert.Contains(t, err.Error(), "injected credential is unusable")
+			}
 		})
 	}
 }
