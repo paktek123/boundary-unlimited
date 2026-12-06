@@ -721,7 +721,7 @@ var inputStructs = map[string][]*cmdInfo{
 		{
 			ResourceType: resource.Runbook.String(),
 			Pkg:          "runbooks",
-			StdActions:   []string{"read", "delete"},
+			StdActions:   []string{"list", "read", "delete"},
 			HasId:        true,
 		},
 	},

@@ -8,6 +8,7 @@ import (
 	"testing"
 
 	"github.com/hashicorp/boundary/api/runbooks"
+	"github.com/stretchr/testify/assert"
 )
 
 func TestPrintItemTable(t *testing.T) {
@@ -50,4 +51,24 @@ func TestPrintItemTable(t *testing.T) {
 			}
 		})
 	}
+}
+
+func TestPrintListTable(t *testing.T) {
+	c := &Command{}
+	const fakeSha = "0123456789abcdef0123456789abcdef01234567"
+
+	t.Run("empty page", func(t *testing.T) {
+		assert.Equal(t, "No runbooks found", c.printListTable(nil))
+	})
+
+	t.Run("items show metadata and never a script body", func(t *testing.T) {
+		out := c.printListTable([]*runbooks.Runbook{
+			{Id: "rb_1", Name: "restart", ScopeId: "p_1", CommitSha: fakeSha, ScriptPath: "ops/restart.sh"},
+			{Name: "unsaved"},
+		})
+		for _, want := range []string{"rb_1", "restart", "p_1", fakeSha, "ops/restart.sh", "(not available)", "unsaved"} {
+			assert.Contains(t, out, want)
+		}
+		assert.NotContains(t, out, "#!/bin/")
+	})
 }
