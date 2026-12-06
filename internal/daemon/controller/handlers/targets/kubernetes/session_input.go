@@ -46,8 +46,9 @@ func caBundleParses(pem string) bool {
 // BuildSessionInput builds the KubernetesSessionInput worker handler argument
 // and wraps it as the protocol context value. It fails closed: a missing id, a
 // bad address, an empty CA bundle (system roots are never used) or a server
-// name that is empty or not a plain DNS name return an error and no message. Error text is a fixed reason and
-// never contains the CA bundle or any other field value.
+// name that is empty or not a plain DNS name return an error and no message.
+// Error text is a fixed reason and never contains the CA bundle or any other
+// field value.
 //
 // It is not called by AuthorizeSession yet, so nothing is enabled by it.
 func BuildSessionInput(ctx context.Context, a SessionInputArgs) (*anypb.Any, error) {
