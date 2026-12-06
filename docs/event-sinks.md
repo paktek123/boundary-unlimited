@@ -42,6 +42,23 @@ octet-counted frame for TCP and TLS.
 | TLS options on `udp`/`tcp` | rejected as invalid configuration |
 | Timeouts | dial and write default to 5s; negative values are invalid |
 
+## `internal/event/otlpjson` (OTLP/HTTP JSON encoder and exporter, not a sink type yet)
+
+`internal/event/otlpjson` is a library. It encodes log records as an OTLP/HTTP
+JSON `ExportLogsServiceRequest` (string nanosecond timestamps, sorted
+attributes, bounded record count and size) and posts it to a collector.
+
+- It posts over TLS only. Plain `http://` endpoints, URLs that carry
+  credentials and a nil client are refused.
+- A non-2xx reply is returned as a fixed error. The error does not echo the
+  collector's response body.
+
+There is no `otlp` sink type in the configuration yet. `SinkType.Validate`
+rejects `otlp` with "not a valid sink type", so an `otlp` stanza fails at
+startup and nothing is exported. Wiring the sink type, its stanza and the
+batching path is tracked in #431 (and its docs in #432). Until that lands,
+this section describes the library only.
+
 ## Delivery semantics: best-effort only
 
 Network sinks are **best-effort** and can never satisfy `delivery_guarantee =
