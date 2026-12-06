@@ -53,6 +53,11 @@ func TestE2E_UpstreamPasswordInjection(t *testing.T) {
 		_, err = io.ReadFull(stdout, buf)
 		require.NoError(t, err)
 		_ = stdin.Close()
+		// Everything the client received over the session, not just the echo:
+		// the injected password must never come back to the client.
+		rest, _ := io.ReadAll(stdout)
+		received := append(buf, rest...)
+		assert.NotContains(t, string(received), testUpstreamPass)
 		_ = sess.Close()
 		_ = s.client.Close()
 		require.NoError(t, s.waitDone(t))
