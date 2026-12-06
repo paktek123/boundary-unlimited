@@ -9,8 +9,9 @@ Tracking: epic #89, issues #260 and #279. Design: [docs/rfc/runbooks.md](rfc/run
 > through the controller once this is merged: they require explicit `runbook`
 > create or update grants, store the definition as `unverified`, and never
 > return script bodies. The CLI has `boundary runbooks read` and
-> `boundary runbooks delete` (Refs #427); `create`, `update` and `list` have no
-> CLI yet because the SDK does not generate them (see the note below). There is
+> `boundary runbooks delete` and `boundary runbooks list` (Refs #427, #434);
+> `create` and `update` have no CLI yet because the SDK does not generate them
+> (see the note below). There is
 > no worker execution, and running a runbook always returns "not yet supported". If the repository, audit emitter
 > or caller resolver cannot be built at startup the API is not registered and a
 > system event with a fixed reason is written. Design and tracking: issue #320.
@@ -28,7 +29,7 @@ Tracking: epic #89, issues #260 and #279. Design: [docs/rfc/runbooks.md](rfc/run
 | Definition service (create, get, list, update, delete) with audit events | `internal/daemon/controller/handlers/runbooks` |
 | `runbooks:*` grants | `internal/perms` |
 | Caller resolver backed by `auth.Verify` (refuses anonymous and recovery-token callers; fixed error text) | `internal/daemon/controller/handlers/runbooks/verified_caller.go` |
-| Go SDK client for reading and deleting runbooks | `api/runbooks` |
+| Go SDK client for reading, listing and deleting runbooks | `api/runbooks` |
 
 ## Rules the feature keeps
 
@@ -57,4 +58,4 @@ metadata and parameter definitions; the stored definition is `unverified` (no
 `Service.Run` always returns "not yet supported", so an unverified definition
 can never be run. No production script fetcher exists (#279, #321). Still missing: the HTTP gateway, registration
 in the controller (caller and grant resolution, DB repository), the
-`boundary runbooks create|update|list` CLI commands, worker execution and approval-gated runs.
+`boundary runbooks create|update` CLI commands, worker execution and approval-gated runs.
