@@ -683,6 +683,10 @@ func Load(ctx context.Context, paths []string, wrapperPath string) (*Config, err
 	return cfg, err
 }
 
+// unsupportedRuleStanzas are top-level blocks that parse but are refused until
+// the code that enforces them exists (#411).
+var unsupportedRuleStanzas = []string{"masking_rules", "guardrail_rules"}
+
 func Parse(d string) (*Config, error) {
 	obj, err := hcl.Parse(d)
 	if err != nil {
@@ -692,6 +696,17 @@ func Parse(d string) (*Config, error) {
 	result := New()
 	if err := hcl.DecodeObject(result, obj); err != nil {
 		return nil, err
+	}
+
+	// Enforcement-first: the rule set stanzas are not enforced yet (#411). An
+	// unknown block is otherwise ignored, which would look configured while
+	// nothing masks or guards, so refuse them explicitly.
+	if list, ok := obj.Node.(*ast.ObjectList); ok {
+		for _, key := range unsupportedRuleStanzas {
+			if len(list.Filter(key).Items) > 0 {
+				return nil, fmt.Errorf("%s: not yet supported (no enforcement exists yet, see #411); remove the block", key)
+			}
+		}
 	}
 
 	// Perform controller configuration overrides for auth token settings

@@ -22,6 +22,11 @@ type AccessRequestsConfig struct {
 	MaxTTL time.Duration
 }
 
+// maxAccessRequestsTTL is the hard ceiling for access_requests.max_ttl. A larger
+// value is a configuration error at startup; it is never clamped. The ceiling is
+// set by the security reviewer decision on issue #322.
+const maxAccessRequestsTTL = 7 * 24 * time.Hour
+
 // accessRequestsKeys are the only keys the stanza accepts. default_ttl and
 // require_justification are recognised but rejected: no approval code enforces
 // them yet, and accepting a setting that does nothing would give false
@@ -86,6 +91,9 @@ func parseAccessRequests(root *ast.ObjectList) (*AccessRequestsConfig, error) {
 		}
 		if d <= 0 {
 			return nil, fmt.Errorf("access_requests: max_ttl must be greater than zero")
+		}
+		if d > maxAccessRequestsTTL {
+			return nil, fmt.Errorf("access_requests: max_ttl must not exceed %s", maxAccessRequestsTTL)
 		}
 		cfg.MaxTTL = d
 	}
