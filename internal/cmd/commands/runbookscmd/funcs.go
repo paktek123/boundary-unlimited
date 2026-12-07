@@ -61,3 +61,37 @@ func printItemTable(item *runbooks.Runbook, resp *api.Response) string {
 	}
 	return b.String()
 }
+
+// printListTable renders one page of runbooks. Like printItemTable it shows
+// only metadata and the pinned reference, never a script body.
+func (c *Command) printListTable(items []*runbooks.Runbook) string {
+	if len(items) == 0 {
+		return "No runbooks found"
+	}
+
+	var b strings.Builder
+	b.WriteString("Runbook information:\n")
+	for i, item := range items {
+		if i > 0 {
+			b.WriteString("\n")
+		}
+		id := item.Id
+		if id == "" {
+			id = "(not available)"
+		}
+		fmt.Fprintf(&b, "  ID:           %s\n", id)
+		if item.Name != "" {
+			fmt.Fprintf(&b, "    Name:       %s\n", item.Name)
+		}
+		if item.ScopeId != "" {
+			fmt.Fprintf(&b, "    Scope ID:   %s\n", item.ScopeId)
+		}
+		if item.CommitSha != "" {
+			fmt.Fprintf(&b, "    Commit SHA: %s\n", item.CommitSha)
+		}
+		if item.ScriptPath != "" {
+			fmt.Fprintf(&b, "    Script Path: %s\n", item.ScriptPath)
+		}
+	}
+	return b.String()
+}
