@@ -74,8 +74,13 @@ func TestOTLPSinkTypeConfig_NilRefused(t *testing.T) {
 	assert.ErrorIs(t, c.Validate(), ErrInvalidParameter)
 }
 
-func TestSinkConfig_OTLPNotYetSupported(t *testing.T) {
+// Without a registered network delivery factory (package netsink registers one
+// from init) a valid otlp sink is refused, so events are never dropped silently.
+func TestSinkConfig_OTLPNeedsDeliveryFactory(t *testing.T) {
 	t.Parallel()
+	if registeredNetworkSinkFactory() != nil {
+		t.Skip("a network sink factory is registered in this test binary")
+	}
 	valid := &SinkConfig{
 		Name:       "otlp-sink",
 		EventTypes: []Type{AuditType},
@@ -85,16 +90,16 @@ func TestSinkConfig_OTLPNotYetSupported(t *testing.T) {
 	}
 	err := valid.Validate()
 	require.Error(t, err)
-	assert.ErrorIs(t, err, ErrOTLPSinkNotSupported)
+	assert.ErrorIs(t, err, ErrNetworkSinkNotSupported)
 
-	// A broken otlp block is reported as invalid before the not-supported error.
+	// A broken otlp block is reported as invalid before the delivery check.
 	broken := *valid
 	broken.OTLPConfig = validOTLPConfig()
 	broken.OTLPConfig.URL = "http://collector.example.com"
 	err = broken.Validate()
 	require.Error(t, err)
 	assert.ErrorIs(t, err, ErrInvalidParameter)
-	assert.NotErrorIs(t, err, ErrOTLPSinkNotSupported)
+	assert.NotErrorIs(t, err, ErrNetworkSinkNotSupported)
 
 	missing := *valid
 	missing.OTLPConfig = nil
