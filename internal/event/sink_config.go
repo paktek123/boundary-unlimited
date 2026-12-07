@@ -24,6 +24,7 @@ type SinkConfig struct {
 	FileConfig     *FileSinkTypeConfig   `hcl:"file"`             // FileConfig defines parameters for a file output.
 	HTTPConfig     *HTTPSinkTypeConfig   `hcl:"http"`             // HTTPConfig defines parameters for an https output (not yet supported).
 	SyslogConfig   *SyslogSinkTypeConfig `hcl:"syslog"`           // SyslogConfig defines parameters for a syslog output (not yet supported).
+	OTLPConfig     *OTLPSinkTypeConfig   `hcl:"otlp"`             // OTLPConfig defines parameters for an OTLP/HTTP JSON output (not yet supported).
 	WriterConfig   *WriterSinkTypeConfig `hcl:"-"`                // WriterConfig defines parameters for an io.Writer output. This is not available via HCL.
 	AuditConfig    *AuditConfig          `hcl:"audit_config"`     // AuditConfig defines optional parameters for audit events (if EventTypes contains audit)
 }
@@ -51,6 +52,9 @@ func (sc *SinkConfig) Validate() error {
 		foundSinkTypeConfigs++
 	}
 	if sc.SyslogConfig != nil {
+		foundSinkTypeConfigs++
+	}
+	if sc.OTLPConfig != nil {
 		foundSinkTypeConfigs++
 	}
 	if foundSinkTypeConfigs > 1 {
@@ -85,6 +89,13 @@ func (sc *SinkConfig) Validate() error {
 			return fmt.Errorf(`%s: missing "syslog" block: %w`, op, ErrInvalidParameter)
 		}
 		if err := sc.SyslogConfig.Validate(); err != nil {
+			return fmt.Errorf("%s: %w", op, err)
+		}
+	case OTLPSink:
+		if sc.OTLPConfig == nil {
+			return fmt.Errorf(`%s: missing "otlp" block: %w`, op, ErrInvalidParameter)
+		}
+		if err := sc.OTLPConfig.Validate(); err != nil {
 			return fmt.Errorf("%s: %w", op, err)
 		}
 	case WriterSink:
@@ -129,6 +140,12 @@ func (sc *SinkConfig) Validate() error {
 	// depend on process-global registry state.
 	if (sc.Type == HTTPSink || sc.Type == SyslogSink) && registeredNetworkSinkFactory() == nil {
 		return fmt.Errorf("%s: %w", op, ErrNetworkSinkNotSupported)
+	}
+
+	// The otlp sink has no delivery factory yet (slice (b) of #431), so a
+	// valid configuration is still refused.
+	if sc.Type == OTLPSink {
+		return fmt.Errorf("%s: %w", op, ErrOTLPSinkNotSupported)
 	}
 
 	return nil
