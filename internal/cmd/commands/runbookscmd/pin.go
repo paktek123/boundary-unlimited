@@ -4,7 +4,9 @@
 package runbookscmd
 
 import (
+	"flag"
 	"fmt"
+	"math"
 
 	"github.com/hashicorp/boundary/api"
 	"github.com/hashicorp/boundary/api/runbooks"
@@ -144,6 +146,10 @@ func (c *PinCommand) Run(args []string) int {
 			c.PrintCliError(fmt.Errorf("-version is required for update and must be the version being replaced"))
 			return base.CommandUserError
 		}
+		if c.flagVersion > math.MaxUint32 {
+			c.PrintCliError(fmt.Errorf("-version is out of range"))
+			return base.CommandUserError
+		}
 	}
 
 	item := &runbooks.Runbook{
@@ -180,6 +186,47 @@ func (c *PinCommand) Run(args []string) int {
 		}
 		resp, out = result.GetResponse(), result.GetItem()
 	case "update":
+		// The controller replaces the whole definition on update, so start
+		// from the current runbook and override only the flags the user set.
+		current, err := runbooksClient.Read(c.Context, c.flagId)
+		if exitCode := c.checkPinError(err); exitCode > 0 {
+			return exitCode
+		}
+		cur := current.GetItem()
+		if cur == nil {
+			c.PrintCliError(fmt.Errorf("Error reading runbook %q before update", c.flagId))
+			return base.CommandCliError
+		}
+		if len(cur.Parameters) > 0 || cur.Selector != nil {
+			c.PrintCliError(fmt.Errorf("refusing to update: this runbook has parameters or a target selector, which this command cannot preserve"))
+			return base.CommandUserError
+		}
+		set := map[string]bool{}
+		f.Visit(func(fl *flag.Flag) { set[fl.Name] = true })
+		item = &runbooks.Runbook{
+			ScopeId:     cur.ScopeId,
+			Name:        cur.Name,
+			Description: cur.Description,
+			Interpreter: cur.Interpreter,
+			CommitSha:   cur.CommitSha,
+			ScriptPath:  cur.ScriptPath,
+			Version:     uint32(c.flagVersion),
+		}
+		if set["name"] {
+			item.Name = c.flagName
+		}
+		if set["description"] {
+			item.Description = c.flagDescription
+		}
+		if set["interpreter"] {
+			item.Interpreter = c.flagInterpreter
+		}
+		if set["commit-sha"] {
+			item.CommitSha = c.flagCommitSha
+		}
+		if set["script-path"] {
+			item.ScriptPath = c.flagScriptPath
+		}
 		result, err := runbooksClient.Update(c.Context, c.flagId, item)
 		if exitCode := c.checkPinError(err); exitCode > 0 {
 			return exitCode

@@ -4,7 +4,11 @@
 package runbookscmd
 
 import (
+	"encoding/json"
+	"io"
 	"net/http"
+	"net/http/httptest"
+	"sync"
 	"testing"
 
 	"github.com/hashicorp/boundary/internal/cmd/base"
@@ -60,9 +64,52 @@ func TestPinCreate(t *testing.T) {
 	})
 }
 
+type rbRequest struct {
+	method string
+	path   string
+	body   string
+}
+
+// fakeRunbookServer answers GET with current and PATCH with patchStatus and
+// patchBody, recording every request it sees, including the body.
+func fakeRunbookServer(t *testing.T, current string, patchStatus int, patchBody string) (*httptest.Server, func() []rbRequest) {
+	t.Helper()
+	var mu sync.Mutex
+	var seen []rbRequest
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		raw, _ := io.ReadAll(r.Body)
+		mu.Lock()
+		seen = append(seen, rbRequest{method: r.Method, path: r.URL.Path, body: string(raw)})
+		mu.Unlock()
+		w.Header().Set("Content-Type", "application/json")
+		if r.Method == http.MethodGet {
+			w.WriteHeader(http.StatusOK)
+			_, _ = w.Write([]byte(current))
+			return
+		}
+		w.WriteHeader(patchStatus)
+		_, _ = w.Write([]byte(patchBody))
+	}))
+	t.Cleanup(srv.Close)
+	return srv, func() []rbRequest {
+		mu.Lock()
+		defer mu.Unlock()
+		return append([]rbRequest(nil), seen...)
+	}
+}
+
+const currentRunbookJSON = `{"id":"rb_fake1","scope_id":"p_1234567890","name":"fake runbook","description":"fake description","interpreter":"bash","commit_sha":"fedcba9876543210fedcba9876543210fedcba98","script_path":"scripts/old.sh","version":2}`
+
+func patchFields(t *testing.T, body string) map[string]any {
+	t.Helper()
+	var m map[string]any
+	require.NoError(t, json.Unmarshal([]byte(body), &m))
+	return m
+}
+
 func TestPinUpdate(t *testing.T) {
 	t.Run("missing version is a user error and sends nothing", func(t *testing.T) {
-		srv, seen := fakeController(t, http.StatusOK, itemJSON)
+		srv, seen := fakeRunbookServer(t, currentRunbookJSON, http.StatusOK, itemJSON)
 		code, ui := runPin(t, "update", srv.URL, "-id", "rb_fake1", "-commit-sha", fakeCommitSha, "-script-path", "scripts/fake.sh")
 		assert.Equal(t, base.CommandUserError, code)
 		assert.Contains(t, ui.ErrorWriter.String(), "-version is required")
@@ -70,17 +117,55 @@ func TestPinUpdate(t *testing.T) {
 	})
 
 	t.Run("missing id is a user error and sends nothing", func(t *testing.T) {
-		srv, seen := fakeController(t, http.StatusOK, itemJSON)
+		srv, seen := fakeRunbookServer(t, currentRunbookJSON, http.StatusOK, itemJSON)
 		code, _ := runPin(t, "update", srv.URL, "-version", "2", "-commit-sha", fakeCommitSha, "-script-path", "scripts/fake.sh")
 		assert.Equal(t, base.CommandUserError, code)
 		assert.Empty(t, seen())
 	})
 
-	t.Run("sends one request with the id and version", func(t *testing.T) {
-		srv, seen := fakeController(t, http.StatusOK, itemJSON)
-		code, _ := runPin(t, "update", srv.URL, "-id", "rb_fake1", "-version", "2", "-commit-sha", fakeCommitSha, "-script-path", "scripts/fake.sh")
+	t.Run("version above uint32 is refused and sends nothing", func(t *testing.T) {
+		srv, seen := fakeRunbookServer(t, currentRunbookJSON, http.StatusOK, itemJSON)
+		code, ui := runPin(t, "update", srv.URL, "-id", "rb_fake1", "-version", "4294967297", "-commit-sha", fakeCommitSha, "-script-path", "scripts/fake.sh")
+		assert.Equal(t, base.CommandUserError, code)
+		assert.Contains(t, ui.ErrorWriter.String(), "out of range")
+		assert.Empty(t, seen())
+	})
+
+	t.Run("partial update keeps the fields the user did not pass", func(t *testing.T) {
+		srv, seen := fakeRunbookServer(t, currentRunbookJSON, http.StatusOK, itemJSON)
+		code, _ := runPin(t, "update", srv.URL, "-id", "rb_fake1", "-version", "2", "-script-path", "scripts/new.sh")
 		assert.Equal(t, base.CommandSuccess, code)
-		require.Len(t, seen(), 1)
-		assert.Contains(t, seen()[0].path, "rb_fake1")
+		got := seen()
+		require.Len(t, got, 2)
+		assert.Equal(t, http.MethodGet, got[0].method)
+		assert.Equal(t, http.MethodPatch, got[1].method)
+		assert.Contains(t, got[1].path, "rb_fake1")
+		body := patchFields(t, got[1].body)
+		assert.Equal(t, "fake runbook", body["name"])
+		assert.Equal(t, "fake description", body["description"])
+		assert.Equal(t, "bash", body["interpreter"])
+		assert.Equal(t, "fedcba9876543210fedcba9876543210fedcba98", body["commit_sha"])
+		assert.Equal(t, "scripts/new.sh", body["script_path"])
+		assert.Equal(t, float64(2), body["version"])
+	})
+
+	t.Run("update of a runbook with parameters is refused with nothing patched", func(t *testing.T) {
+		withParams := `{"id":"rb_fake1","scope_id":"p_1234567890","name":"fake runbook","commit_sha":"fedcba9876543210fedcba9876543210fedcba98","script_path":"scripts/old.sh","version":2,"parameters":[{"name":"p"}]}`
+		srv, seen := fakeRunbookServer(t, withParams, http.StatusOK, itemJSON)
+		code, ui := runPin(t, "update", srv.URL, "-id", "rb_fake1", "-version", "2", "-script-path", "scripts/new.sh")
+		assert.Equal(t, base.CommandUserError, code)
+		assert.Contains(t, ui.ErrorWriter.String(), "cannot preserve")
+		for _, r := range seen() {
+			assert.NotEqual(t, http.MethodPatch, r.method)
+		}
+	})
+
+	t.Run("error output never carries the token or the request body", func(t *testing.T) {
+		srv, _ := fakeRunbookServer(t, currentRunbookJSON, http.StatusBadRequest, `{"status":400,"message":"fake rejection"}`)
+		code, ui := runPin(t, "update", srv.URL, "-id", "rb_fake1", "-version", "2", "-description", "CANARYBODY", "-commit-sha", fakeCommitSha, "-script-path", "scripts/fake.sh")
+		assert.NotEqual(t, base.CommandSuccess, code)
+		out := ui.ErrorWriter.String() + ui.OutputWriter.String()
+		assert.NotContains(t, out, "at_1234567890_fakefakefake")
+		assert.NotContains(t, out, "CANARYBODY")
 	})
 }
