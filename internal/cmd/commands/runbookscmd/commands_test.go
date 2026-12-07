@@ -115,3 +115,21 @@ func TestHelpOutput(t *testing.T) {
 		assert.Contains(t, h, "-id", fn)
 	}
 }
+
+// TestListAcceptsScopeID checks that list exposes -scope-id (the flag the
+// generated command reads the scope from) and that it still works when the
+// flag is omitted, because the flag defaults to the global scope.
+func TestListAcceptsScopeID(t *testing.T) {
+	t.Run("default global scope", func(t *testing.T) {
+		srv, seen := fakeController(t, http.StatusOK, `{"items":[]}`)
+		code, _ := runCmd(t, "list", srv.URL)
+		assert.Equal(t, base.CommandSuccess, code)
+		require.Len(t, seen(), 1)
+	})
+	t.Run("explicit scope id", func(t *testing.T) {
+		srv, seen := fakeController(t, http.StatusOK, `{"items":[]}`)
+		code, _ := runCmd(t, "list", srv.URL, "-scope-id", "p_1234567890")
+		assert.Equal(t, base.CommandSuccess, code)
+		require.Len(t, seen(), 1)
+	})
+}
