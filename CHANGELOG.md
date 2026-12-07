@@ -414,6 +414,7 @@ fork, which is independent of HashiCorp.
 * masking: add `EncodeRules`, `DecodeRules` and `HashRules` (`internal/masking/wire.go`), the versioned canonical JSON wire format for a set of masking rules. Decoding is strict (unknown fields, unknown version, trailing data, oversized input, duplicate ids and too many rules are refused with fixed errors that never echo the pattern or replacement), and decoded rules must still pass `Compile`. Library only: nothing calls it, so no session is affected (Refs #440).
 * event: add the `otlp` sink type and its `otlp` stanza (https only, secret-reference headers, batch size, timeout, best-effort delivery) with fixed-reason validation. Config that names an `otlp` sink is refused with "otlp sink: not yet supported" until the OTLP/HTTP JSON delivery factory is registered (Refs #451, slice of #431).
 * event: the `otlp` sink now delivers. `internal/event/otlpsink` posts each batch as one OTLP/HTTP JSON logs request to `<url>/v1/logs` over the guarded https transport, with the configured headers, batching and retry from the sink queue, and a non-2xx reply counts as a failed delivery. Registered through the network sink factory (Refs #452, slice (b) of #431).
+* docs: `docs/event-sinks.md` describes the `otlp` sink (https only, secret-reference headers, batch size, timeout, best-effort delivery, `<url>/v1/logs`) with an example collector receiver and an example stanza. Documents only options that the code enforces (Refs #432).
 
 ## 0.21.3 (2026/04/28)
 
