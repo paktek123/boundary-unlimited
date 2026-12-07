@@ -90,7 +90,7 @@ func (c *Command) Help() string {
 
 var flagsMap = map[string][]string{
 
-	"list": {"-id", "filter"},
+	"list": {"scope-id", "filter"},
 
 	"read": {"id"},
 
@@ -146,12 +146,12 @@ func (c *Command) Run(args []string) int {
 
 	var opts []runbooks.Option
 
-	if strutil.StrListContains(flagsMap[c.Func], "-id") {
+	if strutil.StrListContains(flagsMap[c.Func], "scope-id") {
 		switch c.Func {
 
 		case "list":
-			if c.FlagId == "" {
-				c.PrintCliError(errors.New(" ID must be passed in via --id or BOUNDARY__ID"))
+			if c.FlagScopeId == "" {
+				c.PrintCliError(errors.New("Scope ID must be passed in via -scope-id or BOUNDARY_SCOPE_ID"))
 				return base.CommandUserError
 			}
 
@@ -196,7 +196,7 @@ func (c *Command) Run(args []string) int {
 	switch c.Func {
 
 	case "list":
-		listResult, err = runbooksClient.List(c.Context, c.FlagId, opts...)
+		listResult, err = runbooksClient.List(c.Context, c.FlagScopeId, opts...)
 		if exitCode := c.checkFuncError(err); exitCode > 0 {
 			return exitCode
 		}

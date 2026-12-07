@@ -92,6 +92,10 @@ type cmdInfo struct {
 
 	SkipFiltering bool
 
+	// SkipRecursive omits the -recursive list flag and its WithRecursive call
+	// for a Scope container whose API has no recursive option.
+	SkipRecursive bool
+
 	// UsesAlias controls whether to attempt to extract aliases from the CLI args
 	UsesAlias bool
 
@@ -719,10 +723,12 @@ var inputStructs = map[string][]*cmdInfo{
 	},
 	"runbooks": {
 		{
-			ResourceType: resource.Runbook.String(),
-			Pkg:          "runbooks",
-			StdActions:   []string{"list", "read", "delete"},
-			HasId:        true,
+			ResourceType:  resource.Runbook.String(),
+			Pkg:           "runbooks",
+			StdActions:    []string{"list", "read", "delete"},
+			HasId:         true,
+			Container:     "Scope",
+			SkipRecursive: true,
 		},
 	},
 	"storagebuckets": {
