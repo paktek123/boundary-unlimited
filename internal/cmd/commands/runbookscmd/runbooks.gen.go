@@ -68,6 +68,9 @@ func (c *Command) Help() string {
 
 	switch c.Func {
 
+	case "list":
+		helpStr = helpMap[c.Func]() + c.Flags().Help()
+
 	case "read":
 		helpStr = helpMap[c.Func]() + c.Flags().Help()
 
@@ -86,6 +89,8 @@ func (c *Command) Help() string {
 }
 
 var flagsMap = map[string][]string{
+
+	"list": {"scope-id", "filter"},
 
 	"read": {"id"},
 
@@ -141,8 +146,14 @@ func (c *Command) Run(args []string) int {
 
 	var opts []runbooks.Option
 
-	if strutil.StrListContains(flagsMap[c.Func], "-id") {
+	if strutil.StrListContains(flagsMap[c.Func], "scope-id") {
 		switch c.Func {
+
+		case "list":
+			if c.FlagScopeId == "" {
+				c.PrintCliError(errors.New("Scope ID must be passed in via -scope-id or BOUNDARY_SCOPE_ID"))
+				return base.CommandUserError
+			}
 
 		}
 	}
@@ -174,11 +185,23 @@ func (c *Command) Run(args []string) int {
 	var resp *api.Response
 	var item *runbooks.Runbook
 
+	var items []*runbooks.Runbook
+
+	var listResult *runbooks.RunbookListResult
+
 	var readResult *runbooks.RunbookReadResult
 
 	var deleteResult *runbooks.RunbookDeleteResult
 
 	switch c.Func {
+
+	case "list":
+		listResult, err = runbooksClient.List(c.Context, c.FlagScopeId, opts...)
+		if exitCode := c.checkFuncError(err); exitCode > 0 {
+			return exitCode
+		}
+		resp = listResult.GetResponse()
+		items = listResult.GetItems()
 
 	case "read":
 		readResult, err = runbooksClient.Read(c.Context, c.FlagId, opts...)
@@ -197,7 +220,7 @@ func (c *Command) Run(args []string) int {
 
 	}
 
-	resp, item, err = executeExtraActions(c, resp, item, err, runbooksClient, version, opts)
+	resp, item, items, err = executeExtraActions(c, resp, item, items, err, runbooksClient, version, opts)
 	if exitCode := c.checkFuncError(err); exitCode > 0 {
 		return exitCode
 	}
@@ -212,6 +235,19 @@ func (c *Command) Run(args []string) int {
 	}
 
 	switch c.Func {
+
+	case "list":
+		switch base.Format(c.UI) {
+		case "json":
+			if ok := c.PrintJsonItems(resp); !ok {
+				return base.CommandCliError
+			}
+
+		case "table":
+			c.UI.Output(c.printListTable(items))
+		}
+
+		return base.CommandSuccess
 
 	case "delete":
 		switch base.Format(c.UI) {
@@ -260,8 +296,8 @@ var (
 	extraSynopsisFunc        = func(*Command) string { return "" }
 	extraFlagsFunc           = func(*Command, *base.FlagSets, *base.FlagSet) {}
 	extraFlagsHandlingFunc   = func(*Command, *base.FlagSets, *[]runbooks.Option) bool { return true }
-	executeExtraActions      = func(_ *Command, inResp *api.Response, inItem *runbooks.Runbook, inErr error, _ *runbooks.Client, _ uint32, _ []runbooks.Option) (*api.Response, *runbooks.Runbook, error) {
-		return inResp, inItem, inErr
+	executeExtraActions      = func(_ *Command, inResp *api.Response, inItem *runbooks.Runbook, inItems []*runbooks.Runbook, inErr error, _ *runbooks.Client, _ uint32, _ []runbooks.Option) (*api.Response, *runbooks.Runbook, []*runbooks.Runbook, error) {
+		return inResp, inItem, inItems, inErr
 	}
 	printCustomActionOutput = func(*Command) (bool, error) { return false, nil }
 )
