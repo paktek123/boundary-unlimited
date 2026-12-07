@@ -47,10 +47,28 @@ secret = "env://NOTIFY_SECRET"`))
 // A valid notifier stanza is accepted and kept for the controller, which hands
 // the fan-out to the access-request service at startup. Errors never print the
 // URL or the secret reference.
+func TestParse_NotifierRequiresAccessRequests(t *testing.T) {
+	body := `type = "slack"
+url = "` + canaryURL + `"
+secret = "env://NOTIFY_SECRET"`
+	for name, extra := range map[string]string{
+		"absent":   "",
+		"disabled": "\naccess_requests { enabled = false max_ttl = \"1h\" }\n",
+	} {
+		t.Run(name, func(t *testing.T) {
+			_, err := Parse(notifierHCL(body) + extra)
+			require.Error(t, err)
+			assert.Contains(t, err.Error(), "requires an enabled access_requests stanza")
+			assert.NotContains(t, err.Error(), "CANARYPATH")
+			assert.NotContains(t, err.Error(), "NOTIFY_SECRET")
+		})
+	}
+}
+
 func TestParse_NotifierAccepted(t *testing.T) {
 	c, err := Parse(notifierHCL(`type = "slack"
-url = "` + canaryURL + `"
-secret = "env://NOTIFY_SECRET"`))
+url = "`+canaryURL+`"
+secret = "env://NOTIFY_SECRET"`) + "\naccess_requests { enabled = true max_ttl = \"30m\" }\n")
 	require.NoError(t, err)
 	require.Len(t, c.Notifiers, 1)
 	assert.NotContains(t, fmt.Sprintf("%v", c.Notifiers[0]), "NOTIFY_SECRET")

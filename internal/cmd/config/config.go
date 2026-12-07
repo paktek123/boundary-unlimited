@@ -1227,6 +1227,12 @@ func Parse(d string) (*Config, error) {
 	if dests, err := parseNotifiers(list); err != nil {
 		return nil, fmt.Errorf(`error parsing "notifier": %w`, err)
 	} else {
+		// Fail closed: a notifier is only ever driven by an enabled
+		// access_requests stanza, so refuse a notifier that would silently
+		// send nothing.
+		if len(dests) > 0 && (result.AccessRequests == nil || !result.AccessRequests.Enabled) {
+			return nil, errors.New(`notifier: requires an enabled access_requests stanza`)
+		}
 		result.Notifiers = dests
 	}
 
