@@ -67,9 +67,14 @@ registered through the same network sink factory as `http` and `syslog`.
 - The configured headers are sent on every request. Their values are secret
   references (`env://` or `file://`), resolved when the sink is built, and never
   printed or logged.
-- Batches are sent by the sink queue, which batches and retries. A non-2xx
-  reply or a transport failure is retried, then dropped and counted.
+- Batches are sent by the sink queue, which batches and retries. A 5xx,
+  408 or 429 reply or a transport failure is retried, then the batch is dropped
+  and counted. Other 4xx replies (for example rejected credentials) are not
+  retried, and the batch is dropped and counted.
 - Only https is used, through the same guarded dialer as the `http` sink.
+  Collectors on private, loopback or link-local addresses are refused. The
+  `otlp` block has no `allow_private_cidrs` option, so the collector must have
+  a publicly resolvable hostname.
 
 Example collector receiver (OTLP/HTTP with TLS):
 
@@ -127,7 +132,7 @@ events {
     format      = "cloudevents-json"
     type        = "otlp"
     otlp {
-      url        = "https://otel-collector.example.internal:4318"
+      url        = "https://otel-collector.example.com:4318"
       headers    = { "Authorization" = "env://OTLP_TOKEN" }
       batch_size = 100
       timeout    = "10s"
