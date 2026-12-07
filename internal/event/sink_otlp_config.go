@@ -73,7 +73,7 @@ func (c *OTLPSinkTypeConfig) Validate() error {
 			return netSinkErr("otlp header name is invalid")
 		}
 		if len(ref) > otlpMaxSecretRefLen {
-			return netSinkErr(fmt.Sprintf("otlp header %q reference is too long", name))
+			return netSinkErr("otlp header reference is too long")
 		}
 		if err := validateSecretRef(fmt.Sprintf("otlp header %q", name), ref); err != nil {
 			return err

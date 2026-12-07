@@ -119,3 +119,40 @@ func TestOTLPSinkTypeConfig_Redacts(t *testing.T) {
 		assert.Contains(t, out, "redacted")
 	}
 }
+
+// TestOTLPSinkTypeConfig_NoLeak checks that neither the URL path nor an inline
+// header value reaches an error message, even when validation fails.
+func TestOTLPSinkTypeConfig_NoLeak(t *testing.T) {
+	t.Parallel()
+	const pathCanary = "CANARYPATH"
+	const secretCanary = "CANARYSECRET0123456789"
+	tests := []struct {
+		name   string
+		mutate func(c *OTLPSinkTypeConfig)
+	}{
+		{"userinfo with path", func(c *OTLPSinkTypeConfig) {
+			c.URL = "https://user@collector.example.com/" + pathCanary
+		}},
+		{"fragment with path", func(c *OTLPSinkTypeConfig) {
+			c.URL = "https://collector.example.com/x#" + pathCanary
+		}},
+		{"inline header value", func(c *OTLPSinkTypeConfig) {
+			c.URL = "https://collector.example.com/" + pathCanary
+			c.Headers = map[string]string{"Authorization": secretCanary}
+		}},
+		{"header reference too long", func(c *OTLPSinkTypeConfig) {
+			c.URL = "https://collector.example.com/" + pathCanary
+			c.Headers = map[string]string{"Authorization": "env://" + strings.Repeat("A", otlpMaxSecretRefLen+1) + secretCanary}
+		}},
+	}
+	for _, tc := range tests {
+		t.Run(tc.name, func(t *testing.T) {
+			c := validOTLPConfig()
+			tc.mutate(c)
+			err := c.Validate()
+			require.Error(t, err)
+			assert.NotContains(t, err.Error(), pathCanary)
+			assert.NotContains(t, err.Error(), secretCanary)
+		})
+	}
+}
