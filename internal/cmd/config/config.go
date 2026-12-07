@@ -21,6 +21,7 @@ import (
 	"github.com/hashicorp/boundary/globals"
 	"github.com/hashicorp/boundary/internal/db"
 	"github.com/hashicorp/boundary/internal/event"
+	"github.com/hashicorp/boundary/internal/notify/sender"
 	"github.com/hashicorp/boundary/internal/policyhook"
 	"github.com/hashicorp/boundary/internal/ratelimit"
 	"github.com/hashicorp/boundary/internal/storage"
@@ -230,6 +231,9 @@ type Config struct {
 
 	// AccessRequests is the optional access_requests stanza (nil when absent).
 	AccessRequests *AccessRequestsConfig `hcl:"-"`
+	// Notifiers are the validated notifier destinations (nil when no notifier
+	// stanza is present). The controller builds the fan-out from them at startup.
+	Notifiers []sender.Destination `hcl:"-"`
 
 	// Plugin-related options
 	Plugins Plugins `hcl:"plugins"`
@@ -1217,13 +1221,13 @@ func Parse(d string) (*Config, error) {
 		return nil, err
 	}
 
-	// Enforcement-first: the access-request service does not consume a
-	// notifier fan-out yet (#262), so a configured stanza would silently send
-	// nothing. Reject it until that wiring lands; lift this guard there.
+	// The notifier fan-out is handed to the access-request service at
+	// controller startup (see buildAccessRequestServer), so a configured stanza
+	// now sends notifications on committed transitions.
 	if dests, err := parseNotifiers(list); err != nil {
 		return nil, fmt.Errorf(`error parsing "notifier": %w`, err)
-	} else if len(dests) > 0 {
-		return nil, errors.New(`notifier: not yet supported (the access-request service does not send notifications yet, see #262)`)
+	} else {
+		result.Notifiers = dests
 	}
 
 	if result.Plugins.ExecutionDir != "" {

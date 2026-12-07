@@ -44,18 +44,26 @@ secret = "env://NOTIFY_SECRET"`))
 	assert.Empty(t, dests)
 }
 
-// Until the access-request service consumes the fan-out (#262), Parse rejects
-// any notifier stanza instead of accepting one that would send nothing.
-func TestParse_NotifierNotYetSupported(t *testing.T) {
-	_, err := Parse(notifierHCL(`type = "slack"
+// A valid notifier stanza is accepted and kept for the controller, which hands
+// the fan-out to the access-request service at startup. Errors never print the
+// URL or the secret reference.
+func TestParse_NotifierAccepted(t *testing.T) {
+	c, err := Parse(notifierHCL(`type = "slack"
 url = "` + canaryURL + `"
 secret = "env://NOTIFY_SECRET"`))
-	require.Error(t, err)
-	assert.Contains(t, err.Error(), "not yet supported")
-	assert.NotContains(t, err.Error(), "CANARYPATH")
+	require.NoError(t, err)
+	require.Len(t, c.Notifiers, 1)
+	assert.NotContains(t, fmt.Sprintf("%v", c.Notifiers[0]), "NOTIFY_SECRET")
 
-	_, err = Parse(`controller { name = "c" }`)
+	c, err = Parse(`controller { name = "c" }`)
 	require.NoError(t, err, "no stanza: unchanged behaviour")
+	assert.Empty(t, c.Notifiers)
+
+	_, err = Parse(notifierHCL(`type = "slack"
+url = "` + canaryURL + `"
+secret = "NOTIFY_SECRET"`))
+	require.Error(t, err)
+	assert.NotContains(t, err.Error(), "CANARYPATH")
 }
 
 func TestParseNotifier_Rejected(t *testing.T) {
