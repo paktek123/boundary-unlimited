@@ -222,3 +222,13 @@ func (c *Client) List(ctx context.Context, scopeId string, opt ...Option) (*Runb
 		Response:     resp,
 	}, nil
 }
+
+// GetItems returns the runbooks on this page.
+func (n RunbookListResult) GetItems() []*Runbook {
+	return n.Items
+}
+
+// GetResponse returns the HTTP response of the List request.
+func (n RunbookListResult) GetResponse() *api.Response {
+	return n.Response
+}

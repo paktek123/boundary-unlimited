@@ -1,16 +1,55 @@
-# These owners will be the default owners for everything in
-# the repo, unless a later match takes precedence.
-* @hashicorp/boundary
+# Code owners for Boundary Unlimited, a community-maintained fork.
+#
+# The fork has no GitHub teams, so every entry names the repository owner.
+# Later lines take precedence over earlier ones, so the specific paths below
+# override the default on the first line.
+#
+# These entries request review. They block a merge only once branch protection
+# requires code owner review on main.
 
-# engineering and web presence get notified of, and can approve changes to, web tooling, but not content.
+# Default: the repository owner reviews everything.
+*                                          @paktek123
 
-/website/ @hashicorp/web-presence @hashicorp/boundary
-/website/data/
-/website/public/
-/website/content/
+# Authentication, authorization, grants and audit: changes here decide who can
+# do what, so they always need the owner's review.
+/internal/daemon/controller/auth/         @paktek123
+/internal/perms/                           @paktek123
+/internal/event/                           @paktek123
+/internal/kms/                             @paktek123
 
-# education and engineering get notified of, and can approve changes to web content.
+# Worker proxy, session handling and recording. These carry credentials and
+# session bytes between users and targets.
+/internal/daemon/worker/                   @paktek123
+/internal/bsr/                             @paktek123
 
-/website/data/		    @hashicorp/boundary-education-approvers @hashicorp/boundary
-/website/public/		@hashicorp/boundary-education-approvers @hashicorp/boundary
-/website/content/	    @hashicorp/boundary-education-approvers @hashicorp/boundary
+# Trust anchors for upstream targets: host keys and CAs.
+/internal/target/ssh/hostkeypolicy/      @paktek123
+
+# Fork features that enforce policy (access requests, runbooks, guardrails,
+# masking, notifications).
+/internal/accessrequest/                   @paktek123
+/internal/runbook/                         @paktek123
+/internal/guardrails/                      @paktek123
+/internal/masking/                         @paktek123
+/internal/notify/                          @paktek123
+
+# Database schema. Migrations are never edited once merged.
+/internal/db/schema/migrations/            @paktek123
+
+# Build, CI, dependencies, licensing and releases.
+/.github/                                  @paktek123
+/.release/                                 @paktek123
+/.semgrep/                                 @paktek123
+/.golangci.yml                             @paktek123
+/.copywrite.hcl                            @paktek123
+/Makefile                                  @paktek123
+/Dockerfile                                @paktek123
+/go.mod                                    @paktek123
+/go.sum                                    @paktek123
+/scripts/                                  @paktek123
+/tools/                                    @paktek123
+/version/                                  @paktek123
+/LICENSE                                   @paktek123
+/LICENSES/                                 @paktek123
+/NOTICE.md                                 @paktek123
+/CODEOWNERS                                @paktek123
