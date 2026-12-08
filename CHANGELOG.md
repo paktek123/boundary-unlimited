@@ -417,6 +417,7 @@ fork, which is independent of HashiCorp.
 * event: add the `otlp` sink type and its `otlp` stanza (https only, secret-reference headers, batch size, timeout, best-effort delivery) with fixed-reason validation. Config that names an `otlp` sink is refused with "otlp sink: not yet supported" until the OTLP/HTTP JSON delivery factory is registered (Refs #451, slice of #431).
 * worker ssh: add `TestHandleSession_InjectedPasswordNeverReachesClient` (`internal/daemon/worker/proxy/ssh/injected_password_leak_test.go`), a test-only check that a client with no credential reaches the fake upstream with the injected password exactly once and that the password never appears in any byte the client receives. No runtime change (Refs #419).
 * access requests: the `notifier` stanza is now accepted. At controller startup the validated destinations are built into one notifier fan-out and handed to the access-request service, which notifies on committed transitions. Delivery is best-effort: a failed notification never changes request state. If the fan-out cannot be built, the access-request API is not registered (fail closed) and a fixed-reason system event is written (Refs #346).
+* rule sets: add `rulesource.Holder.SessionRuleSets`, which builds the `SessionRuleSets` payload (kind, compiled set, hash) for the kinds a target requires from the current snapshot, failing closed on an unknown or duplicate kind and on a required kind with no loaded set. Nothing calls it yet and no session receives a rule set from it (Refs #443, controller slice b).
 
 ## 0.21.3 (2026/04/28)
 
