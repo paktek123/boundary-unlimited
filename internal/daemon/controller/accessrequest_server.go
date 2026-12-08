@@ -42,20 +42,10 @@ func buildAccessRequestServer(ctx context.Context, rw *db.Db, k *kms.Kms, ar *co
 		event.WriteSysEvent(ctx, op, "access request API not registered", "reason", "repository could not be built")
 		return nil
 	}
-	var notifier accessrequest.Notifier
-	if len(notifiers) > 0 {
-		fanOut, err := buildNotifier(ctx, notifiers, sender.Deps{}, 0, sender.DefaultSecretResolver)
-		if err != nil || fanOut == nil {
-			// buildNotifier has already written the fixed-reason system event.
-			event.WriteSysEvent(ctx, op, "access request API not registered", "reason", "notifier could not be built")
-			return nil
-		}
-		adapter, err := notify.NewAccessRequestNotifier(fanOut)
-		if err != nil {
-			event.WriteSysEvent(ctx, op, "access request API not registered", "reason", "notifier could not be built")
-			return nil
-		}
-		notifier = adapter
+	notifier, ok := buildAccessRequestNotifier(ctx, notifiers, sender.Deps{}, sender.DefaultSecretResolver)
+	if !ok {
+		event.WriteSysEvent(ctx, op, "access request API not registered", "reason", "notifier could not be built")
+		return nil
 	}
 	core, err := accessrequest.NewService(accessrequest.ServiceConfig{
 		Repo:     repo,
@@ -75,4 +65,23 @@ func buildAccessRequestServer(ctx context.Context, rw *db.Db, k *kms.Kms, ar *co
 		return nil
 	}
 	return srv
+}
+
+// buildAccessRequestNotifier builds the access request notifier from the
+// configured destinations. No destinations yields (nil, true): there is
+// nothing to notify. Any failure to build the fan-out returns (nil, false) so
+// the caller refuses to register the API. The error text is never returned.
+func buildAccessRequestNotifier(ctx context.Context, dests []sender.Destination, deps sender.Deps, resolver sender.SecretResolver) (accessrequest.Notifier, bool) {
+	if len(dests) == 0 {
+		return nil, true
+	}
+	fanOut, err := buildNotifier(ctx, dests, deps, 0, resolver)
+	if err != nil || fanOut == nil {
+		return nil, false
+	}
+	adapter, err := notify.NewAccessRequestNotifier(fanOut)
+	if err != nil {
+		return nil, false
+	}
+	return adapter, true
 }
