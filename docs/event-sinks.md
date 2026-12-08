@@ -121,6 +121,11 @@ supported". The rules it applies (security decision on #55):
   header name (`[A-Za-z0-9-]+`, at most 16 headers) to a secret reference, with
   inline values refused; `batch_size` from 1 to 1000 (default 100); `timeout`
   from `1s` to `1m` (default `10s`); `delivery_guarantee` best-effort only.
+- both `http` and `syslog`: `allow_private_cidrs` is the explicit per-sink allow-list for private
+  destinations (default empty; `0.0.0.0/0` and `::/0` refused),
+  `delivery_guarantee = enforced` refused, unknown keys such as `skip_verify`
+  fail the load, and errors never contain the URL, address or secret
+  reference.
 
 Example:
 
@@ -140,12 +145,6 @@ events {
   }
 }
 ```
-
-- both `http` and `syslog`: `allow_private_cidrs` is the explicit per-sink allow-list for private
-  destinations (default empty; `0.0.0.0/0` and `::/0` refused),
-  `delivery_guarantee = enforced` refused, unknown keys such as `skip_verify`
-  fail the load, and errors never contain the URL, address or secret
-  reference.
 
 Delivery is best-effort: entries still queued when the process is killed
 (rather than shut down normally) are lost. Still to come: the rate-limited
