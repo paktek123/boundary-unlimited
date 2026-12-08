@@ -30,6 +30,9 @@ http { url = "https://siem.example.com/CANARYPATH"
  format = "hec" }`,
 		"syslog": `type = "syslog"
 syslog { address = "logs.example.com:6514" }`,
+		"otlp": `type = "otlp"
+otlp { url = "https://collector.example.com/CANARYPATH"
+ headers = { Authorization = "env://FAKE_OTLP_TOKEN" } }`,
 	}
 	for name, sink := range valid {
 		t.Run("valid is not yet supported "+name, func(t *testing.T) {
@@ -52,6 +55,10 @@ http { url = "https://siem.example.com/CANARYPATH"
 http { url = "https://siem.example.com/CANARYPATH"
  token = "env://T"
  format = "hec"
+ skip_verify = true }`,
+		"unknown otlp key skip_verify": `type = "otlp"
+otlp { url = "https://collector.example.com/CANARYPATH"
+ headers = { Authorization = "env://FAKE_OTLP_TOKEN" }
  skip_verify = true }`,
 		"unknown syslog key": `type = "syslog"
 syslog { address = "logs.example.com:6514"

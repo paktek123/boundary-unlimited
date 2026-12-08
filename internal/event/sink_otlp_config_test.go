@@ -74,13 +74,8 @@ func TestOTLPSinkTypeConfig_NilRefused(t *testing.T) {
 	assert.ErrorIs(t, c.Validate(), ErrInvalidParameter)
 }
 
-// Without a registered network delivery factory (package netsink registers one
-// from init) a valid otlp sink is refused, so events are never dropped silently.
-func TestSinkConfig_OTLPNeedsDeliveryFactory(t *testing.T) {
+func TestSinkConfig_OTLPNotYetSupported(t *testing.T) {
 	t.Parallel()
-	if registeredNetworkSinkFactory() != nil {
-		t.Skip("a network sink factory is registered in this test binary")
-	}
 	valid := &SinkConfig{
 		Name:       "otlp-sink",
 		EventTypes: []Type{AuditType},
@@ -90,16 +85,16 @@ func TestSinkConfig_OTLPNeedsDeliveryFactory(t *testing.T) {
 	}
 	err := valid.Validate()
 	require.Error(t, err)
-	assert.ErrorIs(t, err, ErrNetworkSinkNotSupported)
+	assert.ErrorIs(t, err, ErrOTLPSinkNotSupported)
 
-	// A broken otlp block is reported as invalid before the delivery check.
+	// A broken otlp block is reported as invalid before the not-supported error.
 	broken := *valid
 	broken.OTLPConfig = validOTLPConfig()
 	broken.OTLPConfig.URL = "http://collector.example.com"
 	err = broken.Validate()
 	require.Error(t, err)
 	assert.ErrorIs(t, err, ErrInvalidParameter)
-	assert.NotErrorIs(t, err, ErrNetworkSinkNotSupported)
+	assert.NotErrorIs(t, err, ErrOTLPSinkNotSupported)
 
 	missing := *valid
 	missing.OTLPConfig = nil
@@ -122,5 +117,42 @@ func TestOTLPSinkTypeConfig_Redacts(t *testing.T) {
 		assert.NotContains(t, out, "collector.example.com")
 		assert.NotContains(t, out, "FAKE_OTLP_TOKEN")
 		assert.Contains(t, out, "redacted")
+	}
+}
+
+// TestOTLPSinkTypeConfig_NoLeak checks that neither the URL path nor an inline
+// header value reaches an error message, even when validation fails.
+func TestOTLPSinkTypeConfig_NoLeak(t *testing.T) {
+	t.Parallel()
+	const pathCanary = "CANARYPATH"
+	const secretCanary = "CANARYSECRET0123456789"
+	tests := []struct {
+		name   string
+		mutate func(c *OTLPSinkTypeConfig)
+	}{
+		{"userinfo with path", func(c *OTLPSinkTypeConfig) {
+			c.URL = "https://user@collector.example.com/" + pathCanary
+		}},
+		{"fragment with path", func(c *OTLPSinkTypeConfig) {
+			c.URL = "https://collector.example.com/x#" + pathCanary
+		}},
+		{"inline header value", func(c *OTLPSinkTypeConfig) {
+			c.URL = "https://collector.example.com/" + pathCanary
+			c.Headers = map[string]string{"Authorization": secretCanary}
+		}},
+		{"header reference too long", func(c *OTLPSinkTypeConfig) {
+			c.URL = "https://collector.example.com/" + pathCanary
+			c.Headers = map[string]string{"Authorization": "env://" + strings.Repeat("A", otlpMaxSecretRefLen+1) + secretCanary}
+		}},
+	}
+	for _, tc := range tests {
+		t.Run(tc.name, func(t *testing.T) {
+			c := validOTLPConfig()
+			tc.mutate(c)
+			err := c.Validate()
+			require.Error(t, err)
+			assert.NotContains(t, err.Error(), pathCanary)
+			assert.NotContains(t, err.Error(), secretCanary)
+		})
 	}
 }
