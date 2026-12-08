@@ -417,6 +417,7 @@ fork, which is independent of HashiCorp.
 * event: add the `otlp` sink type and its `otlp` stanza (https only, secret-reference headers, batch size, timeout, best-effort delivery) with fixed-reason validation. Config that names an `otlp` sink is refused with "otlp sink: not yet supported" until the OTLP/HTTP JSON delivery factory is registered (Refs #451, slice of #431).
 * worker ssh: add `TestHandleSession_InjectedPasswordNeverReachesClient` (`internal/daemon/worker/proxy/ssh/injected_password_leak_test.go`), a test-only check that a client with no credential reaches the fake upstream with the injected password exactly once and that the password never appears in any byte the client receives. No runtime change (Refs #419).
 * access requests: the `notifier` stanza is now accepted. At controller startup the validated destinations are built into one notifier fan-out and handed to the access-request service, which notifies on committed transitions. Delivery is best-effort: a failed notification never changes request state. If the fan-out cannot be built, the access-request API is not registered (fail closed) and a fixed-reason system event is written (Refs #346).
+* ssh host key policy: add `hostkeypolicy.NewChange`, which builds the audit payload for a host key policy change (target id and SHA-256 fingerprints of the previous and new pinned keys and host CAs only, no key bodies or comments) and reports no change when the policy is unchanged. Library only: nothing emits the event yet (Refs #446, slice c of #364).
 
 ## 0.21.3 (2026/04/28)
 
