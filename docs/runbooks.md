@@ -26,7 +26,7 @@ needs an explicit grant.
 | `boundary runbooks list` | `-scope-id` (default `global`) |
 | `boundary runbooks delete` | `-id` |
 
-* `-commit-sha` must be a full-length lowercase 40 hex character commit. The
+* `-commit-sha` must be a full-length lowercase hex commit (40 characters, or 64 for a SHA-256 repository). The
   SDK refuses an unpinned or abbreviated reference before anything is sent.
 * `create` and `update` accept the pinned reference only. There is no flag for
   a script body, parameters or a selector, so none can be sent from the CLI.
