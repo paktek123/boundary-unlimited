@@ -51,3 +51,33 @@ func TestBuildNotifier(t *testing.T) {
 		})
 	}
 }
+
+func TestBuildAccessRequestNotifier(t *testing.T) {
+	ctx := context.Background()
+	const canary = "canary-secret-value-0123456789"
+	okResolver := func(string) ([]byte, error) { return []byte(canary), nil }
+	valid := sender.Destination{Name: "ops", Type: sender.TypeWebhook, URL: "https://hooks.example.com/x", SecretRef: "env://NOTIFY_SECRET"}
+
+	t.Run("no destinations is not an error", func(t *testing.T) {
+		n, ok := buildAccessRequestNotifier(ctx, nil, sender.Deps{}, okResolver)
+		assert.True(t, ok)
+		assert.Nil(t, n)
+	})
+	t.Run("valid destination builds", func(t *testing.T) {
+		n, ok := buildAccessRequestNotifier(ctx, []sender.Destination{valid}, sender.Deps{}, okResolver)
+		assert.True(t, ok)
+		assert.NotNil(t, n)
+	})
+	t.Run("unresolvable secret fails closed", func(t *testing.T) {
+		n, ok := buildAccessRequestNotifier(ctx, []sender.Destination{valid}, sender.Deps{}, func(string) ([]byte, error) { return nil, sender.ErrSecretUnavailable })
+		assert.False(t, ok)
+		assert.Nil(t, n)
+	})
+	t.Run("invalid destination fails closed", func(t *testing.T) {
+		bad := valid
+		bad.URL = "http://hooks.example.com/x"
+		n, ok := buildAccessRequestNotifier(ctx, []sender.Destination{bad}, sender.Deps{}, okResolver)
+		assert.False(t, ok)
+		assert.Nil(t, n)
+	})
+}

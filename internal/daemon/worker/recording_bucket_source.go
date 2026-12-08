@@ -40,7 +40,9 @@ func (r SessionBucketRef) GoString() string { return r.String() }
 
 // Release overwrites the credential bytes in place. The credential is
 // per-session and memory-only, so it is released as soon as the opener has
-// finished with it.
+// finished with it. The value receiver is deliberate: Secret shares its
+// backing array with the caller's copy, and the lookup copies the secret out
+// of the gRPC response, so zeroing it does not corrupt shared state.
 func (r SessionBucketRef) Release() {
 	for i := range r.Secret {
 		r.Secret[i] = 0
