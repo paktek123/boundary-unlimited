@@ -13,15 +13,20 @@ import (
 	"github.com/hashicorp/boundary/internal/event"
 	pbs "github.com/hashicorp/boundary/internal/gen/controller/api/services"
 	"github.com/hashicorp/boundary/internal/kms"
+	"github.com/hashicorp/boundary/internal/notify"
+	"github.com/hashicorp/boundary/internal/notify/sender"
 )
 
 // buildAccessRequestServer builds the access-request API service. It returns
 // nil, which leaves the API unregistered (fail closed), when the access_requests
 // stanza is absent or disabled, its policy is invalid, or any dependency cannot
 // be built. Every RPC still requires an explicit access_requests:* grant in the
-// adapter. No notifier is wired in this slice (see #346), so no notification is
-// sent; the request flow does not depend on one.
-func buildAccessRequestServer(ctx context.Context, rw *db.Db, k *kms.Kms, ar *config.AccessRequestsConfig) pbs.AccessRequestServiceServer {
+// adapter. When notifier destinations are configured, the same fan-out that
+// startup builds is handed to the Service. If the fan-out cannot be built the
+// API is not registered either (fail closed), so an operator never runs with
+// a notifier that silently sends nothing. Notification failures never change
+// request state.
+func buildAccessRequestServer(ctx context.Context, rw *db.Db, k *kms.Kms, ar *config.AccessRequestsConfig, notifiers []sender.Destination) pbs.AccessRequestServiceServer {
 	const op = "controller.buildAccessRequestServer"
 	if ar == nil || !ar.Enabled {
 		return nil
@@ -37,12 +42,18 @@ func buildAccessRequestServer(ctx context.Context, rw *db.Db, k *kms.Kms, ar *co
 		event.WriteSysEvent(ctx, op, "access request API not registered", "reason", "repository could not be built")
 		return nil
 	}
+	notifier, ok := buildAccessRequestNotifier(ctx, notifiers, sender.Deps{}, sender.DefaultSecretResolver)
+	if !ok {
+		event.WriteSysEvent(ctx, op, "access request API not registered", "reason", "notifier could not be built")
+		return nil
+	}
 	core, err := accessrequest.NewService(accessrequest.ServiceConfig{
-		Repo:   repo,
-		Policy: policy,
-		Audit:  accessRequestSysEmitter{write: event.WriteSysEvent},
-		Clock:  accessrequest.SystemClock{},
-		NewId:  func() (string, error) { return db.NewPublicId(ctx, "ar") },
+		Repo:     repo,
+		Policy:   policy,
+		Audit:    accessRequestSysEmitter{write: event.WriteSysEvent},
+		Clock:    accessrequest.SystemClock{},
+		NewId:    func() (string, error) { return db.NewPublicId(ctx, "ar") },
+		Notifier: notifier,
 	})
 	if err != nil {
 		event.WriteSysEvent(ctx, op, "access request API not registered", "reason", "service could not be built")
@@ -54,4 +65,23 @@ func buildAccessRequestServer(ctx context.Context, rw *db.Db, k *kms.Kms, ar *co
 		return nil
 	}
 	return srv
+}
+
+// buildAccessRequestNotifier builds the access request notifier from the
+// configured destinations. No destinations yields (nil, true): there is
+// nothing to notify. Any failure to build the fan-out returns (nil, false) so
+// the caller refuses to register the API. The error text is never returned.
+func buildAccessRequestNotifier(ctx context.Context, dests []sender.Destination, deps sender.Deps, resolver sender.SecretResolver) (accessrequest.Notifier, bool) {
+	if len(dests) == 0 {
+		return nil, true
+	}
+	fanOut, err := buildNotifier(ctx, dests, deps, 0, resolver)
+	if err != nil || fanOut == nil {
+		return nil, false
+	}
+	adapter, err := notify.NewAccessRequestNotifier(fanOut)
+	if err != nil {
+		return nil, false
+	}
+	return adapter, true
 }

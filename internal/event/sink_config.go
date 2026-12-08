@@ -142,12 +142,6 @@ func (sc *SinkConfig) Validate() error {
 		return fmt.Errorf("%s: %w", op, ErrNetworkSinkNotSupported)
 	}
 
-	// The otlp sink has no delivery factory yet (slice (b) of #431), so a
-	// valid configuration is still refused.
-	if sc.Type == OTLPSink {
-		return fmt.Errorf("%s: %w", op, ErrOTLPSinkNotSupported)
-	}
-
 	return nil
 }
 
