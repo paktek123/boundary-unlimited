@@ -23,10 +23,9 @@ const errNotifierBuildMsg = "notifier could not be built"
 // With no destinations it returns nil, nil (no notifications; the request flow
 // is unaffected). Any invalid destination, unresolvable secret or rejected
 // URL fails the build (private addresses are refused at send time by the
-// guarded dialer of the senders) so that startup stops instead of silently running
-// without the configured notifications. The result is not yet handed to the
-// access-request service: that is the registration slice (#322), and the
-// config guard in internal/cmd/config stays until it lands.
+// guarded dialer of the senders) so that the access-request API is not
+// registered, instead of running without the configured notifications. The
+// result is handed to the access-request Service by buildAccessRequestServer.
 func buildNotifier(ctx context.Context, dests []sender.Destination, deps sender.Deps, timeout time.Duration, resolve sender.SecretResolver) (notify.Notifier, error) {
 	const op = "controller.buildNotifier"
 	fo, err := sender.BuildFanOut(dests, deps, timeout, resolve)
