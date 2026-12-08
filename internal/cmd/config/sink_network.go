@@ -20,6 +20,10 @@ var networkSinkKeys = map[string]map[string]bool{
 		"ca_file": true, "client_cert_file": true, "client_key_file": true,
 		"allow_private_cidrs": true, "delivery_guarantee": true,
 	},
+	"otlp": {
+		"url": true, "headers": true, "batch_size": true,
+		"timeout": true, "delivery_guarantee": true,
+	},
 }
 
 // rejectUnknownNetworkSinkKeys fails the load when an `http` or `syslog` block

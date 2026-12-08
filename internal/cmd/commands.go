@@ -1263,6 +1263,18 @@ func initCommands(ui, serverCmdUi cli.Ui, runOpts *RunOptions) {
 				Func:    "delete",
 			}
 		}),
+		"runbooks create": wrapper.Wrap(func() wrapper.WrappableCommand {
+			return &runbookscmd.PinCommand{
+				Command: base.NewCommand(ui, opts...),
+				Func:    "create",
+			}
+		}),
+		"runbooks update": wrapper.Wrap(func() wrapper.WrappableCommand {
+			return &runbookscmd.PinCommand{
+				Command: base.NewCommand(ui, opts...),
+				Func:    "update",
+			}
+		}),
 		"access-requests": func() (cli.Command, error) {
 			return &accessrequestscmd.Command{
 				Command: base.NewCommand(ui, opts...),

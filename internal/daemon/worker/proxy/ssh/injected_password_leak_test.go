@@ -5,6 +5,8 @@ package ssh
 
 import (
 	"bytes"
+	"io"
+	"sync"
 	"testing"
 	"time"
 
@@ -28,33 +30,54 @@ func TestHandleSession_InjectedPasswordNeverReachesClient(t *testing.T) {
 	})
 	sess, err := client.NewSession()
 	require.NoError(t, err)
-	var received bytes.Buffer
+	stdin, err := sess.StdinPipe()
+	require.NoError(t, err)
 	stdout, err := sess.StdoutPipe()
 	require.NoError(t, err)
 	stderr, err := sess.StderrPipe()
 	require.NoError(t, err)
 	require.NoError(t, sess.Start("hello"))
-	copyDone := make(chan struct{})
-	go func() {
-		defer close(copyDone)
-		buf := make([]byte, 4096)
-		for _, r := range []func([]byte) (int, error){stdout.Read, stderr.Read} {
+
+	// The fake upstream echoes stdin, so bytes really flow back to the client.
+	const payload = "liveness-payload"
+	_, err = stdin.Write([]byte(payload))
+	require.NoError(t, err)
+	require.NoError(t, stdin.Close())
+
+	var received bytes.Buffer
+	var mu sync.Mutex
+	var wg sync.WaitGroup
+	for _, r := range []io.Reader{stdout, stderr} {
+		wg.Add(1)
+		go func(r io.Reader) {
+			defer wg.Done()
+			buf := make([]byte, 4096)
 			for {
-				n, err := r(buf)
+				n, err := r.Read(buf)
+				mu.Lock()
 				received.Write(buf[:n])
+				mu.Unlock()
 				if err != nil {
-					break
+					return
 				}
 			}
-		}
-	}()
+		}(r)
+	}
+	readDone := make(chan struct{})
+	go func() { wg.Wait(); close(readDone) }()
 	select {
-	case <-copyDone:
-	case <-time.After(5 * time.Second):
+	case <-readDone:
+	case <-time.After(10 * time.Second):
+		t.Fatal("client streams did not reach EOF")
 	}
 	_ = sess.Close()
+	mu.Lock()
+	got := received.String()
+	mu.Unlock()
+	// The echoed payload must arrive: this shows the NotContains check is live.
+	assert.Contains(t, got, payload)
+	assert.NotContains(t, got, testUpstreamPass)
 	assert.EqualValues(t, 1, pt.authTrys.Load(), "the injected password must be used upstream exactly once")
-	assert.NotContains(t, received.String(), testUpstreamPass)
 	client.Close()
 	select {
 	case <-done:
