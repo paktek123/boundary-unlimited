@@ -43,6 +43,10 @@ var (
 	ErrDeliveryFailed   = errors.New("sinkqueue: delivery failed and the delivery guarantee is enforced")
 	ErrRetriesExhausted = errors.New("sinkqueue: retries exhausted")
 	ErrDropped          = errors.New("sinkqueue: entries were dropped")
+	// ErrPermanent marks a Sender error that retrying cannot fix, such as a
+	// rejected payload or credential. The Batcher stops retrying a batch at
+	// once when Send returns an error that wraps it.
+	ErrPermanent = errors.New("sinkqueue: permanent delivery error")
 )
 
 // Sender delivers one batch. It must respect ctx.
@@ -229,6 +233,9 @@ func (b *Batcher) send(ctx context.Context, batch [][]byte) error {
 	for attempt := 1; attempt <= b.cfg.MaxAttempts; attempt++ {
 		if err = b.cfg.Sender.Send(ctx, batch); err == nil {
 			return nil
+		}
+		if errors.Is(err, ErrPermanent) {
+			return err
 		}
 		if attempt == b.cfg.MaxAttempts {
 			break

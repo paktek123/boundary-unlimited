@@ -26,6 +26,7 @@ import (
 	"time"
 
 	"github.com/hashicorp/boundary/internal/event/otlpjson"
+	"github.com/hashicorp/boundary/internal/event/sinkqueue"
 	"github.com/hashicorp/boundary/internal/netguard"
 )
 
@@ -185,6 +186,12 @@ func (s *Sender) Send(ctx context.Context, batch [][]byte) error {
 	defer resp.Body.Close()
 	_, _ = io.Copy(io.Discard, io.LimitReader(resp.Body, otlpjson.MaxRequestBytes))
 	if resp.StatusCode < 200 || resp.StatusCode > 299 {
+		// A 4xx reply other than 408 and 429 is a permanent client error, so the
+		// batch is not retried. Everything else is retried by the queue.
+		if resp.StatusCode >= 400 && resp.StatusCode < 500 &&
+			resp.StatusCode != http.StatusRequestTimeout && resp.StatusCode != http.StatusTooManyRequests {
+			return fmt.Errorf("%w: status %d: %w", ErrDelivery, resp.StatusCode, sinkqueue.ErrPermanent)
+		}
 		return fmt.Errorf("%w: status %d", ErrDelivery, resp.StatusCode)
 	}
 	return nil

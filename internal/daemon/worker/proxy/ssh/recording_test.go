@@ -327,6 +327,8 @@ func TestRecordingUpstream_InnerDialFailureReleasesReservation(t *testing.T) {
 type ptyTarget struct {
 	addr    string
 	hostKey ssh.Signer
+	// authTrys counts password attempts the upstream saw.
+	authTrys atomic.Int32
 }
 
 func newPtyTarget(t *testing.T) *ptyTarget {
@@ -334,6 +336,7 @@ func newPtyTarget(t *testing.T) *ptyTarget {
 	pt := &ptyTarget{hostKey: newSigner(t)}
 	cfg := &ssh.ServerConfig{
 		PasswordCallback: func(c ssh.ConnMetadata, pw []byte) (*ssh.Permissions, error) {
+			pt.authTrys.Add(1)
 			if c.User() == testUpstreamUser && string(pw) == testUpstreamPass {
 				return nil, nil
 			}

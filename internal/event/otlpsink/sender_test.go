@@ -6,6 +6,7 @@ package otlpsink
 import (
 	"context"
 	"crypto/x509"
+	"errors"
 	"io"
 	"net/http"
 	"net/http/httptest"
@@ -13,6 +14,8 @@ import (
 	"strings"
 	"sync"
 	"testing"
+
+	"github.com/hashicorp/boundary/internal/event/sinkqueue"
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
@@ -83,6 +86,30 @@ func TestSend_NonSuccessIsDeliveryFailure(t *testing.T) {
 	require.ErrorIs(t, err, ErrDelivery)
 	assert.NotContains(t, err.Error(), "fakeotlptoken123")
 	assert.NotContains(t, err.Error(), srv.URL)
+}
+
+func TestSend_ClientErrorIsPermanentExceptRetryable(t *testing.T) {
+	tests := []struct {
+		status    int
+		permanent bool
+	}{
+		{http.StatusBadRequest, true},
+		{http.StatusUnauthorized, true},
+		{http.StatusForbidden, true},
+		{http.StatusRequestTimeout, false},
+		{http.StatusTooManyRequests, false},
+		{http.StatusInternalServerError, false},
+	}
+	for _, tc := range tests {
+		t.Run(http.StatusText(tc.status), func(t *testing.T) {
+			srv, _ := collector(t, tc.status)
+			s, err := New(trustedConfig(srv))
+			require.NoError(t, err)
+			err = s.Send(context.Background(), [][]byte{[]byte(`{"id":"1"}`)})
+			require.ErrorIs(t, err, ErrDelivery)
+			assert.Equal(t, tc.permanent, errors.Is(err, sinkqueue.ErrPermanent))
+		})
+	}
 }
 
 func TestSend_InvalidEntryRefusedWithoutRequest(t *testing.T) {
