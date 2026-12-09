@@ -8,6 +8,7 @@ package controller.servers.services.v1;
 import "controller/api/resources/targets/v1/target.proto";
 import "controller/servers/services/v1/credential.proto";
 import "controller/servers/services/v1/server_coordination_service.proto";
+import "controller/servers/services/v1/session_rule_sets.proto";
 import "google/protobuf/any.proto";
 import "google/protobuf/timestamp.proto";
 
@@ -81,6 +82,11 @@ message LookupSessionResponse {
   // recording_bucket is set only when the target requires session recording
   // and only for the worker that owns the session.
   RecordingBucket recording_bucket = 150; // @gotags: `class:"secret"`
+  // session_rule_sets carries the compiled masking and guardrails rule sets
+  // for this session, for the requesting worker only. The controller does not
+  // populate it yet; a worker must treat an absent value as "no rule sets" only
+  // when the target does not require them.
+  SessionRuleSets session_rule_sets = 160; // @gotags: `class:"public"`
 }
 
 message ActivateSessionRequest {

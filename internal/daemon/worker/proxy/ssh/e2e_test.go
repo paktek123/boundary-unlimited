@@ -138,4 +138,6 @@ func TestE2E_UpstreamHostKeyMismatchRefusedAndReported(t *testing.T) {
 	defer s.rep.mu.Unlock()
 	require.Len(t, s.rep.hostKey, 1, "host key failure must be reported once")
 	assert.Equal(t, reportTargetId, s.rep.hostKey[0][0])
+	assert.EqualValues(t, 0, s.pt.authTrys.Load(), "no credential is sent to an upstream whose host key does not match")
+	assert.NotContains(t, s.rep.hostKey[0], testUpstreamPass)
 }

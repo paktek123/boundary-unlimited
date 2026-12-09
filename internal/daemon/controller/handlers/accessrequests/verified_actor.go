@@ -90,3 +90,36 @@ func (r *VerifiedActorResolver) Actor(ctx context.Context, scopeId string) (acce
 	}, action.Approve, res.UserId).Authorized
 	return actor, nil
 }
+
+// Allowed reports whether the verified ACL holds the explicit grant for act on
+// access requests in scopeId. Wildcard type or action grants never authorize
+// it (perms.ACL excludes access requests from wildcards). Every failure,
+// including an unauthenticated caller, returns false.
+func (r *VerifiedActorResolver) Allowed(ctx context.Context, scopeId string, act action.Type) bool {
+	if r == nil || r.verify == nil || scopeId == "" {
+		return false
+	}
+	res := r.verify(ctx, resource.AccessRequest,
+		auth.WithScopeId(scope.Global.String()),
+		auth.WithAction(action.List),
+		auth.WithRecursive(true),
+		auth.WithAnonymousUserNotAllowed(true),
+		auth.WithRecoveryTokenNotAllowed(true),
+	)
+	if res.Error != nil && !errors.Is(res.Error, handlers.ForbiddenError()) {
+		return false
+	}
+	if res.UserId == "" || res.UserId == anonymousUserId {
+		return false
+	}
+	aclOf := r.aclOf
+	if aclOf == nil {
+		aclOf = (*auth.VerifyResults).ACL
+	}
+	acl := aclOf(&res)
+	return acl.Allowed(perms.Resource{
+		ScopeId: scopeId,
+		Id:      anyRequestId,
+		Type:    resource.AccessRequest,
+	}, act, res.UserId).Authorized
+}
