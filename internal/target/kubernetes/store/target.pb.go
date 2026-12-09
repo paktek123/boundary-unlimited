@@ -72,8 +72,17 @@ type Target struct {
 	// A boolean expression that allows filtering the ingress workers that can handle a session
 	// @inject_tag: `gorm:"default:null"`
 	IngressWorkerFilter string `protobuf:"bytes,140,opt,name=ingress_worker_filter,json=ingressWorkerFilter,proto3" json:"ingress_worker_filter,omitempty" gorm:"default:null"`
-	unknownFields       protoimpl.UnknownFields
-	sizeCache           protoimpl.SizeCache
+	// ca_certificate is the PEM bundle of PUBLIC CA certificates that verifies
+	// the Kubernetes API server. It is written and read only through the
+	// kubernetes target package, which validates it. It never holds a key.
+	// @inject_tag: `gorm:"default:null"`
+	CaCertificate string `protobuf:"bytes,150,opt,name=ca_certificate,json=caCertificate,proto3" json:"ca_certificate,omitempty" gorm:"default:null"`
+	// tls_server_name is the DNS name the API server certificate must be valid
+	// for, validated like ca_certificate.
+	// @inject_tag: `gorm:"default:null"`
+	TlsServerName string `protobuf:"bytes,160,opt,name=tls_server_name,json=tlsServerName,proto3" json:"tls_server_name,omitempty" gorm:"default:null"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *Target) Reset() {
@@ -204,11 +213,25 @@ func (x *Target) GetIngressWorkerFilter() string {
 	return ""
 }
 
+func (x *Target) GetCaCertificate() string {
+	if x != nil {
+		return x.CaCertificate
+	}
+	return ""
+}
+
+func (x *Target) GetTlsServerName() string {
+	if x != nil {
+		return x.TlsServerName
+	}
+	return ""
+}
+
 var File_controller_storage_target_kubernetes_store_v1_target_proto protoreflect.FileDescriptor
 
 const file_controller_storage_target_kubernetes_store_v1_target_proto_rawDesc = "" +
 	"\n" +
-	":controller/storage/target/kubernetes/store/v1/target.proto\x12-controller.storage.target.kubernetes.store.v1\x1a*controller/custom_options/v1/options.proto\x1a/controller/storage/timestamp/v1/timestamp.proto\"\xfa\a\n" +
+	":controller/storage/target/kubernetes/store/v1/target.proto\x12-controller.storage.target.kubernetes.store.v1\x1a*controller/custom_options/v1/options.proto\x1a/controller/storage/timestamp/v1/timestamp.proto\"\xcb\b\n" +
 	"\x06Target\x12\x1b\n" +
 	"\tpublic_id\x18\n" +
 	" \x01(\tR\bpublicId\x12\x1d\n" +
@@ -236,7 +259,9 @@ const file_controller_storage_target_kubernetes_store_v1_target_proto_rawDesc = 
 	"\x14egress_worker_filter\x18\x82\x01 \x01(\tB.\xc2\xdd)*\n" +
 	"\x12EgressWorkerFilter\x12\x14egress_worker_filterR\x12egressWorkerFilter\x12e\n" +
 	"\x15ingress_worker_filter\x18\x8c\x01 \x01(\tB0\xc2\xdd),\n" +
-	"\x13IngressWorkerFilter\x12\x15ingress_worker_filterR\x13ingressWorkerFilterBFZDgithub.com/hashicorp/boundary/internal/target/kubernetes/store;storeb\x06proto3"
+	"\x13IngressWorkerFilter\x12\x15ingress_worker_filterR\x13ingressWorkerFilter\x12&\n" +
+	"\x0eca_certificate\x18\x96\x01 \x01(\tR\rcaCertificate\x12'\n" +
+	"\x0ftls_server_name\x18\xa0\x01 \x01(\tR\rtlsServerNameBFZDgithub.com/hashicorp/boundary/internal/target/kubernetes/store;storeb\x06proto3"
 
 var (
 	file_controller_storage_target_kubernetes_store_v1_target_proto_rawDescOnce sync.Once

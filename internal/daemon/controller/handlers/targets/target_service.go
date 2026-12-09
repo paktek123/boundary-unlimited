@@ -832,6 +832,12 @@ func (s Service) AuthorizeSession(ctx context.Context, req *pbs.AuthorizeSession
 		}
 	}
 
+	// Fail closed for ssh targets with injection or recording enabled and no
+	// valid host key policy (#347). No session exists yet at this point.
+	if err := requireSshHostKeyPolicy(ctx, t, credSources); err != nil {
+		return nil, handlers.ConflictErrorf("Target does not have a valid host key policy.")
+	}
+
 	// Instantiate some repos
 	sessionRepo, err := s.sessionRepoFn()
 	if err != nil {
