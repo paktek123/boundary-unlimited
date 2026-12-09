@@ -7,12 +7,12 @@ import (
 	"context"
 	"errors"
 	"fmt"
-	"github.com/hashicorp/boundary/internal/types/action"
 	"testing"
 	"time"
 
 	"github.com/hashicorp/boundary/internal/accessrequest"
 	pbs "github.com/hashicorp/boundary/internal/gen/controller/api/services"
+	"github.com/hashicorp/boundary/internal/types/action"
 	pb "github.com/hashicorp/boundary/sdk/pbs/controller/api/resources/accessrequests"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"

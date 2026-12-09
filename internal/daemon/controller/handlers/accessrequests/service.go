@@ -9,11 +9,11 @@ package accessrequests
 import (
 	"context"
 	"errors"
-	"github.com/hashicorp/boundary/internal/types/action"
 	"time"
 
 	"github.com/hashicorp/boundary/internal/accessrequest"
 	pbs "github.com/hashicorp/boundary/internal/gen/controller/api/services"
+	"github.com/hashicorp/boundary/internal/types/action"
 	pb "github.com/hashicorp/boundary/sdk/pbs/controller/api/resources/accessrequests"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
