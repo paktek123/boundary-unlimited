@@ -11,6 +11,7 @@ import (
 	"github.com/hashicorp/boundary/internal/daemon/controller/auth"
 	"github.com/hashicorp/boundary/internal/daemon/controller/handlers"
 	"github.com/hashicorp/boundary/internal/perms"
+	"github.com/hashicorp/boundary/internal/types/action"
 	"github.com/hashicorp/boundary/internal/types/resource"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
@@ -114,4 +115,28 @@ func TestVerifiedActorResolver_CanApprove(t *testing.T) {
 			assert.False(t, actor.CanApprove)
 		})
 	}
+}
+
+func TestVerifiedActorResolver_Allowed(t *testing.T) {
+	const a, b = "o_1234567890", "o_0987654321"
+	for _, act := range []action.Type{action.Create, action.Read, action.List, action.Cancel, action.Approve, action.Deny} {
+		g := "ids=*;type=access-request;actions=" + act.String()
+		t.Run(act.String(), func(t *testing.T) {
+			mk := func(grants map[string][]string, user string) *VerifiedActorResolver {
+				return &VerifiedActorResolver{verify: fake(auth.VerifyResults{UserId: user}), aclOf: aclWith(t, grants)}
+			}
+			ctx := context.Background()
+			assert.True(t, mk(map[string][]string{a: {g}}, "u_1234567890").Allowed(ctx, a, act), "explicit grant")
+			assert.False(t, mk(map[string][]string{a: {g}}, "u_1234567890").Allowed(ctx, b, act), "other scope")
+			assert.False(t, mk(nil, "u_1234567890").Allowed(ctx, a, act), "no grants")
+			assert.False(t, mk(map[string][]string{a: {"ids=*;type=*;actions=*"}}, "u_1234567890").Allowed(ctx, a, act), "wildcard")
+			assert.False(t, mk(map[string][]string{a: {"ids=*;type=access-request;actions=*"}}, "u_1234567890").Allowed(ctx, a, act), "access-request wildcard action")
+			assert.False(t, mk(map[string][]string{a: {g}}, "u_anon").Allowed(ctx, a, act), "anonymous")
+			assert.False(t, mk(map[string][]string{a: {g}}, "").Allowed(ctx, a, act), "no user")
+			assert.False(t, mk(map[string][]string{a: {g}}, "u_1234567890").Allowed(ctx, "", act), "empty scope")
+		})
+	}
+	var nilR *VerifiedActorResolver
+	assert.False(t, nilR.Allowed(context.Background(), a, action.Read))
+	assert.False(t, (&VerifiedActorResolver{}).Allowed(context.Background(), a, action.Read))
 }

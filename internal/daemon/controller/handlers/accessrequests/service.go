@@ -13,11 +13,15 @@ import (
 
 	"github.com/hashicorp/boundary/internal/accessrequest"
 	pbs "github.com/hashicorp/boundary/internal/gen/controller/api/services"
+	"github.com/hashicorp/boundary/internal/types/action"
 	pb "github.com/hashicorp/boundary/sdk/pbs/controller/api/resources/accessrequests"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 	"google.golang.org/protobuf/types/known/timestamppb"
 )
+
+// errForbidden is the fixed answer when the caller lacks the explicit grant.
+var errForbidden = status.Error(codes.PermissionDenied, "forbidden")
 
 // ActorResolver resolves the authenticated caller and whether it may approve
 // in scopeId. Implementations must derive both from the authenticated
@@ -27,6 +31,10 @@ import (
 // existing ids are indistinguishable to unauthenticated callers).
 type ActorResolver interface {
 	Actor(ctx context.Context, scopeId string) (accessrequest.Actor, error)
+	// Allowed reports whether the caller holds the explicit grant for the
+	// action on access requests in the scope. Wildcard grants never count. Any
+	// failure means false (fail closed).
+	Allowed(ctx context.Context, scopeId string, act action.Type) bool
 }
 
 // Service implements pbs.AccessRequestServiceServer.
@@ -97,7 +105,7 @@ func toPB(r accessrequest.Request) *pb.AccessRequest {
 
 // load fetches a request and checks visibility and the optimistic version.
 // Invisible requests are reported as not found.
-func (s *Service) load(ctx context.Context, id string, version uint32, checkVersion bool) (accessrequest.Actor, accessrequest.Request, error) {
+func (s *Service) load(ctx context.Context, id string, act action.Type, version uint32, checkVersion bool) (accessrequest.Actor, accessrequest.Request, error) {
 	// Authenticate first, so an unauthenticated caller gets the same answer
 	// for existing and missing ids.
 	if _, err := s.actors.Actor(ctx, ""); err != nil {
@@ -114,6 +122,9 @@ func (s *Service) load(ctx context.Context, id string, version uint32, checkVers
 	if !visible(a, r) {
 		return a, r, status.Error(codes.NotFound, "access request not found")
 	}
+	if !s.actors.Allowed(ctx, r.ScopeId, act) {
+		return a, r, errForbidden
+	}
 	if checkVersion && (version == 0 || version != r.Version) {
 		return a, r, status.Error(codes.Aborted, "version conflict")
 	}
@@ -122,7 +133,7 @@ func (s *Service) load(ctx context.Context, id string, version uint32, checkVers
 
 // GetAccessRequest implements pbs.AccessRequestServiceServer.
 func (s *Service) GetAccessRequest(ctx context.Context, req *pbs.GetAccessRequestRequest) (*pbs.GetAccessRequestResponse, error) {
-	_, r, err := s.load(ctx, req.GetId(), 0, false)
+	_, r, err := s.load(ctx, req.GetId(), action.Read, 0, false)
 	if err != nil {
 		return nil, err
 	}
@@ -137,6 +148,9 @@ func (s *Service) ListAccessRequests(ctx context.Context, req *pbs.ListAccessReq
 	a, err := s.actors.Actor(ctx, req.GetScopeId())
 	if err != nil || a.Id == "" {
 		return nil, status.Error(codes.Unauthenticated, "unauthenticated")
+	}
+	if !s.actors.Allowed(ctx, req.GetScopeId(), action.List) {
+		return nil, errForbidden
 	}
 	f := accessrequest.ListFilter{ScopeId: req.GetScopeId()}
 	if !a.CanApprove {
@@ -166,6 +180,9 @@ func (s *Service) CreateAccessRequest(ctx context.Context, req *pbs.CreateAccess
 	if err != nil || a.Id == "" {
 		return nil, status.Error(codes.Unauthenticated, "unauthenticated")
 	}
+	if !s.actors.Allowed(ctx, it.GetScopeId(), action.Create) {
+		return nil, errForbidden
+	}
 	r, err := s.svc.Create(ctx, a, it.GetScopeId(), it.GetGrants(), it.GetJustification(),
 		time.Duration(it.GetDurationSeconds())*time.Second)
 	if err != nil {
@@ -176,7 +193,7 @@ func (s *Service) CreateAccessRequest(ctx context.Context, req *pbs.CreateAccess
 
 // ApproveAccessRequest implements pbs.AccessRequestServiceServer.
 func (s *Service) ApproveAccessRequest(ctx context.Context, req *pbs.ApproveAccessRequestRequest) (*pbs.ApproveAccessRequestResponse, error) {
-	a, _, err := s.load(ctx, req.GetId(), req.GetVersion(), true)
+	a, _, err := s.load(ctx, req.GetId(), action.Approve, req.GetVersion(), true)
 	if err != nil {
 		return nil, err
 	}
@@ -189,7 +206,7 @@ func (s *Service) ApproveAccessRequest(ctx context.Context, req *pbs.ApproveAcce
 
 // DenyAccessRequest implements pbs.AccessRequestServiceServer.
 func (s *Service) DenyAccessRequest(ctx context.Context, req *pbs.DenyAccessRequestRequest) (*pbs.DenyAccessRequestResponse, error) {
-	a, _, err := s.load(ctx, req.GetId(), req.GetVersion(), true)
+	a, _, err := s.load(ctx, req.GetId(), action.Deny, req.GetVersion(), true)
 	if err != nil {
 		return nil, err
 	}
@@ -202,7 +219,7 @@ func (s *Service) DenyAccessRequest(ctx context.Context, req *pbs.DenyAccessRequ
 
 // CancelAccessRequest implements pbs.AccessRequestServiceServer.
 func (s *Service) CancelAccessRequest(ctx context.Context, req *pbs.CancelAccessRequestRequest) (*pbs.CancelAccessRequestResponse, error) {
-	a, _, err := s.load(ctx, req.GetId(), req.GetVersion(), true)
+	a, _, err := s.load(ctx, req.GetId(), action.Cancel, req.GetVersion(), true)
 	if err != nil {
 		return nil, err
 	}
