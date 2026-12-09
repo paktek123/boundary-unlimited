@@ -7,6 +7,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"github.com/hashicorp/boundary/internal/types/action"
 	"testing"
 	"time"
 
@@ -36,6 +37,20 @@ func (actorsByCtx) Actor(ctx context.Context, _ string) (accessrequest.Actor, er
 		return accessrequest.Actor{}, errors.New("no actor")
 	}
 	return a, nil
+}
+
+// Allowed grants every action unless the context was built with noGrants.
+func (actorsByCtx) Allowed(ctx context.Context, _ string, _ action.Type) bool {
+	if _, ok := ctx.Value(ctxKey{}).(accessrequest.Actor); !ok {
+		return false
+	}
+	return ctx.Value(noGrantsKey{}) == nil
+}
+
+type noGrantsKey struct{}
+
+func noGrants(ctx context.Context) context.Context {
+	return context.WithValue(ctx, noGrantsKey{}, true)
 }
 
 func as(a accessrequest.Actor) context.Context {
@@ -215,4 +230,51 @@ func TestMapErr(t *testing.T) {
 			assert.Equal(t, tc.want, code(mapErr(fmt.Errorf("wrapped: %w", tc.err))))
 		})
 	}
+}
+
+// TestEveryRPCNeedsAnExplicitGrant: an authenticated caller without the
+// explicit grant is refused on every RPC, and nothing changes.
+func TestEveryRPCNeedsAnExplicitGrant(t *testing.T) {
+	s := newTestService(t)
+	r := create(t, s)
+
+	for name, call := range map[string]func(ctx context.Context) error{
+		"create": func(ctx context.Context) error {
+			_, err := s.CreateAccessRequest(ctx, &pbs.CreateAccessRequestRequest{Item: &pb.AccessRequest{
+				ScopeId: "o_1", Grants: []string{grantA}, Justification: "why", DurationSeconds: 3600}})
+			return err
+		},
+		"list": func(ctx context.Context) error {
+			_, err := s.ListAccessRequests(ctx, &pbs.ListAccessRequestsRequest{ScopeId: "o_1"})
+			return err
+		},
+		"get": func(ctx context.Context) error {
+			_, err := s.GetAccessRequest(ctx, &pbs.GetAccessRequestRequest{Id: r.Id})
+			return err
+		},
+		"cancel": func(ctx context.Context) error {
+			_, err := s.CancelAccessRequest(ctx, &pbs.CancelAccessRequestRequest{Id: r.Id, Version: r.Version})
+			return err
+		},
+		"approve": func(ctx context.Context) error {
+			_, err := s.ApproveAccessRequest(ctx, &pbs.ApproveAccessRequestRequest{Id: r.Id, Version: r.Version})
+			return err
+		},
+		"deny": func(ctx context.Context) error {
+			_, err := s.DenyAccessRequest(ctx, &pbs.DenyAccessRequestRequest{Id: r.Id, Version: r.Version})
+			return err
+		},
+	} {
+		t.Run(name, func(t *testing.T) {
+			ctx := noGrants(as(approver))
+			if name == "cancel" || name == "get" {
+				ctx = noGrants(as(requester))
+			}
+			assert.Equal(t, codes.PermissionDenied, code(call(ctx)))
+		})
+	}
+	// The request is untouched by the refused calls.
+	got, err := s.GetAccessRequest(as(requester), &pbs.GetAccessRequestRequest{Id: r.Id})
+	require.NoError(t, err)
+	assert.Equal(t, r.Version, got.Item.Version)
 }
