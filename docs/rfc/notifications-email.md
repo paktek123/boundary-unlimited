@@ -43,7 +43,9 @@ implementation issue must carry all of them.
    an `env://NAME` or absolute `file://` reference resolved at startup. Inline
    passwords are rejected; the minimum secret length applies. PLAIN/LOGIN are
    allowed only because TLS is mandatory. The password never appears in
-   String/GoString/Format output, logs, errors or events.
+   String/GoString/Format output, logs, errors or events. Omitting `username`
+   (a trusted relay that needs no authentication) is allowed, but TLS is still
+   required: there is no no-TLS, no-auth mode.
 4. Dialing only through `netguard.Dialer` (loopback, private, link-local and
    metadata destinations refused; no proxy; the explicit allow-list is the only
    override). Dial the address that passed the guard and verify the certificate
