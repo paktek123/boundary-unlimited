@@ -139,14 +139,14 @@ jobs:
           set -euo pipefail
           suffix=""; [ "$GOOS" = "windows" ] && suffix=".exe"
           export BASE_PRODUCT_VERSION="$VERSION"
-          export BIN_PATH="bin/boundary${suffix}"
+          export BIN_PATH="bin/boundary-unlimited${suffix}"
           # scripts/build.sh builds the embedded plugins for the target platform first, then boundary,
           # and copies LICENSE next to the binary as bin/LICENSE.txt.
           export GOOS GOARCH CGO_ENABLED
           bash scripts/build.sh
           mkdir -p dist/out
           name="boundary-unlimited_${VERSION}_${GOOS}_${GOARCH}"
-          (cd bin && zip -q -9 "../dist/out/${name}.zip" "boundary${suffix}" LICENSE.txt)
+          (cd bin && zip -q -9 "../dist/out/${name}.zip" "boundary-unlimited${suffix}" LICENSE.txt)
           ls -l dist/out
       - name: Upload build
         uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7.0.0
