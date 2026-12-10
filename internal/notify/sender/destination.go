@@ -45,6 +45,9 @@ type Destination struct {
 	Type      string
 	URL       string
 	SecretRef string
+	// Kinds is an optional allow-list of notification kinds. Empty means all
+	// kinds. It is not settable from configuration yet.
+	Kinds []string
 }
 
 func (Destination) String() string   { return "sender.Destination{redacted}" }
@@ -78,6 +81,9 @@ func (d Destination) Validate() error {
 	case u.User != nil:
 		return invalid(d.Name, "url must not contain userinfo")
 	}
+	if _, err := d.kinds(); err != nil {
+		return invalid(d.Name, "kinds must be known and unique")
+	}
 	switch {
 	case strings.HasPrefix(d.SecretRef, envPrefix):
 		if !envNamRe.MatchString(strings.TrimPrefix(d.SecretRef, envPrefix)) {
@@ -91,6 +97,20 @@ func (d Destination) Validate() error {
 		return invalid(d.Name, "secret must be an env:// or file:// reference, inline secrets are not allowed")
 	}
 	return nil
+}
+
+// kinds converts and validates the allow-list.
+func (d Destination) kinds() ([]notify.Kind, error) {
+	var ks []notify.Kind
+	seen := map[string]bool{}
+	for _, k := range d.Kinds {
+		if !notify.ValidKind(notify.Kind(k)) || seen[k] {
+			return nil, notify.ErrInvalidKindFilter
+		}
+		seen[k] = true
+		ks = append(ks, notify.Kind(k))
+	}
+	return ks, nil
 }
 
 // SecretResolver resolves a secret reference to its bytes.
@@ -153,6 +173,14 @@ func BuildFanOut(dests []Destination, deps Deps, timeout time.Duration, resolve 
 		n, err := NewSenderFromConfig(SenderConfig{Type: d.Type, URL: d.URL, Secret: secret}, deps)
 		if err != nil {
 			return nil, invalid(d.Name, "sender configuration rejected")
+		}
+		ks, err := d.kinds()
+		if err != nil {
+			return nil, invalid(d.Name, "kinds must be known and unique")
+		}
+		n, err = notify.NewKindFilter(n, ks...)
+		if err != nil {
+			return nil, invalid(d.Name, "kinds must be known and unique")
 		}
 		ns = append(ns, n)
 	}
