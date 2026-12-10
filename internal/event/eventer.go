@@ -339,7 +339,7 @@ func NewEventer(log hclog.Logger, serializationLock *sync.Mutex, serverName stri
 				return nil, fmt.Errorf("%s: %w", op, err)
 			}
 			sinkId = eventlogger.NodeID(id)
-		case HTTPSink, SyslogSink:
+		case HTTPSink, SyslogSink, OTLPSink:
 			// Fail closed: without a registered delivery factory the sink
 			// would silently drop events.
 			factory := registeredNetworkSinkFactory()

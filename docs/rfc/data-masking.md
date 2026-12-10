@@ -209,3 +209,22 @@ Not resisted (residual risks):
   unscanned bytes emitted.
 * After Close, the lookbehind buffer's backing array is all zero.
 * The recording record exposes whether masking was active and the rule-set hash.
+
+## Rule set delivery status
+
+What exists on main today, and what does not. Nothing here changes behaviour:
+no session receives a masking rule set yet, so a session that requires masking
+is refused.
+
+- Wire format: `masking.EncodeRules`, `DecodeRules` and `HashRules`
+  (`internal/masking/wire.go`), versioned, bounded and strict.
+- Controller holder: `internal/daemon/controller/rulesource` keeps the compiled
+  snapshot and `SessionRuleSets` builds the payload for the kinds a target
+  requires, failing closed. Nothing calls it from `AuthorizeSession` yet.
+- Proto: `session_rule_sets` on `LookupSessionResponse`; nothing populates it.
+- Worker verifier: `internal/daemon/worker/proxy/rulesets` checks caps, required
+  kinds and the recomputed hash.
+- Config: a `masking_rules` stanza is rejected with "not yet supported".
+
+Not done: delivering the set to the worker, building `WithMasking` from it in the
+registered ssh handler, and recording the set hash in the recording record.

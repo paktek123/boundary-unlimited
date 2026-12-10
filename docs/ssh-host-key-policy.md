@@ -52,10 +52,26 @@ policy (`ReasonEmptyHostKeyPolicy`) and an invalid one
 pinned keys or a trusted CA. Because the storage layer only holds the value and
 nothing in the API sets it yet, no session can use a policy today.
 
+## Authorization gate (controller)
+
+`AuthorizeSession` refuses an `ssh` target before any session exists when
+credential injection or session recording is on for it and the target has no
+valid host key policy (`internal/daemon/controller/handlers/targets/ssh_host_key_gate.go`,
+`requireSshHostKeyPolicy`, Refs #347). The policy is read only from the target
+that was looked up, never from the request. A credential source with any
+purpose other than `brokered`, and a purpose the gate does not know, counts as
+injection (fail closed). Targets of other types, and `ssh` targets with neither
+feature, are unaffected. The refusal is a fixed `InvalidParameter` text and
+carries no key material.
+
+This gate is only a refusal. The controller does not yet fill the worker's
+`SshSessionInput` from the policy, so the worker still refuses every injected or
+recorded session today.
+
 ## Not yet available
 
 * The API attribute, create and update validation, and the audit event for
   policy changes (#364).
 * The controller populating the worker session input from the target's policy
-  (#347).
+  (the remainder of #347; only the refusal gate above is merged).
 * The CLI flags (a follow-up of #364).

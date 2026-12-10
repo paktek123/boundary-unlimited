@@ -112,3 +112,17 @@ func TestBuildFanOut_BlockedAddressRefusedAtDial(t *testing.T) {
 		})
 	}
 }
+
+func TestDestinationKinds(t *testing.T) {
+	base := Destination{Name: "a", Type: TypeWebhook, URL: "https://hooks.example.com/x", SecretRef: "env://NOTIFY_KIND_TEST"}
+	d := base
+	d.Kinds = []string{"requested", "denied"}
+	require.NoError(t, d.Validate())
+	for _, bad := range [][]string{{"nope"}, {"denied", "denied"}} {
+		d := base
+		d.Kinds = bad
+		err := d.Validate()
+		require.ErrorIs(t, err, ErrInvalidDestination)
+		require.NotContains(t, err.Error(), "hooks.example.com")
+	}
+}

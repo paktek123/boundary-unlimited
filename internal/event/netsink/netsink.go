@@ -135,16 +135,16 @@ func NewHTTP(cfg *event.HTTPSinkTypeConfig, deps Deps) (*Sink, error) {
 	if err != nil {
 		return nil, fmt.Errorf("%w: http transport", ErrBuild)
 	}
-	b, err := newQueue(hs)
+	b, err := newQueue(hs, BatchSize)
 	if err != nil {
 		return nil, err
 	}
 	return &Sink{b: b}, nil
 }
 
-func newQueue(snd sinkqueue.Sender) (*sinkqueue.Batcher, error) {
+func newQueue(snd sinkqueue.Sender, batchSize int) (*sinkqueue.Batcher, error) {
 	b, err := sinkqueue.New(sinkqueue.Config{
-		Sender: snd, MaxEntries: QueueMaxEntries, MaxBytes: QueueMaxBytes, BatchSize: BatchSize,
+		Sender: snd, MaxEntries: QueueMaxEntries, MaxBytes: QueueMaxBytes, BatchSize: batchSize,
 		FlushInterval: FlushInterval, MaxAttempts: MaxAttempts, BaseBackoff: BaseBackoff, MaxBackoff: MaxBackoff,
 		Guarantee: event.BestEffort,
 	})
@@ -238,7 +238,7 @@ func NewSyslog(cfg *event.SyslogSinkTypeConfig, deps Deps) (*Sink, error) {
 	if err != nil {
 		return nil, fmt.Errorf("%w: syslog transport", ErrBuild)
 	}
-	b, err := newQueue(snd)
+	b, err := newQueue(snd, BatchSize)
 	if err != nil {
 		return nil, err
 	}
@@ -263,7 +263,7 @@ func safeHost(h string) string {
 	return string(out)
 }
 
-// New builds the pipeline for sc, which must be an http or syslog sink.
+// New builds the pipeline for sc, which must be an http, syslog or otlp sink.
 func New(sc *event.SinkConfig, deps Deps) (*Sink, error) {
 	if sc == nil {
 		return nil, fmt.Errorf("%w: missing sink config", ErrBuild)
@@ -273,6 +273,8 @@ func New(sc *event.SinkConfig, deps Deps) (*Sink, error) {
 		return NewHTTP(sc.HTTPConfig, deps)
 	case event.SyslogSink:
 		return NewSyslog(sc.SyslogConfig, deps)
+	case event.OTLPSink:
+		return NewOTLP(sc.OTLPConfig, deps)
 	default:
 		return nil, ErrUnsupported
 	}
