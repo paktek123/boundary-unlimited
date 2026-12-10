@@ -92,6 +92,10 @@ type cmdInfo struct {
 
 	SkipFiltering bool
 
+	// SkipRecursive omits the -recursive list flag and its WithRecursive call
+	// for a Scope container whose API has no recursive option.
+	SkipRecursive bool
+
 	// UsesAlias controls whether to attempt to extract aliases from the CLI args
 	UsesAlias bool
 
@@ -681,6 +685,18 @@ var inputStructs = map[string][]*cmdInfo{
 			VersionedActions:    []string{"update", "attach-storage-policy", "detach-storage-policy"},
 		},
 	},
+	"accessrequests": {
+		{
+			ResourceType:        resource.AccessRequest.String(),
+			Pkg:                 "accessrequests",
+			StdActions:          []string{"create", "read", "list"},
+			Container:           "Scope",
+			HasExtraCommandVars: true,
+			HasExtraHelpFunc:    true,
+			HasId:               true,
+			VersionedActions:    []string{"approve", "deny", "cancel", "revoke"},
+		},
+	},
 	"sessions": {
 		{
 			ResourceType:        resource.Session.String(),
@@ -703,6 +719,16 @@ var inputStructs = map[string][]*cmdInfo{
 			HasExtraHelpFunc:    true,
 			HasId:               true,
 			SkipFiltering:       true,
+		},
+	},
+	"runbooks": {
+		{
+			ResourceType:  resource.Runbook.String(),
+			Pkg:           "runbooks",
+			StdActions:    []string{"list", "read", "delete"},
+			HasId:         true,
+			Container:     "Scope",
+			SkipRecursive: true,
 		},
 	},
 	"storagebuckets": {
@@ -779,6 +805,24 @@ var inputStructs = map[string][]*cmdInfo{
 			Pkg:                        "targets",
 			StdActions:                 []string{"create", "update"},
 			SubActionPrefix:            "rdp",
+			HasExtraCommandVars:        true,
+			SkipNormalHelp:             true,
+			HasExtraHelpFunc:           true,
+			HasId:                      true,
+			HasName:                    true,
+			Container:                  "Scope",
+			HasDescription:             true,
+			VersionedActions:           []string{"update"},
+			NeedsSubtypeInCreate:       true,
+			UsesAlias:                  true,
+			AliasFieldFlag:             "FlagId",
+			FlagNameOverwrittenByAlias: "id",
+		},
+		{
+			ResourceType:               resource.Target.String(),
+			Pkg:                        "targets",
+			StdActions:                 []string{"create", "update"},
+			SubActionPrefix:            "kubernetes",
 			HasExtraCommandVars:        true,
 			SkipNormalHelp:             true,
 			HasExtraHelpFunc:           true,

@@ -2,14 +2,50 @@
 
 Tracking: epic #89, issues #260 and #279. Design: [docs/rfc/runbooks.md](rfc/runbooks.md).
 
-> **Status: not usable yet.** There is no runbook API, CLI or worker execution.
-> The `runbooks` service is not registered in the controller, so no endpoint
-> accepts a runbook definition, and running a runbook always returns "not yet
-> supported". The pieces below are merged as libraries and database schema
-> only. This page is the API documentation stub; it will describe the real API
-> when the service is registered (issue #279).
+> **Status: definitions only, no execution.** The controller serves
+> `GetRunbook`, `ListRunbooks`, `DeleteRunbook` and pin-only `CreateRunbook`
+> and `UpdateRunbook`, each behind an explicit `runbooks` grant resolved
+> through `auth.Verify`. Definitions created or updated this way are stored as
+> `unverified` and script bodies are never returned. The CLI has
+> `boundary runbooks create|read|list|update|delete` (see below). There is no
+> worker execution, and running a runbook always returns "not yet supported".
+> If the repository, audit emitter or caller resolver cannot be built at
+> startup the API is not registered and a system event with a fixed reason is
+> written. Design and tracking: issue #320.
 
-## What is merged (not registered)
+## CLI
+
+All five commands call the runbooks API with the caller's token; every action
+needs an explicit grant.
+
+| Command | Flags |
+|---|---|
+| `boundary runbooks create` | `-scope-id` (required), `-name`, `-description`, `-interpreter`, `-commit-sha`, `-script-path` |
+| `boundary runbooks update` | `-id` and `-version` (both required), plus any of `-name`, `-description`, `-interpreter`, `-commit-sha`, `-script-path`; flags you leave out keep their current value |
+| `boundary runbooks read` | `-id` |
+| `boundary runbooks list` | `-scope-id` (default `global`) |
+| `boundary runbooks delete` | `-id` |
+
+* `-commit-sha` must be a full-length lowercase hex commit (40 characters, or 64 for a SHA-256 repository). The
+  SDK refuses an unpinned or abbreviated reference before anything is sent.
+* `create` and `update` accept the pinned reference only. There is no flag for
+  a script body, parameters or a selector, so none can be sent from the CLI.
+* A definition created or updated through the CLI is stored as `unverified`
+  (no `script_sha256`), and changing the pin resets it to `unverified`.
+* `read` and `list` show the pinned reference and metadata, never a script body.
+* Running a runbook is not supported: there is no `run` command.
+
+Example (fake values):
+
+```
+boundary runbooks create -scope-id global -name restart-service \
+  -interpreter bash -commit-sha 0123456789abcdef0123456789abcdef01234567 \
+  -script-path scripts/restart.sh
+boundary runbooks update -id rb_1234567890 -version 1 \
+  -commit-sha 89abcdef0123456789abcdef0123456789abcdef
+```
+
+## What is merged
 
 | Area | Location |
 |---|---|
@@ -23,6 +59,7 @@ Tracking: epic #89, issues #260 and #279. Design: [docs/rfc/runbooks.md](rfc/run
 | `runbooks:*` grants | `internal/perms` |
 | Caller resolver backed by `auth.Verify` (refuses anonymous and recovery-token callers; fixed error text) | `internal/daemon/controller/handlers/runbooks/verified_caller.go` |
 | Go SDK client for reading and deleting runbooks | `api/runbooks` |
+| Go SDK client (read, list, delete, and pin-only create and update) | `api/runbooks` |
 
 ## Rules the feature keeps
 
@@ -39,9 +76,14 @@ Tracking: epic #89, issues #260 and #279. Design: [docs/rfc/runbooks.md](rfc/run
 
 ## Not yet available
 
-A gRPC adapter for get, list and delete exists
-(`internal/daemon/controller/handlers/runbooks/grpc.go`) but is not registered.
-It never returns script bodies. Create and update are Unimplemented until the
-script source is decided (#279). Still missing: the HTTP gateway, registration
-in the controller (caller and grant resolution, DB repository), the
-`boundary runbooks` CLI, worker execution and approval-gated runs.
+The gRPC adapter
+(`internal/daemon/controller/handlers/runbooks/grpc.go`) implements get, list,
+delete and pin-only `CreateRunbook` and `UpdateRunbook`. The controller
+registers all of them (`runbook_wiring.go`) and create and update are gated by
+explicit `runbook` create and update grants; a wildcard grant does not cover
+them. The adapter never returns script bodies. Create and update accept only the pin
+(`commit_sha`, a full 40 hex character commit, and `script_path`) plus
+metadata and parameter definitions; the stored definition is `unverified` (no
+`script_sha256`), changing the pin resets it to `unverified`, and
+`Service.Run` always returns "not yet supported", so an unverified definition
+can never be run. No production script fetcher exists (#279, #321). Still missing: worker execution and approval-gated runs.

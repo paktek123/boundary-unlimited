@@ -21,8 +21,11 @@ var ErrNoRecordingBucket = errors.New("worker: session has no storage bucket")
 // bucket for one session. Secret is held in memory only; the type redacts it
 // from any formatting so it cannot reach logs or events by accident.
 type SessionBucketRef struct {
-	BucketId string
-	Secret   []byte `json:"-"`
+	BucketId        string
+	BucketName      string
+	BucketPrefix    string
+	StoragePluginId string
+	Secret          []byte `json:"-"`
 }
 
 // String redacts the credential.
@@ -35,11 +38,24 @@ func (r SessionBucketRef) MarshalJSON() ([]byte, error) { return []byte(`"redact
 // GoString redacts the credential for %#v.
 func (r SessionBucketRef) GoString() string { return r.String() }
 
+// Release overwrites the credential bytes in place. The credential is
+// per-session and memory-only, so it is released as soon as the opener has
+// finished with it. The value receiver is deliberate: Secret shares its
+// backing array with the caller's copy, and the lookup copies the secret out
+// of the gRPC response, so zeroing it does not corrupt shared state.
+func (r SessionBucketRef) Release() {
+	for i := range r.Secret {
+		r.Secret[i] = 0
+	}
+}
+
 // SessionBucketLookup returns the bucket reference the controller supplied
 // for the session. It returns ErrNoRecordingBucket when there is none.
 type SessionBucketLookup func(ctx context.Context, sessionId string) (SessionBucketRef, error)
 
-// SessionBucketOpener opens a connection to the bucket described by ref.
+// SessionBucketOpener opens a connection to the bucket described by ref. The
+// source overwrites ref.Secret as soon as the opener returns, so an opener
+// must copy any credential bytes it needs to keep.
 type SessionBucketOpener func(ctx context.Context, ref SessionBucketRef) (RecordingBucketSession, error)
 
 // sessionBucketSource implements RecordingBucketSource over controller data.
@@ -66,6 +82,7 @@ func (s *sessionBucketSource) Open(ctx context.Context, sessionId string) (Recor
 		return nil, ErrRecordingBucketUnavailable
 	}
 	bs, err := s.open(ctx, ref)
+	ref.Release()
 	if err != nil || isNilSession(bs) {
 		if !isNilSession(bs) {
 			_ = bs.Close()

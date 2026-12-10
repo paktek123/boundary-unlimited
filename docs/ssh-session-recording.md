@@ -5,8 +5,12 @@ Tracking: epic #2, issue #14. Design: [docs/rfc/ssh-session-recording.md](rfc/ss
 > **Status: not available yet.** The worker-side building blocks are merged
 > as libraries, but nothing turns recording on. The API and CLI still refuse
 > `enable_session_recording` and `storage_bucket_id` on `ssh` targets
-> (issue #11), and the worker does not install the recording factory (issues
-> #243, #259, #289, #290, #291). This page describes what exists and the
+> (issue #11). The worker wiring that installs the recording factory is merged
+> (`internal/daemon/worker/ssh_recording_install.go`), but the factory is only
+> installed when every dependency is present, and the finalizer and the BSR
+> spec provider (KMS wrapper) are still missing, so it stays uninstalled and
+> recording-required sessions are refused (`sshRecordingDepsFor` on main
+> supplies only the scratch store and the reporter). This page describes what exists and the
 > properties the final feature must keep, so operators are not surprised by
 > them. It will be updated when recording can be enabled.
 
@@ -20,6 +24,7 @@ Tracking: epic #2, issue #14. Design: [docs/rfc/ssh-session-recording.md](rfc/ss
 | Local scratch store with quota, recovery of orphaned recordings | `internal/daemon/worker/recording/scratch` |
 | Finalisation and verified upload | `internal/daemon/worker/recording/{finalize,upload}` |
 | Session storage bucket source: `NewSessionBucketSource` resolves the per-session bucket from controller-provided data; any missing lookup, opener or bucket refuses the session with the fixed `ErrRecordingBucketUnavailable`, and the bucket credential is redacted from formatting and JSON. Not installed: no production lookup or opener exists yet (issue #348) | `internal/daemon/worker/recording_bucket_source.go` |
+| Session storage bucket source: `NewSessionBucketSource` resolves the per-session bucket from controller-provided data; any missing lookup, opener or bucket refuses the session with the fixed `ErrRecordingBucketUnavailable`, and the bucket credential is redacted from formatting and JSON. Not installed: the production lookup `NewLookupSessionBucketLookup` (`internal/daemon/worker/recording_bucket_lookup.go`) exists but no production opener does, and nothing installs the source yet (issue #348) | `internal/daemon/worker/recording_bucket_source.go` |
 
 ## Properties the feature keeps
 
@@ -54,7 +59,9 @@ factory only when every dependency exists. The startup event names a missing
 dependency by these classes: `recording_storage_path` (the scratch store),
 `finalizer`, `bsr_kms_wrapper` (the spec provider) and `reporter`. Today no
 production spec provider, finalizer or reporter is built, so the factory stays
-uninstalled, the worker emits one startup event naming the missing classes, and
+uninstalled, the worker emits one startup event naming the missing classes (the
+scratch store is supplied whenever `recording_storage_path` is configured, so
+`recording_storage_path` is named only when it is not), and
 any session that requires recording is refused before an upstream connection
 is made. There is no configuration field that enables recording yet.
 

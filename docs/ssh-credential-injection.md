@@ -33,6 +33,21 @@ present, or when there are more than `hostkeypolicy.MaxHostKeys` entries.
 The controller does not populate this message yet: an `ssh` target has no
 stored host key policy (tracked on issue #347), so no input is sent and the decoder
 refuses every ssh session until that lands.
+The controller does not send this message yet. Merged so far, none of it enabled:
+
+* `BuildSessionInput`
+  (`internal/daemon/controller/handlers/targets/ssh/session_input.go`) builds
+  the message and fails closed on missing ids, a bad address, no expiration, an
+  oversized id field, or an empty or invalid host key policy (no trust on first
+  use). It is round-trip tested against the worker decoder, and tests assert
+  the message has no credential-like field. `AuthorizeSession` does not call
+  it (issue #347).
+* Migration 119 added the `host_key_policy_keys` and `host_key_policy_cas`
+  columns to `target_ssh`, and migration 121 turned them into bounded text
+  (at most 16 entries each, empty by default). The storage proto fields and the
+  domain getters `HostKeyPolicy` and `SetHostKeyPolicy` exist (issue #362). No
+  API accepts a policy yet (issue #364), so an `ssh` target still has no host
+  key policy and the decoder refuses every ssh session.
 
 ## Properties the feature keeps
 
@@ -45,9 +60,23 @@ refuses every ssh session until that lands.
   credential is sent; there is no "trust on first use" bypass.
 * **No secrets in errors or logs.** Passwords, passphrases and key bytes are
   never printed; callers zero their copies after use.
-* **Supported credential types:** `username_password`, `ssh_private_key`
-  (optional passphrase) and the Vault `vault-ssh-certificate` library
-  (planned, issue #8). `json` and `username_password_domain` are rejected.
+* **Worker-supported credential types** (none can be requested from a target
+  yet): `username_password`, `ssh_private_key` (optional passphrase) and the
+  Vault `vault-ssh-certificate` library (planned, issue #8). `json` and
+  `username_password_domain` are rejected.
+
+## Worker authentication library (not yet reachable)
+
+The worker package `internal/daemon/worker/proxy/ssh/injectauth` turns a
+credential into upstream SSH authentication methods and is used by
+`NewClientUpstream` (`upstream.go`). It supports a password, a private key with
+an optional passphrase, and a private key with an OpenSSH certificate. It fails
+closed with fixed-reason errors: a certificate without its key, an encrypted
+key without a passphrase, an unparsable key, an unsupported key type or an RSA
+key shorter than the minimum are all refused, and no key bytes appear in
+errors. This is a library only: no ssh target can reach it yet because the
+controller neither accepts the injected purpose on ssh targets nor sends a host
+key policy (see below), so it does not change what a session can do today.
 
 ## Worker authentication library (not yet reachable)
 

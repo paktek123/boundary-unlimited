@@ -21,6 +21,7 @@ import (
 	"github.com/hashicorp/boundary/globals"
 	"github.com/hashicorp/boundary/internal/db"
 	"github.com/hashicorp/boundary/internal/event"
+	"github.com/hashicorp/boundary/internal/notify/sender"
 	"github.com/hashicorp/boundary/internal/policyhook"
 	"github.com/hashicorp/boundary/internal/ratelimit"
 	"github.com/hashicorp/boundary/internal/storage"
@@ -227,6 +228,12 @@ type Config struct {
 	// PolicyEngine configures the external session authorizer (nil when
 	// absent). The secret is only a reference; see parsePolicyEngine.
 	PolicyEngine *policyhook.EngineConfig `hcl:"-"`
+
+	// AccessRequests is the optional access_requests stanza (nil when absent).
+	AccessRequests *AccessRequestsConfig `hcl:"-"`
+	// Notifiers are the validated notifier destinations (nil when no notifier
+	// stanza is present). The controller builds the fan-out from them at startup.
+	Notifiers []sender.Destination `hcl:"-"`
 
 	// Plugin-related options
 	Plugins Plugins `hcl:"plugins"`
@@ -680,6 +687,10 @@ func Load(ctx context.Context, paths []string, wrapperPath string) (*Config, err
 	return cfg, err
 }
 
+// unsupportedRuleStanzas are top-level blocks that parse but are refused until
+// the code that enforces them exists (#411).
+var unsupportedRuleStanzas = []string{"masking_rules", "guardrail_rules"}
+
 func Parse(d string) (*Config, error) {
 	obj, err := hcl.Parse(d)
 	if err != nil {
@@ -689,6 +700,17 @@ func Parse(d string) (*Config, error) {
 	result := New()
 	if err := hcl.DecodeObject(result, obj); err != nil {
 		return nil, err
+	}
+
+	// Enforcement-first: the rule set stanzas are not enforced yet (#411). An
+	// unknown block is otherwise ignored, which would look configured while
+	// nothing masks or guards, so refuse them explicitly.
+	if list, ok := obj.Node.(*ast.ObjectList); ok {
+		for _, key := range unsupportedRuleStanzas {
+			if len(list.Filter(key).Items) > 0 {
+				return nil, fmt.Errorf("%s: not yet supported (no enforcement exists yet, see #411); remove the block", key)
+			}
+		}
 	}
 
 	// Perform controller configuration overrides for auth token settings
@@ -1195,13 +1217,23 @@ func Parse(d string) (*Config, error) {
 		return nil, fmt.Errorf(`error parsing "policy_engine": %w`, err)
 	}
 
-	// Enforcement-first: the access-request service does not consume a
-	// notifier fan-out yet (#262), so a configured stanza would silently send
-	// nothing. Reject it until that wiring lands; lift this guard there.
+	if result.AccessRequests, err = parseAccessRequests(list); err != nil {
+		return nil, err
+	}
+
+	// The notifier fan-out is handed to the access-request service at
+	// controller startup (see buildAccessRequestServer), so a configured stanza
+	// now sends notifications on committed transitions.
 	if dests, err := parseNotifiers(list); err != nil {
 		return nil, fmt.Errorf(`error parsing "notifier": %w`, err)
-	} else if len(dests) > 0 {
-		return nil, errors.New(`notifier: not yet supported (the access-request service does not send notifications yet, see #262)`)
+	} else {
+		// Fail closed: a notifier is only ever driven by an enabled
+		// access_requests stanza, so refuse a notifier that would silently
+		// send nothing.
+		if len(dests) > 0 && (result.AccessRequests == nil || !result.AccessRequests.Enabled) {
+			return nil, errors.New(`notifier: requires an enabled access_requests stanza`)
+		}
+		result.Notifiers = dests
 	}
 
 	if result.Plugins.ExecutionDir != "" {

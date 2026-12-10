@@ -95,4 +95,15 @@ message Target {
     this: "IngressWorkerFilter"
     that: "ingress_worker_filter"
   }];
+
+  // ca_certificate is the PEM bundle of PUBLIC CA certificates that verifies
+  // the Kubernetes API server. It is written and read only through the
+  // kubernetes target package, which validates it. It never holds a key.
+  // @inject_tag: `gorm:"default:null"`
+  string ca_certificate = 150;
+
+  // tls_server_name is the DNS name the API server certificate must be valid
+  // for, validated like ca_certificate.
+  // @inject_tag: `gorm:"default:null"`
+  string tls_server_name = 160;
 }

@@ -22,8 +22,15 @@ The controller refuses to start (error text never contains the URL or secret) wh
 Senders use the guarded dialer: destinations resolving to loopback, private,
 link-local or metadata addresses are refused at dial time.
 
-Status: **currently rejected at load.** The stanza is parsed and validated
-(`sender.BuildFanOut`), but the controller does not yet hand the fan-out to the
-access-request service, so `Parse` fails with "notifier: not yet supported"
-rather than accept a setting that would send nothing. The guard is lifted in
-the change that wires the fan-out into the service (#262).
+Status: **accepted.** At controller startup the validated destinations are built
+into one fan-out (`sender.BuildFanOut`) and handed to the access-request service,
+which notifies on committed transitions (Refs #346). Delivery is best-effort: a
+failed notification never changes request state. If the fan-out cannot be built,
+the access-request API is not registered (fail closed) and a fixed-reason system
+event is written.
+
+## Email (not yet supported)
+
+An SMTP `email` sender is designed in [docs/rfc/notifications-email.md](rfc/notifications-email.md).
+It is **not yet supported**: `type = "email"` is still rejected, and no `email`
+key is accepted until the enforcing sender code, tests and docs have merged.

@@ -6,108 +6,137 @@ package accessrequests
 import (
 	"context"
 	"errors"
-	"strings"
 	"testing"
 
-	"github.com/hashicorp/boundary/globals"
 	"github.com/hashicorp/boundary/internal/daemon/controller/auth"
 	"github.com/hashicorp/boundary/internal/daemon/controller/handlers"
+	"github.com/hashicorp/boundary/internal/perms"
+	"github.com/hashicorp/boundary/internal/types/action"
 	"github.com/hashicorp/boundary/internal/types/resource"
+	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
 )
 
-func fakeVerify(res auth.VerifyResults) verifyFunc {
+func fake(res auth.VerifyResults) verifyFunc {
 	return func(context.Context, resource.Type, ...auth.Option) auth.VerifyResults { return res }
 }
 
-func TestVerifiedActorResolverUnauthenticated(t *testing.T) {
+func TestVerifiedActorResolver_Denials(t *testing.T) {
 	canary := "canary-secret-grant-string"
 	cases := map[string]auth.VerifyResults{
-		"unknown error":              {UserId: "u_1", Error: errors.New(canary), AuthenticationFinished: true},
-		"forbidden but not finished": {UserId: "u_1", Error: handlers.ForbiddenError()},
-		"unauthenticated":            {UserId: "u_anon", Error: handlers.UnauthenticatedError()},
-		"anonymous":                  {UserId: "u_anon"},
-		"recovery user":              {UserId: globals.RecoveryUserId, AuthenticationFinished: true},
-		"empty user":                 {},
+		"verify error":    {Error: errors.New(canary)},
+		"anonymous":       {UserId: "u_anon"},
+		"empty user":      {},
+		"forbidden/no id": {Error: handlers.ForbiddenError()},
+		"unauthenticated": {UserId: "u_1", Error: handlers.UnauthenticatedError()},
 	}
 	for name, res := range cases {
-		t.Run(name, func(t *testing.T) {
-			for _, scopeId := range []string{"", "o_1234567890"} {
-				_, err := (&VerifiedActorResolver{verify: fakeVerify(res)}).Actor(context.Background(), scopeId)
-				if err != errUnauthenticated || strings.Contains(err.Error(), canary) {
-					t.Fatalf("scope %q: expected fixed reason, got %v", scopeId, err)
-				}
+		for _, scopeId := range []string{"", "o_1234567890"} {
+			t.Run(name+"/"+scopeId, func(t *testing.T) {
+				r := &VerifiedActorResolver{verify: fake(res)}
+				a, err := r.Actor(context.Background(), scopeId)
+				require.Error(t, err)
+				assert.Equal(t, errUnauthenticated, err)
+				assert.NotContains(t, err.Error(), canary)
+				assert.Empty(t, a.Id)
+				assert.False(t, a.CanApprove)
+			})
+		}
+	}
+	var nilR *VerifiedActorResolver
+	_, err := nilR.Actor(context.Background(), "")
+	assert.Equal(t, errUnauthenticated, err)
+	_, err = (&VerifiedActorResolver{}).Actor(context.Background(), "")
+	assert.Equal(t, errUnauthenticated, err)
+}
+
+func TestVerifiedActorResolver_Identity(t *testing.T) {
+	r := &VerifiedActorResolver{verify: fake(auth.VerifyResults{UserId: "u_1"})}
+	a, err := r.Actor(context.Background(), "")
+	require.NoError(t, err)
+	assert.Equal(t, "u_1", a.Id)
+	assert.False(t, a.CanApprove)
+
+	// An identified user without a grant (ACL empty) cannot approve in a scope.
+	a, err = r.Actor(context.Background(), "o_1234567890")
+	require.NoError(t, err)
+	assert.Equal(t, "u_1", a.Id)
+	assert.False(t, a.CanApprove)
+
+	r = &VerifiedActorResolver{verify: fake(auth.VerifyResults{UserId: "u_1", Error: handlers.ForbiddenError()})}
+	a, err = r.Actor(context.Background(), "o_1234567890")
+	require.NoError(t, err)
+	assert.Equal(t, "u_1", a.Id)
+	assert.False(t, a.CanApprove)
+}
+
+func aclWith(t *testing.T, grants map[string][]string) func(*auth.VerifyResults) perms.ACL {
+	t.Helper()
+	var parsed []perms.Grant
+	for scopeId, gs := range grants {
+		for _, g := range gs {
+			pg, err := perms.Parse(context.Background(), perms.GrantTuple{RoleScopeId: scopeId, GrantScopeId: scopeId, Grant: g})
+			require.NoError(t, err, g)
+			parsed = append(parsed, pg)
+		}
+	}
+	acl := perms.NewACL(parsed...)
+	return func(*auth.VerifyResults) perms.ACL { return acl }
+}
+
+func TestVerifiedActorResolver_CanApprove(t *testing.T) {
+	const a, b = "o_1234567890", "o_0987654321"
+	cases := []struct {
+		name   string
+		grants map[string][]string
+		scope  string
+		want   bool
+	}{
+		{"explicit approve in the scope", map[string][]string{a: {"ids=*;type=access-request;actions=approve"}}, a, true},
+		{"approve in scope A does not allow scope B", map[string][]string{a: {"ids=*;type=access-request;actions=approve"}}, b, false},
+		{"read-only does not approve", map[string][]string{a: {"ids=*;type=access-request;actions=read,list"}}, a, false},
+		{"wildcard type and action do not approve", map[string][]string{a: {"ids=*;type=*;actions=*"}}, a, false},
+		{"access-request actions=* does not approve", map[string][]string{a: {"ids=*;type=access-request;actions=*"}}, a, false},
+		{"no grants", nil, a, false},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			r := &VerifiedActorResolver{
+				verify: fake(auth.VerifyResults{UserId: "u_1234567890"}),
+				aclOf:  aclWith(t, tc.grants),
 			}
+			actor, err := r.Actor(context.Background(), tc.scope)
+			require.NoError(t, err)
+			assert.Equal(t, "u_1234567890", actor.Id)
+			assert.Equal(t, tc.want, actor.CanApprove)
+			// Authenticate-only never grants approval.
+			actor, err = r.Actor(context.Background(), "")
+			require.NoError(t, err)
+			assert.False(t, actor.CanApprove)
 		})
 	}
-	if _, err := (&VerifiedActorResolver{}).Actor(context.Background(), ""); err != errUnauthenticated {
-		t.Fatalf("nil verifier must fail closed, got %v", err)
-	}
-	var nilResolver *VerifiedActorResolver
-	if _, err := nilResolver.Actor(context.Background(), ""); err != errUnauthenticated {
-		t.Fatalf("nil resolver must fail closed, got %v", err)
-	}
 }
 
-func TestVerifiedActorResolverMalformedScope(t *testing.T) {
-	r := &VerifiedActorResolver{verify: fakeVerify(auth.VerifyResults{UserId: "u_1"})}
-	for _, s := range []string{"x", "u_1234567890", "o", "p-1"} {
-		if _, err := r.Actor(context.Background(), s); err != errUnauthenticated {
-			t.Fatalf("scope %q: expected unauthenticated, got %v", s, err)
-		}
+func TestVerifiedActorResolver_Allowed(t *testing.T) {
+	const a, b = "o_1234567890", "o_0987654321"
+	for _, act := range []action.Type{action.Create, action.Read, action.List, action.Cancel, action.Approve, action.Deny} {
+		g := "ids=*;type=access-request;actions=" + act.String()
+		t.Run(act.String(), func(t *testing.T) {
+			mk := func(grants map[string][]string, user string) *VerifiedActorResolver {
+				return &VerifiedActorResolver{verify: fake(auth.VerifyResults{UserId: user}), aclOf: aclWith(t, grants)}
+			}
+			ctx := context.Background()
+			assert.True(t, mk(map[string][]string{a: {g}}, "u_1234567890").Allowed(ctx, a, act), "explicit grant")
+			assert.False(t, mk(map[string][]string{a: {g}}, "u_1234567890").Allowed(ctx, b, act), "other scope")
+			assert.False(t, mk(nil, "u_1234567890").Allowed(ctx, a, act), "no grants")
+			assert.False(t, mk(map[string][]string{a: {"ids=*;type=*;actions=*"}}, "u_1234567890").Allowed(ctx, a, act), "wildcard")
+			assert.False(t, mk(map[string][]string{a: {"ids=*;type=access-request;actions=*"}}, "u_1234567890").Allowed(ctx, a, act), "access-request wildcard action")
+			assert.False(t, mk(map[string][]string{a: {g}}, "u_anon").Allowed(ctx, a, act), "anonymous")
+			assert.False(t, mk(map[string][]string{a: {g}}, "").Allowed(ctx, a, act), "no user")
+			assert.False(t, mk(map[string][]string{a: {g}}, "u_1234567890").Allowed(ctx, "", act), "empty scope")
+		})
 	}
-}
-
-// An authenticated user who is not granted approve gets a PermissionDenied
-// result from auth.Verify. That must resolve to an actor that cannot approve,
-// not to unauthenticated, otherwise every ordinary user would look anonymous.
-func TestVerifiedActorResolverAuthenticatedWithoutGrant(t *testing.T) {
-	forbidden := auth.VerifyResults{UserId: "u_1", Error: handlers.ForbiddenError(), AuthenticationFinished: true}
-	r := &VerifiedActorResolver{verify: fakeVerify(forbidden)}
-	for _, scopeId := range []string{"", "o_1234567890", "p_1234567890", "global"} {
-		a, err := r.Actor(context.Background(), scopeId)
-		if err != nil {
-			t.Fatalf("scope %q: unexpected error %v", scopeId, err)
-		}
-		if a.Id != "u_1" || a.CanApprove || len(a.Grants) != 0 {
-			t.Fatalf("scope %q: unexpected actor %+v", scopeId, a)
-		}
-	}
-}
-
-func TestVerifiedActorResolverAuthorized(t *testing.T) {
-	r := &VerifiedActorResolver{verify: fakeVerify(auth.VerifyResults{UserId: "u_1", AuthenticationFinished: true})}
-	// authenticate-only never reports CanApprove, even when authorized.
-	a, err := r.Actor(context.Background(), "")
-	if err != nil || a.Id != "u_1" || a.CanApprove {
-		t.Fatalf("authenticate-only: %+v, %v", a, err)
-	}
-	a, err = r.Actor(context.Background(), "o_1234567890")
-	if err != nil || a.Id != "u_1" || !a.CanApprove || len(a.Grants) != 0 {
-		t.Fatalf("scoped: %+v, %v", a, err)
-	}
-}
-
-// auth.Option is a function over an unexported type, so a test outside the
-// auth package cannot apply the options. Pin that the resolver calls Verify for
-// the access-request type with exactly four options (scope, action, anonymous
-// not allowed, recovery not allowed). The real-token path needs a database
-// harness and is covered by the controller integration test (not in this PR).
-func TestVerifiedActorResolverPassesAuthOptions(t *testing.T) {
-	var got int
-	r := &VerifiedActorResolver{verify: func(_ context.Context, typ resource.Type, opts ...auth.Option) auth.VerifyResults {
-		got = len(opts)
-		if typ != resource.AccessRequest {
-			t.Fatalf("verified type %v, want access-request", typ)
-		}
-		return auth.VerifyResults{UserId: "u_1", AuthenticationFinished: true}
-	}}
-	for _, scopeId := range []string{"", "o_1234567890"} {
-		got = 0
-		if _, err := r.Actor(context.Background(), scopeId); err != nil {
-			t.Fatal(err)
-		}
-		if got != 4 {
-			t.Fatalf("scope %q: passed %d auth options, want 4", scopeId, got)
-		}
-	}
+	var nilR *VerifiedActorResolver
+	assert.False(t, nilR.Allowed(context.Background(), a, action.Read))
+	assert.False(t, (&VerifiedActorResolver{}).Allowed(context.Background(), a, action.Read))
 }

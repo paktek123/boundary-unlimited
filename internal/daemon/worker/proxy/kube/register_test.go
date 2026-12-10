@@ -51,7 +51,7 @@ func TestHandleProxyRefuses(t *testing.T) {
 		connId  string
 		pb      *anypb.Any
 	}{
-		{"default decoder refuses", nil, "sc_1", anyMsg(t)},
+		{"installed decoder refuses foreign message", nil, "sc_1", anyMsg(t)},
 		{"missing input", nil, "sc_1", nil},
 		{"empty connection id", func(context.Context, proxy.DecryptFn, *anypb.Any) (SessionConfig, error) { return good, nil }, "", anyMsg(t)},
 		{"connection mismatch", func(context.Context, proxy.DecryptFn, *anypb.Any) (SessionConfig, error) { return good, nil }, "sc_other", anyMsg(t)},

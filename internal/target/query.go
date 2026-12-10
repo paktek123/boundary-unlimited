@@ -86,6 +86,11 @@ rdp_targets as (
     from target_rdp
    where public_id in (select public_id from targets)
 ),
+kubernetes_targets as (
+  select *
+    from target_kubernetes
+   where public_id in (select public_id from targets)
+),
 final as (
   select public_id,
          project_id,
@@ -103,6 +108,8 @@ final as (
          default_client_port,
          null as storage_bucket_id,
          false as enable_session_recording,
+         '' as host_key_policy_keys,
+         '' as host_key_policy_cas,
          'tcp' as type
     from tcp_targets
    union
@@ -122,6 +129,8 @@ final as (
          default_client_port,
          storage_bucket_id,
          enable_session_recording,
+         host_key_policy_keys,
+         host_key_policy_cas,
          'ssh' as type
     from ssh_targets
    union
@@ -141,8 +150,31 @@ final as (
          default_client_port,
          storage_bucket_id,
          enable_session_recording,
+         '' as host_key_policy_keys,
+         '' as host_key_policy_cas,
          'rdp' as type
     from rdp_targets
+   union
+  select public_id,
+         project_id,
+         name,
+         description,
+         default_port,
+         session_max_seconds,
+         session_connection_limit,
+         version,
+         create_time,
+         update_time,
+         worker_filter,
+         egress_worker_filter,
+         ingress_worker_filter,
+         default_client_port,
+         null as storage_bucket_id,
+         false as enable_session_recording,
+         '' as host_key_policy_keys,
+         '' as host_key_policy_cas,
+         'kubernetes' as type
+    from kubernetes_targets
 )
   select *
     from final
@@ -173,6 +205,11 @@ rdp_targets as (
     from target_rdp
    where public_id in (select public_id from targets)
 ),
+kubernetes_targets as (
+  select *
+    from target_kubernetes
+   where public_id in (select public_id from targets)
+),
 final as (
   select public_id,
          project_id,
@@ -190,6 +227,8 @@ final as (
          default_client_port,
          null as storage_bucket_id,
          false as enable_session_recording,
+         '' as host_key_policy_keys,
+         '' as host_key_policy_cas,
          'tcp' as type
     from tcp_targets
    union
@@ -209,6 +248,8 @@ final as (
          default_client_port,
          storage_bucket_id,
          enable_session_recording,
+         host_key_policy_keys,
+         host_key_policy_cas,
          'ssh' as type
     from ssh_targets
    union
@@ -228,8 +269,31 @@ final as (
          default_client_port,
          storage_bucket_id,
          enable_session_recording,
+         '' as host_key_policy_keys,
+         '' as host_key_policy_cas,
          'rdp' as type
     from rdp_targets
+   union
+  select public_id,
+         project_id,
+         name,
+         description,
+         default_port,
+         session_max_seconds,
+         session_connection_limit,
+         version,
+         create_time,
+         update_time,
+         worker_filter,
+         egress_worker_filter,
+         ingress_worker_filter,
+         default_client_port,
+         null as storage_bucket_id,
+         false as enable_session_recording,
+         '' as host_key_policy_keys,
+         '' as host_key_policy_cas,
+         'kubernetes' as type
+    from kubernetes_targets
 )
   select *
     from final
@@ -260,6 +324,11 @@ rdp_targets as (
     from target_rdp
    where public_id in (select public_id from targets)
 ),
+kubernetes_targets as (
+  select *
+    from target_kubernetes
+   where public_id in (select public_id from targets)
+),
 final as (
   select public_id,
          project_id,
@@ -277,6 +346,8 @@ final as (
          default_client_port,
          null as storage_bucket_id,
          false as enable_session_recording,
+         '' as host_key_policy_keys,
+         '' as host_key_policy_cas,
          'tcp' as type
     from tcp_targets
    union
@@ -296,6 +367,8 @@ final as (
          default_client_port,
          storage_bucket_id,
          enable_session_recording,
+         host_key_policy_keys,
+         host_key_policy_cas,
          'ssh' as type
     from ssh_targets
    union
@@ -315,8 +388,31 @@ final as (
          default_client_port,
          storage_bucket_id,
          enable_session_recording,
+         '' as host_key_policy_keys,
+         '' as host_key_policy_cas,
          'rdp' as type
     from rdp_targets
+   union
+  select public_id,
+         project_id,
+         name,
+         description,
+         default_port,
+         session_max_seconds,
+         session_connection_limit,
+         version,
+         create_time,
+         update_time,
+         worker_filter,
+         egress_worker_filter,
+         ingress_worker_filter,
+         default_client_port,
+         null as storage_bucket_id,
+         false as enable_session_recording,
+         '' as host_key_policy_keys,
+         '' as host_key_policy_cas,
+         'kubernetes' as type
+    from kubernetes_targets
 )
   select *
     from final
@@ -348,6 +444,11 @@ rdp_targets as (
     from target_rdp
    where public_id in (select public_id from targets)
 ),
+kubernetes_targets as (
+  select *
+    from target_kubernetes
+   where public_id in (select public_id from targets)
+),
 final as (
   select public_id,
          project_id,
@@ -365,6 +466,8 @@ final as (
          default_client_port,
          null as storage_bucket_id,
          false as enable_session_recording,
+         '' as host_key_policy_keys,
+         '' as host_key_policy_cas,
          'tcp' as type
     from tcp_targets
    union
@@ -384,6 +487,8 @@ final as (
          default_client_port,
          storage_bucket_id,
          enable_session_recording,
+         host_key_policy_keys,
+         host_key_policy_cas,
          'ssh' as type
     from ssh_targets
    union
@@ -403,8 +508,31 @@ final as (
          default_client_port,
          storage_bucket_id,
          enable_session_recording,
+         '' as host_key_policy_keys,
+         '' as host_key_policy_cas,
          'rdp' as type
     from rdp_targets
+   union
+  select public_id,
+         project_id,
+         name,
+         description,
+         default_port,
+         session_max_seconds,
+         session_connection_limit,
+         version,
+         create_time,
+         update_time,
+         worker_filter,
+         egress_worker_filter,
+         ingress_worker_filter,
+         default_client_port,
+         null as storage_bucket_id,
+         false as enable_session_recording,
+         '' as host_key_policy_keys,
+         '' as host_key_policy_cas,
+         'kubernetes' as type
+    from kubernetes_targets
 )
   select *
     from final

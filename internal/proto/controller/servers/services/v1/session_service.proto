@@ -8,6 +8,7 @@ package controller.servers.services.v1;
 import "controller/api/resources/targets/v1/target.proto";
 import "controller/servers/services/v1/credential.proto";
 import "controller/servers/services/v1/server_coordination_service.proto";
+import "controller/servers/services/v1/session_rule_sets.proto";
 import "google/protobuf/any.proto";
 import "google/protobuf/timestamp.proto";
 
@@ -49,6 +50,12 @@ message LookupSessionRequest {
 message RecordingBucket {
   string storage_bucket_id = 10; // @gotags: `class:"public"`
   bytes secret = 20; // @gotags: `class:"secret"`
+  // bucket_name is the non-secret name of the storage bucket.
+  string bucket_name = 30; // @gotags: `class:"public"`
+  // bucket_prefix is the non-secret key prefix used inside the bucket.
+  string bucket_prefix = 40; // @gotags: `class:"public"`
+  // storage_plugin_id is the id of the storage plugin that serves the bucket.
+  string storage_plugin_id = 50; // @gotags: `class:"public"`
 }
 
 // LookupSessionResponse contains information necessary for a client to
@@ -75,6 +82,11 @@ message LookupSessionResponse {
   // recording_bucket is set only when the target requires session recording
   // and only for the worker that owns the session.
   RecordingBucket recording_bucket = 150; // @gotags: `class:"secret"`
+  // session_rule_sets carries the compiled masking and guardrails rule sets
+  // for this session, for the requesting worker only. The controller does not
+  // populate it yet; a worker must treat an absent value as "no rule sets" only
+  // when the target does not require them.
+  SessionRuleSets session_rule_sets = 160; // @gotags: `class:"public"`
 }
 
 message ActivateSessionRequest {
