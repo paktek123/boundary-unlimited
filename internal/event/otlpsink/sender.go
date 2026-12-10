@@ -25,9 +25,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/hashicorp/boundary/internal/event/otlpjson"
-	"github.com/hashicorp/boundary/internal/event/sinkqueue"
-	"github.com/hashicorp/boundary/internal/netguard"
+	"github.com/paktek123/boundary-unlimited/internal/event/otlpjson"
+	"github.com/paktek123/boundary-unlimited/internal/event/sinkqueue"
+	"github.com/paktek123/boundary-unlimited/internal/netguard"
 )
 
 // Fixed errors. None of them echo the endpoint, a header value or an event.

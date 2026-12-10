@@ -536,7 +536,7 @@ const file_controller_api_services_v1_list_proto_rawDesc = "" +
 	"\x12RESOURCE_TYPE_USER\x10\x12\x12\x18\n" +
 	"\x14RESOURCE_TYPE_WORKER\x10\x13\x12\x18\n" +
 	"\x14RESOURCE_TYPE_POLICY\x10\x14\x12\x17\n" +
-	"\x13RESOURCE_TYPE_ALIAS\x10\x15BMZKgithub.com/hashicorp/boundary/internal/gen/controller/api/services;servicesb\x06proto3"
+	"\x13RESOURCE_TYPE_ALIAS\x10\x15BWZUgithub.com/paktek123/boundary-unlimited/internal/gen/controller/api/services;servicesb\x06proto3"
 
 var (
 	file_controller_api_services_v1_list_proto_rawDescOnce sync.Once

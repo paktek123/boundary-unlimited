@@ -329,7 +329,7 @@ const file_controller_storage_credential_store_v1_credential_proto_rawDesc = "" 
 	"\aDynamic\x12\x1b\n" +
 	"\tpublic_id\x18\x01 \x01(\tR\bpublicId\x12\x1d\n" +
 	"\n" +
-	"library_id\x18\x02 \x01(\tR\tlibraryIdB?Z=github.com/hashicorp/boundary/internal/credential/store;storeb\x06proto3"
+	"library_id\x18\x02 \x01(\tR\tlibraryIdBIZGgithub.com/paktek123/boundary-unlimited/internal/credential/store;storeb\x06proto3"
 
 var (
 	file_controller_storage_credential_store_v1_credential_proto_rawDescOnce sync.Once

@@ -9,8 +9,8 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/hashicorp/boundary/internal/errors"
 	"github.com/hashicorp/boundary/sdk/pbs/controller/protooptions"
+	"github.com/paktek123/boundary-unlimited/internal/errors"
 	"google.golang.org/protobuf/proto"
 	"google.golang.org/protobuf/reflect/protoreflect"
 	"google.golang.org/protobuf/reflect/protoregistry"

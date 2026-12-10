@@ -86,10 +86,10 @@ export VAULT_TOKEN=
 
 Then, run...
 ```shell
-go test github.com/hashicorp/boundary/testing/internal/e2e/tests/base
+go test github.com/paktek123/boundary-unlimited/testing/internal/e2e/tests/base
 go test ./target/ // run target tests if running from this directory
-go test github.com/hashicorp/boundary/testing/internal/e2e/tests/base -v // verbose
-go test github.com/hashicorp/boundary/testing/internal/e2e/tests/base -v -run '^TestCreateTargetApi$' // run a specific test
+go test github.com/paktek123/boundary-unlimited/testing/internal/e2e/tests/base -v // verbose
+go test github.com/paktek123/boundary-unlimited/testing/internal/e2e/tests/base -v -run '^TestCreateTargetApi$' // run a specific test
 ```
 
 ## Adding Tests

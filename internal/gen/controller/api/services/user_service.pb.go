@@ -1164,7 +1164,7 @@ const file_controller_api_services_v1_user_service_proto_rawDesc = "" +
 	"\x12RemoveUserAccounts\x125.controller.api.services.v1.RemoveUserAccountsRequest\x1a6.controller.api.services.v1.RemoveUserAccountsResponse\"\x80\x01\x92AN\x12LRemoves the specified Accounts from being associated with the provided User.\x82\xd3\xe4\x93\x02):\x01*b\x04item\"\x1e/v1/users/{id}:remove-accounts\x12\x9a\x02\n" +
 	"\x15ListResolvableAliases\x128.controller.api.services.v1.ListResolvableAliasesRequest\x1a9.controller.api.services.v1.ListResolvableAliasesResponse\"\x8b\x01\x92AZ\x12XLists all Aliases which point to a resource for which the requester has some permission.\x82\xd3\xe4\x93\x02(\x12&/v1/users/{id}:list-resolvable-aliases\x1a\xaa\x02\x92A\xa6\x02\n" +
 	"\fUser service\x12\x99\x01A user can be a human individual or a service account that accesses resources. The user service provides endpoints that let you manage users in Boundary.\x1az\n" +
-	"-Read about users in the Boundary domain model\x12Ihttps://developer.hashicorp.com/boundary/docs/concepts/domain-model/usersBMZKgithub.com/hashicorp/boundary/internal/gen/controller/api/services;servicesb\x06proto3"
+	"-Read about users in the Boundary domain model\x12Ihttps://developer.hashicorp.com/boundary/docs/concepts/domain-model/usersBWZUgithub.com/paktek123/boundary-unlimited/internal/gen/controller/api/services;servicesb\x06proto3"
 
 var (
 	file_controller_api_services_v1_user_service_proto_rawDescOnce sync.Once

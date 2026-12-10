@@ -8,7 +8,7 @@ package controller.storage.iam.store.v1;
 import "controller/custom_options/v1/options.proto";
 import "controller/storage/timestamp/v1/timestamp.proto";
 
-option go_package = "github.com/hashicorp/boundary/internal/iam/store;store";
+option go_package = "github.com/paktek123/boundary-unlimited/internal/iam/store;store";
 
 // OrgRole represent roles that are created at an org scope
 message OrgRole {

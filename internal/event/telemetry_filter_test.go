@@ -13,8 +13,8 @@ import (
 	"google.golang.org/protobuf/types/known/timestamppb"
 	"google.golang.org/protobuf/types/known/wrapperspb"
 
-	"github.com/hashicorp/boundary/internal/gen/controller/servers"
-	"github.com/hashicorp/boundary/internal/gen/controller/servers/services"
+	"github.com/paktek123/boundary-unlimited/internal/gen/controller/servers"
+	"github.com/paktek123/boundary-unlimited/internal/gen/controller/servers/services"
 	tassert "github.com/stretchr/testify/assert"
 )
 

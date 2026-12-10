@@ -9,8 +9,8 @@ import (
 	"fmt"
 	"testing"
 
-	"github.com/hashicorp/boundary/internal/gen/controller/api/services"
 	pb "github.com/hashicorp/boundary/sdk/pbs/controller/api/resources/runbooks"
+	"github.com/paktek123/boundary-unlimited/internal/gen/controller/api/services"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 	"google.golang.org/grpc/codes"
@@ -19,8 +19,10 @@ import (
 	"google.golang.org/protobuf/types/known/fieldmaskpb"
 )
 
-type ctxCaller struct{}
-type callerKey struct{}
+type (
+	ctxCaller struct{}
+	callerKey struct{}
+)
 
 func (ctxCaller) Caller(ctx context.Context) (Caller, error) {
 	c, ok := ctx.Value(callerKey{}).(Caller)
@@ -119,10 +121,12 @@ func TestGRPC_CreateUpdatePinned(t *testing.T) {
 	g, err := NewGRPCService(s, ctxCaller{})
 	require.NoError(t, err)
 	item := func() *pb.Runbook {
-		return &pb.Runbook{ScopeId: scopeA, Name: "restart", Interpreter: "sh", CommitSha: sha40,
+		return &pb.Runbook{
+			ScopeId: scopeA, Name: "restart", Interpreter: "sh", CommitSha: sha40,
 			ScriptPath: "ops/run.sh", Selector: &pb.RunbookTargetSelector{AllTargets: true},
 			// Output-only fields are ignored.
-			ScriptSha256: "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"}
+			ScriptSha256: "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+		}
 	}
 
 	t.Run("no grant is refused", func(t *testing.T) {
@@ -156,8 +160,10 @@ func TestGRPC_CreateUpdatePinned(t *testing.T) {
 		it := item()
 		it.CommitSha = "fedcba9876543210fedcba9876543210fedcba98"
 		it.Version = created.Version
-		_, err := g.UpdateRunbook(asCaller(adm), &services.UpdateRunbookRequest{Id: created.Id, Item: it,
-			UpdateMask: &fieldmaskpb.FieldMask{Paths: []string{"name"}}})
+		_, err := g.UpdateRunbook(asCaller(adm), &services.UpdateRunbookRequest{
+			Id: created.Id, Item: it,
+			UpdateMask: &fieldmaskpb.FieldMask{Paths: []string{"name"}},
+		})
 		assert.Equal(t, codes.InvalidArgument, status.Code(err))
 		resp, err := g.UpdateRunbook(asCaller(adm), &services.UpdateRunbookRequest{Id: created.Id, Item: it})
 		require.NoError(t, err)

@@ -824,7 +824,7 @@ const file_controller_api_services_v1_access_request_service_proto_rawDesc = "" 
 	"\x11DenyAccessRequest\x124.controller.api.services.v1.DenyAccessRequestRequest\x1a5.controller.api.services.v1.DenyAccessRequestResponse\"J\x92A\x19\x12\x17Denys an Access Request\x82\xd3\xe4\x93\x02(:\x01*b\x04item\"\x1d/v1/access-requests/{id}:deny\x12\xd6\x01\n" +
 	"\x13CancelAccessRequest\x126.controller.api.services.v1.CancelAccessRequestRequest\x1a7.controller.api.services.v1.CancelAccessRequestResponse\"N\x92A\x1b\x12\x19Cancels an Access Request\x82\xd3\xe4\x93\x02*:\x01*b\x04item\"\x1f/v1/access-requests/{id}:cancel\x12\xd6\x01\n" +
 	"\x13RevokeAccessRequest\x126.controller.api.services.v1.RevokeAccessRequestRequest\x1a7.controller.api.services.v1.RevokeAccessRequestResponse\"N\x92A\x1b\x12\x19Revokes an Access Request\x82\xd3\xe4\x93\x02*:\x01*b\x04item\"\x1f/v1/access-requests/{id}:revoke\x1a\xc1\x01\x92A\xbd\x01\n" +
-	"\x16Access request service\x12\xa2\x01An access request is a time-bounded request for additional grants that another user must approve. The access request service manages requests and their decisions.B`\xa2\xe3)\x0faccess_requestsZKgithub.com/hashicorp/boundary/internal/gen/controller/api/services;servicesb\x06proto3"
+	"\x16Access request service\x12\xa2\x01An access request is a time-bounded request for additional grants that another user must approve. The access request service manages requests and their decisions.Bj\xa2\xe3)\x0faccess_requestsZUgithub.com/paktek123/boundary-unlimited/internal/gen/controller/api/services;servicesb\x06proto3"
 
 var (
 	file_controller_api_services_v1_access_request_service_proto_rawDescOnce sync.Once

@@ -5,7 +5,7 @@
 package workers
 
 import (
-	"github.com/hashicorp/boundary/api"
+	"github.com/paktek123/boundary-unlimited/api"
 )
 
 type CertificateAuthority struct {

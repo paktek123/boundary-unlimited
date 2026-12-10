@@ -7,9 +7,9 @@ import (
 	"context"
 	"testing"
 
-	"github.com/hashicorp/boundary/internal/types/action"
-	"github.com/hashicorp/boundary/internal/types/resource"
 	"github.com/hashicorp/boundary/sdk/pbs/controller/api/resources/scopes"
+	"github.com/paktek123/boundary-unlimited/internal/types/action"
+	"github.com/paktek123/boundary-unlimited/internal/types/resource"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -88,5 +88,4 @@ func TestAccessRequestActionsWildcardAuthorizesNothing(t *testing.T) {
 		perms := acl.ListPermissions(map[string]*scopes.ScopeInfo{scopeId: nil}, resource.AccessRequest, action.AccessRequestIdActions, "u_1234567890")
 		assert.Empty(t, perms, "%v", grants)
 	}
-
 }

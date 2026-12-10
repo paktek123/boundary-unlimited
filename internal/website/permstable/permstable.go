@@ -12,9 +12,9 @@ import (
 
 	// Import the ratelimiter logic for the side effect of getting all service
 	// handlers imported and their resources and actions registered.
-	_ "github.com/hashicorp/boundary/internal/ratelimit"
-	"github.com/hashicorp/boundary/internal/types/action"
-	"github.com/hashicorp/boundary/internal/types/resource"
+	_ "github.com/paktek123/boundary-unlimited/internal/ratelimit"
+	"github.com/paktek123/boundary-unlimited/internal/types/action"
+	"github.com/paktek123/boundary-unlimited/internal/types/resource"
 )
 
 const permsFile = "internal/website/permstable/resource-table.mdx"

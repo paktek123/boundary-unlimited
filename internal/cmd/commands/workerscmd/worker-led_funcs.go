@@ -4,9 +4,9 @@
 package workerscmd
 
 import (
-	"github.com/hashicorp/boundary/api"
-	"github.com/hashicorp/boundary/api/workers"
-	"github.com/hashicorp/boundary/internal/cmd/base"
+	"github.com/paktek123/boundary-unlimited/api"
+	"github.com/paktek123/boundary-unlimited/api/workers"
+	"github.com/paktek123/boundary-unlimited/internal/cmd/base"
 )
 
 func init() {

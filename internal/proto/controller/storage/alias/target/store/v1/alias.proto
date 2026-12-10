@@ -8,7 +8,7 @@ package controller.storage.alias.target.store.v1;
 import "controller/custom_options/v1/options.proto";
 import "controller/storage/timestamp/v1/timestamp.proto";
 
-option go_package = "github.com/hashicorp/boundary/internal/alias/target/store;store";
+option go_package = "github.com/paktek123/boundary-unlimited/internal/alias/target/store;store";
 
 message Alias {
   // public_id is used to access the auth token via an API

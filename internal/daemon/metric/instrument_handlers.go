@@ -12,8 +12,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/hashicorp/boundary/internal/errors"
-	"github.com/hashicorp/boundary/internal/util"
+	"github.com/paktek123/boundary-unlimited/internal/errors"
+	"github.com/paktek123/boundary-unlimited/internal/util"
 	"github.com/prometheus/client_golang/prometheus"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/stats"

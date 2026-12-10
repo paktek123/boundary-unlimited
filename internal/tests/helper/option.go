@@ -3,7 +3,7 @@
 
 package helper
 
-import "github.com/hashicorp/boundary/api/targets"
+import "github.com/paktek123/boundary-unlimited/api/targets"
 
 // getOpts iterates the inbound Options and returns a struct and any errors
 func getOpts(opt ...Option) (*Options, error) {

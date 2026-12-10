@@ -8,11 +8,11 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/hashicorp/boundary/internal/cmd/base"
-	"github.com/hashicorp/boundary/internal/db/common"
-	"github.com/hashicorp/boundary/internal/db/schema"
-	"github.com/hashicorp/boundary/internal/errors"
 	"github.com/mitchellh/cli"
+	"github.com/paktek123/boundary-unlimited/internal/cmd/base"
+	"github.com/paktek123/boundary-unlimited/internal/db/common"
+	"github.com/paktek123/boundary-unlimited/internal/db/schema"
+	"github.com/paktek123/boundary-unlimited/internal/errors"
 )
 
 // migrateDatabase updates the schema to the most recent version known by the binary.

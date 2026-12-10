@@ -10,8 +10,8 @@ import (
 	"context"
 	"regexp"
 
-	"github.com/hashicorp/boundary/internal/errors"
-	services "github.com/hashicorp/boundary/internal/gen/controller/servers/services"
+	"github.com/paktek123/boundary-unlimited/internal/errors"
+	services "github.com/paktek123/boundary-unlimited/internal/gen/controller/servers/services"
 )
 
 const (

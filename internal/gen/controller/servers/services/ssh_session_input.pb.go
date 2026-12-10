@@ -227,7 +227,7 @@ const file_controller_servers_services_v1_ssh_session_input_proto_rawDesc = "" +
 	"\x15SshInjectedCredential\x12\x1a\n" +
 	"\busername\x18\n" +
 	" \x01(\tR\busername\x12\x1a\n" +
-	"\bpassword\x18\x14 \x01(\tR\bpasswordBQZOgithub.com/hashicorp/boundary/internal/gen/controller/servers/services;servicesb\x06proto3"
+	"\bpassword\x18\x14 \x01(\tR\bpasswordB[ZYgithub.com/paktek123/boundary-unlimited/internal/gen/controller/servers/services;servicesb\x06proto3"
 
 var (
 	file_controller_servers_services_v1_ssh_session_input_proto_rawDescOnce sync.Once

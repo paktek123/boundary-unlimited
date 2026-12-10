@@ -217,7 +217,7 @@ const file_controller_servers_services_v1_session_rule_sets_proto_rawDesc = "" +
 	"\x04Kind\x12\x14\n" +
 	"\x10KIND_UNSPECIFIED\x10\x00\x12\x10\n" +
 	"\fKIND_MASKING\x10\x01\x12\x13\n" +
-	"\x0fKIND_GUARDRAILS\x10\x02BQZOgithub.com/hashicorp/boundary/internal/gen/controller/servers/services;servicesb\x06proto3"
+	"\x0fKIND_GUARDRAILS\x10\x02B[ZYgithub.com/paktek123/boundary-unlimited/internal/gen/controller/servers/services;servicesb\x06proto3"
 
 var (
 	file_controller_servers_services_v1_session_rule_sets_proto_rawDescOnce sync.Once

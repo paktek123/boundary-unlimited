@@ -9,12 +9,12 @@ import (
 	"fmt"
 	"sync"
 
-	"github.com/hashicorp/boundary/api"
-	"github.com/hashicorp/boundary/api/policies"
-	"github.com/hashicorp/boundary/internal/cmd/base"
-	"github.com/hashicorp/boundary/internal/cmd/common"
 	"github.com/hashicorp/go-secure-stdlib/strutil"
 	"github.com/mitchellh/cli"
+	"github.com/paktek123/boundary-unlimited/api"
+	"github.com/paktek123/boundary-unlimited/api/policies"
+	"github.com/paktek123/boundary-unlimited/internal/cmd/base"
+	"github.com/paktek123/boundary-unlimited/internal/cmd/common"
 	"github.com/posener/complete"
 )
 
@@ -89,7 +89,6 @@ func (c *Command) Help() string {
 }
 
 var flagsMap = map[string][]string{
-
 	"read": {"id"},
 
 	"delete": {"id"},
@@ -143,13 +142,11 @@ func (c *Command) Run(args []string) int {
 
 	if strutil.StrListContains(flagsMap[c.Func], "scope-id") {
 		switch c.Func {
-
 		case "list":
 			if c.FlagScopeId == "" {
 				c.PrintCliError(errors.New("Scope ID must be passed in via -scope-id or BOUNDARY_SCOPE_ID"))
 				return base.CommandUserError
 			}
-
 		}
 	}
 

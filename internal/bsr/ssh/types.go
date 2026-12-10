@@ -7,7 +7,7 @@ import (
 	"context"
 	"time"
 
-	"github.com/hashicorp/boundary/internal/bsr"
+	"github.com/paktek123/boundary-unlimited/internal/bsr"
 	"golang.org/x/crypto/ssh"
 )
 

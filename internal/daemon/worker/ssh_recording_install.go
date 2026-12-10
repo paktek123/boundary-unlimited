@@ -7,8 +7,8 @@ import (
 	"context"
 	"reflect"
 
-	sshproxy "github.com/hashicorp/boundary/internal/daemon/worker/proxy/ssh"
-	"github.com/hashicorp/boundary/internal/daemon/worker/recording/scratch"
+	sshproxy "github.com/paktek123/boundary-unlimited/internal/daemon/worker/proxy/ssh"
+	"github.com/paktek123/boundary-unlimited/internal/daemon/worker/recording/scratch"
 )
 
 // sshRecordingDeps are the pieces the ssh recording factory needs. Every field

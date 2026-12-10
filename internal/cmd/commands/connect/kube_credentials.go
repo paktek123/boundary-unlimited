@@ -7,7 +7,7 @@ import (
 	"encoding/base64"
 	"errors"
 
-	"github.com/hashicorp/boundary/internal/cmd/commands/connect/kubecreds"
+	"github.com/paktek123/boundary-unlimited/internal/cmd/commands/connect/kubecreds"
 )
 
 // kubeconfigFromCredential turns a brokered kubernetes credential into a

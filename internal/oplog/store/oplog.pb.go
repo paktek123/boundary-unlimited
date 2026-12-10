@@ -12,7 +12,7 @@
 package store
 
 import (
-	timestamp "github.com/hashicorp/boundary/internal/db/timestamp"
+	timestamp "github.com/paktek123/boundary-unlimited/internal/db/timestamp"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	reflect "reflect"
@@ -367,7 +367,7 @@ const file_controller_storage_oplog_store_v1_oplog_proto_rawDesc = "" +
 	"\vupdate_time\x18\x03 \x01(\v2*.controller.storage.timestamp.v1.TimestampR\n" +
 	"updateTime\x12\x12\n" +
 	"\x04name\x18\x06 \x01(\tR\x04name\x12\x18\n" +
-	"\aversion\x18\a \x01(\rR\aversionB:Z8github.com/hashicorp/boundary/internal/oplog/store;storeb\x06proto3"
+	"\aversion\x18\a \x01(\rR\aversionBDZBgithub.com/paktek123/boundary-unlimited/internal/oplog/store;storeb\x06proto3"
 
 var (
 	file_controller_storage_oplog_store_v1_oplog_proto_rawDescOnce sync.Once

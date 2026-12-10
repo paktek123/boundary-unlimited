@@ -7,7 +7,7 @@ import (
 	"context"
 	"sync"
 
-	"github.com/hashicorp/boundary/internal/guardrails"
+	"github.com/paktek123/boundary-unlimited/internal/guardrails"
 )
 
 // GuardrailsInput is the plain, decoded guardrails configuration of one

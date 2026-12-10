@@ -7,7 +7,7 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/hashicorp/boundary/internal/bsr/internal/is"
+	"github.com/paktek123/boundary-unlimited/internal/bsr/internal/is"
 )
 
 // HeaderChunk is the first chunk in a BSR data file.

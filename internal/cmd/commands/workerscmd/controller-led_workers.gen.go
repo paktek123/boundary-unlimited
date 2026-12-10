@@ -8,12 +8,12 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/hashicorp/boundary/api"
-	"github.com/hashicorp/boundary/api/workers"
-	"github.com/hashicorp/boundary/internal/cmd/base"
-	"github.com/hashicorp/boundary/internal/cmd/common"
 	"github.com/hashicorp/go-secure-stdlib/strutil"
 	"github.com/mitchellh/cli"
+	"github.com/paktek123/boundary-unlimited/api"
+	"github.com/paktek123/boundary-unlimited/api/workers"
+	"github.com/paktek123/boundary-unlimited/internal/cmd/base"
+	"github.com/paktek123/boundary-unlimited/internal/cmd/common"
 	"github.com/posener/complete"
 )
 
@@ -68,11 +68,9 @@ func (c *ControllerLedCommand) Help() string {
 	helpMap := common.HelpMap("worker")
 
 	switch c.Func {
-
 	default:
 
 		helpStr = c.extraControllerLedHelpFunc(helpMap)
-
 	}
 
 	// Keep linter from complaining if we don't actually generate code using it
@@ -81,7 +79,6 @@ func (c *ControllerLedCommand) Help() string {
 }
 
 var flagsControllerLedMap = map[string][]string{
-
 	"create": {"scope-id", "name", "description"},
 }
 
@@ -133,13 +130,11 @@ func (c *ControllerLedCommand) Run(args []string) int {
 
 	if strutil.StrListContains(flagsControllerLedMap[c.Func], "scope-id") {
 		switch c.Func {
-
 		case "create":
 			if c.FlagScopeId == "" {
 				c.PrintCliError(errors.New("Scope ID must be passed in via -scope-id or BOUNDARY_SCOPE_ID"))
 				return base.CommandUserError
 			}
-
 		}
 	}
 
@@ -192,7 +187,6 @@ func (c *ControllerLedCommand) Run(args []string) int {
 	var item *workers.Worker
 
 	switch c.Func {
-
 	}
 
 	resp, item, err = executeExtraControllerLedActions(c, resp, item, err, workersClient, version, opts)
@@ -210,7 +204,6 @@ func (c *ControllerLedCommand) Run(args []string) int {
 	}
 
 	switch c.Func {
-
 	}
 
 	switch base.Format(c.UI) {

@@ -134,7 +134,7 @@ const file_controller_servers_services_v1_kubernetes_session_input_proto_rawDesc
 	"\ttarget_id\x18\x1e \x01(\tR\btargetId\x12)\n" +
 	"\x10upstream_address\x18( \x01(\tR\x0fupstreamAddress\x12&\n" +
 	"\x0fupstream_ca_pem\x182 \x01(\tR\rupstreamCaPem\x120\n" +
-	"\x14upstream_server_name\x18< \x01(\tR\x12upstreamServerNameBQZOgithub.com/hashicorp/boundary/internal/gen/controller/servers/services;servicesb\x06proto3"
+	"\x14upstream_server_name\x18< \x01(\tR\x12upstreamServerNameB[ZYgithub.com/paktek123/boundary-unlimited/internal/gen/controller/servers/services;servicesb\x06proto3"
 
 var (
 	file_controller_servers_services_v1_kubernetes_session_input_proto_rawDescOnce sync.Once

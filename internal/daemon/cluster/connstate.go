@@ -9,8 +9,8 @@ import (
 	"net"
 
 	"github.com/fatih/structs"
-	"github.com/hashicorp/boundary/internal/errors"
 	"github.com/mitchellh/mapstructure"
+	"github.com/paktek123/boundary-unlimited/internal/errors"
 	"google.golang.org/protobuf/types/known/structpb"
 )
 

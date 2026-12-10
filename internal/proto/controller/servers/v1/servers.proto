@@ -7,7 +7,7 @@ package controller.servers.v1;
 
 import "plugin/v1/storage_plugin_service.proto";
 
-option go_package = "github.com/hashicorp/boundary/internal/gen/controller/servers;servers";
+option go_package = "github.com/paktek123/boundary-unlimited/internal/gen/controller/servers;servers";
 
 // TagPair matches a key to a value.
 message TagPair {

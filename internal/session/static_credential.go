@@ -4,7 +4,7 @@
 package session
 
 import (
-	cred "github.com/hashicorp/boundary/internal/credential"
+	cred "github.com/paktek123/boundary-unlimited/internal/credential"
 )
 
 // A StaticCredential represents the relationship between a session, a

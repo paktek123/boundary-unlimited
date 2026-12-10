@@ -7,8 +7,8 @@ import (
 	"context"
 	"net"
 
-	"github.com/hashicorp/boundary/internal/daemon/worker/proxy"
-	"github.com/hashicorp/boundary/internal/errors"
+	"github.com/paktek123/boundary-unlimited/internal/daemon/worker/proxy"
+	"github.com/paktek123/boundary-unlimited/internal/errors"
 	"google.golang.org/protobuf/types/known/anypb"
 )
 

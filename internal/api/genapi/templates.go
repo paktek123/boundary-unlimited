@@ -815,8 +815,8 @@ import (
 	"slices"
 	"time"
 
-	"github.com/hashicorp/boundary/api"
-	"github.com/hashicorp/boundary/api/scopes"
+	"github.com/paktek123/boundary-unlimited/api"
+	"github.com/paktek123/boundary-unlimited/api/scopes"
 )
 
 type {{ .Name }} struct { {{ range .Fields }}
@@ -935,7 +935,7 @@ package {{ .Package }}
 import (
 	"strconv"
 
-	"github.com/hashicorp/boundary/api"
+	"github.com/paktek123/boundary-unlimited/api"
 )
 
 // Option is a func that sets optional attributes for a call. This does not need

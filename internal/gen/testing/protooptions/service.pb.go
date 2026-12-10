@@ -127,7 +127,7 @@ const file_testing_options_v1_service_proto_rawDesc = "" +
 	"\vTestService\x12\x84\x01\n" +
 	"\n" +
 	"TestMethod\x12%.testing.options.v1.TestMethodRequest\x1a&.testing.options.v1.TestMethodResponse\"'\x82\xd3\xe4\x93\x02!Z\n" +
-	"\x12\b/v2/testb\x04item\x12\r/v1/test/{id}BNZLgithub.com/hashicorp/boundary/internal/gen/testing/protooptions;protooptionsb\x06proto3"
+	"\x12\b/v2/testb\x04item\x12\r/v1/test/{id}BXZVgithub.com/paktek123/boundary-unlimited/internal/gen/testing/protooptions;protooptionsb\x06proto3"
 
 var (
 	file_testing_options_v1_service_proto_rawDescOnce sync.Once

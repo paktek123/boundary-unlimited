@@ -7,8 +7,8 @@ import (
 	"context"
 	"testing"
 
-	"github.com/hashicorp/boundary/internal/daemon/controller/auth"
-	"github.com/hashicorp/boundary/internal/perms"
+	"github.com/paktek123/boundary-unlimited/internal/daemon/controller/auth"
+	"github.com/paktek123/boundary-unlimited/internal/perms"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )

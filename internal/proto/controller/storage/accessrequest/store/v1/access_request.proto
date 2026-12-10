@@ -7,7 +7,7 @@ package controller.storage.accessrequest.store.v1;
 
 import "controller/storage/timestamp/v1/timestamp.proto";
 
-option go_package = "github.com/hashicorp/boundary/internal/accessrequest/store;store";
+option go_package = "github.com/paktek123/boundary-unlimited/internal/accessrequest/store;store";
 
 // AccessRequest is the storage representation of a row in the access_request
 // table (migration 114).

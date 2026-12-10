@@ -6,8 +6,8 @@ package bsr
 import (
 	"fmt"
 
-	"github.com/hashicorp/boundary/globals"
 	"github.com/hashicorp/go-secure-stdlib/base62"
+	"github.com/paktek123/boundary-unlimited/globals"
 )
 
 const (

@@ -14,8 +14,8 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/hashicorp/boundary/api"
-	"github.com/hashicorp/boundary/api/scopes"
+	"github.com/paktek123/boundary-unlimited/api"
+	"github.com/paktek123/boundary-unlimited/api/scopes"
 )
 
 type Alias struct {
@@ -47,8 +47,10 @@ func (n AliasReadResult) GetResponse() *api.Response {
 	return n.Response
 }
 
-type AliasCreateResult = AliasReadResult
-type AliasUpdateResult = AliasReadResult
+type (
+	AliasCreateResult = AliasReadResult
+	AliasUpdateResult = AliasReadResult
+)
 
 type AliasDeleteResult struct {
 	Response *api.Response
@@ -459,7 +461,6 @@ func (c *Client) List(ctx context.Context, scopeId string, opt ...Option) (*Alia
 	// Note: the HTTP response body is consumed by resp.Decode in the loop,
 	// so it doesn't need to be updated (it will always be, and has always been, empty).
 	return target, nil
-
 }
 
 func (c *Client) ListNextPage(ctx context.Context, currentPage *AliasListResult, opt ...Option) (*AliasListResult, error) {

@@ -5,7 +5,7 @@
 package sessionrecordings
 
 import (
-	"github.com/hashicorp/boundary/api/scopes"
+	"github.com/paktek123/boundary-unlimited/api/scopes"
 )
 
 type User struct {

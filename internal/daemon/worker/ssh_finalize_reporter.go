@@ -6,8 +6,8 @@ package worker
 import (
 	"context"
 
-	sshproxy "github.com/hashicorp/boundary/internal/daemon/worker/proxy/ssh"
-	"github.com/hashicorp/boundary/internal/daemon/worker/recording/upload"
+	sshproxy "github.com/paktek123/boundary-unlimited/internal/daemon/worker/proxy/ssh"
+	"github.com/paktek123/boundary-unlimited/internal/daemon/worker/recording/upload"
 )
 
 // sshFinalizeReporter is the production sshproxy.FinalizeReporter. It publishes

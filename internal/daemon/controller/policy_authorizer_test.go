@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/hashicorp/boundary/internal/policyhook"
+	"github.com/paktek123/boundary-unlimited/internal/policyhook"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )

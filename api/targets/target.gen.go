@@ -14,8 +14,8 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/hashicorp/boundary/api"
-	"github.com/hashicorp/boundary/api/scopes"
+	"github.com/paktek123/boundary-unlimited/api"
+	"github.com/paktek123/boundary-unlimited/api/scopes"
 )
 
 type Target struct {
@@ -59,8 +59,10 @@ func (n TargetReadResult) GetResponse() *api.Response {
 	return n.Response
 }
 
-type TargetCreateResult = TargetReadResult
-type TargetUpdateResult = TargetReadResult
+type (
+	TargetCreateResult = TargetReadResult
+	TargetUpdateResult = TargetReadResult
+)
 
 type TargetDeleteResult struct {
 	Response *api.Response
@@ -471,7 +473,6 @@ func (c *Client) List(ctx context.Context, scopeId string, opt ...Option) (*Targ
 	// Note: the HTTP response body is consumed by resp.Decode in the loop,
 	// so it doesn't need to be updated (it will always be, and has always been, empty).
 	return target, nil
-
 }
 
 func (c *Client) ListNextPage(ctx context.Context, currentPage *TargetListResult, opt ...Option) (*TargetListResult, error) {

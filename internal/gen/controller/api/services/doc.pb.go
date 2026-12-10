@@ -28,7 +28,7 @@ var File_controller_api_services_v1_doc_proto protoreflect.FileDescriptor
 
 const file_controller_api_services_v1_doc_proto_rawDesc = "" +
 	"\n" +
-	"$controller/api/services/v1/doc.proto\x12\x1acontroller.api.services.v1\x1a.protoc-gen-openapiv2/options/annotations.protoB\xbb\x1f\x92A\xea\x1e\x12\xbf\x1c\n" +
+	"$controller/api/services/v1/doc.proto\x12\x1acontroller.api.services.v1\x1a.protoc-gen-openapiv2/options/annotations.protoB\xc5\x1f\x92A\xea\x1e\x12\xbf\x1c\n" +
 	"\x1cBoundary controller HTTP API\x12\xfa\x1aWelcome to the Boundary controller HTTP API documentation. This page provides a reference guide for using the Boundary controller API, a JSON-based HTTP API. The API implements commonly seen HTTP API patterns for status codes, paths, and errors. See the [API overview](https://developer.hashicorp.com/boundary/docs/api-clients/api) for more information.\n" +
 	"\n" +
 	"Before you read this page, it is useful to understand Boundary's [domain model](https://developer.hashicorp.com/boundary/docs/concepts/domain-model) and to be aware of the terminology used here. To get started, search for the service you want to interact with in the sidebar to the left. Each resource in Boundary, such as accounts and credential stores, has its own service. Each service contains all the API endpoints for the resource.\n" +
@@ -55,7 +55,7 @@ const file_controller_api_services_v1_doc_proto_rawDesc = "" +
 	"\x0e\n" +
 	"\n" +
 	"ApiKeyAuth\x12\x00rG\n" +
-	"\x16Boundary documentation\x12-https://developer.hashicorp.com/boundary/docsZKgithub.com/hashicorp/boundary/internal/gen/controller/api/services;servicesb\x06proto3"
+	"\x16Boundary documentation\x12-https://developer.hashicorp.com/boundary/docsZUgithub.com/paktek123/boundary-unlimited/internal/gen/controller/api/services;servicesb\x06proto3"
 
 var file_controller_api_services_v1_doc_proto_goTypes = []any{}
 var file_controller_api_services_v1_doc_proto_depIdxs = []int32{

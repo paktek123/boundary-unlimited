@@ -15,7 +15,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/hashicorp/boundary/internal/target/ssh/hostkeypolicy"
+	"github.com/paktek123/boundary-unlimited/internal/target/ssh/hostkeypolicy"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 	"golang.org/x/crypto/ssh"

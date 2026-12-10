@@ -11,10 +11,10 @@ import (
 
 	"github.com/google/go-cmp/cmp"
 	"github.com/google/go-cmp/cmp/cmpopts"
-	"github.com/hashicorp/boundary/api/authmethods"
-	"github.com/hashicorp/boundary/api/scopes"
-	"github.com/hashicorp/boundary/testing/internal/e2e"
-	"github.com/hashicorp/boundary/testing/internal/e2e/boundary"
+	"github.com/paktek123/boundary-unlimited/api/authmethods"
+	"github.com/paktek123/boundary-unlimited/api/scopes"
+	"github.com/paktek123/boundary-unlimited/testing/internal/e2e"
+	"github.com/paktek123/boundary-unlimited/testing/internal/e2e/boundary"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )

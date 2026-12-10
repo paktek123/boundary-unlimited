@@ -139,7 +139,7 @@ const file_controller_api_services_v1_billing_service_proto_rawDesc = "" +
 	"\x05items\x18\x01 \x03(\v20.controller.api.resources.billing.v1.ActiveUsersR\x05items2\xdb\x02\n" +
 	"\x0eBillingService\x12\xcf\x01\n" +
 	"\x12MonthlyActiveUsers\x125.controller.api.services.v1.MonthlyActiveUsersRequest\x1a6.controller.api.services.v1.MonthlyActiveUsersResponse\"J\x92A\x1f\x12\x1dReturns monthly active users.\x82\xd3\xe4\x93\x02\"\x12 /v1/billing:monthly-active-users\x1aw\x92At\n" +
-	"\x0fBilling service\x12aThe billing service provides the usage data. It includes the active users in a given time period.BMZKgithub.com/hashicorp/boundary/internal/gen/controller/api/services;servicesb\x06proto3"
+	"\x0fBilling service\x12aThe billing service provides the usage data. It includes the active users in a given time period.BWZUgithub.com/paktek123/boundary-unlimited/internal/gen/controller/api/services;servicesb\x06proto3"
 
 var (
 	file_controller_api_services_v1_billing_service_proto_rawDescOnce sync.Once

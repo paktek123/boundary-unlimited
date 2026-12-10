@@ -11,7 +11,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/hashicorp/boundary/internal/notify"
+	"github.com/paktek123/boundary-unlimited/internal/notify"
 )
 
 // MaxPayload bounds the encoded message (Teams allows about 28 KB).

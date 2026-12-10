@@ -5,8 +5,8 @@
 package boundary
 
 import (
-	"github.com/hashicorp/boundary/api/authmethods"
-	"github.com/hashicorp/boundary/api/targets"
+	"github.com/paktek123/boundary-unlimited/api/authmethods"
+	"github.com/paktek123/boundary-unlimited/api/targets"
 )
 
 // ConnectCliOutput parses the json response from running `boundary connect`

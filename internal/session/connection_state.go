@@ -4,7 +4,7 @@
 package session
 
 import (
-	workerpbs "github.com/hashicorp/boundary/internal/gen/controller/servers/services"
+	workerpbs "github.com/paktek123/boundary-unlimited/internal/gen/controller/servers/services"
 )
 
 // ConnectionStatus of the connection's state

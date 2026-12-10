@@ -9,11 +9,11 @@ import (
 	"fmt"
 	"testing"
 
-	"github.com/hashicorp/boundary/api"
-	"github.com/hashicorp/boundary/api/targets"
-	"github.com/hashicorp/boundary/internal/target"
-	"github.com/hashicorp/boundary/testing/internal/e2e"
 	"github.com/hashicorp/go-secure-stdlib/base62"
+	"github.com/paktek123/boundary-unlimited/api"
+	"github.com/paktek123/boundary-unlimited/api/targets"
+	"github.com/paktek123/boundary-unlimited/internal/target"
+	"github.com/paktek123/boundary-unlimited/testing/internal/e2e"
 )
 
 // ReadTargetApi uses the Go API to read a target given its id.

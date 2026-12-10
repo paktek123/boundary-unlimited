@@ -14,11 +14,11 @@ import (
 	"strings"
 	"unicode"
 
-	"github.com/hashicorp/boundary/globals"
-	"github.com/hashicorp/boundary/internal/errors"
-	"github.com/hashicorp/boundary/internal/types/action"
-	"github.com/hashicorp/boundary/internal/types/resource"
-	"github.com/hashicorp/boundary/internal/types/scope"
+	"github.com/paktek123/boundary-unlimited/globals"
+	"github.com/paktek123/boundary-unlimited/internal/errors"
+	"github.com/paktek123/boundary-unlimited/internal/types/action"
+	"github.com/paktek123/boundary-unlimited/internal/types/resource"
+	"github.com/paktek123/boundary-unlimited/internal/types/scope"
 	"golang.org/x/exp/slices"
 )
 

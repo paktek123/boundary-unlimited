@@ -89,7 +89,7 @@ const file_controller_storage_policy_store_v1_policy_proto_rawDesc = "" +
 	"/controller/storage/policy/store/v1/policy.proto\x12\"controller.storage.policy.store.v1\"?\n" +
 	"\x05Store\x12\x1b\n" +
 	"\tpublic_id\x18\x01 \x01(\tR\bpublicId\x12\x19\n" +
-	"\bscope_id\x18\x02 \x01(\tR\ascopeIdB;Z9github.com/hashicorp/boundary/internal/policy/store;storeb\x06proto3"
+	"\bscope_id\x18\x02 \x01(\tR\ascopeIdBEZCgithub.com/paktek123/boundary-unlimited/internal/policy/store;storeb\x06proto3"
 
 var (
 	file_controller_storage_policy_store_v1_policy_proto_rawDescOnce sync.Once

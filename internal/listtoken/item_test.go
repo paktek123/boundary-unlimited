@@ -8,8 +8,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/hashicorp/boundary/internal/listtoken"
-	"github.com/hashicorp/boundary/internal/types/resource"
+	"github.com/paktek123/boundary-unlimited/internal/listtoken"
+	"github.com/paktek123/boundary-unlimited/internal/types/resource"
 	"github.com/stretchr/testify/require"
 )
 

@@ -12,12 +12,12 @@ import (
 	"time"
 
 	"github.com/cenkalti/backoff/v4"
-	"github.com/hashicorp/boundary/api"
-	"github.com/hashicorp/boundary/api/hostcatalogs"
-	"github.com/hashicorp/boundary/api/hosts"
-	"github.com/hashicorp/boundary/api/hostsets"
-	"github.com/hashicorp/boundary/testing/internal/e2e"
 	"github.com/hashicorp/go-secure-stdlib/base62"
+	"github.com/paktek123/boundary-unlimited/api"
+	"github.com/paktek123/boundary-unlimited/api/hostcatalogs"
+	"github.com/paktek123/boundary-unlimited/api/hosts"
+	"github.com/paktek123/boundary-unlimited/api/hostsets"
+	"github.com/paktek123/boundary-unlimited/testing/internal/e2e"
 	"github.com/stretchr/testify/require"
 )
 

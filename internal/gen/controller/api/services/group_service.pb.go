@@ -984,7 +984,7 @@ const file_controller_api_services_v1_group_service_proto_rawDesc = "" +
 	"\x0fSetGroupMembers\x122.controller.api.services.v1.SetGroupMembersRequest\x1a3.controller.api.services.v1.SetGroupMembersResponse\"\xa3\x01\x92At\x12rSet a Group's members to exactly the list of provided in the request, removing any members that are not specified.\x82\xd3\xe4\x93\x02&:\x01*b\x04item\"\x1b/v1/groups/{id}:set-members\x12\xe4\x01\n" +
 	"\x12RemoveGroupMembers\x125.controller.api.services.v1.RemoveGroupMembersRequest\x1a6.controller.api.services.v1.RemoveGroupMembersResponse\"_\x92A-\x12+Removes the specified members from a Group.\x82\xd3\xe4\x93\x02):\x01*b\x04item\"\x1e/v1/groups/{id}:remove-members\x1a\xd6\x02\x92A\xd2\x02\n" +
 	"\rGroup service\x12\xc2\x01A group is a resource that represents a collection of users that can be treated equally for the purposes of access control. The group service provides endpoints for managing groups in Boundary. \x1a|\n" +
-	".Read about groups in the Boundary domain model\x12Jhttps://developer.hashicorp.com/boundary/docs/concepts/domain-model/groupsBMZKgithub.com/hashicorp/boundary/internal/gen/controller/api/services;servicesb\x06proto3"
+	".Read about groups in the Boundary domain model\x12Jhttps://developer.hashicorp.com/boundary/docs/concepts/domain-model/groupsBWZUgithub.com/paktek123/boundary-unlimited/internal/gen/controller/api/services;servicesb\x06proto3"
 
 var (
 	file_controller_api_services_v1_group_service_proto_rawDescOnce sync.Once

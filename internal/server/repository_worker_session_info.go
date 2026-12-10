@@ -7,8 +7,8 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/hashicorp/boundary/internal/db"
-	"github.com/hashicorp/boundary/internal/errors"
+	"github.com/paktek123/boundary-unlimited/internal/db"
+	"github.com/paktek123/boundary-unlimited/internal/errors"
 )
 
 // UpsertSessionInfo will update the session info latest request time to the current time for the given worker.

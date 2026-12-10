@@ -14,8 +14,8 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/hashicorp/boundary/api"
-	"github.com/hashicorp/boundary/api/scopes"
+	"github.com/paktek123/boundary-unlimited/api"
+	"github.com/paktek123/boundary-unlimited/api/scopes"
 )
 
 type Account struct {
@@ -46,8 +46,10 @@ func (n AccountReadResult) GetResponse() *api.Response {
 	return n.Response
 }
 
-type AccountCreateResult = AccountReadResult
-type AccountUpdateResult = AccountReadResult
+type (
+	AccountCreateResult = AccountReadResult
+	AccountUpdateResult = AccountReadResult
+)
 
 type AccountDeleteResult struct {
 	Response *api.Response
@@ -451,7 +453,6 @@ func (c *Client) List(ctx context.Context, authMethodId string, opt ...Option) (
 	// Note: the HTTP response body is consumed by resp.Decode in the loop,
 	// so it doesn't need to be updated (it will always be, and has always been, empty).
 	return target, nil
-
 }
 
 func (c *Client) ListNextPage(ctx context.Context, currentPage *AccountListResult, opt ...Option) (*AccountListResult, error) {

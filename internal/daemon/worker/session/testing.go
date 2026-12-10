@@ -7,7 +7,7 @@ import (
 	"sync"
 	"testing"
 
-	pbs "github.com/hashicorp/boundary/internal/gen/controller/servers/services"
+	pbs "github.com/paktek123/boundary-unlimited/internal/gen/controller/servers/services"
 	"github.com/stretchr/testify/require"
 )
 

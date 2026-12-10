@@ -4,7 +4,7 @@
 package authtoken
 
 import (
-	authStore "github.com/hashicorp/boundary/internal/auth/store"
+	authStore "github.com/paktek123/boundary-unlimited/internal/auth/store"
 	"google.golang.org/protobuf/proto"
 )
 

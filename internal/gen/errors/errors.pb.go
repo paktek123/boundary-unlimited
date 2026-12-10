@@ -10,7 +10,7 @@
 package errors
 
 import (
-	api "github.com/hashicorp/boundary/internal/gen/controller/api"
+	api "github.com/paktek123/boundary-unlimited/internal/gen/controller/api"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	reflect "reflect"
@@ -229,7 +229,7 @@ const file_errors_v1_errors_proto_rawDesc = "" +
 	"\bApiError\x125\n" +
 	"\tapi_error\x18\n" +
 	" \x01(\v2\x18.controller.api.v1.ErrorR\bapiError\x12\x16\n" +
-	"\x06status\x18\x14 \x01(\x05R\x06statusB:Z8github.com/hashicorp/boundary/internal/gen/errors;errorsb\x06proto3"
+	"\x06status\x18\x14 \x01(\x05R\x06statusBDZBgithub.com/paktek123/boundary-unlimited/internal/gen/errors;errorsb\x06proto3"
 
 var (
 	file_errors_v1_errors_proto_rawDescOnce sync.Once

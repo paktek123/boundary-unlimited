@@ -8,7 +8,7 @@ import (
 	"fmt"
 	"reflect"
 
-	"github.com/hashicorp/boundary/internal/errors"
+	"github.com/paktek123/boundary-unlimited/internal/errors"
 )
 
 // TypeCatalog is an abstraction for dealing with oplog data and their underlying types

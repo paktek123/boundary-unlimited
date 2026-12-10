@@ -66,7 +66,7 @@ var File_controller_api_v1_empty_msg_proto protoreflect.FileDescriptor
 const file_controller_api_v1_empty_msg_proto_rawDesc = "" +
 	"\n" +
 	"!controller/api/v1/empty_msg.proto\x12\x11controller.api.v1\"\x0f\n" +
-	"\rEmptyResponseB?Z=github.com/hashicorp/boundary/internal/gen/controller/api;apib\x06proto3"
+	"\rEmptyResponseBIZGgithub.com/paktek123/boundary-unlimited/internal/gen/controller/api;apib\x06proto3"
 
 var (
 	file_controller_api_v1_empty_msg_proto_rawDescOnce sync.Once

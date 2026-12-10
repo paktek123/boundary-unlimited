@@ -235,7 +235,7 @@ const file_controller_servers_v1_servers_proto_rawDesc = "" +
 	" storage_bucket_credential_states\x18Z \x03(\v2L.controller.servers.v1.ServerWorkerStatus.StorageBucketCredentialStatesEntryR\x1dstorageBucketCredentialStates\x1ay\n" +
 	"\"StorageBucketCredentialStatesEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12=\n" +
-	"\x05value\x18\x02 \x01(\v2'.plugin.v1.StorageBucketCredentialStateR\x05value:\x028\x01BGZEgithub.com/hashicorp/boundary/internal/gen/controller/servers;serversb\x06proto3"
+	"\x05value\x18\x02 \x01(\v2'.plugin.v1.StorageBucketCredentialStateR\x05value:\x028\x01BQZOgithub.com/paktek123/boundary-unlimited/internal/gen/controller/servers;serversb\x06proto3"
 
 var (
 	file_controller_servers_v1_servers_proto_rawDescOnce sync.Once

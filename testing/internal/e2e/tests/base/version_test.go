@@ -9,8 +9,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/hashicorp/boundary/testing/internal/e2e"
-	"github.com/hashicorp/boundary/version"
+	"github.com/paktek123/boundary-unlimited/testing/internal/e2e"
+	"github.com/paktek123/boundary-unlimited/version"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )

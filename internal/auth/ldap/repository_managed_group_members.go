@@ -6,9 +6,9 @@ package ldap
 import (
 	"context"
 
-	"github.com/hashicorp/boundary/internal/auth/oidc/store"
-	"github.com/hashicorp/boundary/internal/db"
-	"github.com/hashicorp/boundary/internal/errors"
+	"github.com/paktek123/boundary-unlimited/internal/auth/oidc/store"
+	"github.com/paktek123/boundary-unlimited/internal/db"
+	"github.com/paktek123/boundary-unlimited/internal/errors"
 )
 
 // managedGroupMemberAccountTableName defines the default table name for a Managed Group

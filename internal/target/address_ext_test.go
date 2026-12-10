@@ -7,9 +7,9 @@ import (
 	"context"
 	"testing"
 
-	"github.com/hashicorp/boundary/internal/errors"
-	"github.com/hashicorp/boundary/internal/target"
-	"github.com/hashicorp/boundary/internal/target/store"
+	"github.com/paktek123/boundary-unlimited/internal/errors"
+	"github.com/paktek123/boundary-unlimited/internal/target"
+	"github.com/paktek123/boundary-unlimited/internal/target/store"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )

@@ -8,12 +8,12 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/hashicorp/boundary/api"
-	"github.com/hashicorp/boundary/api/credentiallibraries"
-	"github.com/hashicorp/boundary/internal/cmd/base"
-	"github.com/hashicorp/boundary/internal/cmd/common"
 	"github.com/hashicorp/go-secure-stdlib/strutil"
 	"github.com/mitchellh/cli"
+	"github.com/paktek123/boundary-unlimited/api"
+	"github.com/paktek123/boundary-unlimited/api/credentiallibraries"
+	"github.com/paktek123/boundary-unlimited/internal/cmd/base"
+	"github.com/paktek123/boundary-unlimited/internal/cmd/common"
 	"github.com/posener/complete"
 )
 
@@ -70,11 +70,9 @@ func (c *VaultLdapCommand) Help() string {
 	helpMap := common.HelpMap("credential library")
 
 	switch c.Func {
-
 	default:
 
 		helpStr = c.extraVaultLdapHelpFunc(helpMap)
-
 	}
 
 	// Keep linter from complaining if we don't actually generate code using it
@@ -83,7 +81,6 @@ func (c *VaultLdapCommand) Help() string {
 }
 
 var flagsVaultLdapMap = map[string][]string{
-
 	"create": {"credential-store-id", "name", "description"},
 
 	"update": {"id", "name", "description", "version"},
@@ -109,7 +106,6 @@ func (c *VaultLdapCommand) Run(args []string) int {
 	switch c.Func {
 	case "":
 		return cli.RunResultHelp
-
 	}
 
 	c.plural = "vault-ldap-type credential library"
@@ -134,13 +130,11 @@ func (c *VaultLdapCommand) Run(args []string) int {
 
 	if strutil.StrListContains(flagsVaultLdapMap[c.Func], "credential-store-id") {
 		switch c.Func {
-
 		case "create":
 			if c.FlagCredentialStoreId == "" {
 				c.PrintCliError(errors.New("CredentialStore ID must be passed in via -credential-store-id or BOUNDARY_CREDENTIAL_STORE_ID"))
 				return base.CommandUserError
 			}
-
 		}
 	}
 
@@ -181,7 +175,6 @@ func (c *VaultLdapCommand) Run(args []string) int {
 	var version uint32
 
 	switch c.Func {
-
 	case "update":
 		switch c.FlagVersion {
 		case 0:
@@ -189,7 +182,6 @@ func (c *VaultLdapCommand) Run(args []string) int {
 		default:
 			version = uint32(c.FlagVersion)
 		}
-
 	}
 
 	if ok := extraVaultLdapFlagsHandlingFunc(c, f, &opts); !ok {
@@ -238,7 +230,6 @@ func (c *VaultLdapCommand) Run(args []string) int {
 	}
 
 	switch c.Func {
-
 	}
 
 	switch base.Format(c.UI) {

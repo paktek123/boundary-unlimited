@@ -10,8 +10,8 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/hashicorp/boundary/globals"
-	"github.com/hashicorp/boundary/internal/errors"
+	"github.com/paktek123/boundary-unlimited/globals"
+	"github.com/paktek123/boundary-unlimited/internal/errors"
 )
 
 // Registry stores a collection of boundary resource subtypes along with their

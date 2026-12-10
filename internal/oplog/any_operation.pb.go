@@ -792,7 +792,7 @@ const file_controller_storage_oplog_v1_any_operation_proto_rawDesc = "" +
 	"\x0eOP_TYPE_UPDATE\x10\x02\x12\x12\n" +
 	"\x0eOP_TYPE_DELETE\x10\x03\x12\x18\n" +
 	"\x14OP_TYPE_CREATE_ITEMS\x10\x04\x12\x18\n" +
-	"\x14OP_TYPE_DELETE_ITEMS\x10\x05B4Z2github.com/hashicorp/boundary/internal/oplog;oplogb\x06proto3"
+	"\x14OP_TYPE_DELETE_ITEMS\x10\x05B>Z<github.com/paktek123/boundary-unlimited/internal/oplog;oplogb\x06proto3"
 
 var (
 	file_controller_storage_oplog_v1_any_operation_proto_rawDescOnce sync.Once

@@ -10,7 +10,7 @@
 package store
 
 import (
-	timestamp "github.com/hashicorp/boundary/internal/db/timestamp"
+	timestamp "github.com/paktek123/boundary-unlimited/internal/db/timestamp"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	reflect "reflect"
@@ -214,7 +214,7 @@ const file_controller_storage_iam_store_v1_group_member_proto_rawDesc = "" +
 	"\x04type\x18\x04 \x01(\tR\x04type\x12&\n" +
 	"\x0fmember_scope_id\x18\x05 \x01(\tR\rmemberScopeId\x12$\n" +
 	"\x0egroup_scope_id\x18\x06 \x01(\tR\fgroupScopeId\x12(\n" +
-	"\x10scoped_member_id\x18\a \x01(\tR\x0escopedMemberIdB8Z6github.com/hashicorp/boundary/internal/iam/store;storeb\x06proto3"
+	"\x10scoped_member_id\x18\a \x01(\tR\x0escopedMemberIdBBZ@github.com/paktek123/boundary-unlimited/internal/iam/store;storeb\x06proto3"
 
 var (
 	file_controller_storage_iam_store_v1_group_member_proto_rawDescOnce sync.Once

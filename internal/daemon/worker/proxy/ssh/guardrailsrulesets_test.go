@@ -8,8 +8,8 @@ import (
 	"strings"
 	"testing"
 
-	services "github.com/hashicorp/boundary/internal/gen/controller/servers/services"
-	"github.com/hashicorp/boundary/internal/guardrails"
+	services "github.com/paktek123/boundary-unlimited/internal/gen/controller/servers/services"
+	"github.com/paktek123/boundary-unlimited/internal/guardrails"
 	"github.com/stretchr/testify/require"
 )
 

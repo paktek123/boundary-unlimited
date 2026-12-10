@@ -10,7 +10,7 @@
 package services
 
 import (
-	servers "github.com/hashicorp/boundary/internal/gen/controller/servers"
+	servers "github.com/paktek123/boundary-unlimited/internal/gen/controller/servers"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	reflect "reflect"
@@ -1805,7 +1805,7 @@ const file_controller_servers_services_v1_server_coordination_service_proto_rawD
 	"\n" +
 	"Statistics\x121.controller.servers.services.v1.StatisticsRequest\x1a2.controller.servers.services.v1.StatisticsResponse\"\x00\x12x\n" +
 	"\vRoutingInfo\x122.controller.servers.services.v1.RoutingInfoRequest\x1a3.controller.servers.services.v1.RoutingInfoResponse\"\x00\x12x\n" +
-	"\vSessionInfo\x122.controller.servers.services.v1.SessionInfoRequest\x1a3.controller.servers.services.v1.SessionInfoResponse\"\x00BQZOgithub.com/hashicorp/boundary/internal/gen/controller/servers/services;servicesb\x06proto3"
+	"\vSessionInfo\x122.controller.servers.services.v1.SessionInfoRequest\x1a3.controller.servers.services.v1.SessionInfoResponse\"\x00B[ZYgithub.com/paktek123/boundary-unlimited/internal/gen/controller/servers/services;servicesb\x06proto3"
 
 var (
 	file_controller_servers_services_v1_server_coordination_service_proto_rawDescOnce sync.Once

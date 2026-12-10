@@ -8,9 +8,9 @@ import (
 	"database/sql"
 	"testing"
 
-	"github.com/hashicorp/boundary/internal/db/schema/internal/edition"
-	"github.com/hashicorp/boundary/internal/db/schema/internal/provider"
-	"github.com/hashicorp/boundary/internal/db/schema/migration"
+	"github.com/paktek123/boundary-unlimited/internal/db/schema/internal/edition"
+	"github.com/paktek123/boundary-unlimited/internal/db/schema/internal/provider"
+	"github.com/paktek123/boundary-unlimited/internal/db/schema/migration"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )

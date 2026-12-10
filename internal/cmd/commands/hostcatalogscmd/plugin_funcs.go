@@ -6,9 +6,9 @@ package hostcatalogscmd
 import (
 	"fmt"
 
-	"github.com/hashicorp/boundary/api/hostcatalogs"
-	"github.com/hashicorp/boundary/internal/cmd/base"
 	"github.com/hashicorp/go-bexpr"
+	"github.com/paktek123/boundary-unlimited/api/hostcatalogs"
+	"github.com/paktek123/boundary-unlimited/internal/cmd/base"
 )
 
 func init() {

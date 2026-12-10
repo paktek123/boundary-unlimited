@@ -7,9 +7,9 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/hashicorp/boundary/api/credentials"
-	"github.com/hashicorp/boundary/internal/cmd/base"
 	"github.com/hashicorp/go-secure-stdlib/parseutil"
+	"github.com/paktek123/boundary-unlimited/api/credentials"
+	"github.com/paktek123/boundary-unlimited/internal/cmd/base"
 )
 
 func init() {

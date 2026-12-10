@@ -11,10 +11,10 @@ import (
 	"testing"
 
 	"github.com/creack/pty"
-	"github.com/hashicorp/boundary/internal/session"
-	"github.com/hashicorp/boundary/internal/target"
-	"github.com/hashicorp/boundary/testing/internal/e2e"
-	"github.com/hashicorp/boundary/testing/internal/e2e/boundary"
+	"github.com/paktek123/boundary-unlimited/internal/session"
+	"github.com/paktek123/boundary-unlimited/internal/target"
+	"github.com/paktek123/boundary-unlimited/testing/internal/e2e"
+	"github.com/paktek123/boundary-unlimited/testing/internal/e2e/boundary"
 	"github.com/stretchr/testify/require"
 )
 

@@ -11,8 +11,8 @@ import (
 	"net/url"
 	"time"
 
-	"github.com/hashicorp/boundary/api"
-	"github.com/hashicorp/boundary/api/scopes"
+	"github.com/paktek123/boundary-unlimited/api"
+	"github.com/paktek123/boundary-unlimited/api/scopes"
 )
 
 type Worker struct {
@@ -53,8 +53,10 @@ func (n WorkerReadResult) GetResponse() *api.Response {
 	return n.Response
 }
 
-type WorkerCreateResult = WorkerReadResult
-type WorkerUpdateResult = WorkerReadResult
+type (
+	WorkerCreateResult = WorkerReadResult
+	WorkerUpdateResult = WorkerReadResult
+)
 
 type WorkerDeleteResult struct {
 	Response *api.Response
@@ -411,7 +413,6 @@ func (c *Client) List(ctx context.Context, scopeId string, opt ...Option) (*Work
 	target.Response = resp
 
 	return target, nil
-
 }
 
 func (c *Client) AddWorkerTags(ctx context.Context, id string, version uint32, apiTags map[string][]string, opt ...Option) (*WorkerUpdateResult, error) {

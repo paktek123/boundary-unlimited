@@ -141,7 +141,7 @@ scenario "e2e_database" {
 
     variables {
       is_ci                    = var.is_ci
-      test_package             = "github.com/hashicorp/boundary/testing/internal/e2e/tests/database"
+      test_package             = "github.com/paktek123/boundary-unlimited/testing/internal/e2e/tests/database"
       boundary_license         = step.read_license.license
       local_boundary_dir       = local.local_boundary_dir != null ? local.local_boundary_dir : step.get_boundary_binary.path
       target_user              = "ubuntu"

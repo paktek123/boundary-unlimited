@@ -402,7 +402,7 @@ const file_controller_servers_services_v1_upstream_message_service_proto_rawDesc
 	"#MSG_TYPE_CLOSE_CONNECTION_RECORDING\x10\x05\x12%\n" +
 	"!MSG_TYPE_CREATE_CHANNEL_RECORDING\x10\x062\x9f\x01\n" +
 	"\x16UpstreamMessageService\x12\x84\x01\n" +
-	"\x0fUpstreamMessage\x126.controller.servers.services.v1.UpstreamMessageRequest\x1a7.controller.servers.services.v1.UpstreamMessageResponse\"\x00BQZOgithub.com/hashicorp/boundary/internal/gen/controller/servers/services;servicesb\x06proto3"
+	"\x0fUpstreamMessage\x126.controller.servers.services.v1.UpstreamMessageRequest\x1a7.controller.servers.services.v1.UpstreamMessageResponse\"\x00B[ZYgithub.com/paktek123/boundary-unlimited/internal/gen/controller/servers/services;servicesb\x06proto3"
 
 var (
 	file_controller_servers_services_v1_upstream_message_service_proto_rawDescOnce sync.Once

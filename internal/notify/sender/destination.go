@@ -14,7 +14,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/hashicorp/boundary/internal/notify"
+	"github.com/paktek123/boundary-unlimited/internal/notify"
 )
 
 // Errors returned for destinations. Their text never contains the URL or the

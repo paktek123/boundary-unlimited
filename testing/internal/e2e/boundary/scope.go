@@ -9,10 +9,10 @@ import (
 	"fmt"
 	"testing"
 
-	"github.com/hashicorp/boundary/api"
-	"github.com/hashicorp/boundary/api/scopes"
-	"github.com/hashicorp/boundary/testing/internal/e2e"
 	"github.com/hashicorp/go-secure-stdlib/base62"
+	"github.com/paktek123/boundary-unlimited/api"
+	"github.com/paktek123/boundary-unlimited/api/scopes"
+	"github.com/paktek123/boundary-unlimited/testing/internal/e2e"
 )
 
 // CreateOrgApi creates a new organization in boundary using the Go api.

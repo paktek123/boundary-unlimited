@@ -6,7 +6,7 @@ package plugin
 import (
 	"context"
 
-	"github.com/hashicorp/boundary/internal/host"
+	"github.com/paktek123/boundary-unlimited/internal/host"
 )
 
 func init() {

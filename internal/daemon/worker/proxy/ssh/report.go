@@ -8,8 +8,8 @@ import (
 	"fmt"
 	"time"
 
-	berrors "github.com/hashicorp/boundary/internal/errors"
-	"github.com/hashicorp/boundary/internal/event"
+	berrors "github.com/paktek123/boundary-unlimited/internal/errors"
+	"github.com/paktek123/boundary-unlimited/internal/event"
 )
 
 // Fixed reason codes passed to Reporter.SessionRejected. They carry no

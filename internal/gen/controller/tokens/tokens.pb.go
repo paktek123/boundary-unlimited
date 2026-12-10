@@ -86,7 +86,7 @@ const file_controller_tokens_v1_tokens_proto_rawDesc = "" +
 	" \x01(\tR\x05token\x12\x1e\n" +
 	"\n" +
 	"confounder\x18\x14 \x01(\fR\n" +
-	"confounderBEZCgithub.com/hashicorp/boundary/internal/gen/controller/tokens;tokensb\x06proto3"
+	"confounderBOZMgithub.com/paktek123/boundary-unlimited/internal/gen/controller/tokens;tokensb\x06proto3"
 
 var (
 	file_controller_tokens_v1_tokens_proto_rawDescOnce sync.Once

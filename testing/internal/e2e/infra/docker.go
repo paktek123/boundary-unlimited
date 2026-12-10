@@ -13,9 +13,9 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/hashicorp/boundary/testing/internal/e2e/boundary"
 	"github.com/ory/dockertest/v3"
 	"github.com/ory/dockertest/v3/docker"
+	"github.com/paktek123/boundary-unlimited/testing/internal/e2e/boundary"
 	"github.com/stretchr/testify/require"
 	"golang.org/x/crypto/ssh"
 )

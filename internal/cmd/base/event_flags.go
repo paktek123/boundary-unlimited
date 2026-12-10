@@ -7,8 +7,8 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/hashicorp/boundary/internal/event"
 	"github.com/hashicorp/go-bexpr"
+	"github.com/paktek123/boundary-unlimited/internal/event"
 )
 
 // EventFlags represent the cmd flags supported overriding the configured or

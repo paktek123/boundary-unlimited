@@ -12,7 +12,7 @@
 package store
 
 import (
-	timestamp "github.com/hashicorp/boundary/internal/db/timestamp"
+	timestamp "github.com/paktek123/boundary-unlimited/internal/db/timestamp"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	reflect "reflect"
@@ -324,7 +324,7 @@ const file_controller_storage_auth_password_store_v1_argon2_proto_rawDesc = "" +
 	"\vderived_key\x18\t \x01(\fR\n" +
 	"derivedKey\x12\x15\n" +
 	"\x06key_id\x18\n" +
-	" \x01(\tR\x05keyIdBBZ@github.com/hashicorp/boundary/internal/auth/password/store;storeb\x06proto3"
+	" \x01(\tR\x05keyIdBLZJgithub.com/paktek123/boundary-unlimited/internal/auth/password/store;storeb\x06proto3"
 
 var (
 	file_controller_storage_auth_password_store_v1_argon2_proto_rawDescOnce sync.Once

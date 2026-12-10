@@ -11,7 +11,7 @@ import (
 	"strings"
 	"testing"
 
-	services "github.com/hashicorp/boundary/internal/gen/controller/servers/services"
+	services "github.com/paktek123/boundary-unlimited/internal/gen/controller/servers/services"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -78,8 +78,10 @@ func TestVerify(t *testing.T) {
 			s.SetHash = hashOf([]byte("other"))
 			return s
 		}()}}, nil, recomputeSHA, 0, true},
-		{"verifier error refuses", &services.SessionRuleSets{RuleSets: []*services.SessionRuleSet{validSet(services.SessionRuleSet_KIND_MASKING, "m")}}, nil,
-			func(services.SessionRuleSet_Kind, []byte) (string, error) { return "", errors.New(canary) }, 0, true},
+		{
+			"verifier error refuses", &services.SessionRuleSets{RuleSets: []*services.SessionRuleSet{validSet(services.SessionRuleSet_KIND_MASKING, "m")}}, nil,
+			func(services.SessionRuleSet_Kind, []byte) (string, error) { return "", errors.New(canary) }, 0, true,
+		},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {

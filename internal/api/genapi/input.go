@@ -6,7 +6,6 @@ package main
 import (
 	"text/template"
 
-	"github.com/hashicorp/boundary/internal/gen/controller/api"
 	"github.com/hashicorp/boundary/sdk/pbs/controller/api/resources/accessrequests"
 	"github.com/hashicorp/boundary/sdk/pbs/controller/api/resources/accounts"
 	"github.com/hashicorp/boundary/sdk/pbs/controller/api/resources/aliases"
@@ -32,6 +31,7 @@ import (
 	"github.com/hashicorp/boundary/sdk/pbs/controller/api/resources/targets"
 	"github.com/hashicorp/boundary/sdk/pbs/controller/api/resources/users"
 	"github.com/hashicorp/boundary/sdk/pbs/controller/api/resources/workers"
+	"github.com/paktek123/boundary-unlimited/internal/gen/controller/api"
 	"google.golang.org/protobuf/proto"
 )
 

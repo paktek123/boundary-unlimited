@@ -8,8 +8,8 @@ import (
 	"io"
 	"net"
 
-	serverpb "github.com/hashicorp/boundary/internal/gen/controller/servers/services"
 	"github.com/hashicorp/go-hclog"
+	serverpb "github.com/paktek123/boundary-unlimited/internal/gen/controller/servers/services"
 	"golang.org/x/crypto/ssh"
 )
 

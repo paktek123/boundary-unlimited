@@ -6,7 +6,7 @@ package rulesource
 import (
 	"errors"
 
-	services "github.com/hashicorp/boundary/internal/gen/controller/servers/services"
+	services "github.com/paktek123/boundary-unlimited/internal/gen/controller/servers/services"
 )
 
 // ErrInvalidRequirement is returned by SessionRuleSets when the required kinds

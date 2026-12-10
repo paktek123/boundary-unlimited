@@ -10,7 +10,7 @@
 package store
 
 import (
-	timestamp "github.com/hashicorp/boundary/internal/db/timestamp"
+	timestamp "github.com/paktek123/boundary-unlimited/internal/db/timestamp"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	reflect "reflect"
@@ -219,7 +219,7 @@ const file_controller_storage_authtoken_store_v1_authtoken_proto_rawDesc = "" +
 	"\x0eauth_method_id\x18\f \x01(\tR\fauthMethodId\x12\x1e\n" +
 	"\viam_user_id\x18\r \x01(\tR\tiamUserId\x12\x15\n" +
 	"\x06key_id\x18\x0e \x01(\tR\x05keyId\x12\x16\n" +
-	"\x06status\x18\x0f \x01(\tR\x06statusB>Z<github.com/hashicorp/boundary/internal/authtoken/store;storeb\x06proto3"
+	"\x06status\x18\x0f \x01(\tR\x06statusBHZFgithub.com/paktek123/boundary-unlimited/internal/authtoken/store;storeb\x06proto3"
 
 var (
 	file_controller_storage_authtoken_store_v1_authtoken_proto_rawDescOnce sync.Once

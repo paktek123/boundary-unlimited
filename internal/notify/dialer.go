@@ -3,7 +3,7 @@
 
 package notify
 
-import "github.com/hashicorp/boundary/internal/netguard"
+import "github.com/paktek123/boundary-unlimited/internal/netguard"
 
 // ErrBlockedDestination is returned when a destination address is not
 // permitted. The error never includes the host or address. It is the shared

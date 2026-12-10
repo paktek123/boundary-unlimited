@@ -10,8 +10,8 @@
 package store
 
 import (
-	timestamp "github.com/hashicorp/boundary/internal/db/timestamp"
 	_ "github.com/hashicorp/boundary/sdk/pbs/controller/protooptions"
+	timestamp "github.com/paktek123/boundary-unlimited/internal/db/timestamp"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	reflect "reflect"
@@ -192,7 +192,7 @@ const file_controller_storage_alias_target_store_v1_alias_proto_rawDesc = "" +
 	"\rDestinationId\x12\x0edestination_idR\rdestinationId\x12U\n" +
 	"\ahost_id\x18\n" +
 	" \x01(\tB<\xc2\xdd)8\n" +
-	"\x06HostId\x12.attributes.authorize_session_arguments.host_idR\x06hostIdBAZ?github.com/hashicorp/boundary/internal/alias/target/store;storeb\x06proto3"
+	"\x06HostId\x12.attributes.authorize_session_arguments.host_idR\x06hostIdBKZIgithub.com/paktek123/boundary-unlimited/internal/alias/target/store;storeb\x06proto3"
 
 var (
 	file_controller_storage_alias_target_store_v1_alias_proto_rawDescOnce sync.Once

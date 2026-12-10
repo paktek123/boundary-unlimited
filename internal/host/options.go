@@ -6,9 +6,9 @@ package host
 import (
 	"errors"
 
-	"github.com/hashicorp/boundary/internal/db"
-	"github.com/hashicorp/boundary/internal/pagination"
-	"github.com/hashicorp/boundary/internal/util"
+	"github.com/paktek123/boundary-unlimited/internal/db"
+	"github.com/paktek123/boundary-unlimited/internal/pagination"
+	"github.com/paktek123/boundary-unlimited/internal/util"
 )
 
 // GetOpts - iterate the inbound Options and return a struct

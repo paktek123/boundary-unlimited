@@ -8,12 +8,12 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/hashicorp/boundary/api"
-	"github.com/hashicorp/boundary/api/policies"
-	"github.com/hashicorp/boundary/internal/cmd/base"
-	"github.com/hashicorp/boundary/internal/cmd/common"
 	"github.com/hashicorp/go-secure-stdlib/strutil"
 	"github.com/mitchellh/cli"
+	"github.com/paktek123/boundary-unlimited/api"
+	"github.com/paktek123/boundary-unlimited/api/policies"
+	"github.com/paktek123/boundary-unlimited/internal/cmd/base"
+	"github.com/paktek123/boundary-unlimited/internal/cmd/common"
 	"github.com/posener/complete"
 )
 
@@ -70,11 +70,9 @@ func (c *StorageCommand) Help() string {
 	helpMap := common.HelpMap("policy")
 
 	switch c.Func {
-
 	default:
 
 		helpStr = c.extraStorageHelpFunc(helpMap)
-
 	}
 
 	// Keep linter from complaining if we don't actually generate code using it
@@ -83,7 +81,6 @@ func (c *StorageCommand) Help() string {
 }
 
 var flagsStorageMap = map[string][]string{
-
 	"create": {"scope-id", "name", "description"},
 
 	"update": {"id", "name", "description", "version"},
@@ -109,7 +106,6 @@ func (c *StorageCommand) Run(args []string) int {
 	switch c.Func {
 	case "":
 		return cli.RunResultHelp
-
 	}
 
 	c.plural = "storage-type policy"
@@ -134,13 +130,11 @@ func (c *StorageCommand) Run(args []string) int {
 
 	if strutil.StrListContains(flagsStorageMap[c.Func], "scope-id") {
 		switch c.Func {
-
 		case "create":
 			if c.FlagScopeId == "" {
 				c.PrintCliError(errors.New("Scope ID must be passed in via -scope-id or BOUNDARY_SCOPE_ID"))
 				return base.CommandUserError
 			}
-
 		}
 	}
 
@@ -186,7 +180,6 @@ func (c *StorageCommand) Run(args []string) int {
 	var version uint32
 
 	switch c.Func {
-
 	case "update":
 		switch c.FlagVersion {
 		case 0:
@@ -194,7 +187,6 @@ func (c *StorageCommand) Run(args []string) int {
 		default:
 			version = uint32(c.FlagVersion)
 		}
-
 	}
 
 	if ok := extraStorageFlagsHandlingFunc(c, f, &opts); !ok {
@@ -243,7 +235,6 @@ func (c *StorageCommand) Run(args []string) int {
 	}
 
 	switch c.Func {
-
 	}
 
 	switch base.Format(c.UI) {

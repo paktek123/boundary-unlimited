@@ -8,7 +8,7 @@ package controller.storage.target.kubernetes.store.v1;
 import "controller/custom_options/v1/options.proto";
 import "controller/storage/timestamp/v1/timestamp.proto";
 
-option go_package = "github.com/hashicorp/boundary/internal/target/kubernetes/store;store";
+option go_package = "github.com/paktek123/boundary-unlimited/internal/target/kubernetes/store;store";
 
 message Target {
   // public_id is used to access the kubernetes.Target via an API

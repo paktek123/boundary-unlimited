@@ -10,10 +10,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/hashicorp/boundary/internal/db"
-	"github.com/hashicorp/boundary/internal/iam"
-	"github.com/hashicorp/boundary/internal/kms"
-	"github.com/hashicorp/boundary/internal/oplog"
+	"github.com/paktek123/boundary-unlimited/internal/db"
+	"github.com/paktek123/boundary-unlimited/internal/iam"
+	"github.com/paktek123/boundary-unlimited/internal/kms"
+	"github.com/paktek123/boundary-unlimited/internal/oplog"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -183,10 +183,13 @@ func activeContract(t *testing.T, repo interface {
 	ActiveLister
 }, scopeId, otherScopeId, requesterId, otherRequesterId string, now time.Time,
 	create func(id, scope, requester string),
-	setState func(id string, st State, expiry time.Time)) {
+	setState func(id string, st State, expiry time.Time),
+) {
 	ctx := context.Background()
-	for _, id := range []string{"ar_act_pending", "ar_act_denied", "ar_act_cancel", "ar_act_expired",
-		"ar_act_revoked", "ar_act_live", "ar_act_boundary", "ar_act_past", "ar_act_nextday"} {
+	for _, id := range []string{
+		"ar_act_pending", "ar_act_denied", "ar_act_cancel", "ar_act_expired",
+		"ar_act_revoked", "ar_act_live", "ar_act_boundary", "ar_act_past", "ar_act_nextday",
+	} {
 		create(id, scopeId, requesterId)
 	}
 	create("ar_act_other_scope", otherScopeId, requesterId)

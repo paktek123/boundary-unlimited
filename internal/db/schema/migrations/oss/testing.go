@@ -8,8 +8,8 @@ import (
 	"database/sql"
 	"testing"
 
-	"github.com/hashicorp/boundary/internal/db/schema"
-	"github.com/hashicorp/boundary/testing/dbtest"
+	"github.com/paktek123/boundary-unlimited/internal/db/schema"
+	"github.com/paktek123/boundary-unlimited/testing/dbtest"
 	"github.com/stretchr/testify/require"
 )
 

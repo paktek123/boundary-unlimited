@@ -208,7 +208,7 @@ scenario "e2e_docker_worker_registration_worker_led" {
     ]
     variables {
       is_ci                    = var.is_ci
-      test_package             = "github.com/hashicorp/boundary/testing/internal/e2e/tests/base_with_worker"
+      test_package             = "github.com/paktek123/boundary-unlimited/testing/internal/e2e/tests/base_with_worker"
       network_name             = step.create_docker_network_cluster.network_name
       alb_boundary_api_addr    = step.create_boundary.address
       auth_method_id           = step.create_boundary.auth_method_id

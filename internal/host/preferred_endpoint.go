@@ -6,9 +6,9 @@ package host
 import (
 	"context"
 
-	"github.com/hashicorp/boundary/internal/errors"
-	"github.com/hashicorp/boundary/internal/host/store"
-	"github.com/hashicorp/boundary/internal/libs/endpoint"
+	"github.com/paktek123/boundary-unlimited/internal/errors"
+	"github.com/paktek123/boundary-unlimited/internal/host/store"
+	"github.com/paktek123/boundary-unlimited/internal/libs/endpoint"
 	"google.golang.org/protobuf/proto"
 )
 

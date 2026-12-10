@@ -8,9 +8,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/hashicorp/boundary/internal/db/common"
-	"github.com/hashicorp/boundary/internal/db/schema/internal/postgres"
-	"github.com/hashicorp/boundary/testing/dbtest"
+	"github.com/paktek123/boundary-unlimited/internal/db/common"
+	"github.com/paktek123/boundary-unlimited/internal/db/schema/internal/postgres"
+	"github.com/paktek123/boundary-unlimited/testing/dbtest"
 	"github.com/stretchr/testify/require"
 )
 

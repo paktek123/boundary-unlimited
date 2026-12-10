@@ -9,9 +9,9 @@ import (
 	"fmt"
 	"testing"
 
-	"github.com/hashicorp/boundary/internal/bsr"
-	"github.com/hashicorp/boundary/internal/bsr/kms"
-	sshproxy "github.com/hashicorp/boundary/internal/daemon/worker/proxy/ssh"
+	"github.com/paktek123/boundary-unlimited/internal/bsr"
+	"github.com/paktek123/boundary-unlimited/internal/bsr/kms"
+	sshproxy "github.com/paktek123/boundary-unlimited/internal/daemon/worker/proxy/ssh"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )

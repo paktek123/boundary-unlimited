@@ -8,14 +8,16 @@ import (
 	"testing"
 	"time"
 
-	"github.com/hashicorp/boundary/internal/notify"
+	"github.com/paktek123/boundary-unlimited/internal/notify"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
 
 func ev() notify.Event {
-	return notify.Event{Type: "access_request.created", RequestID: "ar_123", ScopeID: "p_1",
-		Timestamp: time.Date(2026, 1, 2, 3, 4, 5, 0, time.UTC), Summary: "please approve"}
+	return notify.Event{
+		Type: "access_request.created", RequestID: "ar_123", ScopeID: "p_1",
+		Timestamp: time.Date(2026, 1, 2, 3, 4, 5, 0, time.UTC), Summary: "please approve",
+	}
 }
 
 func TestFormatGolden(t *testing.T) {

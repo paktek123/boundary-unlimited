@@ -6,9 +6,9 @@ package managedgroupscmd
 import (
 	"fmt"
 
-	"github.com/hashicorp/boundary/api/managedgroups"
-	"github.com/hashicorp/boundary/internal/cmd/base"
 	"github.com/hashicorp/go-bexpr"
+	"github.com/paktek123/boundary-unlimited/api/managedgroups"
+	"github.com/paktek123/boundary-unlimited/internal/cmd/base"
 )
 
 const (

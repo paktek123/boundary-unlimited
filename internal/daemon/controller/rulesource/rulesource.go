@@ -16,7 +16,7 @@ import (
 	"errors"
 	"sync"
 
-	services "github.com/hashicorp/boundary/internal/gen/controller/servers/services"
+	services "github.com/paktek123/boundary-unlimited/internal/gen/controller/servers/services"
 )
 
 // Errors. They never carry rule sources or compiled bytes.

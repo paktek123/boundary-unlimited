@@ -3,7 +3,7 @@
 
 package static
 
-import "github.com/hashicorp/boundary/internal/pagination"
+import "github.com/paktek123/boundary-unlimited/internal/pagination"
 
 // getOpts - iterate the inbound Options and return a struct
 func getOpts(opt ...Option) options {

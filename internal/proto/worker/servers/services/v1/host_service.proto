@@ -11,7 +11,7 @@ import "controller/api/resources/plugins/v1/plugin.proto";
 import "google/protobuf/struct.proto";
 import "plugin/v1/host_plugin_service.proto";
 
-option go_package = "github.com/hashicorp/boundary/internal/gen/worker/servers/services;services";
+option go_package = "github.com/paktek123/boundary-unlimited/internal/gen/worker/servers/services;services";
 
 // HostService describes the service for host plugins.
 service HostService {

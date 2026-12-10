@@ -165,7 +165,7 @@ const file_controller_storage_auth_store_v1_auth_method_proto_rawDesc = "" +
 	"\x0eauth_method_id\x18\x02 \x01(\tR\fauthMethodId\x12 \n" +
 	"\fiam_scope_id\x18\x03 \x01(\tR\n" +
 	"iamScopeId\x12\x1e\n" +
-	"\viam_user_id\x18\x04 \x01(\tR\tiamUserIdB9Z7github.com/hashicorp/boundary/internal/auth/store;storeb\x06proto3"
+	"\viam_user_id\x18\x04 \x01(\tR\tiamUserIdBCZAgithub.com/paktek123/boundary-unlimited/internal/auth/store;storeb\x06proto3"
 
 var (
 	file_controller_storage_auth_store_v1_auth_method_proto_rawDescOnce sync.Once

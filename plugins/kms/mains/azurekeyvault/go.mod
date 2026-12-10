@@ -1,4 +1,4 @@
-module github.com/hashicorp/boundary/plugins/kms/mains/azurekeyvault
+module github.com/paktek123/boundary-unlimited/plugins/kms/mains/azurekeyvault
 
 go 1.26.5
 

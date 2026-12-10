@@ -12,8 +12,8 @@
 package store
 
 import (
-	timestamp "github.com/hashicorp/boundary/internal/db/timestamp"
 	_ "github.com/hashicorp/boundary/sdk/pbs/controller/protooptions"
+	timestamp "github.com/paktek123/boundary-unlimited/internal/db/timestamp"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	reflect "reflect"
@@ -400,7 +400,7 @@ const file_controller_storage_auth_password_store_v1_password_proto_rawDesc = ""
 	"private_id\x18\x01 \x01(\tR\tprivateId\x12.\n" +
 	"\x13password_account_id\x18\x02 \x01(\tR\x11passwordAccountId\x12(\n" +
 	"\x10password_conf_id\x18\x03 \x01(\tR\x0epasswordConfId\x12,\n" +
-	"\x12password_method_id\x18\x04 \x01(\tR\x10passwordMethodIdBBZ@github.com/hashicorp/boundary/internal/auth/password/store;storeb\x06proto3"
+	"\x12password_method_id\x18\x04 \x01(\tR\x10passwordMethodIdBLZJgithub.com/paktek123/boundary-unlimited/internal/auth/password/store;storeb\x06proto3"
 
 var (
 	file_controller_storage_auth_password_store_v1_password_proto_rawDescOnce sync.Once

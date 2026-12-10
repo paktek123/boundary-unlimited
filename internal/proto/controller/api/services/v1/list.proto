@@ -7,7 +7,7 @@ package controller.api.services.v1;
 
 import "google/protobuf/timestamp.proto";
 
-option go_package = "github.com/hashicorp/boundary/internal/gen/controller/api/services;services";
+option go_package = "github.com/paktek123/boundary-unlimited/internal/gen/controller/api/services;services";
 
 // ListToken is used to maintain state
 // between list endpoint invocations. It

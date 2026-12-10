@@ -3,7 +3,7 @@
 
 package action
 
-import "github.com/hashicorp/boundary/internal/types/resource"
+import "github.com/paktek123/boundary-unlimited/internal/types/resource"
 
 var (
 	// AccessRequestIdActions are the actions that can be granted on an

@@ -6,8 +6,8 @@ package static
 import (
 	"context"
 
-	"github.com/hashicorp/boundary/internal/errors"
-	"github.com/hashicorp/boundary/internal/host/static/store"
+	"github.com/paktek123/boundary-unlimited/internal/errors"
+	"github.com/paktek123/boundary-unlimited/internal/host/static/store"
 )
 
 // A HostSetMember represents the membership of a host in a host set.

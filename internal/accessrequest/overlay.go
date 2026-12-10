@@ -7,7 +7,7 @@ import (
 	"context"
 	"time"
 
-	"github.com/hashicorp/boundary/internal/perms"
+	"github.com/paktek123/boundary-unlimited/internal/perms"
 )
 
 // TimedGrant is a grant string contributed by an approved request, valid in

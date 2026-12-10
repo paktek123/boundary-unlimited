@@ -6,8 +6,8 @@ package sshprivatekey
 import (
 	"strings"
 
-	"github.com/hashicorp/boundary/internal/credential"
 	"github.com/mitchellh/pointerstructure"
+	"github.com/paktek123/boundary-unlimited/internal/credential"
 )
 
 type (

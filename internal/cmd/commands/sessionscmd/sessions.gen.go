@@ -9,12 +9,12 @@ import (
 	"fmt"
 	"sync"
 
-	"github.com/hashicorp/boundary/api"
-	"github.com/hashicorp/boundary/api/sessions"
-	"github.com/hashicorp/boundary/internal/cmd/base"
-	"github.com/hashicorp/boundary/internal/cmd/common"
 	"github.com/hashicorp/go-secure-stdlib/strutil"
 	"github.com/mitchellh/cli"
+	"github.com/paktek123/boundary-unlimited/api"
+	"github.com/paktek123/boundary-unlimited/api/sessions"
+	"github.com/paktek123/boundary-unlimited/internal/cmd/base"
+	"github.com/paktek123/boundary-unlimited/internal/cmd/common"
 	"github.com/posener/complete"
 )
 
@@ -88,7 +88,6 @@ func (c *Command) Help() string {
 }
 
 var flagsMap = map[string][]string{
-
 	"read": {"id"},
 
 	"list": {"scope-id", "filter", "recursive"},
@@ -145,13 +144,11 @@ func (c *Command) Run(args []string) int {
 
 	if strutil.StrListContains(flagsMap[c.Func], "scope-id") {
 		switch c.Func {
-
 		case "list":
 			if c.FlagScopeId == "" {
 				c.PrintCliError(errors.New("Scope ID must be passed in via -scope-id or BOUNDARY_SCOPE_ID"))
 				return base.CommandUserError
 			}
-
 		}
 	}
 
@@ -181,7 +178,6 @@ func (c *Command) Run(args []string) int {
 	var version uint32
 
 	switch c.Func {
-
 	case "cancel":
 		switch c.FlagVersion {
 		case 0:
@@ -189,7 +185,6 @@ func (c *Command) Run(args []string) int {
 		default:
 			version = uint32(c.FlagVersion)
 		}
-
 	}
 
 	if ok := extraFlagsHandlingFunc(c, f, &opts); !ok {
@@ -240,7 +235,6 @@ func (c *Command) Run(args []string) int {
 	}
 
 	switch c.Func {
-
 	case "list":
 		switch base.Format(c.UI) {
 		case "json":
@@ -253,7 +247,6 @@ func (c *Command) Run(args []string) int {
 		}
 
 		return base.CommandSuccess
-
 	}
 
 	switch base.Format(c.UI) {

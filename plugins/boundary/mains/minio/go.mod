@@ -1,4 +1,4 @@
-module github.com/hashicorp/boundary/plugins/boundary/mains/minio
+module github.com/paktek123/boundary-unlimited/plugins/boundary/mains/minio
 
 go 1.26.5
 

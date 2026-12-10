@@ -194,7 +194,7 @@ const file_testing_event_v1_event_proto_rawDesc = "" +
 	"\acommand\x18\x05 \x01(\tR\acommandJ\x04\b\x01\x10\x02J\x04\b\x02\x10\x03R\x04itemR\n" +
 	"token_type2\x89\x02\n" +
 	"\x15TestAuthMethodService\x12\xef\x01\n" +
-	"\x10TestAuthenticate\x12).testing.event.v1.TestAuthenticateRequest\x1a*.testing.event.v1.TestAuthenticateResponse\"\x83\x01\x92AG\x12EAuthenticate a user to an scope and retrieve an authentication token.\x82\xd3\xe4\x93\x023:\x01*\"./v1/auth-methods/{auth_method_id}:authenticateB@Z>github.com/hashicorp/boundary/internal/gen/testing/event;eventb\x06proto3"
+	"\x10TestAuthenticate\x12).testing.event.v1.TestAuthenticateRequest\x1a*.testing.event.v1.TestAuthenticateResponse\"\x83\x01\x92AG\x12EAuthenticate a user to an scope and retrieve an authentication token.\x82\xd3\xe4\x93\x023:\x01*\"./v1/auth-methods/{auth_method_id}:authenticateBJZHgithub.com/paktek123/boundary-unlimited/internal/gen/testing/event;eventb\x06proto3"
 
 var (
 	file_testing_event_v1_event_proto_rawDescOnce sync.Once
