@@ -426,6 +426,7 @@ fork, which is independent of HashiCorp.
 * kubernetes target: add the stored `ca_certificate` and `tls_server_name` fields to the store message and `Target.TLSTrust`/`SetTLSTrust`, validated (public CERTIFICATE PEM only, plain DNS name) on every write and read. Not accepted by the API yet (Refs #405).
 * ssh targets: AuthorizeSession now refuses (no session created, fixed error) an ssh target that has injected credentials or session recording enabled but no valid host key policy, per the security decision on #347. Targets with neither feature, and other target types, are unchanged. The worker handler argument is not delivered yet (Refs #347).
 * rule sets: add the optional `session_rule_sets` field to the worker-facing `LookupSessionResponse` (proto and generated code only). Nothing populates or reads it yet, so required targets stay refused. ([#443](https://github.com/paktek123/boundary-unlimited/issues/443))
+* docs: `docs/ssh-host-key-policy.md` now documents the merged AuthorizeSession host key policy gate and says the controller does not yet fill `SshSessionInput` (Refs #347). Docs only.
 
 ## 0.21.3 (2026/04/28)
 
