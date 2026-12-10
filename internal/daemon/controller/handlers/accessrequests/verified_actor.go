@@ -63,12 +63,16 @@ func (r *VerifiedActorResolver) Actor(ctx context.Context, scopeId string) (acce
 	// Ask for list recursively from global to load the user's grants; a
 	// Forbidden result for an identified user just means no access request
 	// grant, so the ACL allows nothing.
+	// Grants of every type are loaded so the approver can hold the exact
+	// strings a request names (for example a target grant). CanApprove is still
+	// decided only by the access-request approve grant, so this widens nothing.
 	res := r.verify(ctx, resource.AccessRequest,
 		auth.WithScopeId(scope.Global.String()),
 		auth.WithAction(action.List),
 		auth.WithRecursive(true),
 		auth.WithAnonymousUserNotAllowed(true),
 		auth.WithRecoveryTokenNotAllowed(true),
+		auth.WithFetchAdditionalResourceGrants(allGrantTypes(ctx)...),
 	)
 	if res.Error != nil && !errors.Is(res.Error, handlers.ForbiddenError()) {
 		return accessrequest.Actor{}, errUnauthenticated
@@ -92,6 +96,22 @@ func (r *VerifiedActorResolver) Actor(ctx context.Context, scopeId string) (acce
 	}, action.Approve, res.UserId).Authorized
 	actor.Grants = heldGrantStrings(acl, scopeId)
 	return actor, nil
+}
+
+// allGrantTypes lists the resource types that can appear in a grant, from
+// scope through access-request. The constants are contiguous in
+// internal/types/resource. A type that scope.AllowedIn rejects (for example
+// controller) cannot be queried for grants, so it is skipped rather than
+// failing every approval.
+func allGrantTypes(ctx context.Context) []resource.Type {
+	var out []resource.Type
+	for t := resource.Scope; t <= resource.AccessRequest; t++ {
+		if _, err := scope.AllowedIn(ctx, t); err != nil {
+			continue
+		}
+		out = append(out, t)
+	}
+	return out
 }
 
 // heldGrantStrings returns the canonical grant strings the verified ACL holds

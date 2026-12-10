@@ -8,6 +8,8 @@ import (
 	"testing"
 
 	"github.com/hashicorp/boundary/internal/daemon/controller/auth"
+	"github.com/hashicorp/boundary/internal/types/resource"
+	"github.com/hashicorp/boundary/internal/types/scope"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -34,6 +36,18 @@ func TestActor_GrantsAreExactRequestStrings(t *testing.T) {
 		"ids=" + target + ";type=target;actions=authorize-session,read",
 		"ids=*;type=access-request;actions=approve",
 	}, a.Grants)
+}
+
+func TestAllGrantTypes_OnlyQueryableTypes(t *testing.T) {
+	got := allGrantTypes(context.Background())
+	assert.Contains(t, got, resource.Target)
+	assert.Contains(t, got, resource.AccessRequest)
+	// Controller has no scope.AllowedIn entry, so querying it would fail.
+	assert.NotContains(t, got, resource.Controller)
+	for _, rt := range got {
+		_, err := scope.AllowedIn(context.Background(), rt)
+		assert.NoError(t, err, rt.String())
+	}
 }
 
 func TestActor_GrantsOnlyForRequestScope(t *testing.T) {
