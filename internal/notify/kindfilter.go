@@ -40,10 +40,10 @@ func NewKindFilter(next Notifier, kinds ...Kind) (Notifier, error) {
 	}
 	allowed := make(map[string]struct{}, len(kinds))
 	for _, k := range kinds {
-		t := accessRequestTypePrefix + string(k)
 		if !ValidKind(k) {
 			return nil, fmt.Errorf("%w: unknown kind", ErrInvalidKindFilter)
 		}
+		t := accessRequestTypePrefix + string(k)
 		if _, dup := allowed[t]; dup {
 			return nil, fmt.Errorf("%w: duplicate kind", ErrInvalidKindFilter)
 		}
