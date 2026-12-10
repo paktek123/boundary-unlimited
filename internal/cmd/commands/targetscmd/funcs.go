@@ -271,7 +271,7 @@ func extraFlagsFuncImpl(c *Command, _ *base.FlagSets, f *base.FlagSet) {
 		f.StringVar(&base.StringVar{
 			Name:       "scope-id",
 			Target:     &c.FlagScopeId,
-			EnvVar:     "BOUNDARY_SCOPE_ID",
+			EnvVar:     "BOUNDARY_UNLIMITED_SCOPE_ID",
 			Completion: complete.PredictAnything,
 			Usage:      "Target scope ID, if authorizing the session via scope parameters and target name. Mutually exclusive with -scope-name.",
 		})
@@ -279,7 +279,7 @@ func extraFlagsFuncImpl(c *Command, _ *base.FlagSets, f *base.FlagSet) {
 		f.StringVar(&base.StringVar{
 			Name:       "scope-name",
 			Target:     &c.FlagScopeName,
-			EnvVar:     "BOUNDARY_SCOPE_NAME",
+			EnvVar:     "BOUNDARY_UNLIMITED_SCOPE_NAME",
 			Completion: complete.PredictAnything,
 			Usage:      "Target scope name, if authorizing the session via scope parameters and target name. Mutually exclusive with -scope-id.",
 		})

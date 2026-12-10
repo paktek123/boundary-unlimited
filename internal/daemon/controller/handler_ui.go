@@ -20,7 +20,13 @@ func init() {
 	handleUi = handleUiWithAssets
 }
 
-const cspPlaceholder = "__BOUNDARY_CSP_NONCE__"
+const (
+	cspPlaceholder = "__BOUNDARY_UNLIMITED_CSP_NONCE__"
+	// upstreamCspPlaceholder is what UI assets built by the upstream UI
+	// project contain when scripts/build-ui.sh has not rewritten them, for
+	// example assets built earlier or served from a passthrough directory.
+	upstreamCspPlaceholder = "__BOUNDARY_CSP_NONCE__"
+)
 
 // serveMetadata provides controller metadata to the UI for licensed versions of Boundary.
 var serveMetadata = func(ctx context.Context, w http.ResponseWriter) {}
@@ -58,7 +64,11 @@ func (w *cspWriter) Write(b []byte) (int, error) {
 	originalLen := len(b)
 	if !w.done {
 		w.done = true
-		b = bytes.Replace(b, []byte(cspPlaceholder), []byte(w.nonce), 1)
+		placeholder := []byte(cspPlaceholder)
+		if !bytes.Contains(b, placeholder) {
+			placeholder = []byte(upstreamCspPlaceholder)
+		}
+		b = bytes.Replace(b, placeholder, []byte(w.nonce), 1)
 	}
 	_, err := w.ResponseWriter.Write(b)
 	if err != nil {

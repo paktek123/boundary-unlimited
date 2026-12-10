@@ -67,7 +67,7 @@ func TestDatabaseMigration(t *testing.T) {
 	t.Log("Starting database migration...")
 	output = e2e.RunCommand(ctx, "boundary",
 		e2e.WithArgs("database", "migrate", "-config", bConfigFilePath),
-		e2e.WithEnv("BOUNDARY_POSTGRES_URL", te.Database.UriLocalhost),
+		e2e.WithEnv("BOUNDARY_UNLIMITED_POSTGRES_URL", te.Database.UriLocalhost),
 	)
 	require.NoError(t, output.Err, string(output.Stderr))
 	t.Logf("%s", output.Stdout)
@@ -170,7 +170,7 @@ func setupEnvironment(t testing.TB, c *config, boundaryRepo, boundaryTag string)
 			t.Logf("error purging pool: %v", err)
 		}
 	})
-	os.Setenv("BOUNDARY_ADDR", b.UriLocalhost)
+	os.Setenv("BOUNDARY_UNLIMITED_ADDR", b.UriLocalhost)
 
 	buf := bytes.NewBuffer(nil)
 	ebuf := bytes.NewBuffer(nil)

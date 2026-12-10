@@ -62,7 +62,7 @@ func (c *Command) Flags() *base.FlagSets {
 
 	f.StringVar(&base.StringVar{
 		Name:   "scope-id",
-		EnvVar: "BOUNDARY_SCOPE_ID",
+		EnvVar: "BOUNDARY_UNLIMITED_SCOPE_ID",
 		Target: &c.FlagScopeId,
 		Usage:  "The scope to use for the operation",
 	})

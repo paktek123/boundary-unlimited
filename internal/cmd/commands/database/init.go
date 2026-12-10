@@ -105,7 +105,7 @@ func (c *InitCommand) Flags() *base.FlagSets {
 	f.StringVar(&base.StringVar{
 		Name:       flagLogLevelName,
 		Target:     &c.initFlags.flagLogLevel,
-		EnvVar:     "BOUNDARY_LOG_LEVEL",
+		EnvVar:     "BOUNDARY_UNLIMITED_LOG_LEVEL",
 		Completion: complete.PredictSet("trace", "debug", "info", "warn", "err"),
 		Usage: "Log verbosity level. Supported values (in order of more detail to less) are " +
 			"\"trace\", \"debug\", \"info\", \"warn\", and \"err\".",

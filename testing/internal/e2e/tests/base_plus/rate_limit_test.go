@@ -294,7 +294,7 @@ func TestHttpRateLimit(t *testing.T) {
 
 // TestCliRateLimit tests rate limiting when using the boundary cli. When a
 // request is rate limited, a 429 response is received and if a request is quota
-// limited, a 503 response is received. If the BOUNDARY_MAX_RETRIES environment
+// limited, a 503 response is received. If the BOUNDARY_UNLIMITED_MAX_RETRIES environment
 // variable it set, it will instead auto-retry, automatically trying again after
 // Retry-After seconds (from the response header)
 func TestCliRateLimit(t *testing.T) {
@@ -432,10 +432,10 @@ func TestCliRateLimit(t *testing.T) {
 	// Setting this environment variable sets CLI to use an auto-retry when rate
 	// limited
 	boundary.AuthenticateAdminCli(t, ctx)
-	t.Log("Setting BOUNDARY_MAX_RETRIES environment variable...")
-	os.Setenv("BOUNDARY_MAX_RETRIES", "2")
+	t.Log("Setting BOUNDARY_UNLIMITED_MAX_RETRIES environment variable...")
+	os.Setenv("BOUNDARY_UNLIMITED_MAX_RETRIES", "2")
 	t.Cleanup(func() {
-		os.Unsetenv("BOUNDARY_MAX_RETRIES")
+		os.Unsetenv("BOUNDARY_UNLIMITED_MAX_RETRIES")
 	})
 
 	// Run tests until rate limit is hit. Expect to see the CLI auto-retry (the

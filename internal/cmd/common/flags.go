@@ -25,7 +25,7 @@ func PopulateCommonFlags(c *base.Command, f *base.FlagSet, resourceType string, 
 			f.StringVar(&base.StringVar{
 				Name:       "scope-id",
 				Target:     &c.FlagScopeId,
-				EnvVar:     "BOUNDARY_SCOPE_ID",
+				EnvVar:     "BOUNDARY_UNLIMITED_SCOPE_ID",
 				Default:    scope.Global.String(),
 				Completion: complete.PredictAnything,
 				Usage:      `Scope in which to make the request.`,
@@ -34,7 +34,7 @@ func PopulateCommonFlags(c *base.Command, f *base.FlagSet, resourceType string, 
 			f.StringVar(&base.StringVar{
 				Name:       "scope-name",
 				Target:     &c.FlagScopeName,
-				EnvVar:     "BOUNDARY_SCOPE_NAME",
+				EnvVar:     "BOUNDARY_UNLIMITED_SCOPE_NAME",
 				Completion: complete.PredictAnything,
 				Usage:      `Scope in which to make the request, identified by name.`,
 			})
@@ -80,21 +80,21 @@ func PopulateCommonFlags(c *base.Command, f *base.FlagSet, resourceType string, 
 		case "auth-method-id":
 			f.StringVar(&base.StringVar{
 				Name:   "auth-method-id",
-				EnvVar: "BOUNDARY_AUTH_METHOD_ID",
+				EnvVar: "BOUNDARY_UNLIMITED_AUTH_METHOD_ID",
 				Target: &c.FlagAuthMethodId,
 				Usage:  "The auth-method resource to use for the operation.",
 			})
 		case "host-catalog-id":
 			f.StringVar(&base.StringVar{
 				Name:   "host-catalog-id",
-				EnvVar: "BOUNDARY_HOST_CATALOG_ID",
+				EnvVar: "BOUNDARY_UNLIMITED_HOST_CATALOG_ID",
 				Target: &c.FlagHostCatalogId,
 				Usage:  "The host-catalog resource to use for the operation.",
 			})
 		case "credential-store-id":
 			f.StringVar(&base.StringVar{
 				Name:   "credential-store-id",
-				EnvVar: "BOUNDARY_CREDENTIAL_STORE_ID",
+				EnvVar: "BOUNDARY_UNLIMITED_CREDENTIAL_STORE_ID",
 				Target: &c.FlagCredentialStoreId,
 				Usage:  "The credential-store resource to use for the operation.",
 			})

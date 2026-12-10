@@ -18,8 +18,8 @@ controller {
     # database is running as a container and you're using Docker for Mac (replace host.docker.internal with
     # localhost if you're on Linux):
     #
-    #    $  docker run -e 'BOUNDARY_POSTGRES_URL=postgresql://postgres:postgres@host.docker.internal:5432/postgres?sslmode=disable' [other options] boundary:[version]
-    url = "env://BOUNDARY_POSTGRES_URL"
+    #    $  docker run -e 'BOUNDARY_UNLIMITED_POSTGRES_URL=postgresql://postgres:postgres@host.docker.internal:5432/postgres?sslmode=disable' [other options] boundary:[version]
+    url = "env://BOUNDARY_UNLIMITED_POSTGRES_URL"
   }
 
   public_cluster_addr = "env://HOSTNAME"

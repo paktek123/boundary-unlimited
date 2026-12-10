@@ -1045,7 +1045,7 @@ controller {
 
 func TestWorkerTags(t *testing.T) {
 	defaultStateFn := func(t *testing.T, tags string) {
-		t.Setenv("BOUNDARY_WORKER_TAGS", tags)
+		t.Setenv("BOUNDARY_UNLIMITED_WORKER_TAGS", tags)
 	}
 	tests := []struct {
 		name          string
@@ -1129,7 +1129,7 @@ func TestWorkerTags(t *testing.T) {
 			name: "empty env var",
 			in: `
 			worker {
-				tags = "env://BOUNDARY_WORKER_TAGS"
+				tags = "env://BOUNDARY_UNLIMITED_WORKER_TAGS"
 			}`,
 			expWorkerTags: map[string][]string{},
 			expErr:        false,
@@ -1162,7 +1162,7 @@ func TestWorkerTags(t *testing.T) {
 			name: "one tag key",
 			in: `
 			worker {
-				tags = "env://BOUNDARY_WORKER_TAGS"
+				tags = "env://BOUNDARY_UNLIMITED_WORKER_TAGS"
 			}`,
 			stateFn:    defaultStateFn,
 			actualTags: `type = ["dev", "local"]`,
@@ -1175,7 +1175,7 @@ func TestWorkerTags(t *testing.T) {
 			name: "multiple tag keys",
 			in: `
 			worker {
-				tags = "env://BOUNDARY_WORKER_TAGS"
+				tags = "env://BOUNDARY_UNLIMITED_WORKER_TAGS"
 			}`,
 			stateFn: defaultStateFn,
 			actualTags: `
@@ -1214,7 +1214,7 @@ func TestWorkerTags(t *testing.T) {
 			name: "json tags - entire tags block",
 			in: `
 			worker {
-				tags = "env://BOUNDARY_WORKER_TAGS"
+				tags = "env://BOUNDARY_UNLIMITED_WORKER_TAGS"
 			}`,
 			stateFn: defaultStateFn,
 			actualTags: `
@@ -1234,13 +1234,13 @@ func TestWorkerTags(t *testing.T) {
 			in: `
 			worker {
 				tags = {
-					type = "env://BOUNDARY_WORKER_TAGS"
-					typetwo = "env://BOUNDARY_WORKER_TAGS_TWO"
+					type = "env://BOUNDARY_UNLIMITED_WORKER_TAGS"
+					typetwo = "env://BOUNDARY_UNLIMITED_WORKER_TAGS_TWO"
 				}
 			}`,
 			stateFn: func(t *testing.T, tags string) {
 				defaultStateFn(t, tags)
-				t.Setenv("BOUNDARY_WORKER_TAGS_TWO", `["devtwo", "localtwo"]`)
+				t.Setenv("BOUNDARY_UNLIMITED_WORKER_TAGS_TWO", `["devtwo", "localtwo"]`)
 			},
 			actualTags: `["dev","local"]`,
 			expWorkerTags: map[string][]string{
@@ -1255,7 +1255,7 @@ func TestWorkerTags(t *testing.T) {
 			worker {
 				name = "web-prod-us-east-1"
 				tags {
-				  type = "env://BOUNDARY_WORKER_TYPE_TAGS"
+				  type = "env://BOUNDARY_UNLIMITED_WORKER_TYPE_TAGS"
 				  typetwo = "file://type_two_tags.json"
 				  typethree = ["devthree", "localthree"]
 				}
@@ -1263,7 +1263,7 @@ func TestWorkerTags(t *testing.T) {
 			`,
 			stateFn: func(t *testing.T, tags string) {
 				workerTypeTags := `["dev", "local"]`
-				t.Setenv("BOUNDARY_WORKER_TYPE_TAGS", workerTypeTags)
+				t.Setenv("BOUNDARY_UNLIMITED_WORKER_TYPE_TAGS", workerTypeTags)
 
 				filepath := "./type_two_tags.json"
 				err := os.WriteFile(filepath, []byte(`["devtwo", "localtwo"]`), 0o666)
@@ -1286,8 +1286,8 @@ func TestWorkerTags(t *testing.T) {
 			in: `
 			worker {
 				tags = {
-					type = "env://BOUNDARY_WORKER_TAGS"
-					typetwo = "env://BOUNDARY_WORKER_TAGS"
+					type = "env://BOUNDARY_UNLIMITED_WORKER_TAGS"
+					typetwo = "env://BOUNDARY_UNLIMITED_WORKER_TAGS"
 				}
 			}`,
 			stateFn: defaultStateFn,
@@ -1305,7 +1305,7 @@ func TestWorkerTags(t *testing.T) {
 			name: "no clean mapping to internal structures",
 			in: `
 			worker {
-				tags = "env://BOUNDARY_WORKER_TAGS"
+				tags = "env://BOUNDARY_UNLIMITED_WORKER_TAGS"
 			}`,
 			stateFn: defaultStateFn,
 			actualTags: `
@@ -1321,7 +1321,7 @@ func TestWorkerTags(t *testing.T) {
 		{
 			name: "not HCL",
 			in: `worker {
-				tags = "env://BOUNDARY_WORKER_TAGS"
+				tags = "env://BOUNDARY_UNLIMITED_WORKER_TAGS"
 			}`,
 			stateFn:    defaultStateFn,
 			actualTags: `not_hcl`,
@@ -1654,10 +1654,12 @@ func TestWorkerUpstreams(t *testing.T) {
 			in: `
 			worker {
 				name = "test"
-				initial_upstreams = "env://BOUNDARY_WORKER_UPSTREAMS"
+				initial_upstreams = "env://BOUNDARY_UNLIMITED_WORKER_UPSTREAMS"
 			}
 			`,
-			stateFn:            func(t *testing.T) { t.Setenv("BOUNDARY_WORKER_UPSTREAMS", `["127.0.0.1", "127.0.0.2", "127.0.0.3"]`) },
+			stateFn: func(t *testing.T) {
+				t.Setenv("BOUNDARY_UNLIMITED_WORKER_UPSTREAMS", `["127.0.0.1", "127.0.0.2", "127.0.0.3"]`)
+			},
 			expWorkerUpstreams: []string{"127.0.0.1", "127.0.0.2", "127.0.0.3"},
 			expErr:             false,
 		},
@@ -1666,7 +1668,7 @@ func TestWorkerUpstreams(t *testing.T) {
 			in: `
 			worker {
 				name = "test"
-				initial_upstreams = "env://BOUNDARY_WORKER_UPSTREAMS"
+				initial_upstreams = "env://BOUNDARY_UNLIMITED_WORKER_UPSTREAMS"
 			}
 			`,
 			stateFn: func(t *testing.T) {
@@ -1675,7 +1677,7 @@ func TestWorkerUpstreams(t *testing.T) {
 					initial_upstreams = ["127.0.0.1"]
 				}
 				`
-				t.Setenv("BOUNDARY_WORKER_UPSTREAMS", upstreams)
+				t.Setenv("BOUNDARY_UNLIMITED_WORKER_UPSTREAMS", upstreams)
 			},
 			expWorkerUpstreams: nil,
 			expErr:             true,
@@ -1686,10 +1688,12 @@ func TestWorkerUpstreams(t *testing.T) {
 			in: `
 			worker {
 				name = "test"
-				initial_upstreams = "env://BOUNDARY_WORKER_UPSTREAMS"
+				initial_upstreams = "env://BOUNDARY_UNLIMITED_WORKER_UPSTREAMS"
 			}
 			`,
-			stateFn:            func(t *testing.T) { t.Setenv("BOUNDARY_WORKER_UPSTREAMS", `initial_upstreams = ["127.0.0.1"]`) },
+			stateFn: func(t *testing.T) {
+				t.Setenv("BOUNDARY_UNLIMITED_WORKER_UPSTREAMS", `initial_upstreams = ["127.0.0.1"]`)
+			},
 			expWorkerUpstreams: nil,
 			expErr:             true,
 			expErrStr:          "Failed to parse worker upstreams: failed to unmarshal env/file contents: invalid character 'i' looking for beginning of value",
@@ -3523,7 +3527,7 @@ func TestConcurrentPasswordHashWorkers(t *testing.T) {
 	}
 
 	t.Run("using environment variable", func(t *testing.T) {
-		t.Setenv("BOUNDARY_CONTROLLER_CONCURRENT_PASSWORD_HASH_WORKERS", "2")
+		t.Setenv("BOUNDARY_UNLIMITED_CONTROLLER_CONCURRENT_PASSWORD_HASH_WORKERS", "2")
 		in := `
 			controller {
 				name = "example-controller"
@@ -3536,7 +3540,7 @@ func TestConcurrentPasswordHashWorkers(t *testing.T) {
 	})
 
 	t.Run("using environment variable with invalid value", func(t *testing.T) {
-		t.Setenv("BOUNDARY_CONTROLLER_CONCURRENT_PASSWORD_HASH_WORKERS", "invalid")
+		t.Setenv("BOUNDARY_UNLIMITED_CONTROLLER_CONCURRENT_PASSWORD_HASH_WORKERS", "invalid")
 		in := `
 			controller {
 				name = "example-controller"
@@ -3544,11 +3548,11 @@ func TestConcurrentPasswordHashWorkers(t *testing.T) {
 		c, err := Parse(in)
 		require.Error(t, err)
 		require.Nil(t, c)
-		require.Contains(t, err.Error(), "BOUNDARY_CONTROLLER_CONCURRENT_PASSWORD_HASH_WORKERS value is not an int")
+		require.Contains(t, err.Error(), "BOUNDARY_UNLIMITED_CONTROLLER_CONCURRENT_PASSWORD_HASH_WORKERS value is not an int")
 	})
 
 	t.Run("using environment variable and config value uses config value", func(t *testing.T) {
-		t.Setenv("BOUNDARY_CONTROLLER_CONCURRENT_PASSWORD_HASH_WORKERS", "2")
+		t.Setenv("BOUNDARY_UNLIMITED_CONTROLLER_CONCURRENT_PASSWORD_HASH_WORKERS", "2")
 		in := `
 			controller {
 				name = "example-controller"

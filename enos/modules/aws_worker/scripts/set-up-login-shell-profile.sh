@@ -9,7 +9,7 @@ fail() {
   exit 1
 }
 
-[[ -z "$BOUNDARY_INSTALL_DIR" ]] && fail "BOUNDARY_INSTALL_DIR env variable has not been set"
+[[ -z "$BOUNDARY_UNLIMITED_INSTALL_DIR" ]] && fail "BOUNDARY_UNLIMITED_INSTALL_DIR env variable has not been set"
 
 # Determine the profile file we should write to. We only want to affect login shells and bash will
 # only read one of these in ordered of precendence.
@@ -28,7 +28,7 @@ determineProfileFile() {
 }
 
 appendVaultProfileInformation() {
-  tee -a "$1" <<< "export PATH=$PATH:$BOUNDARY_INSTALL_DIR"
+  tee -a "$1" <<< "export PATH=$PATH:$BOUNDARY_UNLIMITED_INSTALL_DIR"
 }
 
 main() {

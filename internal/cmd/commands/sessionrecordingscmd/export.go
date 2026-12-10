@@ -134,7 +134,7 @@ func (c *ExportCommand) Flags() *base.FlagSets {
 			Name:    "scope-id",
 			Target:  &c.FlagScopeId,
 			Usage:   "The scope in which to make the request.",
-			EnvVar:  "BOUNDARY_SCOPE_ID",
+			EnvVar:  "BOUNDARY_UNLIMITED_SCOPE_ID",
 			Default: "global",
 		})
 		fs.BoolVar(&base.BoolVar{

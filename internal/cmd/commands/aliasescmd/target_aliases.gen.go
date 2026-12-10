@@ -137,7 +137,7 @@ func (c *TargetCommand) Run(args []string) int {
 
 		case "create":
 			if c.FlagScopeId == "" {
-				c.PrintCliError(errors.New("Scope ID must be passed in via -scope-id or BOUNDARY_SCOPE_ID"))
+				c.PrintCliError(errors.New("Scope ID must be passed in via -scope-id or BOUNDARY_UNLIMITED_SCOPE_ID"))
 				return base.CommandUserError
 			}
 

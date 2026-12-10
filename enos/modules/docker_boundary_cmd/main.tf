@@ -47,7 +47,7 @@ variable "worker_token" {
 resource "enos_local_exec" "get_auth_token" {
   environment = {
     TEST_BOUNDARY_IMAGE           = var.image_name
-    BOUNDARY_ADDR                 = var.address
+    BOUNDARY_UNLIMITED_ADDR                 = var.address
     TEST_NETWORK_NAME             = var.network_name
     E2E_PASSWORD_ADMIN_LOGIN_NAME = var.login_name
     E2E_PASSWORD_ADMIN_PASSWORD   = var.password
@@ -66,13 +66,13 @@ resource "enos_local_exec" "run_script" {
   depends_on = [enos_local_exec.get_auth_token]
   environment = {
     TEST_BOUNDARY_IMAGE           = var.image_name
-    BOUNDARY_ADDR                 = var.address
+    BOUNDARY_UNLIMITED_ADDR                 = var.address
     TEST_NETWORK_NAME             = var.network_name
     E2E_PASSWORD_ADMIN_LOGIN_NAME = var.login_name
     E2E_PASSWORD_ADMIN_PASSWORD   = var.password
     MODULE_DIR                    = abspath(path.module)
     SCRIPT                        = "${abspath(path.module)}/${var.script}"
-    BOUNDARY_TOKEN                = local.auth_token
+    BOUNDARY_UNLIMITED_TOKEN                = local.auth_token
     WORKER_TOKEN                  = var.worker_token
     WORKER_NAME                   = var.worker_name
   }

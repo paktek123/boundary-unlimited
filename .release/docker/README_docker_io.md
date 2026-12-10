@@ -34,12 +34,12 @@ If you want to get started quickly, you can start a local postgres in docker:
 docker run -it -p 5432:5432 -e POSTGRES_PASSWORD=postgres -e POSTGRES_USER=postgres postgres
 ```
 
-The postgres URL setting is defined with `env://BOUNDARY_POSTGRES_URL` so it can be easily set with `-e` during docker run:
+The postgres URL setting is defined with `env://BOUNDARY_UNLIMITED_POSTGRES_URL` so it can be easily set with `-e` during docker run:
 
 ```bash
 docker run \
     --network host \
-    -e 'BOUNDARY_POSTGRES_URL=postgresql://postgres:postgres@0.0.0.0:5432/postgres?sslmode=disable' \
+    -e 'BOUNDARY_UNLIMITED_POSTGRES_URL=postgresql://postgres:postgres@0.0.0.0:5432/postgres?sslmode=disable' \
     hashicorp/boundary
 ```
 
@@ -52,7 +52,7 @@ initialize the database using the default `config.hcl`:
 ```bash
 docker run \
   --network host \
-  -e 'BOUNDARY_POSTGRES_URL=postgresql://postgres:postgres@0.0.0.0:5432/postgres?sslmode=disable' \
+  -e 'BOUNDARY_UNLIMITED_POSTGRES_URL=postgresql://postgres:postgres@0.0.0.0:5432/postgres?sslmode=disable' \
   hashicorp/boundary database init -config /boundary/config.hcl
 ```
 
@@ -61,7 +61,7 @@ If you want to run this with your own `config.hcl` (assuming `config.hcl` is loc
 ```bash
 docker run \
   --network host \
-  -e 'BOUNDARY_POSTGRES_URL=postgresql://postgres:postgres@0.0.0.0:5432/postgres?sslmode=disable' \
+  -e 'BOUNDARY_UNLIMITED_POSTGRES_URL=postgresql://postgres:postgres@0.0.0.0:5432/postgres?sslmode=disable' \
   -v "$(pwd)":/boundary/ \
   hashicorp/boundary database init -config /boundary/config.hcl
 ```
@@ -75,7 +75,7 @@ you will need to apply the database migrations:
 ```bash
 docker run \
   --network host \
-  -e 'BOUNDARY_POSTGRES_URL=postgresql://postgres:postgres@0.0.0.0:5432/postgres?sslmode=disable' \
+  -e 'BOUNDARY_UNLIMITED_POSTGRES_URL=postgresql://postgres:postgres@0.0.0.0:5432/postgres?sslmode=disable' \
   hashicorp/boundary database migrate -config /boundary/config.hcl
 ```
 
@@ -84,7 +84,7 @@ If you want to run this with your own `config.hcl` (assuming `config.hcl` is loc
 ```bash
 docker run \
   --network host \
-  -e 'BOUNDARY_POSTGRES_URL=postgresql://postgres:postgres@0.0.0.0:5432/postgres?sslmode=disable' \
+  -e 'BOUNDARY_UNLIMITED_POSTGRES_URL=postgresql://postgres:postgres@0.0.0.0:5432/postgres?sslmode=disable' \
   -v "$(pwd)":/boundary/ \
   hashicorp/boundary database migrate -config /boundary/config.hcl
 ```
@@ -99,7 +99,7 @@ docker run \
   -p 9200:9200 \
   -p 9201:9201 \
   -p 9202:9202 \
-  -e 'BOUNDARY_POSTGRES_URL=postgresql://postgres:postgres@0.0.0.0:5432/postgres?sslmode=disable' \
+  -e 'BOUNDARY_UNLIMITED_POSTGRES_URL=postgresql://postgres:postgres@0.0.0.0:5432/postgres?sslmode=disable' \
   hashicorp/boundary
 ```
 
@@ -112,6 +112,6 @@ docker run \
   -p 9201:9201 \
   -p 9202:9202 \
   -v "$(pwd)":/boundary/ \
-  -e 'BOUNDARY_POSTGRES_URL=postgresql://postgres:postgres@0.0.0.0:5432/postgres?sslmode=disable' \
+  -e 'BOUNDARY_UNLIMITED_POSTGRES_URL=postgresql://postgres:postgres@0.0.0.0:5432/postgres?sslmode=disable' \
   hashicorp/boundary
 ```

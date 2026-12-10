@@ -46,7 +46,7 @@ func (c *TokenCommand) Help() string {
 			"",
 			`    $ curl -H "Authorization: Bearer $(boundary-unlimited config get-token)" -H "Content-Type: application/json" http://127.0.0.1:9200/v1/roles/r_1234567890`,
 			"",
-			"  Note that this command keeps parity with the behavior of other Boundary commands; if the BOUNDARY_TOKEN environment variable it set, it will override the value loaded from the system store. Not only does this keep parity, but it also allows examples such as the one above to work even if there is no stored token but if an environment variable is specified.",
+			"  Note that this command keeps parity with the behavior of other Boundary commands; if the BOUNDARY_UNLIMITED_TOKEN environment variable it set, it will override the value loaded from the system store. Not only does this keep parity, but it also allows examples such as the one above to work even if there is no stored token but if an environment variable is specified.",
 			"",
 		)
 	}

@@ -54,8 +54,8 @@ func startDbInDockerSupported(dialect string, opt ...Option) (cleanup func() err
 	switch dialect {
 	case "postgres", "pgx":
 		switch {
-		case os.Getenv("BOUNDARY_TESTING_PG_URL") != "":
-			url = os.Getenv("BOUNDARY_TESTING_PG_URL")
+		case os.Getenv("BOUNDARY_UNLIMITED_TESTING_PG_URL") != "":
+			url = os.Getenv("BOUNDARY_UNLIMITED_TESTING_PG_URL")
 			return func() error { return nil }, url, "", nil
 		case repository != "":
 			runOpts.Repository = repository

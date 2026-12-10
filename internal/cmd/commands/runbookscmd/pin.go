@@ -86,7 +86,7 @@ func (c *PinCommand) Flags() *base.FlagSets {
 			Name:   "scope-id",
 			Target: &c.flagScopeId,
 			Usage:  "The scope to create the runbook in. Required for create.",
-			EnvVar: "BOUNDARY_SCOPE_ID",
+			EnvVar: "BOUNDARY_UNLIMITED_SCOPE_ID",
 		})
 	}
 	f.StringVar(&base.StringVar{
@@ -134,7 +134,7 @@ func (c *PinCommand) Run(args []string) int {
 		return base.CommandUserError
 	}
 	if c.Func == "create" && c.flagScopeId == "" {
-		c.PrintCliError(fmt.Errorf("Scope ID must be passed in via -scope-id or BOUNDARY_SCOPE_ID"))
+		c.PrintCliError(fmt.Errorf("Scope ID must be passed in via -scope-id or BOUNDARY_UNLIMITED_SCOPE_ID"))
 		return base.CommandUserError
 	}
 	if c.Func == "update" {

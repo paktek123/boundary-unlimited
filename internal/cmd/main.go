@@ -149,6 +149,15 @@ func RunCustom(args []string, runOpts *RunOptions) (exitCode int) {
 		runOpts = &RunOptions{}
 	}
 
+	// Not during shell completion, where any extra output breaks it.
+	if os.Getenv("COMP_LINE") == "" {
+		var w io.Writer = os.Stderr
+		if runOpts.Stderr != nil {
+			w = runOpts.Stderr
+		}
+		warnOldEnv(w)
+	}
+
 	var format string
 	var outputCurlString bool
 	args, format, outputCurlString = setupEnv(args)

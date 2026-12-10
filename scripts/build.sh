@@ -85,10 +85,10 @@ ${GO_CMD} build \
       -X 'github.com/hashicorp/boundary/version.BuildDate=$BUILD_DATE'
       " \
     -o "$BIN_PATH" \
-    ./cmd/boundary
+    ./cmd/boundary-unlimited
 
 # Copy binary into gopath if desired
-if [ "${BOUNDARY_INSTALL_BINARY}x" != "x" ]; then
+if [ "${BOUNDARY_UNLIMITED_INSTALL_BINARY}x" != "x" ]; then
     echo "==> Moving binary into GOPATH/bin..."
     mv -f "${BIN_PATH}" "${GOPATH}/bin/"
 fi

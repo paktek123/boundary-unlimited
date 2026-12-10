@@ -21,10 +21,10 @@ const fakeCommitSha = "0123456789abcdef0123456789abcdef01234567"
 
 func runPin(t *testing.T, fn, addr string, args ...string) (int, *cli.MockUi) {
 	t.Helper()
-	t.Setenv("BOUNDARY_TEST_RB_TOKEN", "at_1234567890_fakefakefake")
+	t.Setenv("BOUNDARY_UNLIMITED_TEST_RB_TOKEN", "at_1234567890_fakefakefake")
 	ui := cli.NewMockUi()
 	c := &PinCommand{Command: base.NewCommand(ui), Func: fn}
-	full := append([]string{"-addr", addr, "-token", "env://BOUNDARY_TEST_RB_TOKEN", "-keyring-type", "none"}, args...)
+	full := append([]string{"-addr", addr, "-token", "env://BOUNDARY_UNLIMITED_TEST_RB_TOKEN", "-keyring-type", "none"}, args...)
 	return c.Run(full), ui
 }
 

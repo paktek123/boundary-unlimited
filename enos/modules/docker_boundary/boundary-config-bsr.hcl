@@ -10,7 +10,7 @@ controller {
   max_page_size = ${max_page_size}
 
   database {
-    url = "env://BOUNDARY_POSTGRES_URL"
+    url = "env://BOUNDARY_UNLIMITED_POSTGRES_URL"
   }
 }
 

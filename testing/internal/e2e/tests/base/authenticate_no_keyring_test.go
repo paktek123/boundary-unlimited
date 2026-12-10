@@ -85,7 +85,7 @@ func TestCliAuthenticateNoKeyring(t *testing.T) {
 			"-format", "json",
 		},
 		Env: []string{
-			fmt.Sprintf("BOUNDARY_ADDR=%s", bc.Address),
+			fmt.Sprintf("BOUNDARY_UNLIMITED_ADDR=%s", bc.Address),
 			fmt.Sprintf("E2E_PASSWORD=%s", bc.AdminLoginPassword),
 		},
 	}

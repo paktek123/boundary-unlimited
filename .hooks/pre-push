@@ -7,7 +7,7 @@ if [[ $remote_url == *"boundary-enterprise"* ]]; then
     exit 0
 fi
 
-if [ -f cmd/boundary/package_registration_ent.go ]; then
+if [ -f cmd/boundary-unlimited/package_registration_ent.go ]; then
     echo "Found enterprise file while pushing to oss remote"
     exit 1
 fi

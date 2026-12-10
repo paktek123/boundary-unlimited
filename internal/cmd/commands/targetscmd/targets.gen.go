@@ -117,7 +117,7 @@ func (c *Command) Flags() *base.FlagSets {
 func (c *Command) Run(args []string) int {
 	initFlags()
 
-	if os.Getenv("BOUNDARY_EXAMPLE_CLI_OUTPUT") != "" {
+	if os.Getenv("BOUNDARY_UNLIMITED_EXAMPLE_CLI_OUTPUT") != "" {
 		c.UI.Output(exampleOutput())
 		return base.CommandSuccess
 	}
@@ -165,7 +165,7 @@ func (c *Command) Run(args []string) int {
 
 		case "list":
 			if c.FlagScopeId == "" {
-				c.PrintCliError(errors.New("Scope ID must be passed in via -scope-id or BOUNDARY_SCOPE_ID"))
+				c.PrintCliError(errors.New("Scope ID must be passed in via -scope-id or BOUNDARY_UNLIMITED_SCOPE_ID"))
 				return base.CommandUserError
 			}
 

@@ -169,7 +169,7 @@ func (c *WorkerCACommand) Run(args []string) int {
 		case "read":
 		case "reinitialize":
 			if c.FlagScopeId == "" {
-				c.PrintCliError(errors.New("Scope ID must be passed in via -scope-id or BOUNDARY_SCOPE_ID"))
+				c.PrintCliError(errors.New("Scope ID must be passed in via -scope-id or BOUNDARY_UNLIMITED_SCOPE_ID"))
 				return base.CommandUserError
 			}
 

@@ -137,7 +137,7 @@ func (c *VaultGenericCommand) Run(args []string) int {
 
 		case "create":
 			if c.FlagCredentialStoreId == "" {
-				c.PrintCliError(errors.New("CredentialStore ID must be passed in via -credential-store-id or BOUNDARY_CREDENTIAL_STORE_ID"))
+				c.PrintCliError(errors.New("CredentialStore ID must be passed in via -credential-store-id or BOUNDARY_UNLIMITED_CREDENTIAL_STORE_ID"))
 				return base.CommandUserError
 			}
 
