@@ -7,7 +7,7 @@ Canonical reference for changes, improvements, and bugfixes for Boundary.
 This section covers changes made in the community-maintained Boundary Unlimited
 fork, which is independent of HashiCorp.
 
-* **Breaking:** the CLI binary is now named `boundary-unlimited` instead of `boundary`, in local builds and the dev Docker image (release zips keep `boundary` until the release workflow is updated), and the CLI help uses the new name. Update scripts, service files and shell completion that call `boundary`. Configuration files, `BOUNDARY_*` environment variables and stored tokens are unchanged.
+* **Breaking:** the CLI binary is now named `boundary-unlimited` instead of `boundary`, in local builds, release zips and the dev Docker image, and the CLI help uses the new name. Update scripts, service files and shell completion that call `boundary`. Configuration files, `BOUNDARY_*` environment variables and stored tokens are unchanged.
 
 ## 0.22.0 (2026/12/10)
 
