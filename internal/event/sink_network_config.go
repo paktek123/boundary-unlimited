@@ -14,11 +14,11 @@ import (
 	"strings"
 )
 
-// ErrNetworkSinkNotSupported is returned for every valid network (http or
-// syslog) sink configuration until the delivery wiring exists. Accepting the
+// ErrNetworkSinkNotSupported is returned for every valid network (http, syslog
+// or otlp) sink configuration until the delivery wiring exists. Accepting the
 // configuration without delivering events would give a false sense of audit
 // streaming (enforcement-first), so the configuration fails closed.
-var ErrNetworkSinkNotSupported = errors.New("network event sinks (http, syslog) are not yet supported: no delivery is wired")
+var ErrNetworkSinkNotSupported = errors.New("network event sinks (http, syslog, otlp) are not yet supported: no delivery is wired")
 
 const (
 	secretEnvPrefix  = "env://"
