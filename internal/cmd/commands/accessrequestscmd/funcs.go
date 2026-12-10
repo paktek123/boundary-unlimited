@@ -111,13 +111,13 @@ func (c *Command) extraHelpFunc(helpMap map[string]func() string) string {
 	switch c.Func {
 	case "":
 		return base.WrapForHelpText([]string{
-			"Usage: boundary access-requests [sub command] [options] [args]",
+			"Usage: boundary-unlimited access-requests [sub command] [options] [args]",
 			"",
 			"  This command allows operations on Boundary access requests.",
 			"",
 			"    Create an access request:",
 			"",
-			`      $ boundary access-requests create -scope-id p_1234567890 -grant 'ids=*;type=target;actions=authorize-session' -duration-seconds 3600 -justification 'incident 42'`,
+			`      $ boundary-unlimited access-requests create -scope-id p_1234567890 -grant 'ids=*;type=target;actions=authorize-session' -duration-seconds 3600 -justification 'incident 42'`,
 			"",
 			"  Please see the access-requests subcommand help for detailed usage information.",
 		})
@@ -127,11 +127,11 @@ func (c *Command) extraHelpFunc(helpMap map[string]func() string) string {
 			note = " Revoking may be refused by the server until it is supported."
 		}
 		helpStr = base.WrapForHelpText([]string{
-			fmt.Sprintf("Usage: boundary access-requests %s [options] [args]", c.Func),
+			fmt.Sprintf("Usage: boundary-unlimited access-requests %s [options] [args]", c.Func),
 			"",
 			fmt.Sprintf("  %s the access request specified by ID. The server decides who may do this; approval is never allowed for the requester.%s Example:", c.Func, note),
 			"",
-			fmt.Sprintf("    $ boundary access-requests %s -id ar_1234567890", c.Func),
+			fmt.Sprintf("    $ boundary-unlimited access-requests %s -id ar_1234567890", c.Func),
 			"",
 			"",
 		})

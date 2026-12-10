@@ -30,11 +30,11 @@ func (c *WorkerLedCommand) extraWorkerLedHelpFunc(helpMap map[string]func() stri
 	switch c.Func {
 	case "create":
 		helpStr = base.WrapForHelpText([]string{
-			"Usage: boundary workers create worker-led [options] [args]",
+			"Usage: boundary-unlimited workers create worker-led [options] [args]",
 			"",
 			"  Create a worker using the worker-led approach by providing an auth token from the worker. Example:",
 			"",
-			`    $ boundary workers create worker-led -name us-east-1-1 -worker-generated-auth-token <token>"`,
+			`    $ boundary-unlimited workers create worker-led -name us-east-1-1 -worker-generated-auth-token <token>"`,
 			"",
 			"",
 		})

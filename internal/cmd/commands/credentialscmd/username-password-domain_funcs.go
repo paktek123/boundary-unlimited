@@ -106,22 +106,22 @@ func (c *UsernamePasswordDomainCommand) extraUsernamePasswordDomainHelpFunc(_ ma
 	switch c.Func {
 	case "create":
 		helpStr = base.WrapForHelpText([]string{
-			"Usage: boundary credentials create username-password-domain -credential-store-id [options] [args]",
+			"Usage: boundary-unlimited credentials create username-password-domain -credential-store-id [options] [args]",
 			"",
 			"  Create a username password domain credential. Example:",
 			"",
-			`    $ boundary credentials create username-password-domain -credential-store-id csvlt_1234567890 -username user -password env://PASSWORD -domain domain`,
+			`    $ boundary-unlimited credentials create username-password-domain -credential-store-id csvlt_1234567890 -username user -password env://PASSWORD -domain domain`,
 			"",
 			"",
 		})
 
 	case "update":
 		helpStr = base.WrapForHelpText([]string{
-			"Usage: boundary credentials update username-password-domain [options] [args]",
+			"Usage: boundary-unlimited credentials update username-password-domain [options] [args]",
 			"",
 			"  Update a username password domain credential given its ID. Example:",
 			"",
-			`    $ boundary credentials update username-password-domain -id clvlt_1234567890 -name devops -description "For DevOps usage"`,
+			`    $ boundary-unlimited credentials update username-password-domain -id clvlt_1234567890 -name devops -description "For DevOps usage"`,
 			"",
 			"",
 		})

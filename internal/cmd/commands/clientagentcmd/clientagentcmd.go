@@ -27,22 +27,22 @@ func (c *ClientAgentCommand) Synopsis() string {
 
 func (c *ClientAgentCommand) Help() string {
 	helpText := `
-Usage: boundary client-agent [sub command] [options]
+Usage: boundary-unlimited client-agent [sub command] [options]
 
   This command allows interacting with the Boundary client agent.
 
   Get the status of the agent:
 
-      $ boundary client-agent status
+      $ boundary-unlimited client-agent status
 
   Pause and resume the agent:
 
-      $ boundary client-agent pause
-      $ boundary client-agent resume
+      $ boundary-unlimited client-agent pause
+      $ boundary-unlimited client-agent resume
 
   List active transparent sessions:
 
-      $ boundary client-agent sessions
+      $ boundary-unlimited client-agent sessions
 
   For a full list of examples, please see the documentation.
 

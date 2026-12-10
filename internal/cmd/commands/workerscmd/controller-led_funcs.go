@@ -18,11 +18,11 @@ func (c *ControllerLedCommand) extraControllerLedHelpFunc(helpMap map[string]fun
 	switch c.Func {
 	case "create":
 		helpStr = base.WrapForHelpText([]string{
-			"Usage: boundary workers create controller-led [options] [args]",
+			"Usage: boundary-unlimited workers create controller-led [options] [args]",
 			"",
 			"  Create a worker using the controller-led approach, receiving an activation token for a worker. Example:",
 			"",
-			`    $ boundary workers create controller-led -name us-east-1-1`,
+			`    $ boundary-unlimited workers create controller-led -name us-east-1-1`,
 			"",
 			"",
 		})

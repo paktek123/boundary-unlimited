@@ -57,33 +57,33 @@ func (c *Command) extraHelpFunc(helpMap map[string]func() string) string {
 	switch c.Func {
 	case "add-accounts":
 		helpStr = base.WrapForHelpText([]string{
-			"Usage: boundary users add-accounts [options] [args]",
+			"Usage: boundary-unlimited users add-accounts [options] [args]",
 			"",
 			`  Associates accounts to a user given its ID. The "account" flag can be specified multiple times. Example:`,
 			"",
-			`    $ boundary users add-accounts -id u_1234567890 -account a_1234567890`,
+			`    $ boundary-unlimited users add-accounts -id u_1234567890 -account a_1234567890`,
 			"",
 			"",
 		})
 
 	case "set-accounts":
 		helpStr = base.WrapForHelpText([]string{
-			"Usage: boundary users set-accounts [options] [args]",
+			"Usage: boundary-unlimited users set-accounts [options] [args]",
 			"",
 			`  Sets the complete set of associated accounts on a user given its ID. The "account" flag can be specified multiple times. Example:`,
 			"",
-			`    $ boundary users set-principals -id u_1234567890 -account a_0987654321 -account a_1234567890`,
+			`    $ boundary-unlimited users set-principals -id u_1234567890 -account a_0987654321 -account a_1234567890`,
 			"",
 			"",
 		})
 
 	case "remove-accounts":
 		helpStr = base.WrapForHelpText([]string{
-			"Usage: boundary users remove-accounts [options] [args]",
+			"Usage: boundary-unlimited users remove-accounts [options] [args]",
 			"",
 			`  Disassociates accounts from a user given its ID. The "account" flag can be specified multiple times. Example:`,
 			"",
-			`    $ boundary users remove-accounts -id u_1234567890 -account a_1234567890`,
+			`    $ boundary-unlimited users remove-accounts -id u_1234567890 -account a_1234567890`,
 			"",
 			"",
 		})

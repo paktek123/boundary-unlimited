@@ -40,11 +40,11 @@ func (c *LdapCommand) Synopsis() string {
 
 func (c *LdapCommand) Help() string {
 	return base.WrapForHelpText([]string{
-		"Usage: boundary authenticate ldap [options] [args]",
+		"Usage: boundary-unlimited authenticate ldap [options] [args]",
 		"",
 		"  Invoke the ldap auth method to authenticate the Boundary CLI. Example:",
 		"",
-		`    $ boundary authenticate ldap -auth-method-id amldap_1234567890 -login-name foo`,
+		`    $ boundary-unlimited authenticate ldap -auth-method-id amldap_1234567890 -login-name foo`,
 		"",
 		"",
 	}) + c.Flags().Help()

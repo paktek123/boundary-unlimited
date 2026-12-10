@@ -7,7 +7,7 @@ Tracking: epic #89, issues #260 and #279. Design: [docs/rfc/runbooks.md](rfc/run
 > and `UpdateRunbook`, each behind an explicit `runbooks` grant resolved
 > through `auth.Verify`. Definitions created or updated this way are stored as
 > `unverified` and script bodies are never returned. The CLI has
-> `boundary runbooks create|read|list|update|delete` (see below). There is no
+> `boundary-unlimited runbooks create|read|list|update|delete` (see below). There is no
 > worker execution, and running a runbook always returns "not yet supported".
 > If the repository, audit emitter or caller resolver cannot be built at
 > startup the API is not registered and a system event with a fixed reason is
@@ -20,11 +20,11 @@ needs an explicit grant.
 
 | Command | Flags |
 |---|---|
-| `boundary runbooks create` | `-scope-id` (required), `-name`, `-description`, `-interpreter`, `-commit-sha`, `-script-path` |
-| `boundary runbooks update` | `-id` and `-version` (both required), plus any of `-name`, `-description`, `-interpreter`, `-commit-sha`, `-script-path`; flags you leave out keep their current value |
-| `boundary runbooks read` | `-id` |
-| `boundary runbooks list` | `-scope-id` (default `global`) |
-| `boundary runbooks delete` | `-id` |
+| `boundary-unlimited runbooks create` | `-scope-id` (required), `-name`, `-description`, `-interpreter`, `-commit-sha`, `-script-path` |
+| `boundary-unlimited runbooks update` | `-id` and `-version` (both required), plus any of `-name`, `-description`, `-interpreter`, `-commit-sha`, `-script-path`; flags you leave out keep their current value |
+| `boundary-unlimited runbooks read` | `-id` |
+| `boundary-unlimited runbooks list` | `-scope-id` (default `global`) |
+| `boundary-unlimited runbooks delete` | `-id` |
 
 * `-commit-sha` must be a full-length lowercase hex commit (40 characters, or 64 for a SHA-256 repository). The
   SDK refuses an unpinned or abbreviated reference before anything is sent.
@@ -38,10 +38,10 @@ needs an explicit grant.
 Example (fake values):
 
 ```
-boundary runbooks create -scope-id global -name restart-service \
+boundary-unlimited runbooks create -scope-id global -name restart-service \
   -interpreter bash -commit-sha 0123456789abcdef0123456789abcdef01234567 \
   -script-path scripts/restart.sh
-boundary runbooks update -id rb_1234567890 -version 1 \
+boundary-unlimited runbooks update -id rb_1234567890 -version 1 \
   -commit-sha 89abcdef0123456789abcdef0123456789abcdef
 ```
 

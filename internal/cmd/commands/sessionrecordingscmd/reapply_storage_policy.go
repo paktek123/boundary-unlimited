@@ -30,11 +30,11 @@ func (c *ReApplyStoragePolicyCommand) Synopsis() string {
 
 func (c *ReApplyStoragePolicyCommand) Help() string {
 	return base.WrapForHelpText([]string{
-		"Usage: boundary session-recordings reapply-storage-policy [args]",
+		"Usage: boundary-unlimited session-recordings reapply-storage-policy [args]",
 		"",
 		"  Reapply a storage policy to a session recording resource. Example:",
 		"",
-		`    $ boundary session-recordings reapply-storage-policy -id sr_0123456789`,
+		`    $ boundary-unlimited session-recordings reapply-storage-policy -id sr_0123456789`,
 		"",
 		"",
 	}) + c.Flags().Help()

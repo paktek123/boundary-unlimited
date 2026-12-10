@@ -75,99 +75,99 @@ func (c *Command) extraHelpFunc(helpMap map[string]func() string) string {
 	switch c.Func {
 	case "add-principals":
 		helpStr = base.WrapForHelpText([]string{
-			"Usage: boundary roles add-principals [options] [args]",
+			"Usage: boundary-unlimited roles add-principals [options] [args]",
 			"",
 			`  Adds principals (users, groups) to a role given its ID. The "principal" flag can be specified multiple times. Example:`,
 			"",
-			`    $ boundary roles add-principals -id r_1234567890 -principal u_1234567890`,
+			`    $ boundary-unlimited roles add-principals -id r_1234567890 -principal u_1234567890`,
 			"",
 			"",
 		})
 
 	case "set-principals":
 		helpStr = base.WrapForHelpText([]string{
-			"Usage: boundary roles set-principals [options] [args]",
+			"Usage: boundary-unlimited roles set-principals [options] [args]",
 			"",
 			`  Sets the complete set of principals (users, groups) on a role given its ID. The "principal" flag can be specified multiple times. Example:`,
 			"",
-			`    $ boundary roles set-principals -id r_1234567890 -principal u_anon -principal sg_1234567890`,
+			`    $ boundary-unlimited roles set-principals -id r_1234567890 -principal u_anon -principal sg_1234567890`,
 			"",
 			"",
 		})
 
 	case "remove-principals":
 		helpStr = base.WrapForHelpText([]string{
-			"Usage: boundary roles remove-principals [options] [args]",
+			"Usage: boundary-unlimited roles remove-principals [options] [args]",
 			"",
 			`  Removes principals (users, groups) from a role given its ID. The "principal" flags can be specified multiple times. Example:`,
 			"",
-			`    $ boundary roles remove-principals -id r_1234567890 -principal sg_1234567890`,
+			`    $ boundary-unlimited roles remove-principals -id r_1234567890 -principal sg_1234567890`,
 			"",
 			"",
 		})
 
 	case "add-grants":
 		helpStr = base.WrapForHelpText([]string{
-			"Usage: boundary roles add-grants [options] [args]",
+			"Usage: boundary-unlimited roles add-grants [options] [args]",
 			"",
 			`  Adds grants to a role given its ID. The "grant" flag can be specified multiple times. Example:`,
 			"",
-			`    $ boundary roles add-grants -id r_1234567890 -grant "ids=*;type=*;actions=read"`,
+			`    $ boundary-unlimited roles add-grants -id r_1234567890 -grant "ids=*;type=*;actions=read"`,
 			"",
 			"",
 		})
 
 	case "set-grants":
 		helpStr = base.WrapForHelpText([]string{
-			"Usage: boundary roles set-grants [options] [args]",
+			"Usage: boundary-unlimited roles set-grants [options] [args]",
 			"",
 			`  Sets the complete set of grants on a role given its ID. The "grant" flag can be specified multiple times. Example:`,
 			"",
-			`    $ boundary roles set-grants -id r_1234567890 -grant "ids=*;type=*;actions=read" -grant "ids=*;type=*;actions=list"`,
+			`    $ boundary-unlimited roles set-grants -id r_1234567890 -grant "ids=*;type=*;actions=read" -grant "ids=*;type=*;actions=list"`,
 			"",
 			"",
 		})
 
 	case "remove-grants":
 		helpStr = base.WrapForHelpText([]string{
-			"Usage: boundary roles remove-grants [options] [args]",
+			"Usage: boundary-unlimited roles remove-grants [options] [args]",
 			"",
 			`  Removes grants from a role given its ID. The "grant" flags can be specified multiple times. Example:`,
 			"",
-			`    $ boundary roles remove-grants -id r_1234567890 -grant "ids=*;type=*;actions=read"`,
+			`    $ boundary-unlimited roles remove-grants -id r_1234567890 -grant "ids=*;type=*;actions=read"`,
 			"",
 			"",
 		})
 
 	case "add-grant-scopes":
 		helpStr = base.WrapForHelpText([]string{
-			"Usage: boundary roles add-grant-scopes [options] [args]",
+			"Usage: boundary-unlimited roles add-grant-scopes [options] [args]",
 			"",
 			`  Adds grant scopes to a role given its ID. The "grant-scope-id" flag can be specified multiple times. Example:`,
 			"",
-			`    $ boundary roles add-grant-scopes -id r_1234567890 -grant-scope-id "this" -grant-scope-id "children"`,
+			`    $ boundary-unlimited roles add-grant-scopes -id r_1234567890 -grant-scope-id "this" -grant-scope-id "children"`,
 			"",
 			"",
 		})
 
 	case "set-grant-scopes":
 		helpStr = base.WrapForHelpText([]string{
-			"Usage: boundary roles set-grant-scopes [options] [args]",
+			"Usage: boundary-unlimited roles set-grant-scopes [options] [args]",
 			"",
 			`  Sets the complete set of grant scopes on a role given its ID. The "grant-scope-id" flag can be specified multiple times. Example:`,
 			"",
-			`    $ boundary roles set-grant-scopes -id r_1234567890 -grant-scope-id "this" -grant-scope-id "children"`,
+			`    $ boundary-unlimited roles set-grant-scopes -id r_1234567890 -grant-scope-id "this" -grant-scope-id "children"`,
 			"",
 			"",
 		})
 
 	case "remove-grant-scopes":
 		helpStr = base.WrapForHelpText([]string{
-			"Usage: boundary roles remove-grant-scopes [options] [args]",
+			"Usage: boundary-unlimited roles remove-grant-scopes [options] [args]",
 			"",
 			`  Removes grant scopes from a role given its ID. The "grant-scope-id" flags can be specified multiple times. Example:`,
 			"",
-			`    $ boundary roles remove-grant-scopes -id r_1234567890 -grant-scope-id "this" -grant-scope-id "children"`,
+			`    $ boundary-unlimited roles remove-grant-scopes -id r_1234567890 -grant-scope-id "this" -grant-scope-id "children"`,
 			"",
 			"",
 		})

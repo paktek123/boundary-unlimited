@@ -32,11 +32,11 @@ func (c *StatusCommand) Synopsis() string {
 
 func (c *StatusCommand) Help() string {
 	helpText := `
-Usage: boundary client-agent status [options]
+Usage: boundary-unlimited client-agent status [options]
 
   Get the status of the boundary client agent:
 
-      $ boundary client-agent status
+      $ boundary-unlimited client-agent status
 
   For a full list of examples, please see the documentation.
 

@@ -24,37 +24,37 @@ func (c *Command) extraHelpFunc(_ map[string]func() string) string {
 	switch c.Func {
 	case "":
 		return base.WrapForHelpText([]string{
-			"Usage: boundary policies [sub command] [options] [args]",
+			"Usage: boundary-unlimited policies [sub command] [options] [args]",
 			"",
 			"  This command allows operations on Boundary policy resources. Example:",
 			"",
 			"    Read a policy:",
 			"",
-			`      $ boundary policies read -id pst_1234567890`,
+			`      $ boundary-unlimited policies read -id pst_1234567890`,
 			"",
 			"  Please see the subcommand help for detailed usage information.",
 		})
 	case "create":
 		helpStr = base.WrapForHelpText([]string{
-			"Usage: boundary policies create [type] [sub command] [options] [args]",
+			"Usage: boundary-unlimited policies create [type] [sub command] [options] [args]",
 			"",
 			"  This command allows create operations on Boundary policy resources. Example:",
 			"",
 			"    Create a storage-type policy:",
 			"",
-			`      $ boundary policies create storage -name prod -description "Prod Storage Policy" -retain-for-days 10 -delete-after-days 20`,
+			`      $ boundary-unlimited policies create storage -name prod -description "Prod Storage Policy" -retain-for-days 10 -delete-after-days 20`,
 			"",
 			"  Please see the typed subcommand help for detailed usage information.",
 		})
 	case "update":
 		helpStr = base.WrapForHelpText([]string{
-			"Usage: boundary policies update [type] [sub command] [options] [args]",
+			"Usage: boundary-unlimited policies update [type] [sub command] [options] [args]",
 			"",
 			"  This command allows update operations on Boundary policy resources. Example:",
 			"",
 			"    Update a storage-type policy:",
 			"",
-			`      $ boundary policies update storage -id pst_1234567890 -name dev -description "Dev Storage Policy" -retain-for-days 1 -delete-after-days 2`,
+			`      $ boundary-unlimited policies update storage -id pst_1234567890 -name dev -description "Dev Storage Policy" -retain-for-days 1 -delete-after-days 2`,
 			"",
 			"  Please see the typed subcommand help for detailed usage information.",
 		})

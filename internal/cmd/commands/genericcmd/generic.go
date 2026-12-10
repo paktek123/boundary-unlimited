@@ -28,7 +28,7 @@ func (c *Command) Help() string {
 		aAn = "an"
 	}
 	return base.WrapForHelpText([]string{
-		fmt.Sprintf("Usage: boundary %s [resource ID] [args]", c.Func),
+		fmt.Sprintf("Usage: boundary-unlimited %s [resource ID] [args]", c.Func),
 		"",
 		fmt.Sprintf("  This command runs %s %s command against the given resource ID. Arguments are the same as the type-specific command.", aAn, c.Func),
 		"",

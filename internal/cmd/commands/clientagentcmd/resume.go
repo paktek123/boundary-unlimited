@@ -31,11 +31,11 @@ func (c *ResumeCommand) Synopsis() string {
 
 func (c *ResumeCommand) Help() string {
 	helpText := `
-Usage: boundary client-agent resume
+Usage: boundary-unlimited client-agent resume
 
   Resume the boundary client agent:
 
-      $ boundary client-agent resume
+      $ boundary-unlimited client-agent resume
 
   For a full list of examples, please see the documentation.
 	

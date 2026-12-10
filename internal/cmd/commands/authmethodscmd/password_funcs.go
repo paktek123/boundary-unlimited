@@ -34,22 +34,22 @@ func (c *PasswordCommand) extraPasswordHelpFunc(helpMap map[string]func() string
 	switch c.Func {
 	case "create":
 		helpStr = base.WrapForHelpText([]string{
-			"Usage: boundary auth-methods create password [options] [args]",
+			"Usage: boundary-unlimited auth-methods create password [options] [args]",
 			"",
 			"  Create a password-type auth method. Example:",
 			"",
-			`    $ boundary auth-methods create password -name prodops -description "Password auth-method for ProdOps"`,
+			`    $ boundary-unlimited auth-methods create password -name prodops -description "Password auth-method for ProdOps"`,
 			"",
 			"",
 		})
 
 	case "update":
 		helpStr = base.WrapForHelpText([]string{
-			"Usage: boundary auth-methods update password [options] [args]",
+			"Usage: boundary-unlimited auth-methods update password [options] [args]",
 			"",
 			"  Update a password-type auth method given its ID. Example:",
 			"",
-			`    $ boundary auth-methods update password -id ampw_1234567890 -name "devops" -description "Password auth-method for DevOps"`,
+			`    $ boundary-unlimited auth-methods update password -id ampw_1234567890 -name "devops" -description "Password auth-method for DevOps"`,
 			"",
 			"",
 		})

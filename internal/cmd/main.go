@@ -228,15 +228,15 @@ func RunCustom(args []string, runOpts *RunOptions) (exitCode int) {
 			compLine = compLine[:point]
 		}
 		args = strings.Split(compLine, " ")
-		args = args[1:] // elide "boundary" since the function below expects it to not be there
+		args = args[1:] // elide the program name since the function below expects it to not be there
 	}
 
 	args = handleHighLevelShortcuts(args, runOpts)
 
 	// Set args back
 	if compLine != "" {
-		// We need to add back "boundary" as well
-		os.Setenv("COMP_LINE", strings.Join(append([]string{"boundary"}, args...), " "))
+		// We need to add back the program name as well
+		os.Setenv("COMP_LINE", strings.Join(append([]string{"boundary-unlimited"}, args...), " "))
 	}
 
 	initCommands(ui, serverCmdUi, runOpts)
@@ -244,11 +244,11 @@ func RunCustom(args []string, runOpts *RunOptions) (exitCode int) {
 	hiddenCommands := []string{"version"}
 
 	cli := &cli.CLI{
-		Name:     "boundary",
+		Name:     "boundary-unlimited",
 		Args:     args,
 		Commands: Commands,
 		HelpFunc: groupedHelpFunc(
-			cli.BasicHelpFunc("boundary"),
+			cli.BasicHelpFunc("boundary-unlimited"),
 		),
 		HelpWriter:                 runOpts.Stderr,
 		HiddenCommands:             hiddenCommands,
@@ -291,7 +291,7 @@ func groupedHelpFunc(f cli.HelpFunc) cli.HelpFunc {
 		var b bytes.Buffer
 		tw := tabwriter.NewWriter(&b, 0, 2, 6, ' ', 0)
 
-		fmt.Fprintf(tw, "Usage: boundary <command> [args]\n")
+		fmt.Fprintf(tw, "Usage: boundary-unlimited <command> [args]\n")
 
 		genericCommands := make([]string, 0, 3)
 		clientCommands := make([]string, 0, 9)

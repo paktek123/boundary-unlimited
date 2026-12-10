@@ -39,11 +39,11 @@ func (c *StatusCommand) Synopsis() string {
 
 func (c *StatusCommand) Help() string {
 	helpText := `
-Usage: boundary cache status [options]
+Usage: boundary-unlimited cache status [options]
 
   Get the status of the boundary cache:
 
-      $ boundary cache status
+      $ boundary-unlimited cache status
 
   For a full list of examples, please see the documentation.
 

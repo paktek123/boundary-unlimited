@@ -38,11 +38,11 @@ func (c *OidcCommand) Synopsis() string {
 
 func (c *OidcCommand) Help() string {
 	return base.WrapForHelpText([]string{
-		"Usage: boundary authenticate oidc [options] [args]",
+		"Usage: boundary-unlimited authenticate oidc [options] [args]",
 		"",
 		"  Invoke the OIDC auth method to authenticate the Boundary CLI. Example:",
 		"",
-		`    $ boundary authenticate oidc -auth-method-id amoidc_1234567890`,
+		`    $ boundary-unlimited authenticate oidc -auth-method-id amoidc_1234567890`,
 		"",
 		"",
 	}) + c.Flags().Help()

@@ -72,22 +72,22 @@ func (c *PasswordCommand) extraPasswordHelpFunc(_ map[string]func() string) stri
 	switch c.Func {
 	case "create":
 		helpStr = base.WrapForHelpText([]string{
-			"Usage: boundary credentials create password -credential-store-id [options] [args]",
+			"Usage: boundary-unlimited credentials create password -credential-store-id [options] [args]",
 			"",
 			"  Create a password credential. Example:",
 			"",
-			`    $ boundary credentials create password -credential-store-id csvlt_1234567890 -password pass`,
+			`    $ boundary-unlimited credentials create password -credential-store-id csvlt_1234567890 -password pass`,
 			"",
 			"",
 		})
 
 	case "update":
 		helpStr = base.WrapForHelpText([]string{
-			"Usage: boundary credentials update password [options] [args]",
+			"Usage: boundary-unlimited credentials update password [options] [args]",
 			"",
 			"  Update a password credential given its ID. Example:",
 			"",
-			`    $ boundary credentials update password -id clvlt_1234567890 -name devops -description "For DevOps usage"`,
+			`    $ boundary-unlimited credentials update password -id clvlt_1234567890 -name devops -description "For DevOps usage"`,
 			"",
 			"",
 		})

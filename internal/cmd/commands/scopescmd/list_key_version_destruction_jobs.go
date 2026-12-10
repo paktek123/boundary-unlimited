@@ -31,13 +31,13 @@ func (c *ListKeyVersionDestructionJobsCommand) Synopsis() string {
 
 func (c *ListKeyVersionDestructionJobsCommand) Help() string {
 	return base.WrapForHelpText([]string{
-		"Usage: boundary scopes list-key-version-destruction-jobs [args]",
+		"Usage: boundary-unlimited scopes list-key-version-destruction-jobs [args]",
 		"",
 		"  List all pending key version destruction jobs within a scope. A key version",
 		"  destruction job asynchronously re-encrypts any existing data with the latest",
 		"  key version before destroying the key version. Example:",
 		"",
-		`    $ boundary scopes list-key-version-destruction-jobs -scope-id global`,
+		`    $ boundary-unlimited scopes list-key-version-destruction-jobs -scope-id global`,
 		"",
 		"",
 	}) + c.Flags().Help()

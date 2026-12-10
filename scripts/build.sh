@@ -61,7 +61,7 @@ fi
 BASE_PRODUCT_VERSION=${BASE_PRODUCT_VERSION:=$(cat version/VERSION)}
 
 # Declare binary paths!
-BINARY_NAME="boundary${BINARY_SUFFIX}"
+BINARY_NAME="boundary-unlimited${BINARY_SUFFIX}"
 BIN_PATH=${BIN_PATH:=bin/${BINARY_NAME}}
 BIN_PARENT_DIR="${BIN_PATH%/*}"
 BIN_PARENT_DIR="${BIN_PARENT_DIR##*/}"

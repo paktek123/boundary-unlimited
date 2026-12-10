@@ -60,11 +60,11 @@ func (c *MigrateCommand) Synopsis() string {
 
 func (c *MigrateCommand) Help() string {
 	return base.WrapForHelpText([]string{
-		"Usage: boundary database migrate [options]",
+		"Usage: boundary-unlimited database migrate [options]",
 		"",
 		"  Migrate Boundary's database:",
 		"",
-		"    $ boundary database migrate -config=/etc/boundary/controller.hcl",
+		"    $ boundary-unlimited database migrate -config=/etc/boundary/controller.hcl",
 		"",
 		"  For a full list of examples, please see the documentation.",
 	}) + c.Flags().Help()

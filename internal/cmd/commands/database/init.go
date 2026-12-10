@@ -54,11 +54,11 @@ func (c *InitCommand) Synopsis() string {
 
 func (c *InitCommand) Help() string {
 	return base.WrapForHelpText([]string{
-		"Usage: boundary database init [options]",
+		"Usage: boundary-unlimited database init [options]",
 		"",
 		"  Initialize Boundary's database:",
 		"",
-		"    $ boundary database init -config=/etc/boundary/controller.hcl",
+		"    $ boundary-unlimited database init -config=/etc/boundary/controller.hcl",
 		"",
 		"  Unless told not to via flags, some initial resources will be created, in the following order and in the indicated scopes:",
 		"",

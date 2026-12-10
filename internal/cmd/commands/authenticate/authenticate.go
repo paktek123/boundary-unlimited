@@ -28,29 +28,29 @@ func (c *Command) Synopsis() string {
 
 func (c *Command) Help() string {
 	return base.WrapForHelpText([]string{
-		"Usage: boundary authenticate [sub command] [options] [args]",
+		"Usage: boundary-unlimited authenticate [sub command] [options] [args]",
 		"",
 		"  This command authenticates the Boundary commandline client using a specified auth method. Examples:",
 		"",
 		"    Authenticate with the primary auth method in the global scope:",
 		"",
-		"      $ boundary authenticate",
+		"      $ boundary-unlimited authenticate",
 		"",
 		"    Authenticate using the primary auth method in a specific scope",
 		"",
-		"      $ boundary authenticate password -scope-id o_1234567890",
+		"      $ boundary-unlimited authenticate password -scope-id o_1234567890",
 		"",
 		"    Authenticate with a password auth method using a specific auth method ID:",
 		"",
-		"      $ boundary authenticate password -auth-method-id ampw_1234567890",
+		"      $ boundary-unlimited authenticate password -auth-method-id ampw_1234567890",
 		"",
 		"    Authenticate with an OIDC auth method using a specific auth method ID:",
 		"",
-		"      $ boundary authenticate oidc -auth-method-id amoidc_1234567890",
+		"      $ boundary-unlimited authenticate oidc -auth-method-id amoidc_1234567890",
 		"",
 		"    Authenticate with an LDAP auth method:",
 		"",
-		"      $ boundary authenticate ldap -auth-method-id amldap_1234567890",
+		"      $ boundary-unlimited authenticate ldap -auth-method-id amldap_1234567890",
 		"",
 		"  Please see the auth method subcommand help for detailed usage information.",
 	}) + c.Flags().Help()
@@ -95,7 +95,7 @@ func (c *Command) Run(args []string) int {
 	aClient := authmethods.NewClient(client)
 	pri, err := getPrimaryAuthMethodId(c.Context, aClient, scope.Global.String(), "")
 	if err != nil {
-		c.PrintCliError(errors.New("Error looking up primary auth method ID for the global scope. Try setting a primary auth method for the global scope, or use an auth method subcommand (see 'boundary authenticate -h' for available sub command usage)."))
+		c.PrintCliError(errors.New("Error looking up primary auth method ID for the global scope. Try setting a primary auth method for the global scope, or use an auth method subcommand (see 'boundary-unlimited authenticate -h' for available sub command usage)."))
 		return base.CommandUserError
 	}
 

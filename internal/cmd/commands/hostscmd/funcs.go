@@ -17,37 +17,37 @@ func (c *Command) extraHelpFunc(helpMap map[string]func() string) string {
 	switch c.Func {
 	case "":
 		return base.WrapForHelpText([]string{
-			"Usage: boundary hosts [sub command] [options] [args]",
+			"Usage: boundary-unlimited hosts [sub command] [options] [args]",
 			"",
 			"  This command allows operations on Boundary host resources. Example:",
 			"",
 			"    Read a host:",
 			"",
-			`      $ boundary hosts read -id hst_1234567890`,
+			`      $ boundary-unlimited hosts read -id hst_1234567890`,
 			"",
 			"  Please see the hosts subcommand help for detailed usage information.",
 		})
 	case "create":
 		helpStr = base.WrapForHelpText([]string{
-			"Usage: boundary hosts create [type] [sub command] [options] [args]",
+			"Usage: boundary-unlimited hosts create [type] [sub command] [options] [args]",
 			"",
 			"  This command allows create operations on Boundary host resources. Example:",
 			"",
 			"    Create a static-type host:",
 			"",
-			`      $ boundary hosts create static -name prodops -description "For ProdOps usage"`,
+			`      $ boundary-unlimited hosts create static -name prodops -description "For ProdOps usage"`,
 			"",
 			"  Please see the typed subcommand help for detailed usage information.",
 		})
 	case "update":
 		helpStr = base.WrapForHelpText([]string{
-			"Usage: boundary hosts update [type] [sub command] [options] [args]",
+			"Usage: boundary-unlimited hosts update [type] [sub command] [options] [args]",
 			"",
 			"  This command allows update operations on Boundary host resources. Example:",
 			"",
 			"    Update a static-type host:",
 			"",
-			`      $ boundary hosts update static -id hst_1234567890 -name devops -description "For DevOps usage"`,
+			`      $ boundary-unlimited hosts update static -id hst_1234567890 -name devops -description "For DevOps usage"`,
 			"",
 			"  Please see the typed subcommand help for detailed usage information.",
 		})

@@ -47,7 +47,7 @@ func (c *AutocompleteCommand) Help() string {
 		subcmd = " install"
 	}
 	return base.WrapForHelpText([]string{
-		fmt.Sprintf("Usage: boundary config autocomplete%s [options] [args]", subcmd),
+		fmt.Sprintf("Usage: boundary-unlimited config autocomplete%s [options] [args]", subcmd),
 		"",
 		fmt.Sprintf("  This command %s autocompletion support for Boundary's CLI", verb),
 	})

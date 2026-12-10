@@ -125,11 +125,11 @@ func (c *Command) Synopsis() string {
 
 func (c *Command) Help() string {
 	helpText := `
-Usage: boundary dev [options]
+Usage: boundary-unlimited dev [options]
 
   Start a dev environment: 
 
-      $ boundary dev
+      $ boundary-unlimited dev
 
   For a full list of examples, please see the documentation.
 

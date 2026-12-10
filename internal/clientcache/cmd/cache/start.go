@@ -59,11 +59,11 @@ func (c *StartCommand) Synopsis() string {
 
 func (c *StartCommand) Help() string {
 	helpText := `
-Usage: boundary cache start [options]
+Usage: boundary-unlimited cache start [options]
 
   Start a cache:
 
-      $ boundary cache start
+      $ boundary-unlimited cache start
 
   For a full list of examples, please see the documentation.
 

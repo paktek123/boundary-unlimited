@@ -31,11 +31,11 @@ func (c *RotateKeysCommand) Synopsis() string {
 
 func (c *RotateKeysCommand) Help() string {
 	return base.WrapForHelpText([]string{
-		"Usage: boundary scopes rotate-keys [args]",
+		"Usage: boundary-unlimited scopes rotate-keys [args]",
 		"",
 		"  Deactivates a given scope's current KEK and DEKs and activates a new set of keys for the scope. Example:",
 		"",
-		`    $ boundary scopes rotate-keys -scope-id global`,
+		`    $ boundary-unlimited scopes rotate-keys -scope-id global`,
 		"",
 		"",
 	}) + c.Flags().Help()

@@ -22,7 +22,7 @@ Tracking: epic #22, issue #27. Design: [docs/rfc/kubernetes-target.md](rfc/kuber
 | Worker relay to a Kubernetes API server over mandatory, verified TLS; registered as a proxy handler that refuses every session (fail closed) | `internal/daemon/worker/proxy/kube` |
 | `KubernetesSessionInput` message (non-secret fields only) and its fail-closed worker decoder, installed as the proxy's input decoder. Nothing on the controller side builds the message yet | `internal/proto/controller/servers/services/v1/kubernetes_session_input.proto`, `internal/daemon/worker/proxy/kube/session_input.go` |
 | Kubeconfig builder: TLS-verifying, written to a private 0600 temp file, exec-plugin kubeconfigs rejected | `internal/cmd/commands/connect` (`kubeconfig.go`) |
-| Parsing of a brokered Kubernetes credential for `boundary connect kube` | `internal/cmd/commands/connect/kubecreds` |
+| Parsing of a brokered Kubernetes credential for `boundary-unlimited connect kube` | `internal/cmd/commands/connect/kubecreds` |
 
 ## Properties the feature keeps
 
@@ -42,4 +42,4 @@ Tracking: epic #22, issue #27. Design: [docs/rfc/kubernetes-target.md](rfc/kuber
   (issue #397). Until then the registered worker handler
   (`internal/daemon/worker/proxy/kube/register.go`) refuses every session with
   "missing kubernetes session input" before relaying any byte.
-* **`boundary connect kube` flags** and the end-to-end session path (issue #26).
+* **`boundary-unlimited connect kube` flags** and the end-to-end session path (issue #26).
