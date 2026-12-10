@@ -4,19 +4,11 @@
 package event
 
 import (
-	"errors"
 	"fmt"
 	"net/url"
 	"regexp"
 	"time"
 )
-
-// ErrOTLPSinkNotSupported is returned for every valid otlp sink configuration
-// until a delivery factory for the OTLP/HTTP JSON exporter is registered.
-// Accepting the configuration without delivering events would give a false
-// sense of audit streaming (enforcement-first), so the configuration fails
-// closed.
-var ErrOTLPSinkNotSupported = errors.New("otlp sink: not yet supported: no delivery is wired")
 
 const (
 	otlpMaxHeaders       = 16
