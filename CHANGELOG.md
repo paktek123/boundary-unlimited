@@ -6,6 +6,7 @@ Canonical reference for changes, improvements, and bugfixes for Boundary.
 
 This section covers changes made in the community-maintained Boundary Unlimited
 fork, which is independent of HashiCorp.
+* access requests: fix every approval being refused with "forbidden" because the approver's grants were never loaded. An approver must hold each requested grant as the exact same string; a broader grant does not count (Refs #322).
 
 ## 0.22.0 (2026/12/10)
 
