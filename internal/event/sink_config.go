@@ -138,14 +138,8 @@ func (sc *SinkConfig) Validate() error {
 	// is linked into cmd/boundary). Without it even a fully valid configuration
 	// is refused instead of silently dropping events. Note this makes Validate
 	// depend on process-global registry state.
-	if (sc.Type == HTTPSink || sc.Type == SyslogSink) && registeredNetworkSinkFactory() == nil {
+	if (sc.Type == HTTPSink || sc.Type == SyslogSink || sc.Type == OTLPSink) && registeredNetworkSinkFactory() == nil {
 		return fmt.Errorf("%s: %w", op, ErrNetworkSinkNotSupported)
-	}
-
-	// The otlp sink has no delivery factory yet (slice (b) of #431), so a
-	// valid configuration is still refused.
-	if sc.Type == OTLPSink {
-		return fmt.Errorf("%s: %w", op, ErrOTLPSinkNotSupported)
 	}
 
 	return nil
