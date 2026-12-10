@@ -5,6 +5,7 @@ package ssh
 
 import (
 	"context"
+	stderrors "errors"
 
 	"github.com/hashicorp/boundary/internal/daemon/worker/proxy/rulesets"
 	"github.com/hashicorp/boundary/internal/errors"
@@ -12,15 +13,21 @@ import (
 	"github.com/hashicorp/boundary/internal/guardrails"
 )
 
+// Fixed sentinel errors: they carry no rule text and need no context.
+var (
+	errUnexpectedRuleSetKind = stderrors.New("unexpected rule set kind")
+	errUndecodableGuardrails = stderrors.New("undecodable guardrails rule set")
+)
+
 // recomputeGuardrailsHash recomputes the hash of a delivered guardrails set
 // from its bounded wire decode. Errors carry no rule text.
 func recomputeGuardrailsHash(kind services.SessionRuleSet_Kind, compiled []byte) (string, error) {
 	if kind != services.SessionRuleSet_KIND_GUARDRAILS {
-		return "", errors.E(context.Background(), errors.WithMsg("unexpected rule set kind"))
+		return "", errUnexpectedRuleSetKind
 	}
 	rules, err := guardrails.DecodeRules(compiled, guardrails.Limits{})
 	if err != nil {
-		return "", errors.E(context.Background(), errors.WithMsg("undecodable guardrails rule set"))
+		return "", errUndecodableGuardrails
 	}
 	return guardrails.HashRules(rules), nil
 }
