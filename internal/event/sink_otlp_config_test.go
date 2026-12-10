@@ -4,6 +4,7 @@
 package event
 
 import (
+	"io"
 	"path/filepath"
 	"strings"
 	"testing"
@@ -74,8 +75,7 @@ func TestOTLPSinkTypeConfig_NilRefused(t *testing.T) {
 	assert.ErrorIs(t, c.Validate(), ErrInvalidParameter)
 }
 
-func TestSinkConfig_OTLPNotYetSupported(t *testing.T) {
-	t.Parallel()
+func TestSinkConfig_OTLPRequiresDeliveryFactory(t *testing.T) {
 	valid := &SinkConfig{
 		Name:       "otlp-sink",
 		EventTypes: []Type{AuditType},
@@ -83,18 +83,26 @@ func TestSinkConfig_OTLPNotYetSupported(t *testing.T) {
 		Type:       OTLPSink,
 		OTLPConfig: validOTLPConfig(),
 	}
+
+	// Without a registered delivery factory a valid otlp sink is refused.
+	RegisterNetworkSinkFactory(nil)
 	err := valid.Validate()
 	require.Error(t, err)
-	assert.ErrorIs(t, err, ErrOTLPSinkNotSupported)
+	assert.ErrorIs(t, err, ErrNetworkSinkNotSupported)
 
-	// A broken otlp block is reported as invalid before the not-supported error.
+	// With a factory registered it is accepted.
+	RegisterNetworkSinkFactory(func(*SinkConfig) (io.Writer, error) { return io.Discard, nil })
+	t.Cleanup(func() { RegisterNetworkSinkFactory(nil) })
+	require.NoError(t, valid.Validate())
+
+	// A broken otlp block is reported as invalid.
 	broken := *valid
 	broken.OTLPConfig = validOTLPConfig()
 	broken.OTLPConfig.URL = "http://collector.example.com"
 	err = broken.Validate()
 	require.Error(t, err)
 	assert.ErrorIs(t, err, ErrInvalidParameter)
-	assert.NotErrorIs(t, err, ErrOTLPSinkNotSupported)
+	assert.NotErrorIs(t, err, ErrNetworkSinkNotSupported)
 
 	missing := *valid
 	missing.OTLPConfig = nil

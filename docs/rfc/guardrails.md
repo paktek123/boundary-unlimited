@@ -237,3 +237,19 @@ epic #88. These replace the former "Open security questions".
 * An approval for command X cannot be used for command Y, another session,
   another requester, a second time, or after TTL; self-approval is rejected.
 * Canary command text never appears in any captured event, error or log line.
+
+## Rule set delivery status
+
+What exists on main today. Nothing here changes behaviour: no session receives a
+guardrails rule set yet, so a session that requires guardrails is refused.
+
+- Wire format: `guardrails.EncodeRules`, `DecodeRules` and `HashRules`
+  (`internal/guardrails/wire.go`), versioned, bounded and strict.
+- Controller holder: `internal/daemon/controller/rulesource` and its
+  `SessionRuleSets` builder; not called from `AuthorizeSession` yet.
+- Proto: `session_rule_sets` on `LookupSessionResponse`; nothing populates it.
+- Worker verifier: `internal/daemon/worker/proxy/rulesets`.
+- Config: a `guardrail_rules` stanza is rejected with "not yet supported".
+
+Not done: delivering the set to the worker and building `WithGuardrails` from it
+in the registered ssh handler.

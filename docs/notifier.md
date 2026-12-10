@@ -28,3 +28,9 @@ which notifies on committed transitions (Refs #346). Delivery is best-effort: a
 failed notification never changes request state. If the fan-out cannot be built,
 the access-request API is not registered (fail closed) and a fixed-reason system
 event is written.
+
+## Email (not yet supported)
+
+An SMTP `email` sender is designed in [docs/rfc/notifications-email.md](rfc/notifications-email.md).
+It is **not yet supported**: `type = "email"` is still rejected, and no `email`
+key is accepted until the enforcing sender code, tests and docs have merged.
