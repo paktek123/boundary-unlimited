@@ -38,6 +38,10 @@ type ApproverContext struct {
 	CanApprove bool
 	// Grants are the approver's resolved grant strings.
 	Grants []string
+	// Covers reports whether the approver's own permissions allow everything a
+	// requested grant string would give, for example through a broader grant.
+	// Nil means only an exact match in Grants counts.
+	Covers func(grant string) bool
 }
 
 // ApprovalPolicy configures approval validation.
@@ -126,10 +130,9 @@ func isWildcardGrant(n string) bool {
 // It is a pure function and does not change req. Nothing here is a
 // capability by itself: the caller must still call Approve/RecordApproval.
 //
-// Superset check limitation: grants are compared as normalised strings
-// (exact match after trimming, lower-casing and segment sorting), not parsed
-// with internal/perms, so an approver holding a broader grant that covers a
-// requested narrower one is still rejected. This fails closed.
+// The approver must hold every requested grant: either the same normalised
+// string in Grants, or broader permissions that approver.Covers accepts. A
+// requested all-ids, all-actions grant is only accepted as an exact string.
 func ValidateApproval(req Request, approver ApproverContext, now time.Time, policy ApprovalPolicy) error {
 	if policy.MaxTTL <= 0 {
 		return fmt.Errorf("%w: max TTL must be positive", ErrInvalidPolicy)
@@ -161,11 +164,14 @@ func ValidateApproval(req Request, approver ApproverContext, now time.Time, poli
 		if n == "" {
 			return fmt.Errorf("%w: empty grant", ErrInvalidInput)
 		}
-		_, ok := held[n]
-		if isWildcardGrant(n) && !ok {
+		if _, ok := held[n]; ok {
+			continue
+		}
+		if isWildcardGrant(n) {
 			return ErrWildcardGrant
 		}
-		if !ok {
+		// Covers gets the string as requested: resource ids are case-sensitive.
+		if approver.Covers == nil || !approver.Covers(g) {
 			return ErrGrantsNotHeld
 		}
 	}

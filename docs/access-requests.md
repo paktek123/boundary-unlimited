@@ -35,6 +35,12 @@ Tracking: epic #3, issue #18. Design: [docs/rfc/access-requests.md](rfc/access-r
 * **Narrow grants.** Overlay grants are limited to the request's scope and
   wildcard grants are dropped. Approval is bound to the exact grants that were
   reviewed (grant hash).
+* **Approvers cannot give more than they have.** Besides the explicit
+  `approve` grant, the approver needs every requested grant: the same string, or
+  broader permissions that allow each requested action on each requested id in
+  the request's scope. A request that names all ids or all actions, no id, a
+  child type under a parent id, output fields or a template is only accepted as
+  an exact string. The approver's own temporary access does not count.
 * **No self-approval**, and terminal requests are frozen.
 * **Audited.** Create, approve, deny, cancel, expire and every overlay grant
   emit identifier-only events; justifications and secrets are never included.
