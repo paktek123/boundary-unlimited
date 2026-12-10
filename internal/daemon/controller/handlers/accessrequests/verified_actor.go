@@ -6,6 +6,8 @@ package accessrequests
 import (
 	"context"
 	"errors"
+	"sort"
+	"strings"
 
 	"github.com/hashicorp/boundary/internal/accessrequest"
 	"github.com/hashicorp/boundary/internal/daemon/controller/auth"
@@ -88,7 +90,42 @@ func (r *VerifiedActorResolver) Actor(ctx context.Context, scopeId string) (acce
 		Id:      anyRequestId,
 		Type:    resource.AccessRequest,
 	}, action.Approve, res.UserId).Authorized
+	actor.Grants = heldGrantStrings(acl, scopeId)
 	return actor, nil
+}
+
+// heldGrantStrings returns the canonical grant strings the verified ACL holds
+// for scopeId: grants scoped directly to scopeId and grants that apply to every
+// descendant of global. The approval domain requires the approver to hold each
+// requested grant as the exact same string, so the approver's strings use the
+// same form as requests (ids=<id>;type=<type>;actions=<sorted list>). Grants
+// scoped to an ancestor of scopeId are not included, so the approver fails
+// closed in that case.
+func heldGrantStrings(acl perms.ACL, scopeId string) []string {
+	var all []perms.AclGrant
+	all = append(all, acl.DirectScopeGrantMap()[scopeId]...)
+	all = append(all, acl.DescendantsGrants()...)
+	seen := make(map[string]struct{}, len(all))
+	out := make([]string, 0, len(all))
+	for _, g := range all {
+		if len(g.ActionSet) == 0 {
+			// Output-field-only grants do not authorize any grant string.
+			continue
+		}
+		_, names := g.Actions()
+		sort.Strings(names)
+		id := g.Id
+		if id == "" {
+			id = "*"
+		}
+		s := "ids=" + id + ";type=" + g.Type.String() + ";actions=" + strings.Join(names, ",")
+		if _, ok := seen[s]; ok {
+			continue
+		}
+		seen[s] = struct{}{}
+		out = append(out, s)
+	}
+	return out
 }
 
 // Allowed reports whether the verified ACL holds the explicit grant for act on

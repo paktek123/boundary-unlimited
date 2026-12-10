@@ -53,13 +53,22 @@ func DefaultApprovalPolicy() ApprovalPolicy {
 }
 
 // normalizeGrant canonicalises a grant string for comparison: surrounding
-// space is trimmed, text is lower-cased and the ';'-separated segments are
-// trimmed and sorted so that segment order does not matter. Comparison is
-// case-insensitive by design (grant ids are lower-case in practice).
+// space is trimmed, text is lower-cased, the ';'-separated segments are trimmed
+// and sorted so that segment order does not matter, and the comma-separated
+// values of an actions= segment are sorted too. Comparison is case-insensitive
+// by design (grant ids are lower-case in practice).
 func normalizeGrant(g string) string {
 	parts := strings.Split(strings.ToLower(strings.TrimSpace(g)), ";")
 	for i := range parts {
 		parts[i] = strings.TrimSpace(parts[i])
+		if k, v, ok := strings.Cut(parts[i], "="); ok && k == "actions" {
+			acts := strings.Split(v, ",")
+			for j := range acts {
+				acts[j] = strings.TrimSpace(acts[j])
+			}
+			sort.Strings(acts)
+			parts[i] = k + "=" + strings.Join(acts, ",")
+		}
 	}
 	sort.Strings(parts)
 	return strings.Join(parts, ";")
