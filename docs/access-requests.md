@@ -19,6 +19,10 @@ Tracking: epic #3, issue #18. Design: [docs/rfc/access-requests.md](rfc/access-r
 | Service composing policy, audit events and notifications | `internal/accessrequest` (`service.go`) |
 | Grant overlay: approved, unexpired requests add exactly their approved grants for `authorize-session` | `internal/accessrequest/merge.go`, `internal/daemon/controller/handlers/targets/overlay_authorizer.go` |
 | Sweeper that audits and then expires overdue requests | `internal/accessrequest` (`sweeper.go`) |
+| gRPC adapter for the generated `AccessRequestServiceServer` (requester from the authenticated actor, visibility limited to requester or scope approver, version required for decisions, revoke refused); **not registered** in the controller | `internal/daemon/controller/handlers/accessrequests` |
+| `access-request` resource type and its explicit-only grants (`type=access-request;actions=create,list,read,cancel,approve,deny,revoke`); neither `type=*` nor `actions=*` ever covers it | `internal/types/resource`, `internal/perms` |
+| Go SDK client for the access-request API (create, read, list, approve, deny, cancel, revoke); the controller does not serve the API yet, so every call fails | `api/accessrequests` |
+| Notification fan-out and `notifier` config (the stanza is still refused at load) | `internal/notify`, [docs/notifier.md](notifier.md) |
 | gRPC adapter for the generated `AccessRequestServiceServer` (requester from the authenticated actor, visibility limited to requester or scope approver, version required for decisions, revoke refused); registered by `buildAccessRequestServer` (`internal/daemon/controller/accessrequest_server.go`) only when the stanza is enabled and valid | `internal/daemon/controller/handlers/accessrequests` |
 | `access-request` resource type and its explicit-only grants (`type=access-request;actions=create,list,read,cancel,approve,deny,revoke`); neither `type=*` nor `actions=*` ever covers it | `internal/types/resource`, `internal/perms` |
 | Go SDK client for the access-request API (create, read, list, approve, deny, cancel, revoke); the controller serves the API only when `access_requests` is enabled | `api/accessrequests` |
@@ -31,6 +35,12 @@ Tracking: epic #3, issue #18. Design: [docs/rfc/access-requests.md](rfc/access-r
 * **Narrow grants.** Overlay grants are limited to the request's scope and
   wildcard grants are dropped. Approval is bound to the exact grants that were
   reviewed (grant hash).
+* **Approvers cannot give more than they have.** Besides the explicit
+  `approve` grant, the approver needs every requested grant: the same string, or
+  broader permissions that allow each requested action on each requested id in
+  the request's scope. A request that names all ids or all actions, no id, a
+  child type under a parent id, output fields or a template is only accepted as
+  an exact string. The approver's own temporary access does not count.
 * **No self-approval**, and terminal requests are frozen.
 * **Audited.** Create, approve, deny, cancel, expire and every overlay grant
   emit identifier-only events; justifications and secrets are never included.

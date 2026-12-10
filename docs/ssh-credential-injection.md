@@ -30,6 +30,9 @@ message is missing or malformed, when its connection id does not match the
 connection being proxied, when neither a pinned host key nor a host CA is
 present, or when there are more than `hostkeypolicy.MaxHostKeys` entries.
 
+The controller does not populate this message yet: an `ssh` target has no
+stored host key policy (tracked on issue #347), so no input is sent and the decoder
+refuses every ssh session until that lands.
 The controller does not send this message yet. Merged so far, none of it enabled:
 
 * `BuildSessionInput`
@@ -61,6 +64,19 @@ The controller does not send this message yet. Merged so far, none of it enabled
   yet): `username_password`, `ssh_private_key` (optional passphrase) and the
   Vault `vault-ssh-certificate` library (planned, issue #8). `json` and
   `username_password_domain` are rejected.
+
+## Worker authentication library (not yet reachable)
+
+The worker package `internal/daemon/worker/proxy/ssh/injectauth` turns a
+credential into upstream SSH authentication methods and is used by
+`NewClientUpstream` (`upstream.go`). It supports a password, a private key with
+an optional passphrase, and a private key with an OpenSSH certificate. It fails
+closed with fixed-reason errors: a certificate without its key, an encrypted
+key without a passphrase, an unparsable key, an unsupported key type or an RSA
+key shorter than the minimum are all refused, and no key bytes appear in
+errors. This is a library only: no ssh target can reach it yet because the
+controller neither accepts the injected purpose on ssh targets nor sends a host
+key policy (see below), so it does not change what a session can do today.
 
 ## Worker authentication library (not yet reachable)
 

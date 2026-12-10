@@ -45,6 +45,9 @@ type Actor struct {
 	CanApprove bool
 	// Grants are the actor's resolved grant strings.
 	Grants []string
+	// Covers reports whether the actor's own permissions allow everything a
+	// grant string would give. Nil means only exact matches in Grants count.
+	Covers func(grant string) bool
 }
 
 // ServiceConfig carries the Service dependencies. Repo, Audit, Clock and
