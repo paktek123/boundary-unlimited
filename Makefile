@@ -64,7 +64,7 @@ build-no-ui:
 	@CGO_ENABLED=$(CGO_ENABLED) BUILD_TAGS='$(BUILD_TAGS)' sh -c "'$(CURDIR)/scripts/build.sh'"
 
 .PHONY: install
-install: export BOUNDARY_INSTALL_BINARY=1
+install: export BOUNDARY_UNLIMITED_INSTALL_BINARY=1
 install: build
 
 .PHONY: install-no-plugins
@@ -420,7 +420,7 @@ docker-build-dev: build
 version:
 	@go run \
 		-ldflags "-X 'github.com/hashicorp/boundary/version.Version=$(shell cat version/VERSION)'" \
-		./cmd/boundary version \
+		./cmd/boundary-unlimited version \
 		| awk '/Version Number:/ { print $$3 }'
 
 EDITION?=
@@ -428,7 +428,7 @@ EDITION?=
 # This is used for release builds by .github/workflows/build.yml
 edition:
 	@if [ -z "$(EDITION)" ]; then \
-		go run ./cmd/boundary version -format=json | jq -r '.version_metadata // "oss"'; \
+		go run ./cmd/boundary-unlimited version -format=json | jq -r '.version_metadata // "oss"'; \
 	else \
 		echo $(EDITION); \
 	fi; \

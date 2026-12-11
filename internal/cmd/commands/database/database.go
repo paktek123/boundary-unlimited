@@ -24,13 +24,13 @@ func (c *Command) Synopsis() string {
 
 func (c *Command) Help() string {
 	return base.WrapForHelpText([]string{
-		"Usage: boundary database [sub command] [options] [args]",
+		"Usage: boundary-unlimited database [sub command] [options] [args]",
 		"",
 		"  This command allows operations on Boundary's database. Example:",
 		"",
 		"    Initialize the database:",
 		"",
-		`      $ boundary database init`,
+		`      $ boundary-unlimited database init`,
 		"",
 		"  Please see the database subcommand help for detailed usage information.",
 	})

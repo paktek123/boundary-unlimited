@@ -38,7 +38,7 @@ Set the appropriate environment variables...
 export E2E_TESTS=true  # This is needed for any e2e test. Otherwise, the test is skipped
 
 # For e2e/tests/base
-export BOUNDARY_ADDR=  # e.g. http://127.0.0.1:9200
+export BOUNDARY_UNLIMITED_ADDR=  # e.g. http://127.0.0.1:9200
 export E2E_PASSWORD_AUTH_METHOD_ID=  # e.g. ampw_1234567890
 export E2E_PASSWORD_ADMIN_LOGIN_NAME=  # e.g. "admin"
 export E2E_PASSWORD_ADMIN_PASSWORD=  # e.g. "password"
@@ -49,7 +49,7 @@ export E2E_SSH_KEY_PATH=  # e.g. /Users/username/key.pem
 export E2E_SSH_USER=  # e.g. ubuntu
 
 # For e2e/tests/base_with_vault
-export BOUNDARY_ADDR=  # e.g. http://127.0.0.1:9200
+export BOUNDARY_UNLIMITED_ADDR=  # e.g. http://127.0.0.1:9200
 export E2E_PASSWORD_AUTH_METHOD_ID=  # e.g. ampw_1234567890
 export E2E_PASSWORD_ADMIN_LOGIN_NAME=  # e.g. "admin"
 export E2E_PASSWORD_ADMIN_PASSWORD=  # e.g. "password"
@@ -62,7 +62,7 @@ export E2E_SSH_KEY_PATH=  # e.g. /Users/username/key.pem
 export E2E_SSH_USER=  # e.g. ubuntu
 
 # For e2e/tests/aws
-export BOUNDARY_ADDR=  # e.g. http://127.0.0.1:9200
+export BOUNDARY_UNLIMITED_ADDR=  # e.g. http://127.0.0.1:9200
 export E2E_PASSWORD_AUTH_METHOD_ID=  # e.g. ampw_1234567890
 export E2E_PASSWORD_ADMIN_LOGIN_NAME=  # e.g. "admin"
 export E2E_PASSWORD_ADMIN_PASSWORD=  # e.g. "password"
@@ -117,7 +117,7 @@ bash scripts/test_e2e_env.sh
 
 Take the printed environment variable information and export them into another terminal session
 ```
-export BOUNDARY_ADDR=
+export BOUNDARY_UNLIMITED_ADDR=
 export E2E_PASSWORD_AUTH_METHOD_ID=
 ...
 ```

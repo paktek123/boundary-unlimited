@@ -119,8 +119,8 @@ func InitBoundaryDatabase(t testing.TB, pool *dockertest.Pool, network *dockerte
 		Tag:        tag,
 		Cmd:        []string{"boundary", "database", "init", "-config", "/boundary/boundary-config.hcl", "-format", "json"},
 		Env: []string{
-			fmt.Sprintf("BOUNDARY_LICENSE=%s", c.BoundaryLicense),
-			fmt.Sprintf("BOUNDARY_POSTGRES_URL=%s", postgresURI),
+			fmt.Sprintf("BOUNDARY_UNLIMITED_LICENSE=%s", c.BoundaryLicense),
+			fmt.Sprintf("BOUNDARY_UNLIMITED_POSTGRES_URL=%s", postgresURI),
 			"SKIP_CHOWN=true",
 		},
 		Mounts:   []string{path.Dir(boundaryConfigFilePath) + ":/boundary/"},
@@ -181,8 +181,8 @@ func StartBoundary(t testing.TB, pool *dockertest.Pool, network *dockertest.Netw
 		Tag:        tag,
 		Cmd:        []string{"boundary", "server", "-config", "/boundary/boundary-config.hcl"},
 		Env: []string{
-			fmt.Sprintf("BOUNDARY_LICENSE=%s", c.BoundaryLicense),
-			fmt.Sprintf("BOUNDARY_POSTGRES_URL=%s", postgresURI),
+			fmt.Sprintf("BOUNDARY_UNLIMITED_LICENSE=%s", c.BoundaryLicense),
+			fmt.Sprintf("BOUNDARY_UNLIMITED_POSTGRES_URL=%s", postgresURI),
 			"HOSTNAME=boundary",
 			"SKIP_CHOWN=true",
 		},
@@ -268,7 +268,7 @@ func ConnectToTarget(t testing.TB, pool *dockertest.Pool, network *dockertest.Ne
 			// this method only cares about creating a session entry in the database, so the ssh is unnecessary
 		},
 		Env: []string{
-			"BOUNDARY_ADDR=" + boundaryAddr,
+			"BOUNDARY_UNLIMITED_ADDR=" + boundaryAddr,
 			"E2E_AUTH_TOKEN=" + token,
 			"SKIP_CHOWN=true",
 		},

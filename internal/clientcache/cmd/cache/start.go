@@ -24,7 +24,7 @@ import (
 )
 
 const (
-	dotDirname  = ".boundary"
+	dotDirname  = ".boundary-unlimited"
 	pidFileName = "cache.pid"
 	logFileName = "cache.log"
 
@@ -59,11 +59,11 @@ func (c *StartCommand) Synopsis() string {
 
 func (c *StartCommand) Help() string {
 	helpText := `
-Usage: boundary cache start [options]
+Usage: boundary-unlimited cache start [options]
 
   Start a cache:
 
-      $ boundary cache start
+      $ boundary-unlimited cache start
 
   For a full list of examples, please see the documentation.
 
@@ -78,7 +78,7 @@ func (c *StartCommand) Flags() *base.FlagSets {
 	f.StringVar(&base.StringVar{
 		Name:       "log-level",
 		Target:     &c.flagLogLevel,
-		EnvVar:     "BOUNDARY_LOG_LEVEL",
+		EnvVar:     "BOUNDARY_UNLIMITED_LOG_LEVEL",
 		Completion: complete.PredictSet("trace", "debug", "info", "warn", "err"),
 		Usage: "Log verbosity level, mostly as a fallback for events. Supported values (in order of more detail to less) are " +
 			"\"trace\", \"debug\", \"info\", \"warn\", and \"err\".",

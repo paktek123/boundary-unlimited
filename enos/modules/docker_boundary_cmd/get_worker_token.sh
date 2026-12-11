@@ -5,5 +5,5 @@
 set -eu -o pipefail
 
 boundary workers create controller-led \
-  -token env://BOUNDARY_TOKEN \
+  -token env://BOUNDARY_UNLIMITED_TOKEN \
   -format json

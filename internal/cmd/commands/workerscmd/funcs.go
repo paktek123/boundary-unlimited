@@ -48,49 +48,49 @@ func (c *Command) extraHelpFunc(helpMap map[string]func() string) string {
 	switch c.Func {
 	case "":
 		return base.WrapForHelpText([]string{
-			"Usage: boundary workers [sub command] [options] [args]",
+			"Usage: boundary-unlimited workers [sub command] [options] [args]",
 			"",
 			"  This command allows operations on Boundary worker resources. Example:",
 			"",
 			"    Read a worker:",
 			"",
-			`      $ boundary workers read -id w_1234567890`,
+			`      $ boundary-unlimited workers read -id w_1234567890`,
 			"",
 			"  Please see the workers subcommand help for detailed usage information.",
 		})
 	case "add-worker-tags":
 		helpStr = base.WrapForHelpText([]string{
-			"Usage: boundary workers add-worker-tags [options] [args]",
+			"Usage: boundary-unlimited workers add-worker-tags [options] [args]",
 			"",
 			"  This command allows adding api tags to worker resources. Example:",
 			"",
 			"    Add a set of api tags to a specified worker:",
 			"",
-			`      & boundary workers add-worker-tags -id w_1234567890 -tag "key1=val-a" -tag "key2=val-b,val-c"`,
+			`      & boundary-unlimited workers add-worker-tags -id w_1234567890 -tag "key1=val-a" -tag "key2=val-b,val-c"`,
 			"",
 			"",
 		})
 	case "set-worker-tags":
 		helpStr = base.WrapForHelpText([]string{
-			"Usage: boundary workers set-worker-tags [options] [args]",
+			"Usage: boundary-unlimited workers set-worker-tags [options] [args]",
 			"",
 			"  This command allows setting api tags for worker resources. Example:",
 			"",
 			"    Set api tags for a specified worker:",
 			"",
-			`      & boundary workers set-worker-tags -id w_1234567890 -tag "key1=val-a" -tag "key2=val-b,val-c"`,
+			`      & boundary-unlimited workers set-worker-tags -id w_1234567890 -tag "key1=val-a" -tag "key2=val-b,val-c"`,
 			"",
 			"",
 		})
 	case "remove-worker-tags":
 		helpStr = base.WrapForHelpText([]string{
-			"Usage: boundary workers remove-worker-tags [options] [args]",
+			"Usage: boundary-unlimited workers remove-worker-tags [options] [args]",
 			"",
 			"  This command allows removing api tags from worker resources. Example:",
 			"",
 			"    Remove a set of api tags to a specified worker:",
 			"",
-			`      & boundary workers remove-worker-tags -id w_1234567890 -tag "key1=val-a" -tag "key2=val-b,val-c"`,
+			`      & boundary-unlimited workers remove-worker-tags -id w_1234567890 -tag "key1=val-a" -tag "key2=val-b,val-c"`,
 			"",
 			"",
 		})

@@ -76,8 +76,8 @@ The export pipeline exists only as an internal library
 (asciicast v2 for shell channels, raw log otherwise) only if the recording is
 valid and complete; on any failure nothing is written.
 
-The CLI commands exist in this fork: `boundary session-recordings export`
-(create, read, list, cancel) and `boundary session-recordings download`. They
+The CLI commands exist in this fork: `boundary-unlimited session-recordings export`
+(create, read, list, cancel) and `boundary-unlimited session-recordings download`. They
 call the `SessionRecordingService` API, but the open-source controller's
 handler (`internal/daemon/controller/handlers/session_recordings`) returns
 `Unimplemented` ("session recordings are an Enterprise-only feature") for

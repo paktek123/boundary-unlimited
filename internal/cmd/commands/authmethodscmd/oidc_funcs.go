@@ -177,32 +177,32 @@ func (c *OidcCommand) extraOidcHelpFunc(helpMap map[string]func() string) string
 	switch c.Func {
 	case "create":
 		helpStr = base.WrapForHelpText([]string{
-			"Usage: boundary auth-methods create oidc [options] [args]",
+			"Usage: boundary-unlimited auth-methods create oidc [options] [args]",
 			"",
 			"  Create an oidc-type auth method. Example:",
 			"",
-			`    $ boundary auth-methods create oidc -name prodops -description "Oidc auth-method for ProdOps"`,
+			`    $ boundary-unlimited auth-methods create oidc -name prodops -description "Oidc auth-method for ProdOps"`,
 			"",
 			"",
 		})
 
 	case "update":
 		helpStr = base.WrapForHelpText([]string{
-			"Usage: boundary auth-methods update oidc [options] [args]",
+			"Usage: boundary-unlimited auth-methods update oidc [options] [args]",
 			"",
 			"  Update an oidc-type auth method given its ID. Example:",
 			"",
-			`    $ boundary auth-methods update oidc -id amoidc_1234567890 -name "devops" -description "Oidc auth-method for DevOps"`,
+			`    $ boundary-unlimited auth-methods update oidc -id amoidc_1234567890 -name "devops" -description "Oidc auth-method for DevOps"`,
 			"",
 			"",
 		})
 	case "change-state":
 		helpStr = base.WrapForHelpText([]string{
-			"Usage: boundary auth-methods change-state oidc [options] [args]",
+			"Usage: boundary-unlimited auth-methods change-state oidc [options] [args]",
 			"",
 			"  Change the active and visibility state of an oidc-type auth method given its ID. Example:",
 			"",
-			`    $ boundary auth-methods change-state oidc -id amoidc_1234567890 -state "public-active"`,
+			`    $ boundary-unlimited auth-methods change-state oidc -id amoidc_1234567890 -state "public-active"`,
 			"",
 			"",
 		})

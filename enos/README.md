@@ -74,8 +74,8 @@ for further information regarding installation, execution or composing scenarios
 To get information about the environment that was created...
 ```shell
 # Scenarios that start with `e2e` can get environment information using a script. It can be helpful to set some aliases in your shell profile
-alias enosenv="source <(. ${BOUNDARY_REPO}/enos/scripts/test_e2e_env.sh); . ${BOUNDARY_REPO}/enos/scripts/test_e2e_env.sh"
-alias enosenvent="source <(. ${BOUNDARY_ENTEPRISE_REPO}/enos/scripts/test_e2e_env.sh); . ${BOUNDARY_ENTEPRISE_REPO}/enos/scripts/test_e2e_env.sh"
+alias enosenv="source <(. ${BOUNDARY_UNLIMITED_REPO}/enos/scripts/test_e2e_env.sh); . ${BOUNDARY_UNLIMITED_REPO}/enos/scripts/test_e2e_env.sh"
+alias enosenvent="source <(. ${BOUNDARY_UNLIMITED_ENTEPRISE_REPO}/enos/scripts/test_e2e_env.sh); . ${BOUNDARY_UNLIMITED_ENTEPRISE_REPO}/enos/scripts/test_e2e_env.sh"
 
 # Some scenarios don't start with `e2e` can get environment information using an enos command
 enos scenario output hcp_session_recording builder:local

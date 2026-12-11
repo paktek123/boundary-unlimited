@@ -92,7 +92,7 @@ resource "docker_container" "worker" {
   name    = var.container_name
   command = ["boundary", "server", "-config", local.config_file_path]
   env = [
-    "BOUNDARY_LICENSE=${var.boundary_license}",
+    "BOUNDARY_UNLIMITED_LICENSE=${var.boundary_license}",
     "HOSTNAME=boundary",
     "SKIP_CHOWN=true",
   ]

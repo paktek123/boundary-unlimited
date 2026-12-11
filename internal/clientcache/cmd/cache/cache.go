@@ -26,13 +26,13 @@ func (c *CacheCommand) Synopsis() string {
 
 func (c *CacheCommand) Help() string {
 	helpText := `
-Usage: boundary cache [sub command] [options]
+Usage: boundary-unlimited cache [sub command] [options]
 
   This command allows interacting with the Boundary cache.
 
   Start a cache:
 
-      $ boundary cache start
+      $ boundary-unlimited cache start
 
   For a full list of examples, please see the documentation.
 
@@ -54,7 +54,7 @@ func (c *CacheCommand) AutocompleteFlags() complete.Flags {
 
 func (c *CacheCommand) Run(args []string) int {
 	if len(args) >= 2 && args[1] == "daemon" {
-		c.UI.Warn("The `boundary daemon` command is deprecated, use `boundary cache` instead")
+		c.UI.Warn("The `boundary-unlimited daemon` command is deprecated, use `boundary-unlimited cache` instead")
 	}
 	return cli.RunResultHelp
 }

@@ -32,21 +32,21 @@ func (c *StorageCommand) extraStorageHelpFunc(_ map[string]func() string) string
 	switch c.Func {
 	case "create":
 		helpStr = base.WrapForHelpText([]string{
-			"Usage: boundary policies create storage [options] [args]",
+			"Usage: boundary-unlimited policies create storage [options] [args]",
 			"",
 			"  Create a storage-type policy. Example:",
 			"",
-			`    $ boundary policies create storage -name prod -description "Prod Storage Policy" -retain-for-days 800 -retain-for-overridable false -delete-after-days 900 -delete-after-overridable false`,
+			`    $ boundary-unlimited policies create storage -name prod -description "Prod Storage Policy" -retain-for-days 800 -retain-for-overridable false -delete-after-days 900 -delete-after-overridable false`,
 			"",
 			"",
 		})
 	case "update":
 		helpStr = base.WrapForHelpText([]string{
-			"Usage: boundary policies update storage [options] [args]",
+			"Usage: boundary-unlimited policies update storage [options] [args]",
 			"",
 			"  Update a storage-type policy given its id. Example:",
 			"",
-			`    $ boundary policies update storage -id pst_1234567890 -name dev -description "Dev Storage Policy" -retain-for-days 10 -retain-for-overridable null -delete-after-days 20 -delete-after-overridable true`,
+			`    $ boundary-unlimited policies update storage -id pst_1234567890 -name dev -description "Dev Storage Policy" -retain-for-days 10 -retain-for-overridable null -delete-after-days 20 -delete-after-overridable true`,
 			"",
 			"",
 		})

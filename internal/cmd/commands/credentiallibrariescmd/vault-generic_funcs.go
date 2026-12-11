@@ -153,22 +153,22 @@ func (c *VaultGenericCommand) extraVaultGenericHelpFunc(_ map[string]func() stri
 	switch c.Func {
 	case "create":
 		helpStr = base.WrapForHelpText([]string{
-			"Usage: boundary credential-libraries create vault -credential-store-id [options] [args]",
+			"Usage: boundary-unlimited credential-libraries create vault -credential-store-id [options] [args]",
 			"",
 			"  Create a vault-generic-type credential library. Example:",
 			"",
-			`    $ boundary credential-libraries create vault-generic -credential-store-id csvlt_1234567890 -vault-path "/some/path"`,
+			`    $ boundary-unlimited credential-libraries create vault-generic -credential-store-id csvlt_1234567890 -vault-path "/some/path"`,
 			"",
 			"",
 		})
 
 	case "update":
 		helpStr = base.WrapForHelpText([]string{
-			"Usage: boundary credential-libraries update vault [options] [args]",
+			"Usage: boundary-unlimited credential-libraries update vault [options] [args]",
 			"",
 			"  Update a vault-generic-type credential library given its ID. Example:",
 			"",
-			`    $ boundary credential-libraries update vault-generic -id clvlt_1234567890 -name devops -description "For DevOps usage"`,
+			`    $ boundary-unlimited credential-libraries update vault-generic -id clvlt_1234567890 -name devops -description "For DevOps usage"`,
 			"",
 			"",
 		})

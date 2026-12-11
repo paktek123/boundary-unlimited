@@ -198,7 +198,7 @@ func TestDefaultConfig(t *testing.T) {
 		{
 			name: "maxRetries",
 			envvars: map[string]string{
-				"BOUNDARY_MAX_RETRIES": "5",
+				"BOUNDARY_UNLIMITED_MAX_RETRIES": "5",
 			},
 			want: &Config{
 				Addr:               "http://127.0.0.1:9200",

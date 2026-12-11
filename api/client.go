@@ -33,18 +33,18 @@ import (
 )
 
 const (
-	EnvBoundaryAddr          = "BOUNDARY_ADDR"
-	EnvBoundaryCACert        = "BOUNDARY_CACERT"
-	EnvBoundaryCAPath        = "BOUNDARY_CAPATH"
-	EnvBoundaryClientCert    = "BOUNDARY_CLIENT_CERT"
-	EnvBoundaryClientKey     = "BOUNDARY_CLIENT_KEY"
-	EnvBoundaryClientTimeout = "BOUNDARY_CLIENT_TIMEOUT"
-	EnvBoundaryTLSInsecure   = "BOUNDARY_TLS_INSECURE"
-	EnvBoundaryTLSServerName = "BOUNDARY_TLS_SERVER_NAME"
-	EnvBoundaryMaxRetries    = "BOUNDARY_MAX_RETRIES"
-	EnvBoundaryToken         = "BOUNDARY_TOKEN"
-	EnvBoundaryRateLimit     = "BOUNDARY_RATE_LIMIT"
-	EnvBoundarySRVLookup     = "BOUNDARY_SRV_LOOKUP"
+	EnvBoundaryAddr          = "BOUNDARY_UNLIMITED_ADDR"
+	EnvBoundaryCACert        = "BOUNDARY_UNLIMITED_CACERT"
+	EnvBoundaryCAPath        = "BOUNDARY_UNLIMITED_CAPATH"
+	EnvBoundaryClientCert    = "BOUNDARY_UNLIMITED_CLIENT_CERT"
+	EnvBoundaryClientKey     = "BOUNDARY_UNLIMITED_CLIENT_KEY"
+	EnvBoundaryClientTimeout = "BOUNDARY_UNLIMITED_CLIENT_TIMEOUT"
+	EnvBoundaryTLSInsecure   = "BOUNDARY_UNLIMITED_TLS_INSECURE"
+	EnvBoundaryTLSServerName = "BOUNDARY_UNLIMITED_TLS_SERVER_NAME"
+	EnvBoundaryMaxRetries    = "BOUNDARY_UNLIMITED_MAX_RETRIES"
+	EnvBoundaryToken         = "BOUNDARY_UNLIMITED_TOKEN"
+	EnvBoundaryRateLimit     = "BOUNDARY_UNLIMITED_RATE_LIMIT"
+	EnvBoundarySRVLookup     = "BOUNDARY_UNLIMITED_SRV_LOOKUP"
 
 	AsciiCastMimeType = "application/x-asciicast"
 	VideoMimeType     = "video/webm"
@@ -162,7 +162,7 @@ func RateLimitLinearJitterBackoff(min, max time.Duration, attemptNum int, resp *
 // safe to modify the return value of this function.
 //
 // The default Addr is http://127.0.0.1:9200, but this can be overridden by
-// setting the `BOUNDARY_ADDR` environment variable.
+// setting the `BOUNDARY_UNLIMITED_ADDR` environment variable.
 //
 // If an error is encountered, this will return nil.
 func DefaultConfig() (*Config, error) {
@@ -367,7 +367,7 @@ func (c *Config) ReadEnvironment() error {
 			var err error
 			envInsecure, err = strconv.ParseBool(v)
 			if err != nil {
-				return fmt.Errorf("could not parse BOUNDARY_TLS_INSECURE")
+				return fmt.Errorf("could not parse BOUNDARY_UNLIMITED_TLS_INSECURE")
 			}
 		}
 		if v := os.Getenv(EnvBoundaryTLSServerName); v != "" {
@@ -416,7 +416,7 @@ type Client struct {
 // If the configuration is nil, Boundary will use configuration from
 // DefaultConfig(), which is the recommended starting configuration.
 //
-// If the environment variable `BOUNDARY_TOKEN` is present, the token will be
+// If the environment variable `BOUNDARY_UNLIMITED_TOKEN` is present, the token will be
 // automatically added to the client. Otherwise, you must manually call
 // `SetToken()`.
 func NewClient(c *Config) (*Client, error) {
@@ -467,7 +467,7 @@ func (c *Client) Addr() string {
 
 // Sets the address of Boundary in the client. The format of address should
 // be "<Scheme>://<Host>:<Port>". Setting this on a client will override the
-// value of the BOUNDARY_ADDR environment variable.
+// value of the BOUNDARY_UNLIMITED_ADDR environment variable.
 func (c *Client) SetAddr(addr string) error {
 	c.modifyLock.Lock()
 	defer c.modifyLock.Unlock()
@@ -849,8 +849,8 @@ func (c *Client) Do(r *retryablehttp.Request, opt ...Option) (*Response, error) 
 					"on the server or run the client with -address set to an address\n"+
 					"that uses the http protocol:\n\n"+
 					"    boundary <command> -address http://<address>\n\n"+
-					"You can also set the BOUNDARY_ADDR environment variable:\n\n\n"+
-					"    BOUNDARY_ADDR=http://<address> boundary <command>\n\n"+
+					"You can also set the BOUNDARY_UNLIMITED_ADDR environment variable:\n\n\n"+
+					"    BOUNDARY_UNLIMITED_ADDR=http://<address> boundary <command>\n\n"+
 					"where <address> is replaced by the actual address to the controller.",
 				err)
 		}

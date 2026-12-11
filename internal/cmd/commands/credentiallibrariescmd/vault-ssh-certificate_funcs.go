@@ -269,22 +269,22 @@ func (c *VaultSshCertificateCommand) extraVaultSshCertificateHelpFunc(_ map[stri
 	switch c.Func {
 	case "create":
 		helpStr = base.WrapForHelpText([]string{
-			"Usage: boundary credential-libraries create vault-ssh-certificate -credential-store-id [options] [args]",
+			"Usage: boundary-unlimited credential-libraries create vault-ssh-certificate -credential-store-id [options] [args]",
 			"",
 			"  Create a vault-ssh-certificate-type credential library. Example:",
 			"",
-			`    $ boundary credential-libraries create vault-ssh-certificate -credential-store-id  csvlt_1234567890 -vault-path "/ssh/sign/role" -username user`,
+			`    $ boundary-unlimited credential-libraries create vault-ssh-certificate -credential-store-id  csvlt_1234567890 -vault-path "/ssh/sign/role" -username user`,
 			"",
 			"",
 		})
 
 	case "update":
 		helpStr = base.WrapForHelpText([]string{
-			"Usage: boundary credential-libraries update vault-ssh-certificate [options] [args]",
+			"Usage: boundary-unlimited credential-libraries update vault-ssh-certificate [options] [args]",
 			"",
 			"  Update a vault-ssh-certificate-type credential library given its ID. Example:",
 			"",
-			`    $ boundary credential-libraries update vault-ssh-certificate -id clvsclt_1234567890 -name devops -description "For DevOps usage"`,
+			`    $ boundary-unlimited credential-libraries update vault-ssh-certificate -id clvsclt_1234567890 -name devops -description "For DevOps usage"`,
 			"",
 			"",
 		})

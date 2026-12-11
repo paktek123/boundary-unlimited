@@ -81,11 +81,11 @@ func (c *Command) Synopsis() string {
 
 func (c *Command) Help() string {
 	helpText := `
-Usage: boundary server [options]
+Usage: boundary-unlimited server [options]
 
   Start a server (controller, worker, or both) with a configuration file:
 
-      $ boundary server -config=/etc/boundary/controller.hcl
+      $ boundary-unlimited server -config=/etc/boundary/controller.hcl
 
   For a full list of examples, please see the documentation.
 
@@ -121,7 +121,7 @@ func (c *Command) Flags() *base.FlagSets {
 	f.StringVar(&base.StringVar{
 		Name:       "log-level",
 		Target:     &c.flagLogLevel,
-		EnvVar:     "BOUNDARY_LOG_LEVEL",
+		EnvVar:     "BOUNDARY_UNLIMITED_LOG_LEVEL",
 		Completion: complete.PredictSet("trace", "debug", "info", "warn", "err"),
 		Usage: "Log verbosity level, mostly as a fallback for events. Supported values (in order of more detail to less) are " +
 			"\"trace\", \"debug\", \"info\", \"warn\", and \"err\".",
@@ -1032,7 +1032,7 @@ func verifyDatabaseState(ctx context.Context, db *db.DB, schemaManager *schema.M
 	}
 	if !s.Initialized {
 		return fmt.Errorf("The database has not been initialized. Please ensure your database user " +
-			"has access to all Boundary tables, or run 'boundary database init' if you haven't initialized " +
+			"has access to all Boundary tables, or run 'boundary-unlimited database init' if you haven't initialized " +
 			"your database for Boundary.")
 	}
 	if !s.MigrationsApplied() {
@@ -1044,7 +1044,7 @@ func verifyDatabaseState(ctx context.Context, db *db.DB, schemaManager *schema.M
 			}
 		}
 		return fmt.Errorf("Database schema must be updated to use this version. " +
-			"Run 'boundary database migrate' to update the database. " +
+			"Run 'boundary-unlimited database migrate' to update the database. " +
 			"NOTE: Boundary does not currently support live migration; " +
 			"Ensure all controllers are shut down before running the migration command.")
 	}

@@ -14,8 +14,8 @@ SOURCE=$(realpath $(dirname ${BASH_SOURCE[0]})) # get directory of this script
 docker run \
     --rm \
     --name $TEST_CONTAINER_NAME \
-    -e "BOUNDARY_POSTGRES_URL=$TEST_DATABASE_ADDRESS" \
-    -e "BOUNDARY_LICENSE=$TEST_BOUNDARY_LICENSE" \
+    -e "BOUNDARY_UNLIMITED_POSTGRES_URL=$TEST_DATABASE_ADDRESS" \
+    -e "BOUNDARY_UNLIMITED_LICENSE=$TEST_BOUNDARY_LICENSE" \
     -e "SKIP_CHOWN=true" \
     --cap-add IPC_LOCK \
     -v "$CONFIG:/boundary/boundary-config.hcl" \

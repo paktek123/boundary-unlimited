@@ -14,6 +14,15 @@ if [ -z "$UI_VERSION_FILE" ]; then
 fi
 
 UI_EDITION=$(make --no-print-directory edition)
+# rename_csp_placeholder gives the built page this project's nonce placeholder.
+function rename_csp_placeholder() {
+    local index="${UI_CLONE_DIR}/ui/admin/dist/index.html"
+    if [ -f "${index}" ]; then
+        sed -i.bak 's/__BOUNDARY_CSP_NONCE__/__BOUNDARY_UNLIMITED_CSP_NONCE__/g' "${index}"
+        rm -f "${index}.bak"
+    fi
+}
+
 # allow override for the source of ui files
 # used by end-to-end tests to build enterprise edition from community files
 # UI_SRC_OVERRIDE will override which edition is pulled
@@ -61,6 +70,7 @@ if which gh &> /dev/null;  then
 
         mkdir -p "${UI_CLONE_DIR}/ui/admin/dist"
         unzip "${tmp_dir}/boundary-ui.zip" -d "${UI_CLONE_DIR}/ui/admin/dist"
+        rename_csp_placeholder
         exit $?
     else
         echo "could not find artifact: admin-ui-${UI_SRC} ${UI_COMMITISH}, falling back to git clone"
@@ -93,3 +103,4 @@ git reset --hard "${UI_COMMITISH}"
 pnpm install
 EDITION=${UI_EDITION} pnpm build
 popd
+rename_csp_placeholder

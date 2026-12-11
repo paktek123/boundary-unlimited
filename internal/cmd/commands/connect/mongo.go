@@ -22,7 +22,7 @@ func mongoOptions(c *Command, set *base.FlagSets) {
 	f.StringVar(&base.StringVar{
 		Name:       "style",
 		Target:     &c.flagMongoStyle,
-		EnvVar:     "BOUNDARY_CONNECT_MONGO_STYLE",
+		EnvVar:     "BOUNDARY_UNLIMITED_CONNECT_MONGO_STYLE",
 		Completion: complete.PredictSet("mongosh"),
 		Default:    "mongosh",
 		Usage:      `Specifies how the CLI will attempt to invoke a MongoDB client. Currently only "mongosh" is supported.`,
@@ -31,7 +31,7 @@ func mongoOptions(c *Command, set *base.FlagSets) {
 	f.StringVar(&base.StringVar{
 		Name:       "username",
 		Target:     &c.flagUsername,
-		EnvVar:     "BOUNDARY_CONNECT_USERNAME",
+		EnvVar:     "BOUNDARY_UNLIMITED_CONNECT_USERNAME",
 		Completion: complete.PredictNothing,
 		Usage:      `Specifies the username to pass through to the client. May be overridden by credentials sourced from a credential store.`,
 	})
@@ -39,7 +39,7 @@ func mongoOptions(c *Command, set *base.FlagSets) {
 	f.StringVar(&base.StringVar{
 		Name:       "dbname",
 		Target:     &c.flagDbname,
-		EnvVar:     "BOUNDARY_CONNECT_DBNAME",
+		EnvVar:     "BOUNDARY_UNLIMITED_CONNECT_DBNAME",
 		Completion: complete.PredictNothing,
 		Usage:      `Specifies the database name to pass through to the client.`,
 	})
@@ -47,7 +47,7 @@ func mongoOptions(c *Command, set *base.FlagSets) {
 	f.StringVar(&base.StringVar{
 		Name:       "authentication-database",
 		Target:     &c.flagMongoDbAuthenticationDatabase,
-		EnvVar:     "BOUNDARY_CONNECT_MONGO_AUTHENTICATION_DATABASE",
+		EnvVar:     "BOUNDARY_UNLIMITED_CONNECT_MONGO_AUTHENTICATION_DATABASE",
 		Completion: complete.PredictNothing,
 		Default:    "",
 		Usage:      `Specifies the authentication database for MongoDB. If omitted, mongosh defaults authSource to the database name (dbname); if none is specified, it defaults to "admin".`,

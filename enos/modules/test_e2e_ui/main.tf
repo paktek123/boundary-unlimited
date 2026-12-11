@@ -198,7 +198,7 @@ locals {
 
 resource "enos_local_exec" "run_e2e_test" {
   environment = {
-    BOUNDARY_ADDR                 = var.alb_boundary_api_addr
+    BOUNDARY_UNLIMITED_ADDR       = var.alb_boundary_api_addr
     E2E_PASSWORD_AUTH_METHOD_ID   = var.auth_method_id
     E2E_PASSWORD_ADMIN_LOGIN_NAME = var.auth_login_name
     E2E_PASSWORD_ADMIN_PASSWORD   = var.auth_password

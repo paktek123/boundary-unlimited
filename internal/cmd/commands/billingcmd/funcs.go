@@ -129,25 +129,25 @@ func (c *Command) extraHelpFunc(helpMap map[string]func() string) string {
 	switch c.Func {
 	case "":
 		helpStr = base.WrapForHelpText([]string{
-			"Usage: boundary billing [sub command] [options] [args]",
+			"Usage: boundary-unlimited billing [sub command] [options] [args]",
 			"",
 			"  This command allows for collecting Boundary billing reports. Example:",
 			"",
 			"    Monthly active users:",
 			"",
-			`      $ boundary billing monthly-active-users`,
+			`      $ boundary-unlimited billing monthly-active-users`,
 			"",
 			"  Please see the billing subcommand help for detailed usage information.",
 		})
 	case "monthly-active-users":
 		helpStr = base.WrapForHelpText([]string{
-			"Usage: boundary billing monthly-active-users [options]",
+			"Usage: boundary-unlimited billing monthly-active-users [options]",
 			"",
 			"  This command allows for collecting active Boundary user reports, by month. Example:",
 			"",
 			"    Monthly active users between September 2023 and February 2024:",
 			"",
-			`      $ boundary billing monthly-active-users -start-time="2023-09" -end-time="2024-02"`,
+			`      $ boundary-unlimited billing monthly-active-users -start-time="2023-09" -end-time="2024-02"`,
 			"",
 			"  Please see the billing subcommand help for detailed usage information.",
 		})

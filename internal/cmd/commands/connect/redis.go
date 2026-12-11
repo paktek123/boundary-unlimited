@@ -22,7 +22,7 @@ func redisOptions(c *Command, set *base.FlagSets) {
 	f.StringVar(&base.StringVar{
 		Name:       "style",
 		Target:     &c.flagRedisStyle,
-		EnvVar:     "BOUNDARY_CONNECT_REDIS_STYLE",
+		EnvVar:     "BOUNDARY_UNLIMITED_CONNECT_REDIS_STYLE",
 		Completion: complete.PredictSet("redis-cli"),
 		Default:    "redis-cli",
 		Usage:      `Specifies how the CLI will attempt to invoke a Redis client. This will also set a suitable default for -exec if a value was not specified. Currently-understood values are "redis-cli".`,
@@ -31,7 +31,7 @@ func redisOptions(c *Command, set *base.FlagSets) {
 	f.StringVar(&base.StringVar{
 		Name:       "username",
 		Target:     &c.flagUsername,
-		EnvVar:     "BOUNDARY_CONNECT_USERNAME",
+		EnvVar:     "BOUNDARY_UNLIMITED_CONNECT_USERNAME",
 		Completion: complete.PredictNothing,
 		Usage:      `Specifies the username to pass through to the client. May be overridden by credentials sourced from a credential store.`,
 	})

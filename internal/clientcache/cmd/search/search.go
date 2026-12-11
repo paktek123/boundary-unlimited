@@ -59,11 +59,11 @@ func (c *SearchCommand) Synopsis() string {
 
 func (c *SearchCommand) Help() string {
 	helpText := `
-Usage: boundary search [options]
+Usage: boundary-unlimited search [options]
 
   Search a boundary resource:
 
-      $ boundary search -resource targets -query 'name="foo"'
+      $ boundary-unlimited search -resource targets -query 'name="foo"'
 
   For a full list of examples, please see the documentation.
 

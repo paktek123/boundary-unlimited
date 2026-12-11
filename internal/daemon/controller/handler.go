@@ -507,7 +507,7 @@ func wrapHandlerWithCommonFuncs(h http.Handler, c *Controller, props HandlerProp
 	}
 
 	disableAuthzFailures := c.conf.DisableAuthorizationFailures ||
-		(c.conf.RawConfig.DevController && os.Getenv("BOUNDARY_DEV_SKIP_AUTHZ") != "")
+		(c.conf.RawConfig.DevController && os.Getenv("BOUNDARY_UNLIMITED_DEV_SKIP_AUTHZ") != "")
 	if disableAuthzFailures {
 		event.WriteSysEvent(context.TODO(), op, "AUTHORIZATION CHECKING DISABLED")
 	}
@@ -660,7 +660,7 @@ type cmdAttrs struct {
 }
 
 func wrapHandlerWithCallbackInterceptor(h http.Handler, c *Controller) http.Handler {
-	logCallbackErrors := os.Getenv("BOUNDARY_LOG_CALLBACK_ERRORS") != ""
+	logCallbackErrors := os.Getenv("BOUNDARY_UNLIMITED_LOG_CALLBACK_ERRORS") != ""
 
 	return http.HandlerFunc(func(w http.ResponseWriter, req *http.Request) {
 		const op = "controller.wrapHandlerWithCallbackInterceptor"

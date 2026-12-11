@@ -23,37 +23,37 @@ func (c *Command) extraHelpFunc(helpMap map[string]func() string) string {
 	switch c.Func {
 	case "":
 		return base.WrapForHelpText([]string{
-			"Usage: boundary auth-methods [sub command] [options] [args]",
+			"Usage: boundary-unlimited auth-methods [sub command] [options] [args]",
 			"",
 			"  This command allows operations on Boundary auth method resources. Example:",
 			"",
 			"    Read an auth method:",
 			"",
-			`      $ boundary auth-methods read -id ampw_1234567890`,
+			`      $ boundary-unlimited auth-methods read -id ampw_1234567890`,
 			"",
 			"  Please see the auth-methods subcommand help for detailed usage information.",
 		})
 	case "create":
 		helpStr = base.WrapForHelpText([]string{
-			"Usage: boundary auth-methods create [type] [sub command] [options] [args]",
+			"Usage: boundary-unlimited auth-methods create [type] [sub command] [options] [args]",
 			"",
 			"  This command allows create operations on Boundary auth method resources. Example:",
 			"",
 			"    Create a password-type auth method:",
 			"",
-			`      $ boundary auth-methods create password -name prodops -description "For ProdOps usage"`,
+			`      $ boundary-unlimited auth-methods create password -name prodops -description "For ProdOps usage"`,
 			"",
 			"  Please see the typed subcommand help for detailed usage information.",
 		})
 	case "update":
 		helpStr = base.WrapForHelpText([]string{
-			"Usage: boundary auth-methods update [type] [sub command] [options] [args]",
+			"Usage: boundary-unlimited auth-methods update [type] [sub command] [options] [args]",
 			"",
 			"  This command allows update operations on Boundary auth method resources. Example:",
 			"",
 			"    Update a password-type auth method:",
 			"",
-			`      $ boundary auth-methods update password -id ampw_1234567890 -name devops -description "For DevOps usage"`,
+			`      $ boundary-unlimited auth-methods update password -id ampw_1234567890 -name devops -description "For DevOps usage"`,
 			"",
 			"  Please see the typed subcommand help for detailed usage information.",
 		})

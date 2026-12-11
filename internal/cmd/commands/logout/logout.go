@@ -35,11 +35,11 @@ func (c *LogoutCommand) Synopsis() string {
 func (c *LogoutCommand) Help() string {
 	var args []string
 	args = append(args,
-		"Usage: boundary logout [options]",
+		"Usage: boundary-unlimited logout [options]",
 		"",
 		"  Delete the current token (as selected by -token-name) within Boundary and forget it from the local store. Example:",
 		"",
-		`    $ boundary logout`,
+		`    $ boundary-unlimited logout`,
 		"",
 	)
 

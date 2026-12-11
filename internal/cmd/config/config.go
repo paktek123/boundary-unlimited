@@ -328,7 +328,7 @@ type Controller struct {
 	// hashing workers is allowed. The default value is 1. Increasing this number
 	// will increase the authentication throughput of all userpass auth methods,
 	// but at the cost of bursty memory and CPU use. Can also be controlled via
-	// the environment variable BOUNDARY_CONTROLLER_CONCURRENT_PASSWORD_HASH_WORKERS.
+	// the environment variable BOUNDARY_UNLIMITED_CONTROLLER_CONCURRENT_PASSWORD_HASH_WORKERS.
 	ConcurrentPasswordHashWorkersRaw any  `hcl:"concurrent_password_hash_workers"`
 	ConcurrentPasswordHashWorkers    uint `hcl:"-"`
 }
@@ -774,9 +774,9 @@ func Parse(d string) (*Config, error) {
 
 		workerRPCGracePeriod := result.Controller.WorkerRPCGracePeriod
 		if util.IsNil(workerRPCGracePeriod) {
-			// For backwards compatibility this is still called BOUNDARY_CONTROLLER_WORKER_STATUS_GRACE_PERIOD,
+			// For backwards compatibility this is still called BOUNDARY_UNLIMITED_CONTROLLER_WORKER_STATUS_GRACE_PERIOD,
 			// though it is now used to control the SessionInfo and RoutingInfo RPCs.
-			workerRPCGracePeriod = os.Getenv("BOUNDARY_CONTROLLER_WORKER_STATUS_GRACE_PERIOD")
+			workerRPCGracePeriod = os.Getenv("BOUNDARY_UNLIMITED_CONTROLLER_WORKER_STATUS_GRACE_PERIOD")
 		}
 		if workerRPCGracePeriod != nil {
 			t, err := parseutil.ParseDurationSecond(workerRPCGracePeriod)
@@ -791,7 +791,7 @@ func Parse(d string) (*Config, error) {
 
 		livenessTimeToStale := result.Controller.LivenessTimeToStale
 		if util.IsNil(livenessTimeToStale) {
-			livenessTimeToStale = os.Getenv("BOUNDARY_CONTROLLER_LIVENESS_TIME_TO_STALE")
+			livenessTimeToStale = os.Getenv("BOUNDARY_UNLIMITED_CONTROLLER_LIVENESS_TIME_TO_STALE")
 		}
 		if livenessTimeToStale != nil {
 			t, err := parseutil.ParseDurationSecond(livenessTimeToStale)
@@ -806,7 +806,7 @@ func Parse(d string) (*Config, error) {
 
 		getDownstreamWorkersTimeout := result.Controller.GetDownstreamWorkersTimeout
 		if util.IsNil(getDownstreamWorkersTimeout) {
-			getDownstreamWorkersTimeout = os.Getenv("BOUNDARY_CONTROLLER_GET_DOWNSTREAM_WORKERS_TIMEOUT")
+			getDownstreamWorkersTimeout = os.Getenv("BOUNDARY_UNLIMITED_CONTROLLER_GET_DOWNSTREAM_WORKERS_TIMEOUT")
 		}
 		if getDownstreamWorkersTimeout != nil {
 			t, err := parseutil.ParseDurationSecond(getDownstreamWorkersTimeout)
@@ -930,10 +930,10 @@ func Parse(d string) (*Config, error) {
 			}
 			result.Controller.ConcurrentPasswordHashWorkers = uint(t)
 		case nil:
-			if envVal := os.Getenv("BOUNDARY_CONTROLLER_CONCURRENT_PASSWORD_HASH_WORKERS"); envVal != "" {
+			if envVal := os.Getenv("BOUNDARY_UNLIMITED_CONTROLLER_CONCURRENT_PASSWORD_HASH_WORKERS"); envVal != "" {
 				concurrentPasswordWorkers, err := strconv.Atoi(envVal)
 				if err != nil {
-					return nil, fmt.Errorf("BOUNDARY_CONTROLLER_CONCURRENT_PASSWORD_HASH_WORKERS value is not an int: %w", err)
+					return nil, fmt.Errorf("BOUNDARY_UNLIMITED_CONTROLLER_CONCURRENT_PASSWORD_HASH_WORKERS value is not an int: %w", err)
 				}
 				result.Controller.ConcurrentPasswordHashWorkers = uint(concurrentPasswordWorkers)
 			}
@@ -974,9 +974,9 @@ func Parse(d string) (*Config, error) {
 
 		statusCallTimeoutDuration := result.Worker.ControllerRPCCallTimeout
 		if util.IsNil(statusCallTimeoutDuration) {
-			// For backwards compatibility this is still called BOUNDARY_WORKER_STATUS_CALL_TIMEOUT,
+			// For backwards compatibility this is still called BOUNDARY_UNLIMITED_WORKER_STATUS_CALL_TIMEOUT,
 			// though it is now used to control the SessionInfo, Statistics and RoutingInfo RPCs.
-			statusCallTimeoutDuration = os.Getenv("BOUNDARY_WORKER_STATUS_CALL_TIMEOUT")
+			statusCallTimeoutDuration = os.Getenv("BOUNDARY_UNLIMITED_WORKER_STATUS_CALL_TIMEOUT")
 		}
 		if statusCallTimeoutDuration != nil {
 			t, err := parseutil.ParseDurationSecond(statusCallTimeoutDuration)
@@ -991,7 +991,7 @@ func Parse(d string) (*Config, error) {
 
 		getDownstreamWorkersTimeoutDuration := result.Worker.GetDownstreamWorkersTimeout
 		if util.IsNil(getDownstreamWorkersTimeoutDuration) {
-			getDownstreamWorkersTimeoutDuration = os.Getenv("BOUNDARY_WORKER_GET_DOWNSTREAM_WORKERS_TIMEOUT")
+			getDownstreamWorkersTimeoutDuration = os.Getenv("BOUNDARY_UNLIMITED_WORKER_GET_DOWNSTREAM_WORKERS_TIMEOUT")
 		}
 		if getDownstreamWorkersTimeoutDuration != nil {
 			t, err := parseutil.ParseDurationSecond(getDownstreamWorkersTimeoutDuration)
@@ -1006,9 +1006,9 @@ func Parse(d string) (*Config, error) {
 
 		successfulControllerRPCGracePeriod := result.Worker.SuccessfulControllerRPCGracePeriod
 		if util.IsNil(successfulControllerRPCGracePeriod) {
-			// For backwards compatibility this is still called BOUNDARY_WORKER_SUCCESSFUL_STATUS_GRACE_PERIOD,
+			// For backwards compatibility this is still called BOUNDARY_UNLIMITED_WORKER_SUCCESSFUL_STATUS_GRACE_PERIOD,
 			// though it is now used to control the SessionInfo and RoutingInfo RPCs.
-			successfulControllerRPCGracePeriod = os.Getenv("BOUNDARY_WORKER_SUCCESSFUL_STATUS_GRACE_PERIOD")
+			successfulControllerRPCGracePeriod = os.Getenv("BOUNDARY_UNLIMITED_WORKER_SUCCESSFUL_STATUS_GRACE_PERIOD")
 		}
 		if successfulControllerRPCGracePeriod != nil {
 			t, err := parseutil.ParseDurationSecond(successfulControllerRPCGracePeriod)

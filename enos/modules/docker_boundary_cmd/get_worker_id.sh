@@ -6,5 +6,5 @@ set -eu -o pipefail
 
 boundary workers list \
   -filter "\"/item/name\"==\"$WORKER_NAME\"" \
-  -token env://BOUNDARY_TOKEN \
+  -token env://BOUNDARY_UNLIMITED_TOKEN \
   -format json

@@ -20,13 +20,13 @@ import (
 )
 
 // runbookE2EController starts a controller with a real database. By default it
-// uses the standard test database. Setting BOUNDARY_RUNBOOK_E2E_PG_URL points
+// uses the standard test database. Setting BOUNDARY_UNLIMITED_RUNBOOK_E2E_PG_URL points
 // it at an existing database (and disables IPv6) for sandboxes without Docker
 // or IPv6.
 func runbookE2EController(t *testing.T) *TestController {
 	t.Helper()
 	opts := &TestControllerOpts{}
-	if url := os.Getenv("BOUNDARY_RUNBOOK_E2E_PG_URL"); url != "" {
+	if url := os.Getenv("BOUNDARY_UNLIMITED_RUNBOOK_E2E_PG_URL"); url != "" {
 		cfg, err := config.DevController()
 		require.NoError(t, err)
 		opts.Config = cfg

@@ -95,7 +95,7 @@ resource "enos_remote_exec" "update_path_controller" {
   for_each   = toset([for idx in range(var.controller_count) : tostring(idx)])
 
   environment = {
-    BOUNDARY_INSTALL_DIR = var.boundary_install_dir
+    BOUNDARY_UNLIMITED_INSTALL_DIR = var.boundary_install_dir
   }
 
   scripts = [abspath("${path.module}/scripts/set-up-login-shell-profile.sh")]
@@ -236,7 +236,7 @@ resource "enos_remote_exec" "update_path_worker" {
   for_each   = toset([for idx in range(var.worker_count) : tostring(idx)])
 
   environment = {
-    BOUNDARY_INSTALL_DIR = var.boundary_install_dir
+    BOUNDARY_UNLIMITED_INSTALL_DIR = var.boundary_install_dir
   }
 
   scripts = [abspath("${path.module}/scripts/set-up-login-shell-profile.sh")]

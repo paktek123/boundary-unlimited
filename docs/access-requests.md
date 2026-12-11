@@ -48,7 +48,7 @@ Tracking: epic #3, issue #18. Design: [docs/rfc/access-requests.md](rfc/access-r
 
 ## CLI and Go SDK
 
-The `boundary access-requests` commands (`create`, `read`, `list`, `approve`,
+The `boundary-unlimited access-requests` commands (`create`, `read`, `list`, `approve`,
 `deny`, `cancel`, `revoke`) and the Go SDK package `api/accessrequests` talk to
 the access-request API. Against a controller where `access_requests` is absent
 or disabled the API is not registered and the commands report a server error.

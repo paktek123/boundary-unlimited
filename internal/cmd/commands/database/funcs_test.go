@@ -90,7 +90,7 @@ func TestMigrateDatabase(t *testing.T) {
 				return u
 			},
 			expectedCode:   -1,
-			expectedOutput: "Database has already been initialized. Please use 'boundary database migrate'\nfor any upgrade needs.\n",
+			expectedOutput: "Database has already been initialized. Please use 'boundary-unlimited database\nmigrate' for any upgrade needs.\n",
 		},
 		{
 			name:        "old_version_table_used_intialized",
@@ -130,7 +130,7 @@ func TestMigrateDatabase(t *testing.T) {
 				return u
 			},
 			expectedCode:   -1,
-			expectedOutput: "Database has already been initialized. Please use 'boundary database migrate'\nfor any upgrade needs.\n",
+			expectedOutput: "Database has already been initialized. Please use 'boundary-unlimited database\nmigrate' for any upgrade needs.\n",
 		},
 		{
 			name:          "bad_url_initialized",

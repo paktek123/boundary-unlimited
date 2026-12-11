@@ -145,26 +145,26 @@ func (c *Command) Help() string {
 	switch c.Func {
 	case "connect":
 		return base.WrapForHelpText([]string{
-			"Usage: boundary connect [options] [args]",
+			"Usage: boundary-unlimited connect [options] [args]",
 			"",
 			`  This command performs a target authorization (or consumes an existing authorization token) and launches a proxied connection.`,
 			"",
 			"  Example:",
 			"",
-			`      $ boundary connect -target-id ttcp_1234567890`,
+			`      $ boundary-unlimited connect -target-id ttcp_1234567890`,
 			"",
 			"",
 		}) + c.Flags().Help()
 
 	default:
 		return base.WrapForHelpText([]string{
-			fmt.Sprintf("Usage: boundary connect %s [options] [args]", c.Func),
+			fmt.Sprintf("Usage: boundary-unlimited connect %s [options] [args]", c.Func),
 			"",
 			fmt.Sprintf(`  This command performs a target authorization (or consumes an existing authorization token) and launches a proxied %s connection.`, c.Func),
 			"",
 			"  Example:",
 			"",
-			fmt.Sprintf(`      $ boundary connect %s -target-id ttcp_1234567890`, c.Func),
+			fmt.Sprintf(`      $ boundary-unlimited connect %s -target-id ttcp_1234567890`, c.Func),
 			"",
 			"",
 		}) + c.Flags().Help()
@@ -178,7 +178,7 @@ func (c *Command) Flags() *base.FlagSets {
 	f.StringVar(&base.StringVar{
 		Name:       "authz-token",
 		Target:     &c.flagAuthzToken,
-		EnvVar:     "BOUNDARY_CONNECT_AUTHZ_TOKEN",
+		EnvVar:     "BOUNDARY_UNLIMITED_CONNECT_AUTHZ_TOKEN",
 		Completion: complete.PredictNothing,
 		Usage:      `Only needed if -target-id is not set. The authorization string returned from the Boundary controller via an "authorize-session" action against a target. If set to "-", the command will attempt to read in the authorization string from standard input.`,
 	})
@@ -198,7 +198,7 @@ func (c *Command) Flags() *base.FlagSets {
 	f.StringVar(&base.StringVar{
 		Name:       "exec",
 		Target:     &c.flagExec,
-		EnvVar:     "BOUNDARY_CONNECT_EXEC",
+		EnvVar:     "BOUNDARY_UNLIMITED_CONNECT_EXEC",
 		Completion: complete.PredictAnything,
 		Usage:      `If set, after connecting to the worker, the given binary will be executed. This should be a binary on your path, or an absolute path. If all command flags are followed by " -- " (space, two hyphens, space), then any arguments after that will be sent directly to the binary.`,
 	})
@@ -212,7 +212,7 @@ func (c *Command) Flags() *base.FlagSets {
 	f.StringVar(&base.StringVar{
 		Name:       "target-scope-id",
 		Target:     &c.FlagScopeId,
-		EnvVar:     "BOUNDARY_CONNECT_TARGET_SCOPE_ID",
+		EnvVar:     "BOUNDARY_UNLIMITED_CONNECT_TARGET_SCOPE_ID",
 		Completion: complete.PredictAnything,
 		Usage:      "Target scope ID, if authorizing the session via scope parameters and target name. Mutually exclusive with -scope-name.",
 	})
@@ -220,7 +220,7 @@ func (c *Command) Flags() *base.FlagSets {
 	f.StringVar(&base.StringVar{
 		Name:       "target-scope-name",
 		Target:     &c.FlagScopeName,
-		EnvVar:     "BOUNDARY_CONNECT_TARGET_SCOPE_NAME",
+		EnvVar:     "BOUNDARY_UNLIMITED_CONNECT_TARGET_SCOPE_NAME",
 		Completion: complete.PredictAnything,
 		Usage:      "Target scope name, if authorizing the session via scope parameters and target name. Mutually exclusive with -scope-id.",
 	})
@@ -237,7 +237,7 @@ func (c *Command) Flags() *base.FlagSets {
 		f.StringVar(&base.StringVar{
 			Name:       "listen-addr",
 			Target:     &c.flagListenAddr,
-			EnvVar:     "BOUNDARY_CONNECT_LISTEN_ADDR",
+			EnvVar:     "BOUNDARY_UNLIMITED_CONNECT_LISTEN_ADDR",
 			Completion: complete.PredictAnything,
 			Usage:      `If set, the CLI will attempt to bind its listening address to the given value, which must be an IP address. If it cannot, the command will error. If not set, defaults to the most common IPv4 loopback address (127.0.0.1).`,
 		})
@@ -245,7 +245,7 @@ func (c *Command) Flags() *base.FlagSets {
 		f.Int64Var(&base.Int64Var{
 			Name:       "listen-port",
 			Target:     &c.flagListenPort,
-			EnvVar:     "BOUNDARY_CONNECT_LISTEN_PORT",
+			EnvVar:     "BOUNDARY_UNLIMITED_CONNECT_LISTEN_PORT",
 			Completion: complete.PredictAnything,
 			Usage:      `If set, the CLI will attempt to bind its listening port to the given value. If it cannot, the command will error.`,
 		})
@@ -861,9 +861,9 @@ func (c *Command) handleExec(clientProxy *apiproxy.ClientProxy, passthroughArgs 
 	cmd := exec.Command(c.flagExec, args...)
 	// Add original and network related envs here
 	cmd.Env = append(os.Environ(),
-		fmt.Sprintf("BOUNDARY_PROXIED_PORT=%s", port),
-		fmt.Sprintf("BOUNDARY_PROXIED_IP=%s", host),
-		fmt.Sprintf("BOUNDARY_PROXIED_ADDR=%s", addr),
+		fmt.Sprintf("BOUNDARY_UNLIMITED_PROXIED_PORT=%s", port),
+		fmt.Sprintf("BOUNDARY_UNLIMITED_PROXIED_IP=%s", host),
+		fmt.Sprintf("BOUNDARY_UNLIMITED_PROXIED_ADDR=%s", addr),
 	)
 	// Envs that came from subcommand handling
 	cmd.Env = append(cmd.Env, envs...)

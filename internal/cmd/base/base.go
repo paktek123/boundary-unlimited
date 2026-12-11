@@ -72,16 +72,16 @@ const (
 	// maxLineLength is the maximum width of any line.
 	maxLineLength int = 78
 
-	envToken                             = "BOUNDARY_TOKEN"
-	EnvTokenName                         = "BOUNDARY_TOKEN_NAME"
-	EnvKeyringType                       = "BOUNDARY_KEYRING_TYPE"
-	envRecoveryConfig                    = "BOUNDARY_RECOVERY_CONFIG"
-	envSkipCacheDaemon                   = "BOUNDARY_SKIP_CACHE_DAEMON"
-	envSkipClientAgent                   = "BOUNDARY_SKIP_CLIENT_AGENT"
-	EnvClientAgentPort                   = "BOUNDARY_CLIENT_AGENT_LISTENING_PORT"
-	EnvBoundaryClientAgentCliErrorOutput = "BOUNDARY_CLIENT_AGENT_CLI_ERROR_OUTPUT"
+	envToken                             = "BOUNDARY_UNLIMITED_TOKEN"
+	EnvTokenName                         = "BOUNDARY_UNLIMITED_TOKEN_NAME"
+	EnvKeyringType                       = "BOUNDARY_UNLIMITED_KEYRING_TYPE"
+	envRecoveryConfig                    = "BOUNDARY_UNLIMITED_RECOVERY_CONFIG"
+	envSkipCacheDaemon                   = "BOUNDARY_UNLIMITED_SKIP_CACHE_DAEMON"
+	envSkipClientAgent                   = "BOUNDARY_UNLIMITED_SKIP_CLIENT_AGENT"
+	EnvClientAgentPort                   = "BOUNDARY_UNLIMITED_CLIENT_AGENT_LISTENING_PORT"
+	EnvBoundaryClientAgentCliErrorOutput = "BOUNDARY_UNLIMITED_CLIENT_AGENT_CLI_ERROR_OUTPUT"
 
-	StoredTokenName = "HashiCorp Boundary Auth Token"
+	StoredTokenName = "Boundary Unlimited Auth Token"
 )
 
 // reRemoveWhitespace is a regular expression for stripping whitespace from
@@ -340,8 +340,8 @@ func (c *Command) Client(opt ...Option) (*api.Client, error) {
 		c.client.SetToken(token)
 
 	case os.Getenv(envToken) != "":
-		// Backwards compat: allow reading from existing BOUNDARY_TOKEN env var
-		c.UI.Warn(`Direct usage of BOUNDARY_TOKEN env var is deprecated; please use "-token env://<env var name>" format, e.g. "-token env://BOUNDARY_TOKEN" to specify an env var to use.`)
+		// Backwards compat: allow reading from existing BOUNDARY_UNLIMITED_TOKEN env var
+		c.UI.Warn(`Direct usage of BOUNDARY_UNLIMITED_TOKEN env var is deprecated; please use "-token env://<env var name>" format, e.g. "-token env://BOUNDARY_UNLIMITED_TOKEN" to specify an env var to use.`)
 		c.client.SetToken(os.Getenv(envToken))
 
 	case c.client.Token() == "" && strings.ToLower(c.FlagKeyringType) != "none":

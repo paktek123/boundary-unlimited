@@ -260,7 +260,7 @@ func (c *{{ camelCase .SubActionPrefix }}Command) Run(args []string) int {
 	init{{ camelCase .SubActionPrefix }}Flags()
 
 	{{ if .HasExampleCliOutput }}
-	if os.Getenv("BOUNDARY_EXAMPLE_CLI_OUTPUT") != "" {
+	if os.Getenv("BOUNDARY_UNLIMITED_EXAMPLE_CLI_OUTPUT") != "" {
 		c.UI.Output(exampleOutput())
 		return base.CommandSuccess
 	}
@@ -340,14 +340,14 @@ func (c *{{ camelCase .SubActionPrefix }}Command) Run(args []string) int {
 		{{ if hasAction .StdActions "create" }}
 		case "create":
 			if c.Flag{{ .Container }}Id == "" {
-				c.PrintCliError(errors.New("{{ .Container }} ID must be passed in via -{{ kebabCase .Container }}-id or BOUNDARY_{{ envCase .Container }}_ID"))
+				c.PrintCliError(errors.New("{{ .Container }} ID must be passed in via -{{ kebabCase .Container }}-id or BOUNDARY_UNLIMITED_{{ envCase .Container }}_ID"))
 				return base.CommandUserError
 			}
 		{{ end }}
 		{{ if hasAction .StdActions "list" }}
 		case "list":
 			if c.Flag{{ .Container }}Id == "" {
-				c.PrintCliError(errors.New("{{ .Container }} ID must be passed in via -{{ kebabCase .Container }}-id or BOUNDARY_{{ envCase .Container }}_ID"))
+				c.PrintCliError(errors.New("{{ .Container }} ID must be passed in via -{{ kebabCase .Container }}-id or BOUNDARY_UNLIMITED_{{ envCase .Container }}_ID"))
 				return base.CommandUserError
 			}
 		{{ end }}

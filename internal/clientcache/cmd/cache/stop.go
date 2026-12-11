@@ -22,11 +22,11 @@ func (c *StopCommand) Synopsis() string {
 
 func (c *StopCommand) Help() string {
 	helpText := `
-Usage: boundary cache stop
+Usage: boundary-unlimited cache stop
 
   Stop a cache:
 
-      $ boundary cache stop
+      $ boundary-unlimited cache stop
 
   For a full list of examples, please see the documentation.
 

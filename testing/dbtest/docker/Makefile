@@ -61,7 +61,7 @@ clean:
 	docker rm -v $(TEST_CONTAINER_NAME) || true
 
 generate-database-dumps:
-	BOUNDARY_DB_TEST_GENERATE_SESSION_BENCHMARK_TEMPLATE_DUMPS=1 go test \
+	BOUNDARY_UNLIMITED_DB_TEST_GENERATE_SESSION_BENCHMARK_TEMPLATE_DUMPS=1 go test \
 		-v \
 		-run '^TestGenerateSessionBenchmarkTemplateDumps$$' \
 		--timeout=1000h \

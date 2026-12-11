@@ -39,11 +39,11 @@ func (c *DownloadCommand) Synopsis() string {
 
 func (c *DownloadCommand) Help() string {
 	return base.WrapForHelpText([]string{
-		"Usage: boundary session-recordings download [args]",
+		"Usage: boundary-unlimited session-recordings download [args]",
 		"",
 		"  Download a session recording resource. Example:",
 		"",
-		`    $ boundary session-recordings download -id chr_u6e9wJ8B8H`,
+		`    $ boundary-unlimited session-recordings download -id chr_u6e9wJ8B8H`,
 		"",
 		"",
 	}) + c.Flags().Help()

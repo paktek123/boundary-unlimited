@@ -56,22 +56,22 @@ func (c *RdpCommand) extraRdpHelpFunc(helpMap map[string]func() string) string {
 	switch c.Func {
 	case "create":
 		helpStr = base.WrapForHelpText([]string{
-			"Usage: boundary targets create rdp [options] [args]",
+			"Usage: boundary-unlimited targets create rdp [options] [args]",
 			"",
 			"  Create a rdp-type target. Example:",
 			"",
-			`    $ boundary targets create rdp -name prodops -description "Rdp target for ProdOps"`,
+			`    $ boundary-unlimited targets create rdp -name prodops -description "Rdp target for ProdOps"`,
 			"",
 			"",
 		})
 
 	case "update":
 		helpStr = base.WrapForHelpText([]string{
-			"Usage: boundary targets update rdp [options] [args]",
+			"Usage: boundary-unlimited targets update rdp [options] [args]",
 			"",
 			"  Update a rdp-type target given its ID. Example:",
 			"",
-			`    $ boundary targets update rdp -id trdp_1234567890 -name "devops" -description "Rdp target for DevOps"`,
+			`    $ boundary-unlimited targets update rdp -id trdp_1234567890 -name "devops" -description "Rdp target for DevOps"`,
 			"",
 			"",
 		})

@@ -61,7 +61,7 @@ fi
 BASE_PRODUCT_VERSION=${BASE_PRODUCT_VERSION:=$(cat version/VERSION)}
 
 # Declare binary paths!
-BINARY_NAME="boundary${BINARY_SUFFIX}"
+BINARY_NAME="boundary-unlimited${BINARY_SUFFIX}"
 BIN_PATH=${BIN_PATH:=bin/${BINARY_NAME}}
 BIN_PARENT_DIR="${BIN_PATH%/*}"
 BIN_PARENT_DIR="${BIN_PARENT_DIR##*/}"
@@ -85,10 +85,10 @@ ${GO_CMD} build \
       -X 'github.com/hashicorp/boundary/version.BuildDate=$BUILD_DATE'
       " \
     -o "$BIN_PATH" \
-    ./cmd/boundary
+    ./cmd/boundary-unlimited
 
 # Copy binary into gopath if desired
-if [ "${BOUNDARY_INSTALL_BINARY}x" != "x" ]; then
+if [ "${BOUNDARY_UNLIMITED_INSTALL_BINARY}x" != "x" ]; then
     echo "==> Moving binary into GOPATH/bin..."
     mv -f "${BIN_PATH}" "${GOPATH}/bin/"
 fi

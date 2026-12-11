@@ -31,11 +31,11 @@ func (c *PauseCommand) Synopsis() string {
 
 func (c *PauseCommand) Help() string {
 	helpText := `
-Usage: boundary client-agent pause
+Usage: boundary-unlimited client-agent pause
 
   Pause the boundary client agent:
 
-      $ boundary client-agent pause
+      $ boundary-unlimited client-agent pause
 
   For a full list of examples, please see the documentation.
 	

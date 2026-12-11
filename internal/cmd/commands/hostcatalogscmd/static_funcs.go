@@ -12,22 +12,22 @@ func (c *StaticCommand) extraStaticHelpFunc(helpMap map[string]func() string) st
 	switch c.Func {
 	case "create":
 		helpStr = base.WrapForHelpText([]string{
-			"Usage: boundary host-catalogs create static [options] [args]",
+			"Usage: boundary-unlimited host-catalogs create static [options] [args]",
 			"",
 			"  Create a static-type host catalog. Example:",
 			"",
-			`    $ boundary host-catalogs create static -scope-id p_1234567890 -name prodops -description "Static host-catalog for ProdOps"`,
+			`    $ boundary-unlimited host-catalogs create static -scope-id p_1234567890 -name prodops -description "Static host-catalog for ProdOps"`,
 			"",
 			"",
 		})
 
 	case "update":
 		helpStr = base.WrapForHelpText([]string{
-			"Usage: boundary host-catalogs update static [options] [args]",
+			"Usage: boundary-unlimited host-catalogs update static [options] [args]",
 			"",
 			"  Update a static-type host catalog given its ID. Example:",
 			"",
-			`    $ boundary host-catalogs update static -id hcst_1234567890 -name "devops" -description "Static host-catalog for DevOps"`,
+			`    $ boundary-unlimited host-catalogs update static -id hcst_1234567890 -name "devops" -description "Static host-catalog for DevOps"`,
 			"",
 			"",
 		})

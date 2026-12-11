@@ -16,7 +16,7 @@ A subtype consists of: a store proto and `target_<type>` table migration; a
 package under `internal/target/<type>/` (`register.go`, `target.go`,
 `testing.go`, repository tests); a handler under
 `internal/daemon/controller/handlers/targets/<type>`; blank imports in
-`cmd/boundary/package_registry_oss.go`; SDK/CLI generation (gencli); and, for
+`cmd/boundary-unlimited/package_registry_oss.go`; SDK/CLI generation (gencli); and, for
 `ssh`/`rdp`, a `VetCredentialSources` hook limiting credential purposes. The
 `kubernetes` subtype follows the same layout, copying `internal/target/rdp/`
 (closest: no worker-side protocol handling today).

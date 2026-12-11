@@ -35,22 +35,22 @@ func (c *PluginCommand) extraPluginHelpFunc(helpMap map[string]func() string) st
 	switch c.Func {
 	case "create":
 		helpStr = base.WrapForHelpText([]string{
-			"Usage: boundary host-sets create plugin [options] [args]",
+			"Usage: boundary-unlimited host-sets create plugin [options] [args]",
 			"",
 			"  Create a host set of a type provided by a plugin. Example:",
 			"",
-			`    $ boundary host-sets create plugin -host-catalog-id hcst_1234567890 -name prodops -description "Plugin host-set for ProdOps"`,
+			`    $ boundary-unlimited host-sets create plugin -host-catalog-id hcst_1234567890 -name prodops -description "Plugin host-set for ProdOps"`,
 			"",
 			"",
 		})
 
 	case "update":
 		helpStr = base.WrapForHelpText([]string{
-			"Usage: boundary host-sets update plugin [options] [args]",
+			"Usage: boundary-unlimited host-sets update plugin [options] [args]",
 			"",
 			"  Update a host set of a type provided by a plugin given its ID. Example:",
 			"",
-			`    $ boundary host-sets update plugin -id hsplg_1234567890 -name "devops" -description "Plugin host-set for DevOps"`,
+			`    $ boundary-unlimited host-sets update plugin -id hsplg_1234567890 -name "devops" -description "Plugin host-set for DevOps"`,
 			"",
 			"",
 		})

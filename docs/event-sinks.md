@@ -5,7 +5,7 @@ Refs #54, #55, #56.
 Two transport libraries stream audit events to a SIEM. The `http` and `syslog`
 sink types are delivered: the config parser validates them strictly,
 `event.NewEventer` builds the bounded, best-effort pipeline of `internal/event/netsink` through the
-registered network sink factory (linked into `cmd/boundary`), and
+registered network sink factory (linked into `cmd/boundary-unlimited`), and
 `Eventer.FlushNodes` drains the queues at shutdown. The wiring is fail closed:
 if no factory is registered, or building a sink fails (for example the secret
 reference cannot be resolved), the configuration is refused with

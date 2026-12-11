@@ -45,31 +45,31 @@ type options struct {
 func getDefaultOptions() (options, error) {
 	opts := options{}
 
-	sysEvents, err := parseutil.ParseBool(os.Getenv("BOUNDARY_ENABLE_TEST_SYS_EVENTS"))
+	sysEvents, err := parseutil.ParseBool(os.Getenv("BOUNDARY_UNLIMITED_ENABLE_TEST_SYS_EVENTS"))
 	if err != nil {
 		return opts, err
 	}
 	opts.withSysEventsEnabled = sysEvents
 
-	auditEvents, err := parseutil.ParseBool(os.Getenv("BOUNDARY_ENABLE_TEST_AUDIT_EVENTS"))
+	auditEvents, err := parseutil.ParseBool(os.Getenv("BOUNDARY_UNLIMITED_ENABLE_TEST_AUDIT_EVENTS"))
 	if err != nil {
 		return opts, err
 	}
 	opts.withAuditEventsEnabled = auditEvents
 
-	obs, err := parseutil.ParseBool(os.Getenv("BOUNDARY_ENABLE_TEST_OBSERVATIONS"))
+	obs, err := parseutil.ParseBool(os.Getenv("BOUNDARY_UNLIMITED_ENABLE_TEST_OBSERVATIONS"))
 	if err != nil {
 		return opts, err
 	}
 	opts.withObservationsEnabled = obs
 
-	ipv6, err := parseutil.ParseBool(os.Getenv("BOUNDARY_ENABLE_TEST_IPV6"))
+	ipv6, err := parseutil.ParseBool(os.Getenv("BOUNDARY_UNLIMITED_ENABLE_TEST_IPV6"))
 	if err != nil {
 		return opts, err
 	}
 	opts.withIPv6Enabled = ipv6
 
-	errEvents, err := parseutil.ParseBool(os.Getenv("BOUNDARY_ENABLE_TEST_ERROR_EVENTS"))
+	errEvents, err := parseutil.ParseBool(os.Getenv("BOUNDARY_UNLIMITED_ENABLE_TEST_ERROR_EVENTS"))
 	if err != nil {
 		return opts, err
 	}

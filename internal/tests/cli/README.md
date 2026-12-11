@@ -27,7 +27,7 @@ boundary dev
 or direct the tests towards an existing install by setting
 
 ```bash
-export BOUNDARY_ADDR=<your_install>
+export BOUNDARY_UNLIMITED_ADDR=<your_install>
 ```
 
 2. Run the tests
@@ -47,7 +47,7 @@ You can run this suite against an arbitrary cluster by overriding the following 
 ```bash
 DEFAULT_LOGIN=<my_login> \
 DEFAULT_PASSWORD=<my_password> \
-BOUNDARY_ADDR=http://boundary-test-controller-salmon-b70f2710539143b4.elb.us-east-1.amazonaws.com:9200 \
+BOUNDARY_UNLIMITED_ADDR=http://boundary-test-controller-salmon-b70f2710539143b4.elb.us-east-1.amazonaws.com:9200 \
 bats boundary/
 ```
 

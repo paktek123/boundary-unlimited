@@ -93,8 +93,8 @@ resource "docker_container" "boundary" {
   name    = var.container_name
   command = ["boundary", "server", "-config", "/boundary/boundary-config.hcl"]
   env = [
-    "BOUNDARY_POSTGRES_URL=${var.postgres_address}",
-    "BOUNDARY_LICENSE=${var.boundary_license}",
+    "BOUNDARY_UNLIMITED_POSTGRES_URL=${var.postgres_address}",
+    "BOUNDARY_UNLIMITED_LICENSE=${var.boundary_license}",
     "HOSTNAME=boundary",
     "SKIP_CHOWN=true",
   ]

@@ -54,11 +54,11 @@ func (c *InitCommand) Synopsis() string {
 
 func (c *InitCommand) Help() string {
 	return base.WrapForHelpText([]string{
-		"Usage: boundary database init [options]",
+		"Usage: boundary-unlimited database init [options]",
 		"",
 		"  Initialize Boundary's database:",
 		"",
-		"    $ boundary database init -config=/etc/boundary/controller.hcl",
+		"    $ boundary-unlimited database init -config=/etc/boundary/controller.hcl",
 		"",
 		"  Unless told not to via flags, some initial resources will be created, in the following order and in the indicated scopes:",
 		"",
@@ -105,7 +105,7 @@ func (c *InitCommand) Flags() *base.FlagSets {
 	f.StringVar(&base.StringVar{
 		Name:       flagLogLevelName,
 		Target:     &c.initFlags.flagLogLevel,
-		EnvVar:     "BOUNDARY_LOG_LEVEL",
+		EnvVar:     "BOUNDARY_UNLIMITED_LOG_LEVEL",
 		Completion: complete.PredictSet("trace", "debug", "info", "warn", "err"),
 		Usage: "Log verbosity level. Supported values (in order of more detail to less) are " +
 			"\"trace\", \"debug\", \"info\", \"warn\", and \"err\".",

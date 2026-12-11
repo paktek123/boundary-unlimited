@@ -12,24 +12,31 @@ set -e
 # Prevent core dumps
 ulimit -c 0
 
+# The dev image ships "boundary-unlimited"; images built from upstream release
+# binaries ship "boundary".
+BIN=boundary
+if command -v boundary-unlimited >/dev/null 2>&1; then
+    BIN=boundary-unlimited
+fi
+
 # If the user is trying to run Boundary directly with some arguments, then
 # pass them to Boundary.
 if [ "${1:0:1}" = '-' ]; then
-    set -- boundary "$@"
+    set -- "$BIN" "$@"
 fi
 
 if [ "$1" = 'server' ]; then
     shift
-    set -- boundary server \
+    set -- "$BIN" server \
         "$@"
-elif boundary --help "$1" 2>&1 | grep -q "boundary $1"; then
+elif "$BIN" --help "$1" 2>&1 | grep -q "$BIN $1"; then
     # We can't use the return code to check for the existence of a subcommand, so
     # we have to use grep to look for a pattern in the help output.
-    set -- boundary "$@"
+    set -- "$BIN" "$@"
 fi
 
 # If we are running Boundary, make sure it executes as the proper user.
-if [ "$1" = 'boundary' ]; then
+if [ "$1" = "$BIN" ]; then
 	is_root=0
 	if [ "$(id -u)" = '0' ]; then
 		is_root=1
@@ -49,12 +56,12 @@ if [ "$1" = 'boundary' ]; then
     if [ -z "$SKIP_SETCAP" ]; then
         if [ "$is_root" = '1' ]; then
             # Allow mlock to avoid swapping Boundary memory to disk
-            setcap cap_ipc_lock=+ep $(readlink -f $(which boundary))
+            setcap cap_ipc_lock=+ep $(readlink -f $(which "$BIN"))
 
             # In the case Boundary has been started in a container without IPC_LOCK privileges
-            if ! boundary -version 1>/dev/null 2>/dev/null; then
+            if ! "$BIN" -version 1>/dev/null 2>/dev/null; then
                 >&2 echo "Couldn't start Boundary with IPC_LOCK. Disabling IPC_LOCK, please use --privileged or --cap-add IPC_LOCK"
-                setcap cap_ipc_lock=-ep $(readlink -f $(which boundary))
+                setcap cap_ipc_lock=-ep $(readlink -f $(which "$BIN"))
             fi
         else
             >&2 echo "SKIP_SETCAP not set but running non-root; skipping setcap"

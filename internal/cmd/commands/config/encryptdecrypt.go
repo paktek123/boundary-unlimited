@@ -45,7 +45,7 @@ func (c *EncryptDecryptCommand) Synopsis() string {
 func (c *EncryptDecryptCommand) Help() string {
 	var args []string
 	args = append(args,
-		"Usage: boundary config {{func}} [options] [args]",
+		"Usage: boundary-unlimited config {{func}} [options] [args]",
 		"",
 		"  {{upperfunc}} sensitive values in a Boundary's configuration file. These values must be marked with {{{{func}}()}} as appropriate. Example:",
 		"",
@@ -53,7 +53,7 @@ func (c *EncryptDecryptCommand) Help() string {
 		"",
 		"  By default this will print out the new configuration. To overwrite into the same file use the -overwrite flag.",
 		"",
-		"    $ boundary config {{func}} -overwrite config.hcl",
+		"    $ boundary-unlimited config {{func}} -overwrite config.hcl",
 		"",
 		`  In order for this command to perform its task, a "kms" block must be defined within a configuration file. Example:`,
 		"",
