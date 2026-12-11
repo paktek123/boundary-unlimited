@@ -7,6 +7,7 @@ Canonical reference for changes, improvements, and bugfixes for Boundary.
 This section covers changes made in the community-maintained Boundary Unlimited
 fork, which is independent of HashiCorp.
 * access requests: fix every approval being refused with "forbidden" because the approver's grants were never loaded. An approver needs the explicit approve grant and must hold what is requested, either as the same grant or through broader permissions on the named resources (Refs #322).
+* docs: `docs/event-sinks.md` describes the `otlp` sink (https only, secret-reference headers, batch size, timeout, best-effort delivery, `<url>/v1/logs`) with an example collector receiver and an example stanza. Documents only options that the code enforces (Refs #432).
 
 ## 0.22.0 (2026/12/10)
 
