@@ -40,6 +40,8 @@ type EmailSender interface {
 type EmailFailureEvent struct {
 	DestinationIndex int
 	RecipientCount   int
+	// ConsecutiveFails is the running count of consecutive failures when the
+	// event fires, not the count since the previous event.
 	ConsecutiveFails int
 }
 
@@ -93,8 +95,8 @@ func (l *emailLimiter) take() bool {
 	now := l.cfg.Now()
 	if d := now.Sub(l.last); d > 0 {
 		l.tokens += d.Minutes() * float64(l.cfg.RatePerMinute)
-		if max := float64(l.cfg.Burst); l.tokens > max {
-			l.tokens = max
+		if limit := float64(l.cfg.Burst); l.tokens > limit {
+			l.tokens = limit
 		}
 		l.last = now
 	}
@@ -108,10 +110,9 @@ func (l *emailLimiter) take() bool {
 func (l *emailLimiter) record(err error) {
 	l.mu.Lock()
 	var ev *EmailFailureEvent
-	switch {
-	case err == nil:
+	if err == nil {
 		l.fails = 0
-	default:
+	} else {
 		l.fails++
 		now := l.cfg.Now()
 		if l.fails >= EmailFailureThreshold && (l.lastEvent.IsZero() || now.Sub(l.lastEvent) >= EmailFailureEventInterval) {

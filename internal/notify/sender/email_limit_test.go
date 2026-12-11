@@ -107,4 +107,13 @@ func TestNewEmailLimiterRefusals(t *testing.T) {
 	if _, err := NewEmailLimiter(&fakeEmailSender{}, EmailLimiterConfig{RatePerMinute: -1}); err == nil {
 		t.Fatal("negative rate accepted")
 	}
+	for name, cfg := range map[string]EmailLimiterConfig{
+		"burst":       {Burst: -1},
+		"recipients":  {RecipientCount: -1},
+		"destination": {DestinationIndex: -1},
+	} {
+		if _, err := NewEmailLimiter(&fakeEmailSender{}, cfg); err == nil {
+			t.Fatalf("negative %s accepted", name)
+		}
+	}
 }
