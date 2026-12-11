@@ -1356,7 +1356,7 @@ func TestUpdate(t *testing.T) {
 				Item: &pb.Alias{
 					Description: wrapperspb.String("new desc"),
 					Attrs: &pb.Alias_TargetAliasAttributes{
-						&pb.TargetAliasAttributes{
+						TargetAliasAttributes: &pb.TargetAliasAttributes{
 							AuthorizeSessionArguments: &pb.AuthorizeSessionArguments{
 								HostId: "badid_1234567890",
 							},
@@ -1377,7 +1377,7 @@ func TestUpdate(t *testing.T) {
 				Item: &pb.Alias{
 					Description: wrapperspb.String("new desc"),
 					Attrs: &pb.Alias_TargetAliasAttributes{
-						&pb.TargetAliasAttributes{
+						TargetAliasAttributes: &pb.TargetAliasAttributes{
 							AuthorizeSessionArguments: &pb.AuthorizeSessionArguments{
 								HostId: "hst_1234567890",
 							},
@@ -1398,7 +1398,7 @@ func TestUpdate(t *testing.T) {
 					CreatedTime:       og.GetCreateTime().GetTimestamp(),
 					AuthorizedActions: testAuthorizedActions,
 					Attrs: &pb.Alias_TargetAliasAttributes{
-						&pb.TargetAliasAttributes{
+						TargetAliasAttributes: &pb.TargetAliasAttributes{
 							AuthorizeSessionArguments: &pb.AuthorizeSessionArguments{
 								HostId: "hst_1234567890",
 							},
@@ -1417,7 +1417,7 @@ func TestUpdate(t *testing.T) {
 				Item: &pb.Alias{
 					Description: wrapperspb.String("new desc"),
 					Attrs: &pb.Alias_TargetAliasAttributes{
-						&pb.TargetAliasAttributes{
+						TargetAliasAttributes: &pb.TargetAliasAttributes{
 							AuthorizeSessionArguments: &pb.AuthorizeSessionArguments{
 								HostId: "hplg_1234567890",
 							},
@@ -1438,7 +1438,7 @@ func TestUpdate(t *testing.T) {
 					CreatedTime:       og.GetCreateTime().GetTimestamp(),
 					AuthorizedActions: testAuthorizedActions,
 					Attrs: &pb.Alias_TargetAliasAttributes{
-						&pb.TargetAliasAttributes{
+						TargetAliasAttributes: &pb.TargetAliasAttributes{
 							AuthorizeSessionArguments: &pb.AuthorizeSessionArguments{
 								HostId: "hplg_1234567890",
 							},
