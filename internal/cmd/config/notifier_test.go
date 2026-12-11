@@ -112,3 +112,33 @@ func TestParseNotifier_Rejected(t *testing.T) {
 	_, err = parseNotifiersFrom(t, notifierHCL(`type = "slack"`+"\n"+`url = "`+canaryURL+`"`+"\n"+`secret = "env://X"`)+notifierHCL(`type = "slack"`+"\n"+`url = "`+canaryURL+`"`+"\n"+`secret = "env://X"`))
 	require.Error(t, err, "duplicate name")
 }
+
+func TestParseNotifier_Events(t *testing.T) {
+	base := `type = "slack"
+url = "` + canaryURL + `"
+secret = "env://NOTIFY_SECRET"
+`
+	dests, err := parseNotifiersFrom(t, notifierHCL(base+`events = ["requested", "approved"]`))
+	require.NoError(t, err)
+	require.Len(t, dests, 1)
+	assert.Equal(t, []string{"requested", "approved"}, dests[0].Kinds)
+
+	dests, err = parseNotifiersFrom(t, notifierHCL(base))
+	require.NoError(t, err)
+	assert.Empty(t, dests[0].Kinds, "no list means all kinds")
+
+	for name, ev := range map[string]string{
+		"unknown":   `events = ["bogus"]`,
+		"duplicate": `events = ["denied", "denied"]`,
+		"empty str": `events = [""]`,
+		"empty":     `events = []`,
+		"not list":  `events = "approved"`,
+	} {
+		t.Run(name, func(t *testing.T) {
+			_, err := parseNotifiersFrom(t, notifierHCL(base+ev))
+			require.Error(t, err)
+			assert.NotContains(t, err.Error(), "CANARYPATH")
+			assert.NotContains(t, err.Error(), "NOTIFY_SECRET")
+		})
+	}
+}
