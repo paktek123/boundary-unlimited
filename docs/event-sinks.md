@@ -2,8 +2,8 @@
 
 Refs #54, #55, #56, #57.
 
-Two transport libraries stream audit events to a SIEM. The `http` and `syslog`
-sink types are delivered: the config parser validates them strictly,
+Three transport libraries stream audit events to a SIEM. The `http`, `syslog`
+and `otlp` sink types are delivered: the config parser validates them strictly,
 `event.NewEventer` builds the bounded, best-effort pipeline of `internal/event/netsink` through the
 registered network sink factory (linked into `cmd/boundary`), and
 `Eventer.FlushNodes` drains the queues at shutdown. The wiring is fail closed:
@@ -12,7 +12,7 @@ reference cannot be resolved), the configuration is refused with
 `event.ErrNetworkSinkNotSupported` or a startup error instead of silently
 dropping audit data. This page documents what the libraries enforce.
 
-Both implement `sinkqueue.Sender` and deliver best-effort batches. Errors never
+All three implement `sinkqueue.Sender` and deliver best-effort batches. Errors never
 contain entry contents, URLs, tokens or response bodies.
 
 ## `internal/event/httpsink` (Splunk HEC and generic JSON webhook)
