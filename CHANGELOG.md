@@ -7,6 +7,7 @@ Canonical reference for changes, improvements, and bugfixes for Boundary.
 This section covers changes made in the community-maintained Boundary Unlimited
 fork, which is independent of HashiCorp.
 * access requests: fix every approval being refused with "forbidden" because the approver's grants were never loaded. An approver needs the explicit approve grant and must hold what is requested, either as the same grant or through broader permissions on the named resources (Refs #322).
+* notifier: add `sender.SMTPClient` (`internal/notify/sender/smtp_client.go`), a library that sends one message over implicit TLS or STARTTLS through the guarded dialer (TLS 1.2+, system roots, hostname verified, AUTH PLAIN only after TLS, bounded server output, 15 s timeout, fixed-reason errors). No caller yet and `type = "email"` stays rejected (Refs #493).
 
 ## 0.22.0 (2026/12/10)
 
