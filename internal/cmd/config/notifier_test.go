@@ -4,9 +4,14 @@
 package config
 
 import (
+	"context"
 	"fmt"
+	"net/netip"
+	"sync/atomic"
 	"testing"
+	"time"
 
+	"github.com/hashicorp/boundary/internal/notify"
 	"github.com/hashicorp/boundary/internal/notify/sender"
 	"github.com/hashicorp/hcl"
 	"github.com/hashicorp/hcl/hcl/ast"
@@ -139,6 +144,53 @@ secret = "env://NOTIFY_SECRET"
 			require.Error(t, err)
 			assert.NotContains(t, err.Error(), "CANARYPATH")
 			assert.NotContains(t, err.Error(), "NOTIFY_SECRET")
+		})
+	}
+}
+
+// A repeated key never reaches parseNotifiers: the HCL parser itself refuses it.
+func TestParseNotifier_RepeatedKeyRefusedByParser(t *testing.T) {
+	_, err := hcl.Parse(notifierHCL(`events = ["approved"]
+events = ["requested"]`))
+	require.Error(t, err)
+}
+
+type countingResolver struct{ calls atomic.Int32 }
+
+func (r *countingResolver) LookupNetIP(context.Context, string, string) ([]netip.Addr, error) {
+	r.calls.Add(1)
+	// A blocked address: the guarded dialer refuses it, nothing leaves the host.
+	return []netip.Addr{netip.MustParseAddr("127.0.0.1")}, nil
+}
+
+// The parsed events list reaches the built fan-out: a destination only
+// attempts delivery (consults the guarded dialer's resolver) for allowed kinds.
+func TestParseNotifier_EventsEnforcedByFanOut(t *testing.T) {
+	ev := func(kind string) notify.Event {
+		return notify.Event{Type: "access_request." + kind, RequestID: "arq_1234567890", ScopeID: "global", Timestamp: time.Unix(1700000000, 0).UTC(), Summary: "x"}
+	}
+	secret := func(string) ([]byte, error) { return []byte("0123456789abcdef-fake-secret"), nil }
+	tests := []struct {
+		name      string
+		events    string
+		wantCalls map[string]bool
+	}{
+		{"only approved", "\nevents = [\"approved\"]", map[string]bool{"requested": false, "approved": true}},
+		{"no events means all kinds", "", map[string]bool{"requested": true, "approved": true}},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			for kind, want := range tt.wantCalls {
+				dests, err := parseNotifiersFrom(t, notifierHCL(`type = "webhook"
+url = "`+canaryURL+`"
+secret = "env://NOTIFY_SECRET"`+tt.events))
+				require.NoError(t, err)
+				res := &countingResolver{}
+				f, err := sender.BuildFanOut(dests, sender.Deps{Resolver: res}, time.Second, secret)
+				require.NoError(t, err)
+				_ = f.Notify(context.Background(), ev(kind))
+				assert.Equal(t, want, res.calls.Load() > 0, "kind %s", kind)
+			}
 		})
 	}
 }
