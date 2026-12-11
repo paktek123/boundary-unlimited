@@ -16,6 +16,15 @@ Tracking: epic #87. Design: [docs/rfc/data-masking.md](rfc/data-masking.md).
 | Built-in detectors, rule compilation, effective-policy merge (parent rules cannot be disabled by a child) | `internal/masking` (`detectors.go`, `compile.go`, `policy.go`, `rules.go`) |
 | Counts-only audit events | `internal/masking` (`audit.go`), worker emitter in `internal/daemon/worker/ssh_wiring.go` |
 | `ssh` handler option taking rules from the authorized session input, never from the client | `internal/daemon/worker/proxy/ssh/maskingwire.go` |
+| Versioned canonical wire format for masking rule sets (bounded decode, deterministic hash) | `internal/masking/wire.go` |
+| Controller rule set holder and `SessionRuleSets` payload builder (`Holder.SessionRuleSets`); no controller code calls it yet | `internal/daemon/controller/rulesource` |
+| Optional `session_rule_sets` field on the worker `LookupSessionResponse` (proto only; the controller never fills it) | `session_service.proto` |
+| Worker verifier for delivered rule sets (size caps, recomputed hash; fail closed) | `internal/daemon/worker/proxy/rulesets` |
+
+The `masking_rules` / `guardrail_rules` controller stanzas are rejected at load
+with a "not yet supported" error (`internal/cmd/config/config.go`), so the holder
+stays empty and a session that requires rules is refused. Delivery, and the
+worker calling the verifier, are not merged on `main`.
 
 ## Rules the feature keeps
 

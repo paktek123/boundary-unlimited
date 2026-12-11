@@ -58,6 +58,7 @@ boundary runbooks update -id rb_1234567890 -version 1 \
 | Definition service (create, get, list, update, delete) with audit events | `internal/daemon/controller/handlers/runbooks` |
 | `runbooks:*` grants | `internal/perms` |
 | Caller resolver backed by `auth.Verify` (refuses anonymous and recovery-token callers; fixed error text) | `internal/daemon/controller/handlers/runbooks/verified_caller.go` |
+| Go SDK client for reading and deleting runbooks | `api/runbooks` |
 | Go SDK client (read, list, delete, and pin-only create and update) | `api/runbooks` |
 
 ## Rules the feature keeps
