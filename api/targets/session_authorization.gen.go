@@ -7,7 +7,7 @@ package targets
 import (
 	"time"
 
-	"github.com/hashicorp/boundary/api/scopes"
+	"github.com/paktek123/boundary-unlimited/api/scopes"
 )
 
 type SessionAuthorization struct {

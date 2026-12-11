@@ -12,9 +12,9 @@ import (
 	"sync"
 	"time"
 
-	"github.com/hashicorp/boundary/internal/event"
-	pbs "github.com/hashicorp/boundary/internal/gen/controller/servers/services"
-	"github.com/hashicorp/boundary/internal/session"
+	"github.com/paktek123/boundary-unlimited/internal/event"
+	pbs "github.com/paktek123/boundary-unlimited/internal/gen/controller/servers/services"
+	"github.com/paktek123/boundary-unlimited/internal/session"
 )
 
 // ValidateSessionTimeout is the duration of the timeout when the worker queries the

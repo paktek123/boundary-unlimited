@@ -6,14 +6,14 @@ package static
 import (
 	"context"
 
-	"github.com/hashicorp/boundary/internal/credential"
-	"github.com/hashicorp/boundary/internal/credential/static/store"
-	"github.com/hashicorp/boundary/internal/db/timestamp"
-	"github.com/hashicorp/boundary/internal/errors"
-	"github.com/hashicorp/boundary/internal/libs/crypto"
-	"github.com/hashicorp/boundary/internal/oplog"
-	"github.com/hashicorp/boundary/internal/types/resource"
 	wrapping "github.com/hashicorp/go-kms-wrapping/v2"
+	"github.com/paktek123/boundary-unlimited/internal/credential"
+	"github.com/paktek123/boundary-unlimited/internal/credential/static/store"
+	"github.com/paktek123/boundary-unlimited/internal/db/timestamp"
+	"github.com/paktek123/boundary-unlimited/internal/errors"
+	"github.com/paktek123/boundary-unlimited/internal/libs/crypto"
+	"github.com/paktek123/boundary-unlimited/internal/oplog"
+	"github.com/paktek123/boundary-unlimited/internal/types/resource"
 	"golang.org/x/crypto/ssh"
 	"google.golang.org/protobuf/proto"
 )

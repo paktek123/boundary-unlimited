@@ -9,8 +9,8 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/hashicorp/boundary/internal/auth/ldap/store"
-	"github.com/hashicorp/boundary/internal/errors"
+	"github.com/paktek123/boundary-unlimited/internal/auth/ldap/store"
+	"github.com/paktek123/boundary-unlimited/internal/errors"
 	"golang.org/x/exp/slices"
 	"google.golang.org/protobuf/proto"
 )

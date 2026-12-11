@@ -147,7 +147,7 @@ scenario "e2e_docker_base_with_vault" {
     ]
     variables {
       is_ci                    = var.is_ci
-      test_package             = "github.com/hashicorp/boundary/testing/internal/e2e/tests/base_with_vault"
+      test_package             = "github.com/paktek123/boundary-unlimited/testing/internal/e2e/tests/base_with_vault"
       network_name             = step.create_docker_network.network_name
       alb_boundary_api_addr    = step.create_boundary.address
       auth_method_id           = step.create_boundary.auth_method_id

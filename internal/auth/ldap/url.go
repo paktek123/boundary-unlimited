@@ -8,9 +8,9 @@ import (
 	"fmt"
 	"net/url"
 
-	"github.com/hashicorp/boundary/internal/auth/ldap/store"
-	"github.com/hashicorp/boundary/internal/errors"
 	"github.com/hashicorp/go-secure-stdlib/strutil"
+	"github.com/paktek123/boundary-unlimited/internal/auth/ldap/store"
+	"github.com/paktek123/boundary-unlimited/internal/errors"
 	"google.golang.org/protobuf/proto"
 )
 

@@ -13,24 +13,24 @@ import (
 
 	"github.com/google/go-cmp/cmp"
 	"github.com/google/go-cmp/cmp/cmpopts"
-	"github.com/hashicorp/boundary/globals"
-	"github.com/hashicorp/boundary/internal/alias/target"
-	"github.com/hashicorp/boundary/internal/auth/password"
-	"github.com/hashicorp/boundary/internal/authtoken"
-	"github.com/hashicorp/boundary/internal/daemon/controller/auth"
-	"github.com/hashicorp/boundary/internal/daemon/controller/handlers"
-	"github.com/hashicorp/boundary/internal/daemon/controller/handlers/aliases"
-	"github.com/hashicorp/boundary/internal/db"
-	pbs "github.com/hashicorp/boundary/internal/gen/controller/api/services"
-	authpb "github.com/hashicorp/boundary/internal/gen/controller/auth"
-	"github.com/hashicorp/boundary/internal/iam"
-	"github.com/hashicorp/boundary/internal/kms"
-	"github.com/hashicorp/boundary/internal/requests"
-	"github.com/hashicorp/boundary/internal/server"
-	"github.com/hashicorp/boundary/internal/target/tcp"
-	"github.com/hashicorp/boundary/internal/types/scope"
 	pb "github.com/hashicorp/boundary/sdk/pbs/controller/api/resources/aliases"
 	"github.com/hashicorp/boundary/sdk/pbs/controller/api/resources/scopes"
+	"github.com/paktek123/boundary-unlimited/globals"
+	"github.com/paktek123/boundary-unlimited/internal/alias/target"
+	"github.com/paktek123/boundary-unlimited/internal/auth/password"
+	"github.com/paktek123/boundary-unlimited/internal/authtoken"
+	"github.com/paktek123/boundary-unlimited/internal/daemon/controller/auth"
+	"github.com/paktek123/boundary-unlimited/internal/daemon/controller/handlers"
+	"github.com/paktek123/boundary-unlimited/internal/daemon/controller/handlers/aliases"
+	"github.com/paktek123/boundary-unlimited/internal/db"
+	pbs "github.com/paktek123/boundary-unlimited/internal/gen/controller/api/services"
+	authpb "github.com/paktek123/boundary-unlimited/internal/gen/controller/auth"
+	"github.com/paktek123/boundary-unlimited/internal/iam"
+	"github.com/paktek123/boundary-unlimited/internal/kms"
+	"github.com/paktek123/boundary-unlimited/internal/requests"
+	"github.com/paktek123/boundary-unlimited/internal/server"
+	"github.com/paktek123/boundary-unlimited/internal/target/tcp"
+	"github.com/paktek123/boundary-unlimited/internal/types/scope"
 	"google.golang.org/genproto/protobuf/field_mask"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/protobuf/proto"
@@ -1356,7 +1356,7 @@ func TestUpdate(t *testing.T) {
 				Item: &pb.Alias{
 					Description: wrapperspb.String("new desc"),
 					Attrs: &pb.Alias_TargetAliasAttributes{
-						&pb.TargetAliasAttributes{
+						TargetAliasAttributes: &pb.TargetAliasAttributes{
 							AuthorizeSessionArguments: &pb.AuthorizeSessionArguments{
 								HostId: "badid_1234567890",
 							},
@@ -1377,7 +1377,7 @@ func TestUpdate(t *testing.T) {
 				Item: &pb.Alias{
 					Description: wrapperspb.String("new desc"),
 					Attrs: &pb.Alias_TargetAliasAttributes{
-						&pb.TargetAliasAttributes{
+						TargetAliasAttributes: &pb.TargetAliasAttributes{
 							AuthorizeSessionArguments: &pb.AuthorizeSessionArguments{
 								HostId: "hst_1234567890",
 							},
@@ -1398,7 +1398,7 @@ func TestUpdate(t *testing.T) {
 					CreatedTime:       og.GetCreateTime().GetTimestamp(),
 					AuthorizedActions: testAuthorizedActions,
 					Attrs: &pb.Alias_TargetAliasAttributes{
-						&pb.TargetAliasAttributes{
+						TargetAliasAttributes: &pb.TargetAliasAttributes{
 							AuthorizeSessionArguments: &pb.AuthorizeSessionArguments{
 								HostId: "hst_1234567890",
 							},
@@ -1417,7 +1417,7 @@ func TestUpdate(t *testing.T) {
 				Item: &pb.Alias{
 					Description: wrapperspb.String("new desc"),
 					Attrs: &pb.Alias_TargetAliasAttributes{
-						&pb.TargetAliasAttributes{
+						TargetAliasAttributes: &pb.TargetAliasAttributes{
 							AuthorizeSessionArguments: &pb.AuthorizeSessionArguments{
 								HostId: "hplg_1234567890",
 							},
@@ -1438,7 +1438,7 @@ func TestUpdate(t *testing.T) {
 					CreatedTime:       og.GetCreateTime().GetTimestamp(),
 					AuthorizedActions: testAuthorizedActions,
 					Attrs: &pb.Alias_TargetAliasAttributes{
-						&pb.TargetAliasAttributes{
+						TargetAliasAttributes: &pb.TargetAliasAttributes{
 							AuthorizeSessionArguments: &pb.AuthorizeSessionArguments{
 								HostId: "hplg_1234567890",
 							},

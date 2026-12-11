@@ -12,8 +12,8 @@
 package store
 
 import (
-	timestamp "github.com/hashicorp/boundary/internal/db/timestamp"
 	_ "github.com/hashicorp/boundary/sdk/pbs/controller/protooptions"
+	timestamp "github.com/paktek123/boundary-unlimited/internal/db/timestamp"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	reflect "reflect"
@@ -1719,7 +1719,7 @@ const file_controller_storage_auth_ldap_store_v1_ldap_proto_rawDesc = "" +
 	" \x01(\v2*.controller.storage.timestamp.v1.TimestampR\n" +
 	"createTime\x12(\n" +
 	"\x10managed_group_id\x18\x14 \x01(\tR\x0emanagedGroupId\x12\x1b\n" +
-	"\tmember_id\x18\x1e \x01(\tR\bmemberIdB>Z<github.com/hashicorp/boundary/internal/auth/ldap/store;storeb\x06proto3"
+	"\tmember_id\x18\x1e \x01(\tR\bmemberIdBHZFgithub.com/paktek123/boundary-unlimited/internal/auth/ldap/store;storeb\x06proto3"
 
 var (
 	file_controller_storage_auth_ldap_store_v1_ldap_proto_rawDescOnce sync.Once

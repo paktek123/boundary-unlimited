@@ -281,7 +281,7 @@ const file_controller_api_v1_error_proto_rawDesc = "" +
 	"\x04kind\x18\x01 \x01(\tR\x04kind\x12\x0e\n" +
 	"\x02op\x18\x02 \x01(\tR\x02op\x12\x18\n" +
 	"\amessage\x18\x03 \x01(\tR\amessage\x129\n" +
-	"\adetails\x18\x04 \x01(\v2\x1f.controller.api.v1.ErrorDetailsR\adetailsB?Z=github.com/hashicorp/boundary/internal/gen/controller/api;apib\x06proto3"
+	"\adetails\x18\x04 \x01(\v2\x1f.controller.api.v1.ErrorDetailsR\adetailsBIZGgithub.com/paktek123/boundary-unlimited/internal/gen/controller/api;apib\x06proto3"
 
 var (
 	file_controller_api_v1_error_proto_rawDescOnce sync.Once

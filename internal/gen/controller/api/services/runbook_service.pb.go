@@ -614,7 +614,7 @@ const file_controller_api_services_v1_runbook_service_proto_rawDesc = "" +
 	"\rCreateRunbook\x120.controller.api.services.v1.CreateRunbookRequest\x1a1.controller.api.services.v1.CreateRunbookResponse\"6\x92A\x13\x12\x11Creates a Runbook\x82\xd3\xe4\x93\x02\x1a:\x04itemb\x04item\"\f/v1/runbooks\x12\xb1\x01\n" +
 	"\rUpdateRunbook\x120.controller.api.services.v1.UpdateRunbookRequest\x1a1.controller.api.services.v1.UpdateRunbookResponse\";\x92A\x13\x12\x11Updates a Runbook\x82\xd3\xe4\x93\x02\x1f:\x04itemb\x04item2\x11/v1/runbooks/{id}\x12\xa5\x01\n" +
 	"\rDeleteRunbook\x120.controller.api.services.v1.DeleteRunbookRequest\x1a1.controller.api.services.v1.DeleteRunbookResponse\"/\x92A\x13\x12\x11Deletes a Runbook\x82\xd3\xe4\x93\x02\x13*\x11/v1/runbooks/{id}\x1a\xad\x01\x92A\xa9\x01\n" +
-	"\x0fRunbook service\x12\x95\x01A runbook is a parameterised script pinned to a full commit. The runbook service manages runbook definitions; running a runbook is not yet supported.BY\xa2\xe3)\brunbooksZKgithub.com/hashicorp/boundary/internal/gen/controller/api/services;servicesb\x06proto3"
+	"\x0fRunbook service\x12\x95\x01A runbook is a parameterised script pinned to a full commit. The runbook service manages runbook definitions; running a runbook is not yet supported.Bc\xa2\xe3)\brunbooksZUgithub.com/paktek123/boundary-unlimited/internal/gen/controller/api/services;servicesb\x06proto3"
 
 var (
 	file_controller_api_services_v1_runbook_service_proto_rawDescOnce sync.Once

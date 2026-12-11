@@ -12,8 +12,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/hashicorp/boundary/internal/db"
-	"github.com/hashicorp/boundary/version"
+	"github.com/paktek123/boundary-unlimited/internal/db"
+	"github.com/paktek123/boundary-unlimited/version"
 	"github.com/stretchr/testify/assert"
 )
 

@@ -8,12 +8,12 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/hashicorp/boundary/api"
-	"github.com/hashicorp/boundary/api/accounts"
-	"github.com/hashicorp/boundary/internal/cmd/base"
-	"github.com/hashicorp/boundary/internal/cmd/common"
 	"github.com/hashicorp/go-secure-stdlib/strutil"
 	"github.com/mitchellh/cli"
+	"github.com/paktek123/boundary-unlimited/api"
+	"github.com/paktek123/boundary-unlimited/api/accounts"
+	"github.com/paktek123/boundary-unlimited/internal/cmd/base"
+	"github.com/paktek123/boundary-unlimited/internal/cmd/common"
 	"github.com/posener/complete"
 )
 
@@ -70,11 +70,9 @@ func (c *PasswordCommand) Help() string {
 	helpMap := common.HelpMap("account")
 
 	switch c.Func {
-
 	default:
 
 		helpStr = c.extraPasswordHelpFunc(helpMap)
-
 	}
 
 	// Keep linter from complaining if we don't actually generate code using it
@@ -83,7 +81,6 @@ func (c *PasswordCommand) Help() string {
 }
 
 var flagsPasswordMap = map[string][]string{
-
 	"create": {"auth-method-id", "name", "description"},
 
 	"update": {"id", "name", "description", "version"},
@@ -109,7 +106,6 @@ func (c *PasswordCommand) Run(args []string) int {
 	switch c.Func {
 	case "":
 		return cli.RunResultHelp
-
 	}
 
 	c.plural = "password-type account"
@@ -134,13 +130,11 @@ func (c *PasswordCommand) Run(args []string) int {
 
 	if strutil.StrListContains(flagsPasswordMap[c.Func], "auth-method-id") {
 		switch c.Func {
-
 		case "create":
 			if c.FlagAuthMethodId == "" {
 				c.PrintCliError(errors.New("AuthMethod ID must be passed in via -auth-method-id or BOUNDARY_AUTH_METHOD_ID"))
 				return base.CommandUserError
 			}
-
 		}
 	}
 
@@ -181,7 +175,6 @@ func (c *PasswordCommand) Run(args []string) int {
 	var version uint32
 
 	switch c.Func {
-
 	case "update":
 		switch c.FlagVersion {
 		case 0:
@@ -189,7 +182,6 @@ func (c *PasswordCommand) Run(args []string) int {
 		default:
 			version = uint32(c.FlagVersion)
 		}
-
 	}
 
 	if ok := extraPasswordFlagsHandlingFunc(c, f, &opts); !ok {
@@ -238,7 +230,6 @@ func (c *PasswordCommand) Run(args []string) int {
 	}
 
 	switch c.Func {
-
 	}
 
 	switch base.Format(c.UI) {

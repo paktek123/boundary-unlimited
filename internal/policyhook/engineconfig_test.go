@@ -12,8 +12,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/hashicorp/boundary/internal/event"
 	"github.com/hashicorp/go-hclog"
+	"github.com/paktek123/boundary-unlimited/internal/event"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )

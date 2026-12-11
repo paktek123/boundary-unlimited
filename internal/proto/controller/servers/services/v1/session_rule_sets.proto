@@ -5,7 +5,7 @@ syntax = "proto3";
 
 package controller.servers.services.v1;
 
-option go_package = "github.com/hashicorp/boundary/internal/gen/controller/servers/services;services";
+option go_package = "github.com/paktek123/boundary-unlimited/internal/gen/controller/servers/services;services";
 
 // SessionRuleSets carries the masking and guardrail rule sets for one
 // authorized session, in the protocol context of the session authorization.

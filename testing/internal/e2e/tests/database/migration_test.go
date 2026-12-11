@@ -15,15 +15,15 @@ import (
 	"testing"
 	"time"
 
-	"github.com/hashicorp/boundary/api/workers"
-	"github.com/hashicorp/boundary/internal/target"
-	"github.com/hashicorp/boundary/testing/internal/e2e"
-	"github.com/hashicorp/boundary/testing/internal/e2e/boundary"
-	"github.com/hashicorp/boundary/testing/internal/e2e/infra"
-	"github.com/hashicorp/boundary/testing/internal/e2e/vault"
 	_ "github.com/jackc/pgx/v5/stdlib"
 	"github.com/ory/dockertest/v3"
 	"github.com/ory/dockertest/v3/docker"
+	"github.com/paktek123/boundary-unlimited/api/workers"
+	"github.com/paktek123/boundary-unlimited/internal/target"
+	"github.com/paktek123/boundary-unlimited/testing/internal/e2e"
+	"github.com/paktek123/boundary-unlimited/testing/internal/e2e/boundary"
+	"github.com/paktek123/boundary-unlimited/testing/internal/e2e/infra"
+	"github.com/paktek123/boundary-unlimited/testing/internal/e2e/vault"
 	"github.com/stretchr/testify/require"
 )
 

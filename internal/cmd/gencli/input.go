@@ -4,7 +4,7 @@
 package main
 
 import (
-	"github.com/hashicorp/boundary/internal/types/resource"
+	"github.com/paktek123/boundary-unlimited/internal/types/resource"
 )
 
 type cmdInfo struct {

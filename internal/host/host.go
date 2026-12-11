@@ -3,7 +3,7 @@
 
 package host
 
-import "github.com/hashicorp/boundary/internal/boundary"
+import "github.com/paktek123/boundary-unlimited/internal/boundary"
 
 // Domain defines the domain for the host package
 const Domain = "host"

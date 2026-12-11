@@ -10,9 +10,9 @@ import (
 	"runtime"
 	"strings"
 
-	"github.com/hashicorp/boundary/internal/event"
-	pberrors "github.com/hashicorp/boundary/internal/gen/errors"
 	"github.com/jackc/pgx/v5/pgconn"
+	"github.com/paktek123/boundary-unlimited/internal/event"
+	pberrors "github.com/paktek123/boundary-unlimited/internal/gen/errors"
 )
 
 // Op represents an operation (package.function).
@@ -94,7 +94,7 @@ func E(ctx context.Context, opt ...Option) error {
 			Msg:     err.Msg,
 		}
 		if eventErr.Op == "" {
-			const has = "github.com/hashicorp/boundary/internal/errors."
+			const has = "github.com/paktek123/boundary-unlimited/internal/errors."
 			const trim = "github.com/hashicorp/boundary/"
 			for i := 0; i < 5; i++ {
 				pc, _, _, ok := runtime.Caller(i)

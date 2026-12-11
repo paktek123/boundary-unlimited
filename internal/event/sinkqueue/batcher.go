@@ -24,7 +24,7 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/hashicorp/boundary/internal/event"
+	"github.com/paktek123/boundary-unlimited/internal/event"
 )
 
 // Hard limits. Configuration above them is rejected, never clamped.

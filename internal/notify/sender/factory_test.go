@@ -13,7 +13,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/hashicorp/boundary/internal/notify"
+	"github.com/paktek123/boundary-unlimited/internal/notify"
 )
 
 const (

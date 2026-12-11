@@ -650,7 +650,7 @@ const file_controller_api_services_v1_storage_bucket_service_proto_rawDesc = "" 
 	"\x13UpdateStorageBucket\x126.controller.api.services.v1.UpdateStorageBucketRequest\x1a7.controller.api.services.v1.UpdateStorageBucketResponse\"I\x92A\x1a\x12\x18Updates a Storage Bucket\x82\xd3\xe4\x93\x02&:\x04itemb\x04item2\x18/v1/storage-buckets/{id}\x12\xc5\x01\n" +
 	"\x13DeleteStorageBucket\x126.controller.api.services.v1.DeleteStorageBucketRequest\x1a7.controller.api.services.v1.DeleteStorageBucketResponse\"=\x92A\x1a\x12\x18Deletes a Storage Bucket\x82\xd3\xe4\x93\x02\x1a*\x18/v1/storage-buckets/{id}\x1a\xf1\x02\x92A\xed\x02\n" +
 	"\x16Storage bucket service\x12\xc1\x01A storage bucket is an external storage location used to store recordings of user access sessions. The storage bucket service provides endpoints that let you manage storage buckets in Boundary.\x1a\x8e\x01\n" +
-	"7Read about storage buckets in the Boundary domain model\x12Shttps://developer.hashicorp.com/boundary/docs/concepts/domain-model/storage-bucketsBX\xa2\xe3)\astorageZKgithub.com/hashicorp/boundary/internal/gen/controller/api/services;servicesb\x06proto3"
+	"7Read about storage buckets in the Boundary domain model\x12Shttps://developer.hashicorp.com/boundary/docs/concepts/domain-model/storage-bucketsBb\xa2\xe3)\astorageZUgithub.com/paktek123/boundary-unlimited/internal/gen/controller/api/services;servicesb\x06proto3"
 
 var (
 	file_controller_api_services_v1_storage_bucket_service_proto_rawDescOnce sync.Once

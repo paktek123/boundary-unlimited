@@ -6,8 +6,8 @@ package rdp
 import (
 	"context"
 
-	"github.com/hashicorp/boundary/internal/target"
-	"github.com/hashicorp/boundary/internal/target/store"
+	"github.com/paktek123/boundary-unlimited/internal/target"
+	"github.com/paktek123/boundary-unlimited/internal/target/store"
 )
 
 // Expose functions and variables for tests.

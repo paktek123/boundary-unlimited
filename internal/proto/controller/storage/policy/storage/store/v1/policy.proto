@@ -10,7 +10,7 @@ package controller.storage.policy.storage.store.v1;
 import "controller/custom_options/v1/options.proto";
 import "controller/storage/timestamp/v1/timestamp.proto";
 
-option go_package = "github.com/hashicorp/boundary/internal/policy/storage/store;store";
+option go_package = "github.com/paktek123/boundary-unlimited/internal/policy/storage/store;store";
 
 message Policy {
   // public_id is a surrogate key suitable for use in a public API.

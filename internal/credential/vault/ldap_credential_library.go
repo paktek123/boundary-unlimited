@@ -4,12 +4,12 @@
 package vault
 
 import (
-	"github.com/hashicorp/boundary/globals"
-	"github.com/hashicorp/boundary/internal/credential"
-	"github.com/hashicorp/boundary/internal/credential/vault/store"
-	"github.com/hashicorp/boundary/internal/db/timestamp"
-	"github.com/hashicorp/boundary/internal/oplog"
-	"github.com/hashicorp/boundary/internal/types/resource"
+	"github.com/paktek123/boundary-unlimited/globals"
+	"github.com/paktek123/boundary-unlimited/internal/credential"
+	"github.com/paktek123/boundary-unlimited/internal/credential/vault/store"
+	"github.com/paktek123/boundary-unlimited/internal/db/timestamp"
+	"github.com/paktek123/boundary-unlimited/internal/oplog"
+	"github.com/paktek123/boundary-unlimited/internal/types/resource"
 	"google.golang.org/protobuf/proto"
 )
 

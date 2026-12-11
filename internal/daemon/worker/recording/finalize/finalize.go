@@ -16,8 +16,8 @@ import (
 	"fmt"
 	"sync"
 
-	"github.com/hashicorp/boundary/internal/daemon/worker/recording/scratch"
-	"github.com/hashicorp/boundary/internal/daemon/worker/recording/upload"
+	"github.com/paktek123/boundary-unlimited/internal/daemon/worker/recording/scratch"
+	"github.com/paktek123/boundary-unlimited/internal/daemon/worker/recording/upload"
 )
 
 // Scratch is the subset of scratch.Store used by the Finalizer.

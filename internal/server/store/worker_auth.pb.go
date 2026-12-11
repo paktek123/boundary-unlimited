@@ -12,7 +12,7 @@
 package store
 
 import (
-	timestamp "github.com/hashicorp/boundary/internal/db/timestamp"
+	timestamp "github.com/paktek123/boundary-unlimited/internal/db/timestamp"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	reflect "reflect"
@@ -367,7 +367,7 @@ const file_controller_storage_servers_store_v1_worker_auth_proto_rawDesc = "" +
 	"\btoken_id\x18\x0f \x01(\tR\atokenId\x126\n" +
 	"\x17creation_time_encrypted\x18\x14 \x01(\fR\x15creationTimeEncrypted\x12#\n" +
 	"\rcreation_time\x18\x15 \x01(\fR\fcreationTime\x12\x15\n" +
-	"\x06key_id\x18( \x01(\tR\x05keyIdB;Z9github.com/hashicorp/boundary/internal/server/store;storeb\x06proto3"
+	"\x06key_id\x18( \x01(\tR\x05keyIdBEZCgithub.com/paktek123/boundary-unlimited/internal/server/store;storeb\x06proto3"
 
 var (
 	file_controller_storage_servers_store_v1_worker_auth_proto_rawDescOnce sync.Once

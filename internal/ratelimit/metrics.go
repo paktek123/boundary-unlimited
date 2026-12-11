@@ -4,7 +4,7 @@
 package ratelimit
 
 import (
-	"github.com/hashicorp/boundary/globals"
+	"github.com/paktek123/boundary-unlimited/globals"
 	"github.com/prometheus/client_golang/prometheus"
 )
 

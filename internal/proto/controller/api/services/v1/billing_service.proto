@@ -9,7 +9,7 @@ import "controller/api/resources/billing/v1/billing.proto";
 import "google/api/annotations.proto";
 import "protoc-gen-openapiv2/options/annotations.proto";
 
-option go_package = "github.com/hashicorp/boundary/internal/gen/controller/api/services;services";
+option go_package = "github.com/paktek123/boundary-unlimited/internal/gen/controller/api/services;services";
 
 service BillingService {
   option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_tag) = {

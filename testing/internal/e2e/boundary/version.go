@@ -11,8 +11,8 @@ import (
 	gvers "github.com/hashicorp/go-version"
 	"github.com/stretchr/testify/require"
 
-	"github.com/hashicorp/boundary/testing/internal/e2e"
-	"github.com/hashicorp/boundary/version"
+	"github.com/paktek123/boundary-unlimited/testing/internal/e2e"
+	"github.com/paktek123/boundary-unlimited/version"
 )
 
 // IsVersionAtLeast checks if the Boundary version running in the specified container is at least the given minimum version.

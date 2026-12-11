@@ -14,8 +14,8 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/hashicorp/boundary/api"
-	"github.com/hashicorp/boundary/api/scopes"
+	"github.com/paktek123/boundary-unlimited/api"
+	"github.com/paktek123/boundary-unlimited/api/scopes"
 )
 
 type Policy struct {
@@ -45,8 +45,10 @@ func (n PolicyReadResult) GetResponse() *api.Response {
 	return n.Response
 }
 
-type PolicyCreateResult = PolicyReadResult
-type PolicyUpdateResult = PolicyReadResult
+type (
+	PolicyCreateResult = PolicyReadResult
+	PolicyUpdateResult = PolicyReadResult
+)
 
 type PolicyDeleteResult struct {
 	Response *api.Response
@@ -457,7 +459,6 @@ func (c *Client) List(ctx context.Context, scopeId string, opt ...Option) (*Poli
 	// Note: the HTTP response body is consumed by resp.Decode in the loop,
 	// so it doesn't need to be updated (it will always be, and has always been, empty).
 	return target, nil
-
 }
 
 func (c *Client) ListNextPage(ctx context.Context, currentPage *PolicyListResult, opt ...Option) (*PolicyListResult, error) {

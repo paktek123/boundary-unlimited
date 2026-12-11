@@ -7,7 +7,7 @@ package controller.servers.services.v1;
 
 import "controller/servers/v1/servers.proto";
 
-option go_package = "github.com/hashicorp/boundary/internal/gen/controller/servers/services;services";
+option go_package = "github.com/paktek123/boundary-unlimited/internal/gen/controller/servers/services;services";
 
 service ServerCoordinationService {
   // Status gets worker status requests which include the ongoing jobs the worker is handling and

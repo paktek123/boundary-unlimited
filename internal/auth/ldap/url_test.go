@@ -8,8 +8,8 @@ import (
 	"net/url"
 	"testing"
 
-	"github.com/hashicorp/boundary/internal/auth/ldap/store"
-	"github.com/hashicorp/boundary/internal/errors"
+	"github.com/paktek123/boundary-unlimited/internal/auth/ldap/store"
+	"github.com/paktek123/boundary-unlimited/internal/errors"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 	"google.golang.org/protobuf/proto"

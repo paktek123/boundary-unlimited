@@ -7,8 +7,8 @@ import (
 	"database/sql"
 	"fmt"
 
-	"github.com/hashicorp/boundary/internal/db"
-	"github.com/hashicorp/boundary/internal/errors"
+	"github.com/paktek123/boundary-unlimited/internal/db"
+	"github.com/paktek123/boundary-unlimited/internal/errors"
 )
 
 func (r *Repository) ListControllers(ctx context.Context, opt ...Option) ([]*Controller, error) {

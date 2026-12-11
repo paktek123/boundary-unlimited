@@ -8,7 +8,7 @@ package controller.storage.auth.oidc.request.v1;
 
 import "controller/storage/timestamp/v1/timestamp.proto";
 
-option go_package = "github.com/hashicorp/boundary/internal/auth/oidc/request;request";
+option go_package = "github.com/paktek123/boundary-unlimited/internal/auth/oidc/request;request";
 
 // State represents an oidc request state.  State will be marshaled and then
 // wrapped with an EncryptedState before that's marshaled and encrypted.

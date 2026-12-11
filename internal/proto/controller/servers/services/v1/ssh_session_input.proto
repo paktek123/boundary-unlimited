@@ -7,7 +7,7 @@ package controller.servers.services.v1;
 
 import "google/protobuf/timestamp.proto";
 
-option go_package = "github.com/hashicorp/boundary/internal/gen/controller/servers/services;services";
+option go_package = "github.com/paktek123/boundary-unlimited/internal/gen/controller/servers/services;services";
 
 // SshSessionInput is the ssh worker handler argument, carried in the
 // protocol_context of the session authorization. Every field is non-secret

@@ -10,9 +10,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/hashicorp/boundary/internal/runbook"
-	"github.com/hashicorp/boundary/internal/runbook/approval"
-	"github.com/hashicorp/boundary/internal/runbook/source"
+	"github.com/paktek123/boundary-unlimited/internal/runbook"
+	"github.com/paktek123/boundary-unlimited/internal/runbook/approval"
+	"github.com/paktek123/boundary-unlimited/internal/runbook/source"
 )
 
 const (

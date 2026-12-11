@@ -10,7 +10,7 @@
 package services
 
 import (
-	health "github.com/hashicorp/boundary/internal/gen/worker/health"
+	health "github.com/paktek123/boundary-unlimited/internal/gen/worker/health"
 	_ "google.golang.org/genproto/googleapis/api/annotations"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
@@ -126,7 +126,7 @@ const file_ops_services_v1_health_service_proto_rawDesc = "" +
 	"\x11GetHealthResponse\x12N\n" +
 	"\x13worker_process_info\x18\x01 \x01(\v2\x1c.worker.health.v1.HealthInfoR\x13worker_process_info2t\n" +
 	"\rHealthService\x12c\n" +
-	"\tGetHealth\x12!.ops.services.v1.GetHealthRequest\x1a\".ops.services.v1.GetHealthResponse\"\x0f\x82\xd3\xe4\x93\x02\t\x12\a/healthBBZ@github.com/hashicorp/boundary/internal/gen/ops/services;servicesb\x06proto3"
+	"\tGetHealth\x12!.ops.services.v1.GetHealthRequest\x1a\".ops.services.v1.GetHealthResponse\"\x0f\x82\xd3\xe4\x93\x02\t\x12\a/healthBLZJgithub.com/paktek123/boundary-unlimited/internal/gen/ops/services;servicesb\x06proto3"
 
 var (
 	file_ops_services_v1_health_service_proto_rawDescOnce sync.Once

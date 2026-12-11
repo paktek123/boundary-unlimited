@@ -635,7 +635,7 @@ const file_controller_api_services_v1_policy_service_proto_rawDesc = "" +
 	"\fUpdatePolicy\x12/.controller.api.services.v1.UpdatePolicyRequest\x1a0.controller.api.services.v1.UpdatePolicyResponse\"E\x92A\x1d\x12\x1bUpdates an existing policy.\x82\xd3\xe4\x93\x02\x1f:\x04itemb\x04item2\x11/v1/policies/{id}\x12\xac\x01\n" +
 	"\fDeletePolicy\x12/.controller.api.services.v1.DeletePolicyRequest\x1a0.controller.api.services.v1.DeletePolicyResponse\"9\x92A\x1d\x12\x1bDeletes an existing policy.\x82\xd3\xe4\x93\x02\x13*\x11/v1/policies/{id}\x1a\xba\x02\x92A\xb6\x02\n" +
 	"\x0ePolicy service\x12\x9a\x01The policy service provides endpoints that let you manage policies in Boundary. Policies are used to define rules for the lifecycle of session recordings.\x1a\x86\x01\n" +
-	"0Read about policies in the Boundary domain model\x12Rhttps://developer.hashicorp.com/boundary/docs/concepts/domain-model/storage-policyBW\xa2\xe3)\x06policyZKgithub.com/hashicorp/boundary/internal/gen/controller/api/services;servicesb\x06proto3"
+	"0Read about policies in the Boundary domain model\x12Rhttps://developer.hashicorp.com/boundary/docs/concepts/domain-model/storage-policyBa\xa2\xe3)\x06policyZUgithub.com/paktek123/boundary-unlimited/internal/gen/controller/api/services;servicesb\x06proto3"
 
 var (
 	file_controller_api_services_v1_policy_service_proto_rawDescOnce sync.Once

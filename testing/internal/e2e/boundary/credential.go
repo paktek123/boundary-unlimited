@@ -9,12 +9,12 @@ import (
 	"fmt"
 	"testing"
 
-	"github.com/hashicorp/boundary/api"
-	"github.com/hashicorp/boundary/api/credentiallibraries"
-	"github.com/hashicorp/boundary/api/credentials"
-	"github.com/hashicorp/boundary/api/credentialstores"
-	"github.com/hashicorp/boundary/testing/internal/e2e"
 	"github.com/hashicorp/go-secure-stdlib/base62"
+	"github.com/paktek123/boundary-unlimited/api"
+	"github.com/paktek123/boundary-unlimited/api/credentiallibraries"
+	"github.com/paktek123/boundary-unlimited/api/credentials"
+	"github.com/paktek123/boundary-unlimited/api/credentialstores"
+	"github.com/paktek123/boundary-unlimited/testing/internal/e2e"
 )
 
 // CreateCredentialStoreStaticApi uses the Go api to create a new static credential store.

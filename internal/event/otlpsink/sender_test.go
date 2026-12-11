@@ -15,7 +15,7 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/hashicorp/boundary/internal/event/sinkqueue"
+	"github.com/paktek123/boundary-unlimited/internal/event/sinkqueue"
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"

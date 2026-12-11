@@ -12,8 +12,8 @@ import (
 	"testing"
 	"time"
 
-	workerssh "github.com/hashicorp/boundary/internal/daemon/worker/proxy/ssh"
-	"github.com/hashicorp/boundary/internal/gen/controller/servers/services"
+	workerssh "github.com/paktek123/boundary-unlimited/internal/daemon/worker/proxy/ssh"
+	"github.com/paktek123/boundary-unlimited/internal/gen/controller/servers/services"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 	gossh "golang.org/x/crypto/ssh"

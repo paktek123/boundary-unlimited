@@ -7,7 +7,7 @@ import (
 	"fmt"
 	"sync"
 
-	"github.com/hashicorp/boundary/internal/types/resource"
+	"github.com/paktek123/boundary-unlimited/internal/types/resource"
 )
 
 type resourceActionSets struct {

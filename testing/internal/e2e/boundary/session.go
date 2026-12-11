@@ -12,8 +12,8 @@ import (
 	"time"
 
 	"github.com/cenkalti/backoff/v4"
-	"github.com/hashicorp/boundary/api/sessions"
-	"github.com/hashicorp/boundary/testing/internal/e2e"
+	"github.com/paktek123/boundary-unlimited/api/sessions"
+	"github.com/paktek123/boundary-unlimited/testing/internal/e2e"
 	"github.com/stretchr/testify/require"
 )
 

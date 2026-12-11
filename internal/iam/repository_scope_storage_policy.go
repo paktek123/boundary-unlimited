@@ -7,8 +7,8 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/hashicorp/boundary/internal/db"
-	"github.com/hashicorp/boundary/internal/errors"
+	"github.com/paktek123/boundary-unlimited/internal/db"
+	"github.com/paktek123/boundary-unlimited/internal/errors"
 )
 
 // setScopeStoragePolicyId fetches the storage policy associated with the given

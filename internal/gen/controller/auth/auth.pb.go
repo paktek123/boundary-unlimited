@@ -218,7 +218,7 @@ const file_controller_auth_v1_auth_proto_rawDesc = "" +
 	"\btrace_id\x18x \x01(\tR\atraceId\x12\x1a\n" +
 	"\bevent_id\x18\x82\x01 \x01(\tR\aeventId\x12\x1c\n" +
 	"\tclient_ip\x18\x8c\x01 \x01(\tR\bclientIp\x12\x19\n" +
-	"\aactions\x18\x8d\x01 \x03(\tR\aactionsBAZ?github.com/hashicorp/boundary/internal/gen/controller/auth;authb\x06proto3"
+	"\aactions\x18\x8d\x01 \x03(\tR\aactionsBKZIgithub.com/paktek123/boundary-unlimited/internal/gen/controller/auth;authb\x06proto3"
 
 var (
 	file_controller_auth_v1_auth_proto_rawDescOnce sync.Once

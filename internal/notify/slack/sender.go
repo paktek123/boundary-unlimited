@@ -7,7 +7,7 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/hashicorp/boundary/internal/notify"
+	"github.com/paktek123/boundary-unlimited/internal/notify"
 )
 
 // Sender delivers notify.Event values to a Slack webhook URL. It reuses the

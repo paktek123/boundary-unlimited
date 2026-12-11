@@ -10,14 +10,16 @@ import (
 	"testing"
 	"time"
 
-	"github.com/hashicorp/boundary/internal/accessrequest"
+	"github.com/paktek123/boundary-unlimited/internal/accessrequest"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
 
 func TestAccessRequestNotifier(t *testing.T) {
-	req := accessrequest.Request{Id: "ar_1", ScopeId: "o_1", RequesterId: "u_1", Justification: "CANARY-JUSTIFICATION",
-		Grants: []string{"ids=*;type=target;actions=*"}, CreatedAt: t0, DecidedAt: t1, DecidedBy: "u_2", ExpiresAt: t2}
+	req := accessrequest.Request{
+		Id: "ar_1", ScopeId: "o_1", RequesterId: "u_1", Justification: "CANARY-JUSTIFICATION",
+		Grants: []string{"ids=*;type=target;actions=*"}, CreatedAt: t0, DecidedAt: t1, DecidedBy: "u_2", ExpiresAt: t2,
+	}
 
 	rec := &RecorderNotifier{}
 	a, err := NewAccessRequestNotifier(rec)

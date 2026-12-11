@@ -4,7 +4,7 @@
 package credentialscmd
 
 import (
-	"github.com/hashicorp/boundary/internal/cmd/base"
+	"github.com/paktek123/boundary-unlimited/internal/cmd/base"
 )
 
 func (c *JsonCommand) extraJsonHelpFunc(_ map[string]func() string) string {

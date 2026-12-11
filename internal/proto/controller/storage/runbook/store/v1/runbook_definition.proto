@@ -7,7 +7,7 @@ package controller.storage.runbook.store.v1;
 
 import "controller/storage/timestamp/v1/timestamp.proto";
 
-option go_package = "github.com/hashicorp/boundary/internal/runbook/store;store";
+option go_package = "github.com/paktek123/boundary-unlimited/internal/runbook/store;store";
 
 // RunbookDefinition is the storage representation of a row in the
 // runbook_definition table (migration 115). The script body is never stored:

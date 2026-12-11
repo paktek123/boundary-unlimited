@@ -1032,7 +1032,7 @@ const file_worker_servers_services_v1_host_service_proto_rawDesc = "" +
 	"\vOnCreateSet\x12..worker.servers.services.v1.OnCreateSetRequest\x1a/.worker.servers.services.v1.OnCreateSetResponse\x12n\n" +
 	"\vOnUpdateSet\x12..worker.servers.services.v1.OnUpdateSetRequest\x1a/.worker.servers.services.v1.OnUpdateSetResponse\x12n\n" +
 	"\vOnDeleteSet\x12..worker.servers.services.v1.OnDeleteSetRequest\x1a/.worker.servers.services.v1.OnDeleteSetResponse\x12h\n" +
-	"\tListHosts\x12,.worker.servers.services.v1.ListHostsRequest\x1a-.worker.servers.services.v1.ListHostsResponseBMZKgithub.com/hashicorp/boundary/internal/gen/worker/servers/services;servicesb\x06proto3"
+	"\tListHosts\x12,.worker.servers.services.v1.ListHostsRequest\x1a-.worker.servers.services.v1.ListHostsResponseBWZUgithub.com/paktek123/boundary-unlimited/internal/gen/worker/servers/services;servicesb\x06proto3"
 
 var (
 	file_worker_servers_services_v1_host_service_proto_rawDescOnce sync.Once

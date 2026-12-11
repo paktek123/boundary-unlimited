@@ -14,8 +14,8 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/hashicorp/boundary/api"
-	"github.com/hashicorp/boundary/api/scopes"
+	"github.com/paktek123/boundary-unlimited/api"
+	"github.com/paktek123/boundary-unlimited/api/scopes"
 )
 
 type Group struct {
@@ -45,8 +45,10 @@ func (n GroupReadResult) GetResponse() *api.Response {
 	return n.Response
 }
 
-type GroupCreateResult = GroupReadResult
-type GroupUpdateResult = GroupReadResult
+type (
+	GroupCreateResult = GroupReadResult
+	GroupUpdateResult = GroupReadResult
+)
 
 type GroupDeleteResult struct {
 	Response *api.Response
@@ -452,7 +454,6 @@ func (c *Client) List(ctx context.Context, scopeId string, opt ...Option) (*Grou
 	// Note: the HTTP response body is consumed by resp.Decode in the loop,
 	// so it doesn't need to be updated (it will always be, and has always been, empty).
 	return target, nil
-
 }
 
 func (c *Client) ListNextPage(ctx context.Context, currentPage *GroupListResult, opt ...Option) (*GroupListResult, error) {

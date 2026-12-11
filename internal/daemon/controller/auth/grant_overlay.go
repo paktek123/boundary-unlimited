@@ -6,9 +6,9 @@ package auth
 import (
 	"context"
 
-	"github.com/hashicorp/boundary/globals"
-	"github.com/hashicorp/boundary/internal/perms"
-	"github.com/hashicorp/boundary/internal/types/action"
+	"github.com/paktek123/boundary-unlimited/globals"
+	"github.com/paktek123/boundary-unlimited/internal/perms"
+	"github.com/paktek123/boundary-unlimited/internal/types/action"
 )
 
 // GrantOverlayFunc returns extra grants (for example from approved, unexpired

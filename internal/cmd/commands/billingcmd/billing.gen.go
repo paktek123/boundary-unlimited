@@ -8,12 +8,12 @@ import (
 	"fmt"
 	"sync"
 
-	"github.com/hashicorp/boundary/api"
-	"github.com/hashicorp/boundary/api/billing"
-	"github.com/hashicorp/boundary/internal/cmd/base"
-	"github.com/hashicorp/boundary/internal/cmd/common"
 	"github.com/hashicorp/go-secure-stdlib/strutil"
 	"github.com/mitchellh/cli"
+	"github.com/paktek123/boundary-unlimited/api"
+	"github.com/paktek123/boundary-unlimited/api/billing"
+	"github.com/paktek123/boundary-unlimited/internal/cmd/base"
+	"github.com/paktek123/boundary-unlimited/internal/cmd/common"
 	"github.com/posener/complete"
 )
 
@@ -68,11 +68,9 @@ func (c *Command) Help() string {
 	helpMap := common.HelpMap("billing")
 
 	switch c.Func {
-
 	default:
 
 		helpStr = c.extraHelpFunc(helpMap)
-
 	}
 
 	// Keep linter from complaining if we don't actually generate code using it
@@ -128,7 +126,6 @@ func (c *Command) Run(args []string) int {
 
 	if strutil.StrListContains(flagsMap[c.Func], "-id") {
 		switch c.Func {
-
 		}
 	}
 

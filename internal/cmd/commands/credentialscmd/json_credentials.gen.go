@@ -8,12 +8,12 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/hashicorp/boundary/api"
-	"github.com/hashicorp/boundary/api/credentials"
-	"github.com/hashicorp/boundary/internal/cmd/base"
-	"github.com/hashicorp/boundary/internal/cmd/common"
 	"github.com/hashicorp/go-secure-stdlib/strutil"
 	"github.com/mitchellh/cli"
+	"github.com/paktek123/boundary-unlimited/api"
+	"github.com/paktek123/boundary-unlimited/api/credentials"
+	"github.com/paktek123/boundary-unlimited/internal/cmd/base"
+	"github.com/paktek123/boundary-unlimited/internal/cmd/common"
 	"github.com/posener/complete"
 )
 
@@ -68,11 +68,9 @@ func (c *JsonCommand) Help() string {
 	helpMap := common.HelpMap("credential")
 
 	switch c.Func {
-
 	default:
 
 		helpStr = c.extraJsonHelpFunc(helpMap)
-
 	}
 
 	// Keep linter from complaining if we don't actually generate code using it
@@ -81,7 +79,6 @@ func (c *JsonCommand) Help() string {
 }
 
 var flagsJsonMap = map[string][]string{
-
 	"create": {"credential-store-id", "name", "description", "object", "kv", "string-kv", "bool-kv", "num-kv"},
 
 	"update": {"id", "name", "description", "version", "object", "kv", "string-kv", "bool-kv", "num-kv"},
@@ -118,7 +115,6 @@ func (c *JsonCommand) Run(args []string) int {
 	switch c.Func {
 	case "":
 		return cli.RunResultHelp
-
 	}
 
 	c.plural = "json-type credential"
@@ -148,13 +144,11 @@ func (c *JsonCommand) Run(args []string) int {
 
 	if strutil.StrListContains(flagsJsonMap[c.Func], "credential-store-id") {
 		switch c.Func {
-
 		case "create":
 			if c.FlagCredentialStoreId == "" {
 				c.PrintCliError(errors.New("CredentialStore ID must be passed in via -credential-store-id or BOUNDARY_CREDENTIAL_STORE_ID"))
 				return base.CommandUserError
 			}
-
 		}
 	}
 
@@ -195,7 +189,6 @@ func (c *JsonCommand) Run(args []string) int {
 	var version uint32
 
 	switch c.Func {
-
 	case "update":
 		switch c.FlagVersion {
 		case 0:
@@ -203,7 +196,6 @@ func (c *JsonCommand) Run(args []string) int {
 		default:
 			version = uint32(c.FlagVersion)
 		}
-
 	}
 
 	if err := common.HandleAttributeFlags(
@@ -265,7 +257,6 @@ func (c *JsonCommand) Run(args []string) int {
 	}
 
 	switch c.Func {
-
 	}
 
 	switch base.Format(c.UI) {

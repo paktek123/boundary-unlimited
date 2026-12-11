@@ -7,7 +7,7 @@ package billing
 import (
 	"time"
 
-	"github.com/hashicorp/boundary/api"
+	"github.com/paktek123/boundary-unlimited/api"
 )
 
 type ActiveUsers struct {

@@ -7,7 +7,7 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/hashicorp/boundary/internal/errors"
+	"github.com/paktek123/boundary-unlimited/internal/errors"
 )
 
 // lookupAliasByValue returns the Alias for the provided value. Returns nil, nil

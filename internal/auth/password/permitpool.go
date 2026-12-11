@@ -7,8 +7,8 @@ import (
 	"context"
 	"sync"
 
-	"github.com/hashicorp/boundary/internal/errors"
 	"github.com/hashicorp/go-secure-stdlib/permitpool"
+	"github.com/paktek123/boundary-unlimited/internal/errors"
 )
 
 // resizablePermitPool is a permit pool that can be resized at runtime.

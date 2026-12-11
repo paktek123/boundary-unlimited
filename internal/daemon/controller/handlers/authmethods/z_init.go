@@ -4,8 +4,8 @@
 package authmethods
 
 import (
-	"github.com/hashicorp/boundary/internal/types/action"
-	"github.com/hashicorp/boundary/internal/types/resource"
+	"github.com/paktek123/boundary-unlimited/internal/types/action"
+	"github.com/paktek123/boundary-unlimited/internal/types/resource"
 	"golang.org/x/exp/maps"
 )
 

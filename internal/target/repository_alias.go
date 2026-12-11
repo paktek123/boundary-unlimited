@@ -6,9 +6,9 @@ package target
 import (
 	"context"
 
-	"github.com/hashicorp/boundary/internal/alias/target"
-	"github.com/hashicorp/boundary/internal/db"
-	"github.com/hashicorp/boundary/internal/errors"
+	"github.com/paktek123/boundary-unlimited/internal/alias/target"
+	"github.com/paktek123/boundary-unlimited/internal/db"
+	"github.com/paktek123/boundary-unlimited/internal/errors"
 )
 
 func fetchTargetAliases(ctx context.Context, r db.Reader, targetId string) ([]*target.Alias, error) {

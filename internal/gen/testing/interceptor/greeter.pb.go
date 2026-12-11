@@ -124,7 +124,7 @@ const file_testing_interceptor_v1_greeter_proto_rawDesc = "" +
 	"\x10SayHelloResponse\x12\x18\n" +
 	"\amessage\x18\x01 \x01(\tR\amessage2q\n" +
 	"\x0eGreeterService\x12_\n" +
-	"\bSayHello\x12'.testing.interceptor.v1.SayHelloRequest\x1a(.testing.interceptor.v1.SayHelloResponse\"\x00BLZJgithub.com/hashicorp/boundary/internal/gen/testing/interceptor;interceptorb\x06proto3"
+	"\bSayHello\x12'.testing.interceptor.v1.SayHelloRequest\x1a(.testing.interceptor.v1.SayHelloResponse\"\x00BVZTgithub.com/paktek123/boundary-unlimited/internal/gen/testing/interceptor;interceptorb\x06proto3"
 
 var (
 	file_testing_interceptor_v1_greeter_proto_rawDescOnce sync.Once

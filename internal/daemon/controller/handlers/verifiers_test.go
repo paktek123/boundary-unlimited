@@ -7,8 +7,8 @@ import (
 	"errors"
 	"testing"
 
-	pbs "github.com/hashicorp/boundary/internal/gen/controller/api/services"
 	pb "github.com/hashicorp/boundary/sdk/pbs/controller/api/resources/users"
+	pbs "github.com/paktek123/boundary-unlimited/internal/gen/controller/api/services"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 	"google.golang.org/protobuf/types/known/fieldmaskpb"

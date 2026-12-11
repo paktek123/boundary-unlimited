@@ -1497,7 +1497,7 @@ const file_controller_api_services_v1_target_service_proto_rawDesc = "" +
 	"\x1aSetTargetCredentialSources\x12=.controller.api.services.v1.SetTargetCredentialSourcesRequest\x1a>.controller.api.services.v1.SetTargetCredentialSourcesResponse\"g\x92A,\x12*Sets the Credential Sources on the Target.\x82\xd3\xe4\x93\x022:\x01*b\x04item\"'/v1/targets/{id}:set-credential-sources\x12\x91\x02\n" +
 	"\x1dRemoveTargetCredentialSources\x12@.controller.api.services.v1.RemoveTargetCredentialSourcesRequest\x1aA.controller.api.services.v1.RemoveTargetCredentialSourcesResponse\"k\x92A-\x12+Removes Credential Sources from the Target.\x82\xd3\xe4\x93\x025:\x01*b\x04item\"*/v1/targets/{id}:remove-credential-sources\x1a\xc2\x02\x92A\xbe\x02\n" +
 	"\x0eTarget service\x12\xab\x01A target represents an endpoint or resource that users can access through Boundary sessions. The target service provides endpoints that let you manage targets in Boundary.\x1a~\n" +
-	"/Read about targets in the Boundary domain model\x12Khttps://developer.hashicorp.com/boundary/docs/concepts/domain-model/targetsBW\xa2\xe3)\x06targetZKgithub.com/hashicorp/boundary/internal/gen/controller/api/services;servicesb\x06proto3"
+	"/Read about targets in the Boundary domain model\x12Khttps://developer.hashicorp.com/boundary/docs/concepts/domain-model/targetsBa\xa2\xe3)\x06targetZUgithub.com/paktek123/boundary-unlimited/internal/gen/controller/api/services;servicesb\x06proto3"
 
 var (
 	file_controller_api_services_v1_target_service_proto_rawDescOnce sync.Once

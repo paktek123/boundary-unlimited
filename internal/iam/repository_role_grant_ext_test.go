@@ -7,22 +7,22 @@ import (
 	"context"
 	"testing"
 
-	"github.com/hashicorp/boundary/globals"
-	"github.com/hashicorp/boundary/internal/auth/ldap"
-	"github.com/hashicorp/boundary/internal/auth/oidc"
-	"github.com/hashicorp/boundary/internal/db"
-	"github.com/hashicorp/boundary/internal/iam"
-	"github.com/hashicorp/boundary/internal/kms"
-	"github.com/hashicorp/boundary/internal/perms"
-	"github.com/hashicorp/boundary/internal/types/resource"
 	wrapping "github.com/hashicorp/go-kms-wrapping/v2"
 	"github.com/hashicorp/go-uuid"
+	"github.com/paktek123/boundary-unlimited/globals"
+	"github.com/paktek123/boundary-unlimited/internal/auth/ldap"
+	"github.com/paktek123/boundary-unlimited/internal/auth/oidc"
+	"github.com/paktek123/boundary-unlimited/internal/db"
+	"github.com/paktek123/boundary-unlimited/internal/iam"
+	"github.com/paktek123/boundary-unlimited/internal/kms"
+	"github.com/paktek123/boundary-unlimited/internal/perms"
+	"github.com/paktek123/boundary-unlimited/internal/types/resource"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
 
 // TestGrantsForUser tests GrantsForUser function. This is an external package test to avoid
-// cyclic import with github.com/hashicorp/boundary/internal/auth/ldap and github.com/hashicorp/boundary/internal/auth/oidc
+// cyclic import with github.com/paktek123/boundary-unlimited/internal/auth/ldap and github.com/paktek123/boundary-unlimited/internal/auth/oidc
 func TestGrantsForUser(t *testing.T) {
 	t.Parallel()
 	ctx := context.Background()

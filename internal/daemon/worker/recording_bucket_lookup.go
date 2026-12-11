@@ -6,7 +6,7 @@ package worker
 import (
 	"context"
 
-	"github.com/hashicorp/boundary/internal/gen/controller/servers/services"
+	"github.com/paktek123/boundary-unlimited/internal/gen/controller/servers/services"
 )
 
 // SessionLookupFunc fetches the controller's LookupSession response for a

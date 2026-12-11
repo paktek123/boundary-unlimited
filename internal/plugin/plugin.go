@@ -4,9 +4,9 @@
 package plugin
 
 import (
-	"github.com/hashicorp/boundary/internal/oplog"
-	"github.com/hashicorp/boundary/internal/plugin/store"
-	"github.com/hashicorp/boundary/internal/types/scope"
+	"github.com/paktek123/boundary-unlimited/internal/oplog"
+	"github.com/paktek123/boundary-unlimited/internal/plugin/store"
+	"github.com/paktek123/boundary-unlimited/internal/types/scope"
 	"google.golang.org/protobuf/proto"
 )
 

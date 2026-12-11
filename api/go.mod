@@ -1,4 +1,4 @@
-module github.com/hashicorp/boundary/api
+module github.com/paktek123/boundary-unlimited/api
 
 go 1.26.5
 

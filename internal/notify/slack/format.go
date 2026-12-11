@@ -12,7 +12,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/hashicorp/boundary/internal/notify"
+	"github.com/paktek123/boundary-unlimited/internal/notify"
 )
 
 // Slack block limits (header text 150, section text 3000, field text 2000).

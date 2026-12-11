@@ -11,10 +11,10 @@ import (
 	"net/http"
 	"testing"
 
-	"github.com/hashicorp/boundary/testing/internal/e2e"
-	"github.com/hashicorp/boundary/testing/internal/e2e/boundary"
 	"github.com/moby/moby/api/pkg/stdcopy"
 	"github.com/moby/moby/client"
+	"github.com/paktek123/boundary-unlimited/testing/internal/e2e"
+	"github.com/paktek123/boundary-unlimited/testing/internal/e2e/boundary"
 	"github.com/stretchr/testify/require"
 )
 

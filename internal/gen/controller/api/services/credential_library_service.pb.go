@@ -629,8 +629,8 @@ const file_controller_api_services_v1_credential_library_service_proto_rawDesc =
 	"\x17UpdateCredentialLibrary\x12:.controller.api.services.v1.UpdateCredentialLibraryRequest\x1a;.controller.api.services.v1.UpdateCredentialLibraryResponse\"S\x92A\x1f\x12\x1dUpdates a Credential Library.\x82\xd3\xe4\x93\x02+:\x04itemb\x04item2\x1d/v1/credential-libraries/{id}\x12\xda\x01\n" +
 	"\x17DeleteCredentialLibrary\x12:.controller.api.services.v1.DeleteCredentialLibraryRequest\x1a;.controller.api.services.v1.DeleteCredentialLibraryResponse\"F\x92A\x1e\x12\x1cDeletes a Credential Library\x82\xd3\xe4\x93\x02\x1f*\x1d/v1/credential-libraries/{id}\x1a\xa1\x04\x92A\x9d\x04\n" +
 	"\x1aCredential library service\x12\xe3\x02The credential library service acts as a centralized repository for managing credentials used during sessions. It offers a secure and efficient way to store, rotate, and manage various the various types of credentials that are required for infrastructure access. The credential library service provides endpoints for interacting with credential libraries.\x1a\x98\x01\n" +
-	"<Read about credential libraries in the Boundary domain model\x12Xhttps://developer.hashicorp.com/boundary/docs/concepts/domain-model/credential-librariesB[\xa2\xe3)\n" +
-	"credentialZKgithub.com/hashicorp/boundary/internal/gen/controller/api/services;servicesb\x06proto3"
+	"<Read about credential libraries in the Boundary domain model\x12Xhttps://developer.hashicorp.com/boundary/docs/concepts/domain-model/credential-librariesBe\xa2\xe3)\n" +
+	"credentialZUgithub.com/paktek123/boundary-unlimited/internal/gen/controller/api/services;servicesb\x06proto3"
 
 var (
 	file_controller_api_services_v1_credential_library_service_proto_rawDescOnce sync.Once

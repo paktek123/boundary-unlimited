@@ -3,7 +3,7 @@
 
 package authtokenscmd
 
-import "github.com/hashicorp/boundary/internal/cmd/base"
+import "github.com/paktek123/boundary-unlimited/internal/cmd/base"
 
 func (c *Command) extraHelpFunc(helpMap map[string]func() string) string {
 	var helpStr string

@@ -128,7 +128,7 @@ const file_controller_storage_kms_store_v1_data_key_version_destruction_job_run_
 	"totalCount\x12'\n" +
 	"\x0fcompleted_count\x18( \x01(\x03R\x0ecompletedCount\x12\x1d\n" +
 	"\n" +
-	"is_running\x182 \x01(\bR\tisRunningB8Z6github.com/hashicorp/boundary/internal/kms/store;storeb\x06proto3"
+	"is_running\x182 \x01(\bR\tisRunningBBZ@github.com/paktek123/boundary-unlimited/internal/kms/store;storeb\x06proto3"
 
 var (
 	file_controller_storage_kms_store_v1_data_key_version_destruction_job_run_proto_rawDescOnce sync.Once

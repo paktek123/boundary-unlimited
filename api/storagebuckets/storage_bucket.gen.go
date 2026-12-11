@@ -14,9 +14,9 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/hashicorp/boundary/api"
-	"github.com/hashicorp/boundary/api/plugins"
-	"github.com/hashicorp/boundary/api/scopes"
+	"github.com/paktek123/boundary-unlimited/api"
+	"github.com/paktek123/boundary-unlimited/api/plugins"
+	"github.com/paktek123/boundary-unlimited/api/scopes"
 )
 
 type StorageBucket struct {
@@ -54,8 +54,10 @@ func (n StorageBucketReadResult) GetResponse() *api.Response {
 	return n.Response
 }
 
-type StorageBucketCreateResult = StorageBucketReadResult
-type StorageBucketUpdateResult = StorageBucketReadResult
+type (
+	StorageBucketCreateResult = StorageBucketReadResult
+	StorageBucketUpdateResult = StorageBucketReadResult
+)
 
 type StorageBucketDeleteResult struct {
 	Response *api.Response
@@ -461,7 +463,6 @@ func (c *Client) List(ctx context.Context, scopeId string, opt ...Option) (*Stor
 	// Note: the HTTP response body is consumed by resp.Decode in the loop,
 	// so it doesn't need to be updated (it will always be, and has always been, empty).
 	return target, nil
-
 }
 
 func (c *Client) ListNextPage(ctx context.Context, currentPage *StorageBucketListResult, opt ...Option) (*StorageBucketListResult, error) {

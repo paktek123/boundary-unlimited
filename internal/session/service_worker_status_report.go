@@ -7,8 +7,8 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/hashicorp/boundary/internal/errors"
-	"github.com/hashicorp/boundary/internal/event"
+	"github.com/paktek123/boundary-unlimited/internal/errors"
+	"github.com/paktek123/boundary-unlimited/internal/event"
 )
 
 // StateReport is used to report on the state of a Session.

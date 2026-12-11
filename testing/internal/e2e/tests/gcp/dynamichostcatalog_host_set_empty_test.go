@@ -12,10 +12,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/hashicorp/boundary/api/hostcatalogs"
-	"github.com/hashicorp/boundary/api/hostsets"
-	"github.com/hashicorp/boundary/testing/internal/e2e"
-	"github.com/hashicorp/boundary/testing/internal/e2e/boundary"
+	"github.com/paktek123/boundary-unlimited/api/hostcatalogs"
+	"github.com/paktek123/boundary-unlimited/api/hostsets"
+	"github.com/paktek123/boundary-unlimited/testing/internal/e2e"
+	"github.com/paktek123/boundary-unlimited/testing/internal/e2e/boundary"
 	"github.com/stretchr/testify/require"
 )
 

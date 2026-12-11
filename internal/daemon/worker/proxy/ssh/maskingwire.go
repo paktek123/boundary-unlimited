@@ -8,7 +8,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/hashicorp/boundary/internal/masking"
+	"github.com/paktek123/boundary-unlimited/internal/masking"
 )
 
 // DefaultMaskingAuditWindow is the aggregation window of masking audit events

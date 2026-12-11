@@ -420,7 +420,7 @@ const file_controller_servers_services_v1_credential_proto_rawDesc = "" +
 	" \x01(\tR\busername\x12\x1f\n" +
 	"\vprivate_key\x18\x14 \x01(\tR\n" +
 	"privateKey\x12 \n" +
-	"\vcertificate\x18\x1e \x01(\tR\vcertificateBQZOgithub.com/hashicorp/boundary/internal/gen/controller/servers/services;servicesb\x06proto3"
+	"\vcertificate\x18\x1e \x01(\tR\vcertificateB[ZYgithub.com/paktek123/boundary-unlimited/internal/gen/controller/servers/services;servicesb\x06proto3"
 
 var (
 	file_controller_servers_services_v1_credential_proto_rawDescOnce sync.Once

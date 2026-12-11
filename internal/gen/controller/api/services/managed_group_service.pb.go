@@ -628,7 +628,7 @@ const file_controller_api_services_v1_managed_group_service_proto_rawDesc = "" +
 	"\x12UpdateManagedGroup\x125.controller.api.services.v1.UpdateManagedGroupRequest\x1a6.controller.api.services.v1.UpdateManagedGroupResponse\"G\x92A\x19\x12\x17Updates a ManagedGroup.\x82\xd3\xe4\x93\x02%:\x04itemb\x04item2\x17/v1/managed-groups/{id}\x12\xc0\x01\n" +
 	"\x12DeleteManagedGroup\x125.controller.api.services.v1.DeleteManagedGroupRequest\x1a6.controller.api.services.v1.DeleteManagedGroupResponse\";\x92A\x19\x12\x17Deletes a ManagedGroup.\x82\xd3\xe4\x93\x02\x19*\x17/v1/managed-groups/{id}\x1a\xeb\x02\x92A\xe7\x02\n" +
 	"\x15Managed group service\x12\xbe\x01A managed group is a resource that represents a collection of accounts. The managed group service provides endpoints for creating, reading, updating, and deleting managed groups in Boundary.\x1a\x8c\x01\n" +
-	"6Read about managed groups in the Boundary domain model\x12Rhttps://developer.hashicorp.com/boundary/docs/concepts/domain-model/managed-groupsBU\xa2\xe3)\x04authZKgithub.com/hashicorp/boundary/internal/gen/controller/api/services;servicesb\x06proto3"
+	"6Read about managed groups in the Boundary domain model\x12Rhttps://developer.hashicorp.com/boundary/docs/concepts/domain-model/managed-groupsB_\xa2\xe3)\x04authZUgithub.com/paktek123/boundary-unlimited/internal/gen/controller/api/services;servicesb\x06proto3"
 
 var (
 	file_controller_api_services_v1_managed_group_service_proto_rawDescOnce sync.Once

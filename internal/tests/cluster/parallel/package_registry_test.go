@@ -5,6 +5,6 @@ package parallel
 
 import (
 	// Enable tcp target support.
-	_ "github.com/hashicorp/boundary/internal/daemon/controller/handlers/targets/tcp"
-	_ "github.com/hashicorp/boundary/internal/target/tcp"
+	_ "github.com/paktek123/boundary-unlimited/internal/daemon/controller/handlers/targets/tcp"
+	_ "github.com/paktek123/boundary-unlimited/internal/target/tcp"
 )

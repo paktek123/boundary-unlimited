@@ -630,8 +630,8 @@ const file_controller_api_services_v1_credential_service_proto_rawDesc = "" +
 	"\x10UpdateCredential\x123.controller.api.services.v1.UpdateCredentialRequest\x1a4.controller.api.services.v1.UpdateCredentialResponse\"B\x92A\x17\x12\x15Updates a Credential.\x82\xd3\xe4\x93\x02\":\x04itemb\x04item2\x14/v1/credentials/{id}\x12\xb4\x01\n" +
 	"\x10DeleteCredential\x123.controller.api.services.v1.DeleteCredentialRequest\x1a4.controller.api.services.v1.DeleteCredentialResponse\"5\x92A\x16\x12\x14Deletes a Credential\x82\xd3\xe4\x93\x02\x16*\x14/v1/credentials/{id}\x1a\x8e\x03\x92A\x8a\x03\n" +
 	"\x12Credential service\x12\xea\x01A credential is a data structure that contains one or more secrets that bind an identity to a set of permissions or capabilities on a host for a session. The credential service provides endpoints for managing credentials in Boundary. \x1a\x86\x01\n" +
-	"3Read about credentials in the Boundary domain model\x12Ohttps://developer.hashicorp.com/boundary/docs/concepts/domain-model/credentialsB[\xa2\xe3)\n" +
-	"credentialZKgithub.com/hashicorp/boundary/internal/gen/controller/api/services;servicesb\x06proto3"
+	"3Read about credentials in the Boundary domain model\x12Ohttps://developer.hashicorp.com/boundary/docs/concepts/domain-model/credentialsBe\xa2\xe3)\n" +
+	"credentialZUgithub.com/paktek123/boundary-unlimited/internal/gen/controller/api/services;servicesb\x06proto3"
 
 var (
 	file_controller_api_services_v1_credential_service_proto_rawDescOnce sync.Once

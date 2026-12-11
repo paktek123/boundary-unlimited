@@ -7,9 +7,9 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/hashicorp/boundary/internal/bsr"
-	pssh "github.com/hashicorp/boundary/internal/bsr/gen/ssh/v1"
-	"github.com/hashicorp/boundary/internal/bsr/internal/is"
+	"github.com/paktek123/boundary-unlimited/internal/bsr"
+	pssh "github.com/paktek123/boundary-unlimited/internal/bsr/gen/ssh/v1"
+	"github.com/paktek123/boundary-unlimited/internal/bsr/internal/is"
 	"google.golang.org/protobuf/proto"
 )
 

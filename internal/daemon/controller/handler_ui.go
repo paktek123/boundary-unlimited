@@ -11,9 +11,9 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/hashicorp/boundary/internal/event"
-	"github.com/hashicorp/boundary/internal/perms"
-	"github.com/hashicorp/boundary/internal/ui"
+	"github.com/paktek123/boundary-unlimited/internal/event"
+	"github.com/paktek123/boundary-unlimited/internal/perms"
+	"github.com/paktek123/boundary-unlimited/internal/ui"
 )
 
 func init() {

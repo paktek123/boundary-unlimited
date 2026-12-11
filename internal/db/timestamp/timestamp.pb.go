@@ -80,7 +80,7 @@ const file_controller_storage_timestamp_v1_timestamp_proto_rawDesc = "" +
 	"\n" +
 	"/controller/storage/timestamp/v1/timestamp.proto\x12\x1fcontroller.storage.timestamp.v1\x1a\x1fgoogle/protobuf/timestamp.proto\"E\n" +
 	"\tTimestamp\x128\n" +
-	"\ttimestamp\x18\x01 \x01(\v2\x1a.google.protobuf.TimestampR\ttimestampB?Z=github.com/hashicorp/boundary/internal/db/timestamp;timestampb\x06proto3"
+	"\ttimestamp\x18\x01 \x01(\v2\x1a.google.protobuf.TimestampR\ttimestampBIZGgithub.com/paktek123/boundary-unlimited/internal/db/timestamp;timestampb\x06proto3"
 
 var (
 	file_controller_storage_timestamp_v1_timestamp_proto_rawDescOnce sync.Once

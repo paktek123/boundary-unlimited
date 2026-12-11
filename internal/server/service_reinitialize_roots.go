@@ -6,9 +6,9 @@ package server
 import (
 	"context"
 
-	"github.com/hashicorp/boundary/internal/errors"
 	"github.com/hashicorp/nodeenrollment"
 	"github.com/hashicorp/nodeenrollment/types"
+	"github.com/paktek123/boundary-unlimited/internal/errors"
 )
 
 // ReinitializeRoots is a domain service function that removes both root certificates and then

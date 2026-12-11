@@ -12,10 +12,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/hashicorp/boundary/internal/bsr"
-	sshv1 "github.com/hashicorp/boundary/internal/bsr/gen/ssh/v1"
-	"github.com/hashicorp/boundary/internal/bsr/internal/fstest"
-	"github.com/hashicorp/boundary/internal/bsr/ssh"
+	"github.com/paktek123/boundary-unlimited/internal/bsr"
+	sshv1 "github.com/paktek123/boundary-unlimited/internal/bsr/gen/ssh/v1"
+	"github.com/paktek123/boundary-unlimited/internal/bsr/internal/fstest"
+	"github.com/paktek123/boundary-unlimited/internal/bsr/ssh"
 	"github.com/stretchr/testify/require"
 )
 

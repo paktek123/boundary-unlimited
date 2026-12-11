@@ -971,7 +971,7 @@ const file_controller_api_services_v1_host_set_service_proto_rawDesc = "" +
 	"\x0fSetHostSetHosts\x122.controller.api.services.v1.SetHostSetHostsRequest\x1a3.controller.api.services.v1.SetHostSetHostsResponse\"Q\x92A!\x12\x1fSets the Hosts on the Host Set.\x82\xd3\xe4\x93\x02':\x01*b\x04item\"\x1c/v1/host-sets/{id}:set-hosts\x12\xda\x01\n" +
 	"\x12RemoveHostSetHosts\x125.controller.api.services.v1.RemoveHostSetHostsRequest\x1a6.controller.api.services.v1.RemoveHostSetHostsResponse\"U\x92A\"\x12 Removes Hosts from the Host Set.\x82\xd3\xe4\x93\x02*:\x01*b\x04item\"\x1f/v1/host-sets/{id}:remove-hosts\x1a\xeb\x02\x92A\xe7\x02\n" +
 	"\x10Host set service\x12\xcd\x01A host set is a resource that represents a collection of hosts that are considered equivalent for the purposes of access control. The host set service provides endpoints for managing host sets in Boundary.\x1a\x82\x01\n" +
-	"1Read about host sets in the Boundary domain model\x12Mhttps://developer.hashicorp.com/boundary/docs/concepts/domain-model/host-setsBU\xa2\xe3)\x04hostZKgithub.com/hashicorp/boundary/internal/gen/controller/api/services;servicesb\x06proto3"
+	"1Read about host sets in the Boundary domain model\x12Mhttps://developer.hashicorp.com/boundary/docs/concepts/domain-model/host-setsB_\xa2\xe3)\x04hostZUgithub.com/paktek123/boundary-unlimited/internal/gen/controller/api/services;servicesb\x06proto3"
 
 var (
 	file_controller_api_services_v1_host_set_service_proto_rawDescOnce sync.Once

@@ -7,8 +7,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/hashicorp/boundary/internal/auth/password"
-	"github.com/hashicorp/boundary/internal/iam"
+	"github.com/paktek123/boundary-unlimited/internal/auth/password"
+	"github.com/paktek123/boundary-unlimited/internal/iam"
 	"github.com/stretchr/testify/assert"
 )
 

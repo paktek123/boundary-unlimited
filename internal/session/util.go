@@ -7,9 +7,9 @@ import (
 	"context"
 	"crypto/ed25519"
 
-	"github.com/hashicorp/boundary/internal/errors"
-	"github.com/hashicorp/boundary/internal/libs/crypto"
 	wrapping "github.com/hashicorp/go-kms-wrapping/v2"
+	"github.com/paktek123/boundary-unlimited/internal/errors"
+	"github.com/paktek123/boundary-unlimited/internal/libs/crypto"
 )
 
 // DeriveED25519Key generates a key based on the project's session DEK, the

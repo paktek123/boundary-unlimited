@@ -10,7 +10,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/hashicorp/boundary/internal/guardrails"
+	"github.com/paktek123/boundary-unlimited/internal/guardrails"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 	"golang.org/x/crypto/ssh"
@@ -21,10 +21,14 @@ const guardCanary = "CANARY-cmd-9f3a"
 func guardRules(t *testing.T) *guardrails.Compiled {
 	t.Helper()
 	rules := []guardrails.Rule{
-		{ID: "r_deny", Name: "deny", ScopeID: "o_1", Match: guardrails.Match{Kind: guardrails.MatchPrefix, Pattern: "rm -rf"},
-			Action: guardrails.ActionDeny, Selectors: guardrails.Selectors{AllTargets: true}, Message: "blocked", Enabled: true},
-		{ID: "r_rev", Name: "review", ScopeID: "o_1", Match: guardrails.Match{Kind: guardrails.MatchPrefix, Pattern: "reboot"},
-			Action: guardrails.ActionRequireReview, Selectors: guardrails.Selectors{AllTargets: true}, Message: "review", Enabled: true},
+		{
+			ID: "r_deny", Name: "deny", ScopeID: "o_1", Match: guardrails.Match{Kind: guardrails.MatchPrefix, Pattern: "rm -rf"},
+			Action: guardrails.ActionDeny, Selectors: guardrails.Selectors{AllTargets: true}, Message: "blocked", Enabled: true,
+		},
+		{
+			ID: "r_rev", Name: "review", ScopeID: "o_1", Match: guardrails.Match{Kind: guardrails.MatchPrefix, Pattern: "reboot"},
+			Action: guardrails.ActionRequireReview, Selectors: guardrails.Selectors{AllTargets: true}, Message: "review", Enabled: true,
+		},
 	}
 	c, err := guardrails.Compile(rules, guardrails.SessionInfo{TargetID: "tssh_1", ScopeIDs: []string{"o_1"}}, guardrails.Limits{ReviewsSupported: true})
 	require.NoError(t, err)
@@ -129,8 +133,10 @@ func TestGuardrails_InteractiveRefusedUnlessAllowed(t *testing.T) {
 }
 
 func TestGuardrails_InteractiveEmitFailureRefuses(t *testing.T) {
-	cfg := &guardrailConfig{compiled: guardRules(t), emitter: &guardrails.RecordingEmitter{Err: errors.New("down")},
-		principalId: "u_1", blockLimit: 5, allowInteractive: true}
+	cfg := &guardrailConfig{
+		compiled: guardRules(t), emitter: &guardrails.RecordingEmitter{Err: errors.New("down")},
+		principalId: "u_1", blockLimit: 5, allowInteractive: true,
+	}
 	_, err := startGuardrails(context.Background(), cfg, "s_1", newFakeTarget(t))
 	require.Error(t, err)
 }

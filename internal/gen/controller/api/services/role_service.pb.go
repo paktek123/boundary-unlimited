@@ -1656,7 +1656,7 @@ const file_controller_api_services_v1_role_service_proto_rawDesc = "" +
 	"\x12SetRoleGrantScopes\x125.controller.api.services.v1.SetRoleGrantScopesRequest\x1a6.controller.api.services.v1.SetRoleGrantScopesResponse\"\x92\x01\x92A_\x12]Set grant scopes for a Role, removing any grant scopes that are not specified in the request.\x82\xd3\xe4\x93\x02*:\x01*b\x04item\"\x1f/v1/roles/{id}:set-grant-scopes\x12\xe7\x01\n" +
 	"\x15RemoveRoleGrantScopes\x128.controller.api.services.v1.RemoveRoleGrantScopesRequest\x1a9.controller.api.services.v1.RemoveRoleGrantScopesResponse\"Y\x92A#\x12!Removes grant scopes from a Role.\x82\xd3\xe4\x93\x02-:\x01*b\x04item\"\"/v1/roles/{id}:remove-grant-scopes\x1a\xdb\x02\x92A\xd7\x02\n" +
 	"\fRole service\x12\xca\x01A role represents a collection of permissions that define what actions a user or service account can perform within the system. The role service provides endpoints that let you manage roles in Boundary.\x1az\n" +
-	"-Read about roles in the Boundary domain model\x12Ihttps://developer.hashicorp.com/boundary/docs/concepts/domain-model/rolesBMZKgithub.com/hashicorp/boundary/internal/gen/controller/api/services;servicesb\x06proto3"
+	"-Read about roles in the Boundary domain model\x12Ihttps://developer.hashicorp.com/boundary/docs/concepts/domain-model/rolesBWZUgithub.com/paktek123/boundary-unlimited/internal/gen/controller/api/services;servicesb\x06proto3"
 
 var (
 	file_controller_api_services_v1_role_service_proto_rawDescOnce sync.Once

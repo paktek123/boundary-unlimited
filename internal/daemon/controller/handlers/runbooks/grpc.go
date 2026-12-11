@@ -7,9 +7,9 @@ import (
 	"context"
 	"errors"
 
-	"github.com/hashicorp/boundary/internal/gen/controller/api/services"
-	"github.com/hashicorp/boundary/internal/runbook"
 	pb "github.com/hashicorp/boundary/sdk/pbs/controller/api/resources/runbooks"
+	"github.com/paktek123/boundary-unlimited/internal/gen/controller/api/services"
+	"github.com/paktek123/boundary-unlimited/internal/runbook"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 )
@@ -93,8 +93,10 @@ func fromPB(scopeId string, in *pb.Runbook, version uint32) PinnedRequest {
 		CommitSHA: in.GetCommitSha(), ScriptPath: in.GetScriptPath(), Version: version,
 	}
 	if sel := in.GetSelector(); sel != nil {
-		r.Selector = runbook.TargetSelector{AllTargets: sel.GetAllTargets(),
-			TargetIDs: append([]string(nil), sel.GetTargetIds()...), ScopeIDs: append([]string(nil), sel.GetScopeIds()...)}
+		r.Selector = runbook.TargetSelector{
+			AllTargets: sel.GetAllTargets(),
+			TargetIDs:  append([]string(nil), sel.GetTargetIds()...), ScopeIDs: append([]string(nil), sel.GetScopeIds()...),
+		}
 	}
 	for _, p := range in.GetParameters() {
 		r.Parameters = append(r.Parameters, runbook.Parameter{

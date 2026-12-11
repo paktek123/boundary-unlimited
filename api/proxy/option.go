@@ -9,8 +9,8 @@ import (
 	"net/netip"
 	"time"
 
-	"github.com/hashicorp/boundary/api"
-	"github.com/hashicorp/boundary/api/targets"
+	"github.com/paktek123/boundary-unlimited/api"
+	"github.com/paktek123/boundary-unlimited/api/targets"
 )
 
 // getOpts iterates the inbound Options and returns a struct and any errors

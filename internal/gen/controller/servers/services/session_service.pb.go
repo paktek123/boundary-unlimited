@@ -1127,7 +1127,7 @@ const file_controller_servers_services_v1_session_service_proto_rawDesc = "" +
 	"\rCancelSession\x124.controller.servers.services.v1.CancelSessionRequest\x1a5.controller.servers.services.v1.CancelSessionResponse\"\x00\x12\x90\x01\n" +
 	"\x13AuthorizeConnection\x12:.controller.servers.services.v1.AuthorizeConnectionRequest\x1a;.controller.servers.services.v1.AuthorizeConnectionResponse\"\x00\x12\x8a\x01\n" +
 	"\x11ConnectConnection\x128.controller.servers.services.v1.ConnectConnectionRequest\x1a9.controller.servers.services.v1.ConnectConnectionResponse\"\x00\x12\x84\x01\n" +
-	"\x0fCloseConnection\x126.controller.servers.services.v1.CloseConnectionRequest\x1a7.controller.servers.services.v1.CloseConnectionResponse\"\x00BQZOgithub.com/hashicorp/boundary/internal/gen/controller/servers/services;servicesb\x06proto3"
+	"\x0fCloseConnection\x126.controller.servers.services.v1.CloseConnectionRequest\x1a7.controller.servers.services.v1.CloseConnectionResponse\"\x00B[ZYgithub.com/paktek123/boundary-unlimited/internal/gen/controller/servers/services;servicesb\x06proto3"
 
 var (
 	file_controller_servers_services_v1_session_service_proto_rawDescOnce sync.Once

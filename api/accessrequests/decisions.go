@@ -9,7 +9,7 @@ import (
 	"fmt"
 	"net/url"
 
-	"github.com/hashicorp/boundary/api"
+	"github.com/paktek123/boundary-unlimited/api"
 )
 
 // This file is adapted from api/sessions/cancel.go and so keeps its upstream

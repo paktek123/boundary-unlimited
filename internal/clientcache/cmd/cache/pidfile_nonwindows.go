@@ -11,7 +11,7 @@ import (
 	stderrors "errors"
 	"os"
 
-	"github.com/hashicorp/boundary/internal/errors"
+	"github.com/paktek123/boundary-unlimited/internal/errors"
 	"github.com/sevlyar/go-daemon"
 )
 

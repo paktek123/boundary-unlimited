@@ -7,9 +7,9 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/hashicorp/boundary/internal/errors"
 	plgpb "github.com/hashicorp/boundary/sdk/pbs/plugin"
 	"github.com/mitchellh/mapstructure"
+	"github.com/paktek123/boundary-unlimited/internal/errors"
 )
 
 var _ plgpb.HostPluginServiceServer = (*TestPluginHostServer)(nil)

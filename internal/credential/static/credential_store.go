@@ -4,9 +4,9 @@
 package static
 
 import (
-	"github.com/hashicorp/boundary/internal/credential/static/store"
-	"github.com/hashicorp/boundary/internal/oplog"
-	"github.com/hashicorp/boundary/internal/types/resource"
+	"github.com/paktek123/boundary-unlimited/internal/credential/static/store"
+	"github.com/paktek123/boundary-unlimited/internal/oplog"
+	"github.com/paktek123/boundary-unlimited/internal/types/resource"
 	"google.golang.org/protobuf/proto"
 )
 

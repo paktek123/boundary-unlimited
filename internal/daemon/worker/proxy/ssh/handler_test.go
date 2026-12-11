@@ -12,9 +12,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/hashicorp/boundary/internal/daemon/worker/proxy/ssh/hostkey"
-	"github.com/hashicorp/boundary/internal/daemon/worker/proxy/ssh/injectauth"
-	"github.com/hashicorp/boundary/internal/errors"
+	"github.com/paktek123/boundary-unlimited/internal/daemon/worker/proxy/ssh/hostkey"
+	"github.com/paktek123/boundary-unlimited/internal/daemon/worker/proxy/ssh/injectauth"
+	"github.com/paktek123/boundary-unlimited/internal/errors"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 	"golang.org/x/crypto/ssh"

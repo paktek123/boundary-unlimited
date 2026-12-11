@@ -298,7 +298,7 @@ scenario "e2e_aws" {
 
     variables {
       is_ci                    = var.is_ci
-      test_package             = "github.com/hashicorp/boundary/testing/internal/e2e/tests/aws"
+      test_package             = "github.com/paktek123/boundary-unlimited/testing/internal/e2e/tests/aws"
       alb_boundary_api_addr    = step.create_boundary_cluster.alb_boundary_api_addr
       auth_method_id           = step.create_boundary_cluster.auth_method_id
       auth_login_name          = step.create_boundary_cluster.auth_login_name

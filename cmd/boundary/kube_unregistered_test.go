@@ -19,8 +19,8 @@ import (
 // until #26 lands, so sessions stay fail closed. Any other kubernetes import
 // fails this test, which keeps the enabling step explicit in review.
 var kubernetesRegistrationAllowed = map[string]bool{
-	`"github.com/hashicorp/boundary/internal/daemon/controller/handlers/targets/kubernetes"`: true,
-	`"github.com/hashicorp/boundary/internal/target/kubernetes"`:                             true,
+	`"github.com/paktek123/boundary-unlimited/internal/daemon/controller/handlers/targets/kubernetes"`: true,
+	`"github.com/paktek123/boundary-unlimited/internal/target/kubernetes"`:                             true,
 }
 
 // TestKubernetesTargetNotRegistered guards the enforcement-first rule of

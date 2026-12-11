@@ -8,10 +8,10 @@ import (
 	"database/sql"
 	"testing"
 
-	"github.com/hashicorp/boundary/internal/db"
-	"github.com/hashicorp/boundary/internal/db/common"
-	"github.com/hashicorp/boundary/internal/db/schema/migrations/oss"
-	"github.com/hashicorp/boundary/testing/dbtest"
+	"github.com/paktek123/boundary-unlimited/internal/db"
+	"github.com/paktek123/boundary-unlimited/internal/db/common"
+	"github.com/paktek123/boundary-unlimited/internal/db/schema/migrations/oss"
+	"github.com/paktek123/boundary-unlimited/testing/dbtest"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )

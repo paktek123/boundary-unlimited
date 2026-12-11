@@ -15,7 +15,7 @@ the first place.
 * github.com/armon/go-metrics
 * github.com/go-swagger/go-swagger
 * github.com/golang-sql/civil
-* github.com/hashicorp/boundary/api
+* github.com/paktek123/boundary-unlimited/api
 * github.com/hashicorp/boundary/sdk
 * github.com/kr/text
 * github.com/oligot/go-mod-upgrade

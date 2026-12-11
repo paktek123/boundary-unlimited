@@ -14,11 +14,11 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/hashicorp/boundary/internal/db"
-	"github.com/hashicorp/boundary/internal/perms"
-	"github.com/hashicorp/boundary/internal/runbook"
-	"github.com/hashicorp/boundary/internal/types/action"
-	"github.com/hashicorp/boundary/internal/types/resource"
+	"github.com/paktek123/boundary-unlimited/internal/db"
+	"github.com/paktek123/boundary-unlimited/internal/perms"
+	"github.com/paktek123/boundary-unlimited/internal/runbook"
+	"github.com/paktek123/boundary-unlimited/internal/types/action"
+	"github.com/paktek123/boundary-unlimited/internal/types/resource"
 )
 
 // Errors returned by the service. None carries script bodies or caller input.
@@ -274,8 +274,10 @@ func (s *Service) auditPinned(ctx context.Context, op string, d runbook.StoredDe
 	for _, p := range d.Parameters {
 		names = append(names, p.Name)
 	}
-	return s.emit.Emit(ctx, WriteEvent{Op: op, RunbookId: d.Id, ScopeId: d.ScopeId, PrincipalId: c.UserId,
-		Version: d.Version, Timestamp: s.now(), CommitSHA: d.SourceCommitSHA, ParamNames: names})
+	return s.emit.Emit(ctx, WriteEvent{
+		Op: op, RunbookId: d.Id, ScopeId: d.ScopeId, PrincipalId: c.UserId,
+		Version: d.Version, Timestamp: s.now(), CommitSHA: d.SourceCommitSHA, ParamNames: names,
+	})
 }
 
 // CreatePinned stores an unverified definition from a pin reference. It never

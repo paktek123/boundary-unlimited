@@ -10,8 +10,8 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/hashicorp/boundary/api/workers"
-	"github.com/hashicorp/boundary/testing/internal/e2e"
+	"github.com/paktek123/boundary-unlimited/api/workers"
+	"github.com/paktek123/boundary-unlimited/testing/internal/e2e"
 )
 
 // GetWorkerWithFilterCli returns a worker using the boundary CLI with a filter

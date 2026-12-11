@@ -6,9 +6,9 @@ package handlers
 import (
 	"context"
 
-	"github.com/hashicorp/boundary/internal/errors"
-	"github.com/hashicorp/boundary/internal/filter"
 	"github.com/hashicorp/go-bexpr"
+	"github.com/paktek123/boundary-unlimited/internal/errors"
+	"github.com/paktek123/boundary-unlimited/internal/filter"
 )
 
 // filterItem captures all the different namespaces that can be used when

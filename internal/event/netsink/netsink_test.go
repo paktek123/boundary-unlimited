@@ -19,7 +19,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/hashicorp/boundary/internal/event"
+	"github.com/paktek123/boundary-unlimited/internal/event"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -87,8 +87,10 @@ func TestNewHTTPFailsClosed(t *testing.T) {
 
 // With the collector unreachable the producer is never blocked or errored.
 func TestWriteNeverBlocksOrFails(t *testing.T) {
-	s, err := NewHTTP(httpCfg("https://siem.example.com/x"), Deps{ResolveSecret: okSecret,
-		Resolver: nxResolver{}})
+	s, err := NewHTTP(httpCfg("https://siem.example.com/x"), Deps{
+		ResolveSecret: okSecret,
+		Resolver:      nxResolver{},
+	})
 	require.NoError(t, err)
 	done := make(chan struct{})
 	go func() {

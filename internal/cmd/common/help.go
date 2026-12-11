@@ -8,9 +8,9 @@ import (
 	"net/textproto"
 	"strings"
 
-	"github.com/hashicorp/boundary/internal/cmd/base"
-	"github.com/hashicorp/boundary/internal/types/resource"
 	"github.com/mitchellh/go-wordwrap"
+	"github.com/paktek123/boundary-unlimited/internal/cmd/base"
+	"github.com/paktek123/boundary-unlimited/internal/types/resource"
 )
 
 func SynopsisFunc(inFunc, resType string) string {

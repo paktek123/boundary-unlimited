@@ -4,7 +4,7 @@
 package plugin
 
 import (
-	"github.com/hashicorp/boundary/internal/pagination"
+	"github.com/paktek123/boundary-unlimited/internal/pagination"
 	"google.golang.org/protobuf/types/known/structpb"
 )
 

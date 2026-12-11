@@ -10,7 +10,7 @@
 package store
 
 import (
-	timestamp "github.com/hashicorp/boundary/internal/db/timestamp"
+	timestamp "github.com/paktek123/boundary-unlimited/internal/db/timestamp"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	reflect "reflect"
@@ -114,7 +114,7 @@ const file_controller_storage_iam_store_v1_role_org_individual_grant_scope_proto
 	"\arole_id\x18\x02 \x01(\tR\x06roleId\x12\x19\n" +
 	"\bscope_id\x18\x03 \x01(\tR\ascopeId\x12\x1f\n" +
 	"\vgrant_scope\x18\x04 \x01(\tR\n" +
-	"grantScopeB8Z6github.com/hashicorp/boundary/internal/iam/store;storeb\x06proto3"
+	"grantScopeBBZ@github.com/paktek123/boundary-unlimited/internal/iam/store;storeb\x06proto3"
 
 var (
 	file_controller_storage_iam_store_v1_role_org_individual_grant_scope_proto_rawDescOnce sync.Once

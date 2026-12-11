@@ -78,11 +78,11 @@ ${GO_CMD} build \
     -trimpath \
     -buildvcs=false \
     -ldflags "
-      -X 'github.com/hashicorp/boundary/version.GitCommit=${GIT_COMMIT}${GIT_DIRTY}'
-      -X 'github.com/hashicorp/boundary/version.Version=$BASE_PRODUCT_VERSION'
-      -X 'github.com/hashicorp/boundary/version.VersionPrerelease=$PRERELEASE_PRODUCT_VERSION'
-      -X 'github.com/hashicorp/boundary/version.VersionMetadata=$METADATA_PRODUCT_VERSION'
-      -X 'github.com/hashicorp/boundary/version.BuildDate=$BUILD_DATE'
+      -X 'github.com/paktek123/boundary-unlimited/version.GitCommit=${GIT_COMMIT}${GIT_DIRTY}'
+      -X 'github.com/paktek123/boundary-unlimited/version.Version=$BASE_PRODUCT_VERSION'
+      -X 'github.com/paktek123/boundary-unlimited/version.VersionPrerelease=$PRERELEASE_PRODUCT_VERSION'
+      -X 'github.com/paktek123/boundary-unlimited/version.VersionMetadata=$METADATA_PRODUCT_VERSION'
+      -X 'github.com/paktek123/boundary-unlimited/version.BuildDate=$BUILD_DATE'
       " \
     -o "$BIN_PATH" \
     ./cmd/boundary

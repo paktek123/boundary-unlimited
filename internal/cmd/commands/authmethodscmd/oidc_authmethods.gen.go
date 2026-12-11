@@ -8,12 +8,12 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/hashicorp/boundary/api"
-	"github.com/hashicorp/boundary/api/authmethods"
-	"github.com/hashicorp/boundary/internal/cmd/base"
-	"github.com/hashicorp/boundary/internal/cmd/common"
 	"github.com/hashicorp/go-secure-stdlib/strutil"
 	"github.com/mitchellh/cli"
+	"github.com/paktek123/boundary-unlimited/api"
+	"github.com/paktek123/boundary-unlimited/api/authmethods"
+	"github.com/paktek123/boundary-unlimited/internal/cmd/base"
+	"github.com/paktek123/boundary-unlimited/internal/cmd/common"
 	"github.com/posener/complete"
 )
 
@@ -70,11 +70,9 @@ func (c *OidcCommand) Help() string {
 	helpMap := common.HelpMap("auth method")
 
 	switch c.Func {
-
 	default:
 
 		helpStr = c.extraOidcHelpFunc(helpMap)
-
 	}
 
 	// Keep linter from complaining if we don't actually generate code using it
@@ -83,7 +81,6 @@ func (c *OidcCommand) Help() string {
 }
 
 var flagsOidcMap = map[string][]string{
-
 	"create": {"scope-id", "name", "description"},
 
 	"update": {"id", "name", "description", "version"},
@@ -109,7 +106,6 @@ func (c *OidcCommand) Run(args []string) int {
 	switch c.Func {
 	case "":
 		return cli.RunResultHelp
-
 	}
 
 	c.plural = "oidc-type auth method"
@@ -134,13 +130,11 @@ func (c *OidcCommand) Run(args []string) int {
 
 	if strutil.StrListContains(flagsOidcMap[c.Func], "scope-id") {
 		switch c.Func {
-
 		case "create":
 			if c.FlagScopeId == "" {
 				c.PrintCliError(errors.New("Scope ID must be passed in via -scope-id or BOUNDARY_SCOPE_ID"))
 				return base.CommandUserError
 			}
-
 		}
 	}
 
@@ -251,7 +245,6 @@ func (c *OidcCommand) Run(args []string) int {
 	}
 
 	switch c.Func {
-
 	}
 
 	switch base.Format(c.UI) {

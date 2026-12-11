@@ -6,11 +6,11 @@ package parallel
 import (
 	"testing"
 
-	"github.com/hashicorp/boundary/api/scopes"
-	"github.com/hashicorp/boundary/internal/cmd/config"
-	"github.com/hashicorp/boundary/internal/daemon/controller"
-	"github.com/hashicorp/boundary/internal/types/scope"
 	"github.com/hashicorp/go-hclog"
+	"github.com/paktek123/boundary-unlimited/api/scopes"
+	"github.com/paktek123/boundary-unlimited/internal/cmd/config"
+	"github.com/paktek123/boundary-unlimited/internal/daemon/controller"
+	"github.com/paktek123/boundary-unlimited/internal/types/scope"
 	"github.com/stretchr/testify/require"
 )
 

@@ -4,7 +4,7 @@
 package credentialstorescmd
 
 import (
-	"github.com/hashicorp/boundary/internal/cmd/base"
+	"github.com/paktek123/boundary-unlimited/internal/cmd/base"
 )
 
 func (c *StaticCommand) extraStaticHelpFunc(helpMap map[string]func() string) string {

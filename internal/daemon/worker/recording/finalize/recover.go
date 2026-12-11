@@ -8,8 +8,8 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/hashicorp/boundary/internal/daemon/worker/recording/scratch"
-	"github.com/hashicorp/boundary/internal/daemon/worker/recording/upload"
+	"github.com/paktek123/boundary-unlimited/internal/daemon/worker/recording/scratch"
+	"github.com/paktek123/boundary-unlimited/internal/daemon/worker/recording/upload"
 )
 
 // Recoverer lists recordings left behind by a previous process, typically a

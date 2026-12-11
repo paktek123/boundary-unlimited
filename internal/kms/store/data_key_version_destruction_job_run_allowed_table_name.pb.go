@@ -79,7 +79,7 @@ const file_controller_storage_kms_store_v1_data_key_version_destruction_job_run_
 	"/DataKeyVersionDestructionJobRunAllowedTableName\x12\x1d\n" +
 	"\n" +
 	"table_name\x18\n" +
-	" \x01(\tR\ttableNameB8Z6github.com/hashicorp/boundary/internal/kms/store;storeb\x06proto3"
+	" \x01(\tR\ttableNameBBZ@github.com/paktek123/boundary-unlimited/internal/kms/store;storeb\x06proto3"
 
 var (
 	file_controller_storage_kms_store_v1_data_key_version_destruction_job_run_allowed_table_name_proto_rawDescOnce sync.Once

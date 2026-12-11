@@ -14,8 +14,8 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/hashicorp/boundary/api"
-	"github.com/hashicorp/boundary/api/scopes"
+	"github.com/paktek123/boundary-unlimited/api"
+	"github.com/paktek123/boundary-unlimited/api/scopes"
 )
 
 type Role struct {
@@ -48,8 +48,10 @@ func (n RoleReadResult) GetResponse() *api.Response {
 	return n.Response
 }
 
-type RoleCreateResult = RoleReadResult
-type RoleUpdateResult = RoleReadResult
+type (
+	RoleCreateResult = RoleReadResult
+	RoleUpdateResult = RoleReadResult
+)
 
 type RoleDeleteResult struct {
 	Response *api.Response
@@ -455,7 +457,6 @@ func (c *Client) List(ctx context.Context, scopeId string, opt ...Option) (*Role
 	// Note: the HTTP response body is consumed by resp.Decode in the loop,
 	// so it doesn't need to be updated (it will always be, and has always been, empty).
 	return target, nil
-
 }
 
 func (c *Client) ListNextPage(ctx context.Context, currentPage *RoleListResult, opt ...Option) (*RoleListResult, error) {

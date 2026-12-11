@@ -16,7 +16,7 @@ import (
 	"database/sql"
 	"fmt"
 
-	"github.com/hashicorp/boundary/internal/db/schema/migration"
+	"github.com/paktek123/boundary-unlimited/internal/db/schema/migration"
 )
 
 type illegalAssociation struct {

@@ -7,17 +7,17 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/hashicorp/boundary/internal/boundary"
-	"github.com/hashicorp/boundary/internal/daemon/controller/auth"
-	"github.com/hashicorp/boundary/internal/daemon/controller/common"
-	"github.com/hashicorp/boundary/internal/daemon/controller/handlers"
-	"github.com/hashicorp/boundary/internal/errors"
-	"github.com/hashicorp/boundary/internal/iam"
-	"github.com/hashicorp/boundary/internal/perms"
-	"github.com/hashicorp/boundary/internal/types/action"
-	"github.com/hashicorp/boundary/internal/types/resource"
-	"github.com/hashicorp/boundary/internal/types/scope"
 	"github.com/hashicorp/boundary/sdk/pbs/controller/api/resources/scopes"
+	"github.com/paktek123/boundary-unlimited/internal/boundary"
+	"github.com/paktek123/boundary-unlimited/internal/daemon/controller/auth"
+	"github.com/paktek123/boundary-unlimited/internal/daemon/controller/common"
+	"github.com/paktek123/boundary-unlimited/internal/daemon/controller/handlers"
+	"github.com/paktek123/boundary-unlimited/internal/errors"
+	"github.com/paktek123/boundary-unlimited/internal/iam"
+	"github.com/paktek123/boundary-unlimited/internal/perms"
+	"github.com/paktek123/boundary-unlimited/internal/types/action"
+	"github.com/paktek123/boundary-unlimited/internal/types/resource"
+	"github.com/paktek123/boundary-unlimited/internal/types/scope"
 )
 
 type authzProtectedEntityProvider interface {

@@ -106,7 +106,7 @@ const file_worker_health_v1_health_service_proto_rawDesc = "" +
 	"\x19upstream_connection_state\x18\x04 \x01(\tR\x19upstream_connection_state\x1aE\n" +
 	"\x17SessionConnectionsEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\rR\x05value:\x028\x01BAZ?github.com/hashicorp/boundary/internal/gen/worker/health;healthb\x06proto3"
+	"\x05value\x18\x02 \x01(\rR\x05value:\x028\x01BKZIgithub.com/paktek123/boundary-unlimited/internal/gen/worker/health;healthb\x06proto3"
 
 var (
 	file_worker_health_v1_health_service_proto_rawDescOnce sync.Once

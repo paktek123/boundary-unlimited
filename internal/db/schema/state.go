@@ -3,7 +3,7 @@
 
 package schema
 
-import "github.com/hashicorp/boundary/internal/db/schema/internal/provider"
+import "github.com/paktek123/boundary-unlimited/internal/db/schema/internal/provider"
 
 const nilVersion = -1
 

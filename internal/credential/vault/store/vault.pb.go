@@ -13,8 +13,8 @@
 package store
 
 import (
-	timestamp "github.com/hashicorp/boundary/internal/db/timestamp"
 	_ "github.com/hashicorp/boundary/sdk/pbs/controller/protooptions"
+	timestamp "github.com/paktek123/boundary-unlimited/internal/db/timestamp"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	reflect "reflect"
@@ -246,9 +246,7 @@ type Token struct {
 	// expiration_time is calculated when the token is renewed.
 	//
 	// The calculation is:
-	//
 	//	expiration_time := time.Now().Add(LeaseDuration * time.Second)
-	//
 	// LeaseDuration is a value returned by Vault when the token is renewed.
 	//
 	// https://www.vaultproject.io/api-docs/auth/token#renew-a-token-self
@@ -867,9 +865,7 @@ type Credential struct {
 	// retrieved and whenever the credential's lease is renewed.
 	//
 	// The calculation is:
-	//
 	//	expiration_time := time.Now().Add(LeaseDuration * time.Second)
-	//
 	// LeaseDuration is a value returned by Vault when the credential is
 	// retrieved or the lease for the credential is renewed.
 	//
@@ -1634,7 +1630,7 @@ const file_controller_storage_credential_vault_store_v1_vault_proto_rawDesc = ""
 	"\n" +
 	"vault_path\x18\b \x01(\tB \xc2\xdd)\x1c\n" +
 	"\tVaultPath\x12\x0fattributes.pathR\tvaultPath\x12'\n" +
-	"\x0fcredential_type\x18\t \x01(\tR\x0ecredentialTypeBEZCgithub.com/hashicorp/boundary/internal/credential/vault/store;storeb\x06proto3"
+	"\x0fcredential_type\x18\t \x01(\tR\x0ecredentialTypeBOZMgithub.com/paktek123/boundary-unlimited/internal/credential/vault/store;storeb\x06proto3"
 
 var (
 	file_controller_storage_credential_vault_store_v1_vault_proto_rawDescOnce sync.Once

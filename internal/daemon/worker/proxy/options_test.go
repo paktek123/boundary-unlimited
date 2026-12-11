@@ -12,7 +12,7 @@ import (
 	"strings"
 	"testing"
 
-	serverpb "github.com/hashicorp/boundary/internal/gen/controller/servers/services"
+	serverpb "github.com/paktek123/boundary-unlimited/internal/gen/controller/servers/services"
 	"github.com/stretchr/testify/assert"
 	"golang.org/x/crypto/ssh"
 )

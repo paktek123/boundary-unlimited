@@ -8,14 +8,16 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/hashicorp/boundary/internal/runbook"
-	"github.com/hashicorp/boundary/internal/runbook/approval"
-	"github.com/hashicorp/boundary/internal/runbook/source"
+	"github.com/paktek123/boundary-unlimited/internal/runbook"
+	"github.com/paktek123/boundary-unlimited/internal/runbook/approval"
+	"github.com/paktek123/boundary-unlimited/internal/runbook/source"
 	"github.com/stretchr/testify/require"
 )
 
-const sha1 = "0123456789abcdef0123456789abcdef01234567"
-const sha2 = "fedcba9876543210fedcba9876543210fedcba98"
+const (
+	sha1 = "0123456789abcdef0123456789abcdef01234567"
+	sha2 = "fedcba9876543210fedcba9876543210fedcba98"
+)
 
 func def(script string, names ...string) runbook.Definition {
 	d := runbook.Definition{Name: "restart-svc", Script: []byte(script)}

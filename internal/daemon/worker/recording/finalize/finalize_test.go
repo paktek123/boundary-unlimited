@@ -8,8 +8,8 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/hashicorp/boundary/internal/daemon/worker/recording/scratch"
-	"github.com/hashicorp/boundary/internal/daemon/worker/recording/upload"
+	"github.com/paktek123/boundary-unlimited/internal/daemon/worker/recording/scratch"
+	"github.com/paktek123/boundary-unlimited/internal/daemon/worker/recording/upload"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )

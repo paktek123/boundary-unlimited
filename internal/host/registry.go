@@ -8,7 +8,7 @@ import (
 	"fmt"
 	"sync"
 
-	"github.com/hashicorp/boundary/globals"
+	"github.com/paktek123/boundary-unlimited/globals"
 )
 
 // newCatalogFunc is a function that creates a Catalog from the provided result.

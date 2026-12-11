@@ -1420,7 +1420,7 @@ const file_testing_attribute_v1_attribute_proto_rawDesc = "" +
 	"\x12TestCreateResource\x12/.testing.attribute.v1.TestCreateResourceRequest\x1a0.testing.attribute.v1.TestCreateResourceResponse\"6\x92A\r\x12\vTest create\x82\xd3\xe4\x93\x02 :\x04itemb\x04item\"\x12/v1/test-resources\x12\xb4\x01\n" +
 	"\x12TestUpdateResource\x12/.testing.attribute.v1.TestUpdateResourceRequest\x1a0.testing.attribute.v1.TestUpdateResourceResponse\";\x92A\r\x12\vTest update\x82\xd3\xe4\x93\x02%:\x04itemb\x04item2\x17/v1/test-resources/{id}\x12\xa2\x01\n" +
 	"\x0fTestGetResource\x12,.testing.attribute.v1.TestGetResourceRequest\x1a-.testing.attribute.v1.TestGetResourceResponse\"2\x92A\n" +
-	"\x12\bTest get\x82\xd3\xe4\x93\x02\x1fb\x04item\x12\x17/v1/test-resources/{id}BP\xa2\xe3)\x04testZFgithub.com/hashicorp/boundary/internal/gen/testing/attribute;attributeb\x06proto3"
+	"\x12\bTest get\x82\xd3\xe4\x93\x02\x1fb\x04item\x12\x17/v1/test-resources/{id}BZ\xa2\xe3)\x04testZPgithub.com/paktek123/boundary-unlimited/internal/gen/testing/attribute;attributeb\x06proto3"
 
 var (
 	file_testing_attribute_v1_attribute_proto_rawDescOnce sync.Once

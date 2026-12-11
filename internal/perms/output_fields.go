@@ -6,7 +6,7 @@ package perms
 import (
 	"sort"
 
-	"github.com/hashicorp/boundary/globals"
+	"github.com/paktek123/boundary-unlimited/globals"
 )
 
 // OutputFields is used to store information about allowed output fields in

@@ -9,11 +9,11 @@ import (
 	"net/url"
 	"sync"
 
-	filterpkg "github.com/hashicorp/boundary/internal/filter"
 	"github.com/hashicorp/eventlogger"
 	"github.com/hashicorp/eventlogger/formatter_filters/cloudevents"
 	"github.com/hashicorp/go-bexpr"
 	wrapping "github.com/hashicorp/go-kms-wrapping/v2"
+	filterpkg "github.com/paktek123/boundary-unlimited/internal/filter"
 )
 
 // cloudEventsFormatterFilter represents an eventlogger.cloudEventsFormatterFilter which filters events based on allow and

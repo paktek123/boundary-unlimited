@@ -9,8 +9,8 @@ package provider
 import (
 	"sort"
 
-	"github.com/hashicorp/boundary/internal/db/schema/internal/edition"
-	"github.com/hashicorp/boundary/internal/db/schema/migration"
+	"github.com/paktek123/boundary-unlimited/internal/db/schema/internal/edition"
+	"github.com/paktek123/boundary-unlimited/internal/db/schema/migration"
 )
 
 const nilVersion = -1

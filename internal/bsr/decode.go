@@ -14,8 +14,8 @@ import (
 	"io"
 	"log"
 
-	"github.com/hashicorp/boundary/internal/bsr/internal/is"
-	"github.com/hashicorp/boundary/internal/bsr/kms"
+	"github.com/paktek123/boundary-unlimited/internal/bsr/internal/is"
+	"github.com/paktek123/boundary-unlimited/internal/bsr/kms"
 )
 
 // DecodeChunkFunc is a function that given a BaseChunk and the data portion

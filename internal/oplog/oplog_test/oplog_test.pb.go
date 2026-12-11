@@ -343,7 +343,7 @@ const file_controller_storage_oplog_test_v1_oplog_test_proto_rawDesc = "" +
 	"\x02id\x18\x01 \x01(\rR\x02id\x12\x12\n" +
 	"\x04name\x18\x04 \x01(\tR\x04name\x12!\n" +
 	"\fphone_number\x18\x05 \x01(\tR\vphoneNumber\x12\x14\n" +
-	"\x05email\x18\x06 \x01(\tR\x05emailBDZBgithub.com/hashicorp/boundary/internal/oplog/oplog_test;oplog_testb\x06proto3"
+	"\x05email\x18\x06 \x01(\tR\x05emailBNZLgithub.com/paktek123/boundary-unlimited/internal/oplog/oplog_test;oplog_testb\x06proto3"
 
 var (
 	file_controller_storage_oplog_test_v1_oplog_test_proto_rawDescOnce sync.Once

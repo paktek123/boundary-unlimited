@@ -6,8 +6,8 @@
 package boundary
 
 import (
-	"github.com/hashicorp/boundary/internal/db/timestamp"
-	"github.com/hashicorp/boundary/internal/types/resource"
+	"github.com/paktek123/boundary-unlimited/internal/db/timestamp"
+	"github.com/paktek123/boundary-unlimited/internal/types/resource"
 )
 
 // An Entity is an object distinguished by its identity, rather than its

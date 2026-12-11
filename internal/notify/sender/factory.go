@@ -13,9 +13,9 @@ import (
 	"net/netip"
 	"time"
 
-	"github.com/hashicorp/boundary/internal/notify"
-	"github.com/hashicorp/boundary/internal/notify/slack"
-	"github.com/hashicorp/boundary/internal/notify/teams"
+	"github.com/paktek123/boundary-unlimited/internal/notify"
+	"github.com/paktek123/boundary-unlimited/internal/notify/slack"
+	"github.com/paktek123/boundary-unlimited/internal/notify/teams"
 )
 
 // Supported sender types.

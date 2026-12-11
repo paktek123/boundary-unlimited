@@ -631,7 +631,7 @@ const file_controller_api_services_v1_host_service_proto_rawDesc = "" +
 	"\n" +
 	"DeleteHost\x12-.controller.api.services.v1.DeleteHostRequest\x1a..controller.api.services.v1.DeleteHostResponse\")\x92A\x10\x12\x0eDelete a Host.\x82\xd3\xe4\x93\x02\x10*\x0e/v1/hosts/{id}\x1a\xce\x02\x92A\xca\x02\n" +
 	"\fHost service\x12\xbd\x01A host is a resource that represents a computing element with a network address that is reachable from a Boundary worker. The host service provides endpoints for managing hosts in Boundary.\x1az\n" +
-	"-Read about hosts in the Boundary domain model\x12Ihttps://developer.hashicorp.com/boundary/docs/concepts/domain-model/hostsBU\xa2\xe3)\x04hostZKgithub.com/hashicorp/boundary/internal/gen/controller/api/services;servicesb\x06proto3"
+	"-Read about hosts in the Boundary domain model\x12Ihttps://developer.hashicorp.com/boundary/docs/concepts/domain-model/hostsB_\xa2\xe3)\x04hostZUgithub.com/paktek123/boundary-unlimited/internal/gen/controller/api/services;servicesb\x06proto3"
 
 var (
 	file_controller_api_services_v1_host_service_proto_rawDescOnce sync.Once

@@ -14,7 +14,7 @@ import (
 	"runtime/pprof"
 	"time"
 
-	"github.com/hashicorp/boundary/internal/event"
+	"github.com/paktek123/boundary-unlimited/internal/event"
 )
 
 func StartMemProfiler(ctx context.Context) {

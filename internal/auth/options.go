@@ -6,7 +6,7 @@ package auth
 import (
 	"context"
 
-	"github.com/hashicorp/boundary/internal/pagination"
+	"github.com/paktek123/boundary-unlimited/internal/pagination"
 )
 
 // The option type is how options are passed as arguments

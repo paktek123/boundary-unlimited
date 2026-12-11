@@ -459,7 +459,7 @@ const file_controller_api_services_v1_session_service_proto_rawDesc = "" +
 	"\fListSessions\x12/.controller.api.services.v1.ListSessionsRequest\x1a0.controller.api.services.v1.ListSessionsResponse\",\x92A\x15\x12\x13Lists all Sessions.\x82\xd3\xe4\x93\x02\x0e\x12\f/v1/sessions\x12\xb6\x01\n" +
 	"\rCancelSession\x120.controller.api.services.v1.CancelSessionRequest\x1a1.controller.api.services.v1.CancelSessionResponse\"@\x92A\x14\x12\x12Cancels a Session.\x82\xd3\xe4\x93\x02#:\x01*b\x04item\"\x18/v1/sessions/{id}:cancel\x1a\xd0\x02\x92A\xcc\x02\n" +
 	"\x0fSession service\x12\xb5\x01A session represents a temporary, authorized access connection between a user and a target resource. The session service provides endpoints that let you manage sessions in Boundary.\x1a\x80\x01\n" +
-	"0Read about sessions in the Boundary domain model\x12Lhttps://developer.hashicorp.com/boundary/docs/concepts/domain-model/sessionsBMZKgithub.com/hashicorp/boundary/internal/gen/controller/api/services;servicesb\x06proto3"
+	"0Read about sessions in the Boundary domain model\x12Lhttps://developer.hashicorp.com/boundary/docs/concepts/domain-model/sessionsBWZUgithub.com/paktek123/boundary-unlimited/internal/gen/controller/api/services;servicesb\x06proto3"
 
 var (
 	file_controller_api_services_v1_session_service_proto_rawDescOnce sync.Once
