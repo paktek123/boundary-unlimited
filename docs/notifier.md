@@ -8,8 +8,15 @@ notifier "ops-slack" {
   type   = "slack"                    # webhook | slack | teams
   url    = "https://hooks.slack.com/services/..."
   secret = "env://NOTIFY_SECRET"      # or file:///abs/path; inline secrets are rejected
+  events = ["requested", "approved"]  # optional; omit to receive every kind
 }
 ```
+
+`events` is an optional allow-list of notification kinds: `requested`,
+`approved`, `denied`, `expired`, `cancelled`. The destination receives only
+those kinds; the fan-out enforces this per destination. An unknown or duplicate
+kind, or an empty list, stops the controller from starting. Omit the key to
+receive all kinds.
 
 The controller refuses to start (error text never contains the URL or secret) when:
 
