@@ -154,6 +154,10 @@ func (c *SMTPClient) send(ctx context.Context, msg []byte) error {
 		return err
 	}
 	defer raw.Close()
+	// Cancelling the context closes the connection so a blocked read returns
+	// promptly instead of waiting for the deadline.
+	stop := context.AfterFunc(ctx, func() { _ = raw.Close() })
+	defer stop()
 	if dl, ok := ctx.Deadline(); ok {
 		_ = raw.SetDeadline(dl)
 	}
@@ -210,5 +214,7 @@ func (c *SMTPClient) send(ctx context.Context, msg []byte) error {
 	if err := w.Close(); err != nil {
 		return err
 	}
-	return cl.Quit()
+	// The server has accepted the message; a failing QUIT is not a send failure.
+	_ = cl.Quit()
+	return nil
 }
