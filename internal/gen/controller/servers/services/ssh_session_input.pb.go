@@ -154,9 +154,13 @@ func (x *SshSessionInput) GetInjectedCredential() []byte {
 // SshInjectedCredential is the plaintext of SshSessionInput.injected_credential.
 // It is only decrypted inside the worker and must never be logged.
 type SshInjectedCredential struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Username      string                 `protobuf:"bytes,10,opt,name=username,proto3" json:"username,omitempty" class:"secret"` // @gotags: `class:"secret"`
-	Password      string                 `protobuf:"bytes,20,opt,name=password,proto3" json:"password,omitempty" class:"secret"` // @gotags: `class:"secret"`
+	state    protoimpl.MessageState `protogen:"open.v1"`
+	Username string                 `protobuf:"bytes,10,opt,name=username,proto3" json:"username,omitempty" class:"secret"` // @gotags: `class:"secret"`
+	Password string                 `protobuf:"bytes,20,opt,name=password,proto3" json:"password,omitempty" class:"secret"` // @gotags: `class:"secret"`
+	// private_key is a PEM or OpenSSH private key, used instead of password.
+	PrivateKey []byte `protobuf:"bytes,30,opt,name=private_key,json=privateKey,proto3" json:"private_key,omitempty" class:"secret"` // @gotags: `class:"secret"`
+	// passphrase decrypts private_key when it is encrypted.
+	Passphrase    []byte `protobuf:"bytes,40,opt,name=passphrase,proto3" json:"passphrase,omitempty" class:"secret"` // @gotags: `class:"secret"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -205,6 +209,20 @@ func (x *SshInjectedCredential) GetPassword() string {
 	return ""
 }
 
+func (x *SshInjectedCredential) GetPrivateKey() []byte {
+	if x != nil {
+		return x.PrivateKey
+	}
+	return nil
+}
+
+func (x *SshInjectedCredential) GetPassphrase() []byte {
+	if x != nil {
+		return x.Passphrase
+	}
+	return nil
+}
+
 var File_controller_servers_services_v1_ssh_session_input_proto protoreflect.FileDescriptor
 
 const file_controller_servers_services_v1_ssh_session_input_proto_rawDesc = "" +
@@ -223,11 +241,16 @@ const file_controller_servers_services_v1_ssh_session_input_proto_rawDesc = "" +
 	"\n" +
 	"expiration\x18P \x01(\v2\x1a.google.protobuf.TimestampR\n" +
 	"expiration\x12/\n" +
-	"\x13injected_credential\x18Z \x01(\fR\x12injectedCredential\"O\n" +
+	"\x13injected_credential\x18Z \x01(\fR\x12injectedCredential\"\x90\x01\n" +
 	"\x15SshInjectedCredential\x12\x1a\n" +
 	"\busername\x18\n" +
 	" \x01(\tR\busername\x12\x1a\n" +
-	"\bpassword\x18\x14 \x01(\tR\bpasswordBQZOgithub.com/hashicorp/boundary/internal/gen/controller/servers/services;servicesb\x06proto3"
+	"\bpassword\x18\x14 \x01(\tR\bpassword\x12\x1f\n" +
+	"\vprivate_key\x18\x1e \x01(\fR\n" +
+	"privateKey\x12\x1e\n" +
+	"\n" +
+	"passphrase\x18( \x01(\fR\n" +
+	"passphraseBQZOgithub.com/hashicorp/boundary/internal/gen/controller/servers/services;servicesb\x06proto3"
 
 var (
 	file_controller_servers_services_v1_ssh_session_input_proto_rawDescOnce sync.Once

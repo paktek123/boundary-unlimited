@@ -27,6 +27,9 @@ const maxInjectedCredentialLength = 16 * 1024
 // maxInjectedCredentialFieldLength bounds the decrypted username and password.
 const maxInjectedCredentialFieldLength = 1024
 
+// maxInjectedPrivateKeyLength bounds the decrypted private key.
+const maxInjectedPrivateKeyLength = 8 * 1024
+
 var decoderMu sync.RWMutex
 
 // InstallSessionInputDecoder installs DecodeSessionInput as the decoder of the
@@ -54,9 +57,10 @@ func refuseAll(ctx context.Context, _ proxy.DecryptFn, _ *anypb.Any) (SessionCon
 // missing or wrongly typed message, an empty host key policy, an empty or
 // oversized id or address, and an invalid host key policy. Errors are fixed
 // reasons and never carry key material. When injected_credential is set it is
-// decrypted with df and must hold a non-empty username and password; any failure
-// refuses the session. When it is empty the session has no injected credential
-// and the zero credential is rejected when the session starts.
+// decrypted with df and must hold a non-empty username and exactly one of a
+// password or a private key (with an optional passphrase); any failure refuses
+// the session. When it is empty the session has no injected credential and the
+// zero credential is rejected when the session starts.
 func DecodeSessionInput(ctx context.Context, df proxy.DecryptFn, pb *anypb.Any) (SessionConfig, []HandleOption, error) {
 	const op = "ssh.DecodeSessionInput"
 	fail := func(msg string) (SessionConfig, []HandleOption, error) {
@@ -142,11 +146,23 @@ func decodeInjectedCredential(ctx context.Context, df proxy.DecryptFn, enc []byt
 		return injectauth.Input{}, errors.New(ctx, errors.InvalidParameter, "ssh.decodeInjectedCredential", "ssh session input injected credential could not be decrypted")
 	}
 	u, p := plain.GetUsername(), plain.GetPassword()
-	if u == "" || p == "" {
-		return injectauth.Input{}, errors.New(ctx, errors.InvalidParameter, "ssh.decodeInjectedCredential", "ssh session input injected credential is missing a username or password")
+	key, pass := plain.GetPrivateKey(), plain.GetPassphrase()
+	const dcOp = "ssh.decodeInjectedCredential"
+	switch {
+	case u == "":
+		return injectauth.Input{}, errors.New(ctx, errors.InvalidParameter, dcOp, "ssh session input injected credential is missing a username or password")
+	case p == "" && len(key) == 0:
+		return injectauth.Input{}, errors.New(ctx, errors.InvalidParameter, dcOp, "ssh session input injected credential is missing a username or password")
+	case p != "" && len(key) > 0:
+		return injectauth.Input{}, errors.New(ctx, errors.InvalidParameter, dcOp, "ssh session input injected credential must hold a password or a private key, not both")
+	case len(pass) > 0 && len(key) == 0:
+		return injectauth.Input{}, errors.New(ctx, errors.InvalidParameter, dcOp, "ssh session input injected credential has a passphrase without a private key")
 	}
-	if len(u) > maxInjectedCredentialFieldLength || len(p) > maxInjectedCredentialFieldLength {
-		return injectauth.Input{}, errors.New(ctx, errors.InvalidParameter, "ssh.decodeInjectedCredential", "ssh session input injected credential field is too large")
+	if len(u) > maxInjectedCredentialFieldLength || len(p) > maxInjectedCredentialFieldLength || len(pass) > maxInjectedCredentialFieldLength || len(key) > maxInjectedPrivateKeyLength {
+		return injectauth.Input{}, errors.New(ctx, errors.InvalidParameter, dcOp, "ssh session input injected credential field is too large")
+	}
+	if len(key) > 0 {
+		return injectauth.Input{Username: u, PrivateKey: append([]byte(nil), key...), Passphrase: append([]byte(nil), pass...)}, nil
 	}
 	return injectauth.Input{Username: u, Password: p}, nil
 }
