@@ -46,7 +46,7 @@ type Destination struct {
 	URL       string
 	SecretRef string
 	// Kinds is an optional allow-list of notification kinds. Empty means all
-	// kinds. It is not settable from configuration yet.
+	// kinds. It is set by the optional `events` key of the notifier stanza.
 	Kinds []string
 }
 
