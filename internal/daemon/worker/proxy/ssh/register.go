@@ -38,7 +38,7 @@ var decodeInput InputDecoder = func(ctx context.Context, _ proxy.DecryptFn, _ *a
 // address comes from the decoded (authorized) input, never from the client.
 // The ProxyDialer is not used: the ssh client must dial the address its host
 // key policy was issued for.
-func handleProxy(controlCtx context.Context, dataCtx context.Context, df proxy.DecryptFn, conn net.Conn, _ *proxy.ProxyDialer, connId string, pb *anypb.Any, _ proxy.RecordingManager, _ ...proxy.Option) (proxy.ProxyConnFn, error) {
+func handleProxy(controlCtx context.Context, dataCtx context.Context, df proxy.DecryptFn, conn net.Conn, _ *proxy.ProxyDialer, connId string, pb *anypb.Any, _ proxy.RecordingManager, popts ...proxy.Option) (proxy.ProxyConnFn, error) {
 	const op = "ssh.handleProxy"
 	if conn == nil {
 		return nil, errors.New(controlCtx, errors.InvalidParameter, op, "conn is nil")
@@ -67,6 +67,9 @@ func handleProxy(controlCtx context.Context, dataCtx context.Context, df proxy.D
 		return refuse(errors.New(controlCtx, errors.InvalidParameter, op, "authorization does not match connection"))
 	}
 	opts = slices.Clone(opts)
+	if err := applySessionRuleSets(controlCtx, &cfg, proxy.GetOpts(popts...).WithSessionRuleSets); err != nil {
+		return refuse(err)
+	}
 	if cfg.RecordingEnabled {
 		// Fail closed: a session that must be recorded is never relayed
 		// without a recording factory.
