@@ -35,6 +35,7 @@ type Options struct {
 	WithLogger                         hclog.Logger
 	WithSshHostKeyCallback             ssh.HostKeyCallback
 	WithRandomReader                   io.Reader
+	WithSessionRuleSets                *serverpb.SessionRuleSets
 }
 
 func getDefaultOptions() Options {
@@ -106,5 +107,14 @@ func WithSshHostKeyCallback(with ssh.HostKeyCallback) Option {
 func WithRandomReader(reader io.Reader) Option {
 	return func(o *Options) {
 		o.WithRandomReader = reader
+	}
+}
+
+// WithSessionRuleSets hands the handler the masking and guardrails rule sets
+// the controller delivered in LookupSession for this session. A handler that
+// enforces them must verify the set itself; a nil value means none delivered.
+func WithSessionRuleSets(sets *serverpb.SessionRuleSets) Option {
+	return func(o *Options) {
+		o.WithSessionRuleSets = sets
 	}
 }

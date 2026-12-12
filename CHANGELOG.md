@@ -7,6 +7,7 @@ Canonical reference for changes, improvements, and bugfixes for Boundary.
 This section covers changes made in the community-maintained Boundary Unlimited
 fork, which is independent of HashiCorp.
 * access requests: fix every approval being refused with "forbidden" because the approver's grants were never loaded. An approver needs the explicit approve grant and must hold what is requested, either as the same grant or through broader permissions on the named resources (Refs #322).
+* worker ssh: the registered ssh handler now builds masking and guardrails input from a `SessionRuleSets` handed to it through the new `proxy.WithSessionRuleSets` option, verifying every delivered set and refusing the session on a bad one (Refs #497). Nothing selects the ssh handler or delivers rule sets yet, so no behaviour changes for existing sessions.
 
 ## 0.22.0 (2026/12/10)
 
