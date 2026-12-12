@@ -7,6 +7,7 @@ Canonical reference for changes, improvements, and bugfixes for Boundary.
 This section covers changes made in the community-maintained Boundary Unlimited
 fork, which is independent of HashiCorp.
 * access requests: fix every approval being refused with "forbidden" because the approver's grants were never loaded. An approver needs the explicit approve grant and must hold what is requested, either as the same grant or through broader permissions on the named resources (Refs #322).
+* kubernetes target: add `BuildSessionInput` in the controller kubernetes handler package, which builds the `KubernetesSessionInput` from the target's stored CA and server name only and fails closed on anything missing or invalid (Refs #397). Nothing calls it from AuthorizeSession yet.
 
 ## 0.22.0 (2026/12/10)
 
