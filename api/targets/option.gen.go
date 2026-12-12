@@ -443,6 +443,54 @@ func WithHostId(inHostId string) Option {
 	}
 }
 
+func WithSshTargetHostKeyPolicyCas(inHostKeyPolicyCas []string) Option {
+	return func(o *options) {
+		raw, ok := o.postMap["attributes"]
+		if !ok {
+			raw = any(map[string]any{})
+		}
+		val := raw.(map[string]any)
+		val["host_key_policy_cas"] = inHostKeyPolicyCas
+		o.postMap["attributes"] = val
+	}
+}
+
+func DefaultSshTargetHostKeyPolicyCas() Option {
+	return func(o *options) {
+		raw, ok := o.postMap["attributes"]
+		if !ok {
+			raw = any(map[string]any{})
+		}
+		val := raw.(map[string]any)
+		val["host_key_policy_cas"] = nil
+		o.postMap["attributes"] = val
+	}
+}
+
+func WithSshTargetHostKeyPolicyKeys(inHostKeyPolicyKeys []string) Option {
+	return func(o *options) {
+		raw, ok := o.postMap["attributes"]
+		if !ok {
+			raw = any(map[string]any{})
+		}
+		val := raw.(map[string]any)
+		val["host_key_policy_keys"] = inHostKeyPolicyKeys
+		o.postMap["attributes"] = val
+	}
+}
+
+func DefaultSshTargetHostKeyPolicyKeys() Option {
+	return func(o *options) {
+		raw, ok := o.postMap["attributes"]
+		if !ok {
+			raw = any(map[string]any{})
+		}
+		val := raw.(map[string]any)
+		val["host_key_policy_keys"] = nil
+		o.postMap["attributes"] = val
+	}
+}
+
 func WithIngressWorkerFilter(inIngressWorkerFilter string) Option {
 	return func(o *options) {
 		o.postMap["ingress_worker_filter"] = inIngressWorkerFilter

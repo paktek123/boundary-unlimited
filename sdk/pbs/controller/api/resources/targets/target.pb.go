@@ -882,8 +882,16 @@ type SshTargetAttributes struct {
 	StorageBucketId *wrapperspb.StringValue `protobuf:"bytes,30,opt,name=storage_bucket_id,proto3" json:"storage_bucket_id,omitempty" class:"public" eventstream:"observation"` // @gotags: `class:"public" eventstream:"observation"`
 	// A boolean indicating if session recording has been enabled
 	EnableSessionRecording *wrapperspb.BoolValue `protobuf:"bytes,40,opt,name=enable_session_recording,proto3" json:"enable_session_recording,omitempty" class:"public" eventstream:"observation"` // @gotags: `class:"public" eventstream:"observation"`
-	unknownFields          protoimpl.UnknownFields
-	sizeCache              protoimpl.SizeCache
+	// Pinned upstream host public keys in authorized_keys format, one per entry.
+	// Not yet supported: the handler refuses this attribute until validation
+	// and enforcement land.
+	HostKeyPolicyKeys []string `protobuf:"bytes,50,rep,name=host_key_policy_keys,proto3" json:"host_key_policy_keys,omitempty" class:"public"` // @gotags: `class:"public"`
+	// Public keys of host certificate authorities in authorized_keys format.
+	// Not yet supported: the handler refuses this attribute until validation
+	// and enforcement land.
+	HostKeyPolicyCas []string `protobuf:"bytes,60,rep,name=host_key_policy_cas,proto3" json:"host_key_policy_cas,omitempty" class:"public"` // @gotags: `class:"public"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
 }
 
 func (x *SshTargetAttributes) Reset() {
@@ -940,6 +948,20 @@ func (x *SshTargetAttributes) GetStorageBucketId() *wrapperspb.StringValue {
 func (x *SshTargetAttributes) GetEnableSessionRecording() *wrapperspb.BoolValue {
 	if x != nil {
 		return x.EnableSessionRecording
+	}
+	return nil
+}
+
+func (x *SshTargetAttributes) GetHostKeyPolicyKeys() []string {
+	if x != nil {
+		return x.HostKeyPolicyKeys
+	}
+	return nil
+}
+
+func (x *SshTargetAttributes) GetHostKeyPolicyCas() []string {
+	if x != nil {
+		return x.HostKeyPolicyCas
 	}
 	return nil
 }
@@ -1780,7 +1802,7 @@ const file_controller_api_resources_targets_v1_target_proto_rawDesc = "" +
 	" \x01(\v2\x1c.google.protobuf.UInt32ValueB.\xa0\xda)\x01\xc2\xdd)&\n" +
 	"\x17attributes.default_port\x12\vDefaultPortR\fdefault_port\x12\x8b\x01\n" +
 	"\x13default_client_port\x18\x14 \x01(\v2\x1c.google.protobuf.UInt32ValueB;\xa0\xda)\x01\xc2\xdd)3\n" +
-	"\x1eattributes.default_client_port\x12\x11DefaultClientPortR\x13default_client_port\"\xbb\x04\n" +
+	"\x1eattributes.default_client_port\x12\x11DefaultClientPortR\x13default_client_port\"\xad\x05\n" +
 	"\x13SshTargetAttributes\x12p\n" +
 	"\fdefault_port\x18\n" +
 	" \x01(\v2\x1c.google.protobuf.UInt32ValueB.\xa0\xda)\x01\xc2\xdd)&\n" +
@@ -1790,7 +1812,9 @@ const file_controller_api_resources_targets_v1_target_proto_rawDesc = "" +
 	"\x11storage_bucket_id\x18\x1e \x01(\v2\x1c.google.protobuf.StringValueB7\xa0\xda)\x01\xc2\xdd)/\n" +
 	"\x1cattributes.storage_bucket_id\x12\x0fStorageBucketIdR\x11storage_bucket_id\x12\x9d\x01\n" +
 	"\x18enable_session_recording\x18( \x01(\v2\x1a.google.protobuf.BoolValueBE\xa0\xda)\x01\xc2\xdd)=\n" +
-	"#attributes.enable_session_recording\x12\x16EnableSessionRecordingR\x18enable_session_recording\"\xbb\x04\n" +
+	"#attributes.enable_session_recording\x12\x16EnableSessionRecordingR\x18enable_session_recording\x128\n" +
+	"\x14host_key_policy_keys\x182 \x03(\tB\x04\xa0\xda)\x01R\x14host_key_policy_keys\x126\n" +
+	"\x13host_key_policy_cas\x18< \x03(\tB\x04\xa0\xda)\x01R\x13host_key_policy_cas\"\xbb\x04\n" +
 	"\x13RdpTargetAttributes\x12p\n" +
 	"\fdefault_port\x18\n" +
 	" \x01(\v2\x1c.google.protobuf.UInt32ValueB.\xa0\xda)\x01\xc2\xdd)&\n" +
