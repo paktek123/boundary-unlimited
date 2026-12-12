@@ -7,6 +7,7 @@ Canonical reference for changes, improvements, and bugfixes for Boundary.
 This section covers changes made in the community-maintained Boundary Unlimited
 fork, which is independent of HashiCorp.
 * access requests: fix every approval being refused with "forbidden" because the approver's grants were never loaded. An approver needs the explicit approve grant and must hold what is requested, either as the same grant or through broader permissions on the named resources (Refs #322).
+* worker ssh: the session input decoder accepts a private key (and optional passphrase) as the injected credential, in place of a password, via new fields on the worker-internal `SshInjectedCredential` message (Refs #7). Exactly one of password or key is required; the controller does not send keys yet, so no behaviour changes for existing sessions.
 
 ## 0.22.0 (2026/12/10)
 
