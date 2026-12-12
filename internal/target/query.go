@@ -110,6 +110,8 @@ final as (
          false as enable_session_recording,
          '' as host_key_policy_keys,
          '' as host_key_policy_cas,
+         '' as ca_certificate,
+         '' as tls_server_name,
          'tcp' as type
     from tcp_targets
    union
@@ -131,6 +133,8 @@ final as (
          enable_session_recording,
          host_key_policy_keys,
          host_key_policy_cas,
+         '' as ca_certificate,
+         '' as tls_server_name,
          'ssh' as type
     from ssh_targets
    union
@@ -152,6 +156,8 @@ final as (
          enable_session_recording,
          '' as host_key_policy_keys,
          '' as host_key_policy_cas,
+         '' as ca_certificate,
+         '' as tls_server_name,
          'rdp' as type
     from rdp_targets
    union
@@ -173,6 +179,8 @@ final as (
          false as enable_session_recording,
          '' as host_key_policy_keys,
          '' as host_key_policy_cas,
+         ca_certificate,
+         tls_server_name,
          'kubernetes' as type
     from kubernetes_targets
 )
@@ -229,6 +237,8 @@ final as (
          false as enable_session_recording,
          '' as host_key_policy_keys,
          '' as host_key_policy_cas,
+         '' as ca_certificate,
+         '' as tls_server_name,
          'tcp' as type
     from tcp_targets
    union
@@ -250,6 +260,8 @@ final as (
          enable_session_recording,
          host_key_policy_keys,
          host_key_policy_cas,
+         '' as ca_certificate,
+         '' as tls_server_name,
          'ssh' as type
     from ssh_targets
    union
@@ -271,6 +283,8 @@ final as (
          enable_session_recording,
          '' as host_key_policy_keys,
          '' as host_key_policy_cas,
+         '' as ca_certificate,
+         '' as tls_server_name,
          'rdp' as type
     from rdp_targets
    union
@@ -292,6 +306,8 @@ final as (
          false as enable_session_recording,
          '' as host_key_policy_keys,
          '' as host_key_policy_cas,
+         ca_certificate,
+         tls_server_name,
          'kubernetes' as type
     from kubernetes_targets
 )
@@ -348,6 +364,8 @@ final as (
          false as enable_session_recording,
          '' as host_key_policy_keys,
          '' as host_key_policy_cas,
+         '' as ca_certificate,
+         '' as tls_server_name,
          'tcp' as type
     from tcp_targets
    union
@@ -369,6 +387,8 @@ final as (
          enable_session_recording,
          host_key_policy_keys,
          host_key_policy_cas,
+         '' as ca_certificate,
+         '' as tls_server_name,
          'ssh' as type
     from ssh_targets
    union
@@ -390,6 +410,8 @@ final as (
          enable_session_recording,
          '' as host_key_policy_keys,
          '' as host_key_policy_cas,
+         '' as ca_certificate,
+         '' as tls_server_name,
          'rdp' as type
     from rdp_targets
    union
@@ -411,6 +433,8 @@ final as (
          false as enable_session_recording,
          '' as host_key_policy_keys,
          '' as host_key_policy_cas,
+         ca_certificate,
+         tls_server_name,
          'kubernetes' as type
     from kubernetes_targets
 )
@@ -468,6 +492,8 @@ final as (
          false as enable_session_recording,
          '' as host_key_policy_keys,
          '' as host_key_policy_cas,
+         '' as ca_certificate,
+         '' as tls_server_name,
          'tcp' as type
     from tcp_targets
    union
@@ -489,6 +515,8 @@ final as (
          enable_session_recording,
          host_key_policy_keys,
          host_key_policy_cas,
+         '' as ca_certificate,
+         '' as tls_server_name,
          'ssh' as type
     from ssh_targets
    union
@@ -510,6 +538,8 @@ final as (
          enable_session_recording,
          '' as host_key_policy_keys,
          '' as host_key_policy_cas,
+         '' as ca_certificate,
+         '' as tls_server_name,
          'rdp' as type
     from rdp_targets
    union
@@ -531,6 +561,8 @@ final as (
          false as enable_session_recording,
          '' as host_key_policy_keys,
          '' as host_key_policy_cas,
+         ca_certificate,
+         tls_server_name,
          'kubernetes' as type
     from kubernetes_targets
 )
