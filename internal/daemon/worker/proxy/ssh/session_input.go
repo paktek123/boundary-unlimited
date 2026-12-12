@@ -57,9 +57,10 @@ func refuseAll(ctx context.Context, _ proxy.DecryptFn, _ *anypb.Any) (SessionCon
 // missing or wrongly typed message, an empty host key policy, an empty or
 // oversized id or address, and an invalid host key policy. Errors are fixed
 // reasons and never carry key material. When injected_credential is set it is
-// decrypted with df and must hold a non-empty username and exactly one of a password or a private key (with an optional passphrase); any failure
-// refuses the session. When it is empty the session has no injected credential
-// and the zero credential is rejected when the session starts.
+// decrypted with df and must hold a non-empty username and exactly one of a
+// password or a private key (with an optional passphrase); any failure refuses
+// the session. When it is empty the session has no injected credential and the
+// zero credential is rejected when the session starts.
 func DecodeSessionInput(ctx context.Context, df proxy.DecryptFn, pb *anypb.Any) (SessionConfig, []HandleOption, error) {
 	const op = "ssh.DecodeSessionInput"
 	fail := func(msg string) (SessionConfig, []HandleOption, error) {
