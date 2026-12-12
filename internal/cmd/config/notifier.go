@@ -14,9 +14,12 @@ import (
 
 // notifierKeys are the only keys a notifier block accepts. There is no TLS
 // option at all: every sender uses the guarded https dialer.
-var notifierKeys = map[string]bool{"type": true, "url": true, "secret": true}
+var notifierKeys = map[string]bool{"type": true, "url": true, "secret": true, "events": true}
 
-// parseNotifiers parses the `notifier "<name>" { type, url, secret }` blocks.
+// parseNotifiers parses the `notifier "<name>" { type, url, secret, events }` blocks.
+// The optional events list is an allow-list of notification kinds enforced by
+// the per-destination kind filter; omitted means all kinds, and an explicitly
+// empty list is refused rather than read as "all".
 // Unknown keys fail the load (so skip_verify or TLS options cannot be set).
 // Errors never contain the url or secret values.
 func parseNotifiers(root *ast.ObjectList) ([]sender.Destination, error) {
@@ -31,10 +34,14 @@ func parseNotifiers(root *ast.ObjectList) ([]sender.Destination, error) {
 			return nil, fmt.Errorf(`notifier %q is not a block`, name)
 		}
 		var unknown []string
+		hasEvents := false
 		for _, kv := range obj.List.Items {
 			k := "?"
 			if len(kv.Keys) > 0 {
 				k = fmt.Sprint(kv.Keys[0].Token.Value())
+			}
+			if len(kv.Keys) == 1 && k == "events" {
+				hasEvents = true
 			}
 			if len(kv.Keys) != 1 || !notifierKeys[k] {
 				unknown = append(unknown, k)
@@ -45,14 +52,18 @@ func parseNotifiers(root *ast.ObjectList) ([]sender.Destination, error) {
 			return nil, fmt.Errorf("notifier %q: unknown or unsupported keys %v", name, unknown)
 		}
 		var raw struct {
-			Type   string `hcl:"type"`
-			URL    string `hcl:"url"`
-			Secret string `hcl:"secret"`
+			Type   string   `hcl:"type"`
+			URL    string   `hcl:"url"`
+			Secret string   `hcl:"secret"`
+			Events []string `hcl:"events"`
 		}
 		if err := hcl.DecodeObject(&raw, item.Val); err != nil {
 			return nil, fmt.Errorf("notifier %q: invalid block", name)
 		}
-		d := sender.Destination{Name: name, Type: raw.Type, URL: raw.URL, SecretRef: raw.Secret}
+		if hasEvents && len(raw.Events) == 0 {
+			return nil, fmt.Errorf("notifier %q: events must not be empty (omit it for all kinds)", name)
+		}
+		d := sender.Destination{Name: name, Type: raw.Type, URL: raw.URL, SecretRef: raw.Secret, Kinds: raw.Events}
 		if err := d.Validate(); err != nil {
 			return nil, err
 		}

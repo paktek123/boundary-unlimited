@@ -8,14 +8,22 @@ notifier "ops-slack" {
   type   = "slack"                    # webhook | slack | teams
   url    = "https://hooks.slack.com/services/..."
   secret = "env://NOTIFY_SECRET"      # or file:///abs/path; inline secrets are rejected
+  events = ["requested", "approved"]  # optional allow-list; omit for all kinds
 }
 ```
+
+`events` is an optional allow-list of notification kinds: `requested`,
+`approved`, `denied`, `expired` and `cancelled`. The destination is only sent
+events of the listed kinds (a per-destination filter in the fan-out,
+`notify.NewKindFilter`). Omitting the key sends every kind. An unknown kind, a
+duplicate, an empty string or an empty list stops startup: an empty list is
+refused rather than read as "all kinds" or "none".
 
 The controller refuses to start (error text never contains the URL or secret) when:
 
 - the URL is not https or contains userinfo;
 - `secret` is not an `env://NAME` or absolute `file://` reference;
-- the type is unknown, the name is duplicated, or a block has any other key
+- the type is unknown, the name is duplicated, `events` is invalid, or a block has any other key
   (there is deliberately no `skip_verify` or TLS option);
 - the resolved secret is shorter than 16 bytes or cannot be read.
 
