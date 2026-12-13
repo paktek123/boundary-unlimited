@@ -7,6 +7,7 @@ Canonical reference for changes, improvements, and bugfixes for Boundary.
 This section covers changes made in the community-maintained Boundary Unlimited
 fork, which is independent of HashiCorp.
 * access requests: fix every approval being refused with "forbidden" because the approver's grants were never loaded. An approver needs the explicit approve grant and must hold what is requested, either as the same grant or through broader permissions on the named resources (Refs #322).
+* event sinks: tests through the real sink queue show the OTLP sink retries a 5xx, drops a 4xx without retry with a counted drop, and never blocks `Enqueue` when the collector hangs (Refs #452).
 
 ## 0.22.0 (2026/12/10)
 
