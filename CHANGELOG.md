@@ -7,7 +7,7 @@ Canonical reference for changes, improvements, and bugfixes for Boundary.
 This section covers changes made in the community-maintained Boundary Unlimited
 fork, which is independent of HashiCorp.
 * access requests: fix every approval being refused with "forbidden" because the approver's grants were never loaded. An approver needs the explicit approve grant and must hold what is requested, either as the same grant or through broader permissions on the named resources (Refs #322).
-* docs: remove a duplicated table row from the access requests page (Refs #18).
+* docs: remove stale and duplicated rows from the access requests page building-blocks table (Refs #18).
 
 ## 0.22.0 (2026/12/10)
 
