@@ -2,14 +2,6 @@
 
 Tracking: epic #22, issue #27. Design: [docs/rfc/kubernetes-target.md](rfc/kubernetes-target.md).
 
-> **Status: not available yet.** The controller handler for `kubernetes`
-> targets (`internal/daemon/controller/handlers/targets/kubernetes`) is merged
-> as a library but is not imported by the controller binary, so the API, SDK and
-> CLI cannot create one and no session can be authorized for it. Registration
-> lands together with its service-level database tests. Even then the worker
-> relay refuses every kubernetes session until its input decoder is installed
-> (issue #26). There are no recording or credential injection options;
-> credential sources are limited to the `brokered` purpose.
 > **Status: creatable, no sessions yet.** The controller handler for `kubernetes`
 > targets (`internal/daemon/controller/handlers/targets/kubernetes`) is linked into
 > the binary, so targets can be created and updated through the API. The worker
