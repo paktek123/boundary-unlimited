@@ -11,8 +11,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/paktek123/boundary-unlimited/internal/event"
-	"github.com/paktek123/boundary-unlimited/internal/event/sinkqueue"
+	"github.com/hashicorp/boundary/internal/event"
+	"github.com/hashicorp/boundary/internal/event/sinkqueue"
 	"github.com/stretchr/testify/require"
 )
 
