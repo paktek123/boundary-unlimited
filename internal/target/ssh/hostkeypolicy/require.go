@@ -8,6 +8,7 @@ import (
 	"fmt"
 
 	"github.com/hashicorp/boundary/internal/errors"
+	"golang.org/x/crypto/ssh"
 )
 
 // RequireForFeatures implements the mandatory rule of the security decision
@@ -38,10 +39,20 @@ func RequireForFeatures(featuresEnabled bool, keys, cas []string) error {
 	if err := ValidateHostKeys(keys); err != nil {
 		return err
 	}
-	for _, ca := range cas {
+	seen := make(map[string]struct{}, len(cas))
+	for i, ca := range cas {
 		if err := ValidateHostCA(ca); err != nil {
 			return err
 		}
+		pub, err := parseEntry(ca)
+		if err != nil {
+			return err
+		}
+		fp := ssh.FingerprintSHA256(pub)
+		if _, dup := seen[fp]; dup {
+			return errors.New(stdctx.Background(), errors.InvalidParameter, op, fmt.Sprintf("host ca %d: duplicate ca %s", i, fp))
+		}
+		seen[fp] = struct{}{}
 	}
 	return nil
 }
