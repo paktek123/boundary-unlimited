@@ -7,6 +7,7 @@ Canonical reference for changes, improvements, and bugfixes for Boundary.
 This section covers changes made in the community-maintained Boundary Unlimited
 fork, which is independent of HashiCorp.
 * access requests: fix every approval being refused with "forbidden" because the approver's grants were never loaded. An approver needs the explicit approve grant and must hold what is requested, either as the same grant or through broader permissions on the named resources (Refs #322).
+* docs: list the merged worker rule set builders (`MaskingInputFromRuleSets`, `GuardrailsInputFromRuleSets`) on the data masking and guardrails pages and state that nothing calls them yet (Refs #408, #409).
 
 ## 0.22.0 (2026/12/10)
 
