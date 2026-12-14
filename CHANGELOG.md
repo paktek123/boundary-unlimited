@@ -7,6 +7,7 @@ Canonical reference for changes, improvements, and bugfixes for Boundary.
 This section covers changes made in the community-maintained Boundary Unlimited
 fork, which is independent of HashiCorp.
 * access requests: fix every approval being refused with "forbidden" because the approver's grants were never loaded. An approver needs the explicit approve grant and must hold what is requested, either as the same grant or through broader permissions on the named resources (Refs #322).
+* ssh host key policy: add `hostkeypolicy.EmitChange`, which writes the fingerprints-only audit event for a policy change through the event system (nothing is written for an unchanged policy; a write failure is returned). Not called by the API handler yet, so no event is emitted today (Refs #446).
 
 ## 0.22.0 (2026/12/10)
 
