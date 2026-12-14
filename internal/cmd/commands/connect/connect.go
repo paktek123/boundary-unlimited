@@ -799,6 +799,11 @@ func (c *Command) handleExec(clientProxy *apiproxy.ClientProxy, passthroughArgs 
 			c.execCmdReturnValue.Store(int32(2))
 			return
 		}
+		if err := requireKubeconfigForKubernetesTarget(c.sessInfo.Type, kubeIn); err != nil {
+			c.PrintCliError(err)
+			c.execCmdReturnValue.Store(int32(2))
+			return
+		}
 		if kubeIn != nil {
 			// The kubeconfig carries the server, the TLS server name and
 			// the credential, so no --server flag is passed and the

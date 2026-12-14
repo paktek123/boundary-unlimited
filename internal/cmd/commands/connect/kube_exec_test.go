@@ -114,3 +114,10 @@ func TestPrepareKubeconfig(t *testing.T) {
 		}
 	})
 }
+
+func TestRequireKubeconfigForKubernetesTarget(t *testing.T) {
+	assert.Error(t, requireKubeconfigForKubernetesTarget("kubernetes", nil))
+	assert.NoError(t, requireKubeconfigForKubernetesTarget("kubernetes", &kubeExecInputs{}))
+	assert.NoError(t, requireKubeconfigForKubernetesTarget("tcp", nil))
+	assert.NoError(t, requireKubeconfigForKubernetesTarget("", nil))
+}
