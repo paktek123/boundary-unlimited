@@ -38,6 +38,8 @@ func EmitChange(ctx context.Context, c *Change) error {
 	if err != nil {
 		return errors.Wrap(ctx, err, op)
 	}
+	// WithFlush makes the write synchronous so a failure is returned and the
+	// caller can refuse an unaudited change.
 	if err := event.WriteAudit(ctx, op, event.WithFlush(), event.WithRequest(&event.Request{
 		Operation: "ssh-host-key-policy-change",
 		Details:   details,

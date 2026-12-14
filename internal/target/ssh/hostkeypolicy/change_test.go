@@ -67,4 +67,8 @@ func TestChange_CarriesNoKeyMaterialOrComment(t *testing.T) {
 	require.NoError(t, err)
 	assert.NotContains(t, string(raw), body)
 	assert.NotContains(t, string(raw), "CANARYCOMMENT")
+	// The guarantee rests on the value being a fingerprint, not on redaction.
+	require.Len(t, c.NewKeys, 1)
+	assert.True(t, strings.HasPrefix(c.NewKeys[0], "SHA256:"), c.NewKeys[0])
+	assert.NotContains(t, c.NewKeys[0], "CANARYCOMMENT")
 }
