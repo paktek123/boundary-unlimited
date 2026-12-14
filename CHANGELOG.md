@@ -7,6 +7,7 @@ Canonical reference for changes, improvements, and bugfixes for Boundary.
 This section covers changes made in the community-maintained Boundary Unlimited
 fork, which is independent of HashiCorp.
 * access requests: fix every approval being refused with "forbidden" because the approver's grants were never loaded. An approver needs the explicit approve grant and must hold what is requested, either as the same grant or through broader permissions on the named resources (Refs #322).
+* ssh host key policy: add `NewSshProtocolContext`, a fail-closed `getProtocolContext` hook builder that encodes the stored host key policy of an ssh target as `SshSessionInput`, with the connection id bound from the connection just created. Not wired into the worker service yet, so nothing is enabled by it (Refs #347, #519).
 
 ## 0.22.0 (2026/12/10)
 
