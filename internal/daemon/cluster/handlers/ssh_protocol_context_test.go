@@ -60,7 +60,7 @@ func callSshHook(t *testing.T, l SshTargetLookup, req *pbs.AuthorizeConnectionRe
 func TestNewSshProtocolContext(t *testing.T) {
 	req := &pbs.AuthorizeConnectionRequest{SessionId: "s_1234567890"}
 
-	t.Run("stored policy is encoded and the connection id is bound from the request path", func(t *testing.T) {
+	t.Run("stored policy is encoded and the connection id is the one just created", func(t *testing.T) {
 		l := &fakeSshLookup{info: validSshInfo(t)}
 		in, err := callSshHook(t, l, req)
 		require.NoError(t, err)
@@ -71,9 +71,16 @@ func TestNewSshProtocolContext(t *testing.T) {
 		assert.Equal(t, l.info.PinnedHostKeys, in.GetPinnedHostKeys())
 		assert.True(t, in.GetRecordingEnabled())
 	})
+	t.Run("policy comes from the lookup, not the request", func(t *testing.T) {
+		l := &fakeSshLookup{info: validSshInfo(t)}
+		in, err := callSshHook(t, l, &pbs.AuthorizeConnectionRequest{SessionId: "s_1234567890"})
+		require.NoError(t, err)
+		assert.Equal(t, l.info.PinnedHostKeys, in.GetPinnedHostKeys())
+	})
 	t.Run("features explicitly off leave the response unchanged", func(t *testing.T) {
 		info := validSshInfo(t)
 		info.Features = SshFeaturesDisabled
+		info.RecordingEnabled = false
 		info.PinnedHostKeys = nil
 		in, err := callSshHook(t, &fakeSshLookup{info: info}, req)
 		require.NoError(t, err)
@@ -81,10 +88,11 @@ func TestNewSshProtocolContext(t *testing.T) {
 	})
 	const canary = "ssh-ed25519 CANARYKEYMATERIAL"
 	for name, mod := range map[string]func(*SshTargetInfo){
-		"empty policy":      func(i *SshTargetInfo) { i.PinnedHostKeys = nil },
-		"invalid policy":    func(i *SshTargetInfo) { i.PinnedHostKeys = []string{canary} },
-		"unknown features":  func(i *SshTargetInfo) { i.Features = SshFeaturesUnknown; i.PinnedHostKeys = nil },
-		"missing target id": func(i *SshTargetInfo) { i.TargetId = "" },
+		"empty policy":                  func(i *SshTargetInfo) { i.PinnedHostKeys = nil },
+		"invalid policy":                func(i *SshTargetInfo) { i.PinnedHostKeys = []string{canary} },
+		"unknown features":              func(i *SshTargetInfo) { i.Features = SshFeaturesUnknown; i.PinnedHostKeys = nil },
+		"missing target id":             func(i *SshTargetInfo) { i.TargetId = "" },
+		"features off but recording on": func(i *SshTargetInfo) { i.Features = SshFeaturesDisabled; i.PinnedHostKeys = nil },
 	} {
 		t.Run("refuses: "+name, func(t *testing.T) {
 			info := validSshInfo(t)
