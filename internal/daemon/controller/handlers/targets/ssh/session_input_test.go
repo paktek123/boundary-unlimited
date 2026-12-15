@@ -17,6 +17,7 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 	gossh "golang.org/x/crypto/ssh"
+	"google.golang.org/protobuf/reflect/protoreflect"
 )
 
 func testPubKey(t *testing.T) string {
@@ -95,19 +96,38 @@ func TestBuildSessionInput(t *testing.T) {
 // TestSessionInputHasNoCredentialFields guards the "no credentials in the
 // worker handler argument" criterion of #347: neither the builder arguments
 // nor the SshSessionInput message may have a credential-like field.
+//
+// The one exception is injected_credential on the message. It is an opaque
+// bytes field holding an SshInjectedCredential encrypted to the assigned
+// worker, which only that worker can decrypt (see ssh_session_input.proto). The
+// builder arguments get no exception.
 func TestSessionInputHasNoCredentialFields(t *testing.T) {
 	bad := []string{"password", "passphrase", "secret", "token", "private", "credential"}
-	var names []string
+	const encryptedField = "injected_credential"
+
+	var argNames []string
 	rt := reflect.TypeOf(SessionInputArgs{})
 	for i := 0; i < rt.NumField(); i++ {
-		names = append(names, rt.Field(i).Name)
+		argNames = append(argNames, rt.Field(i).Name)
 	}
+	var msgNames []string
 	md := (&services.SshSessionInput{}).ProtoReflect().Descriptor()
+	sawEncrypted := false
 	for i := 0; i < md.Fields().Len(); i++ {
-		names = append(names, string(md.Fields().Get(i).Name()))
+		fd := md.Fields().Get(i)
+		name := string(fd.Name())
+		if name == encryptedField {
+			sawEncrypted = true
+			assert.Equal(t, protoreflect.BytesKind, fd.Kind(), "field %s must stay an opaque bytes field", name)
+			assert.False(t, fd.IsList() || fd.IsMap(), "field %s must be a single value", name)
+			continue
+		}
+		msgNames = append(msgNames, name)
 	}
-	require.NotEmpty(t, names)
-	for _, n := range names {
+	assert.True(t, sawEncrypted, "field %s is expected on the message", encryptedField)
+	require.NotEmpty(t, argNames)
+	require.NotEmpty(t, msgNames)
+	for _, n := range append(argNames, msgNames...) {
 		for _, b := range bad {
 			assert.NotContains(t, strings.ToLower(n), b, "field %s", n)
 		}
