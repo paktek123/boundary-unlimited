@@ -35,9 +35,9 @@ apply_migrations() {
         let version=${major}*1000+${minor}
         IFS=$old_ifs
     done
-    echo "setting boundary_schema_version for ${edition} to ${version}";
+    echo "setting hadd_schema_version for ${edition} to ${version}";
     psql -v ON_ERROR_STOP=1 --username "$POSTGRES_USER" --no-password --dbname boundary_template -q <<EOSQL
-    insert into boundary_schema_version
+    insert into hadd_schema_version
       (edition, version)
     values
       ('${edition}', ${version});
