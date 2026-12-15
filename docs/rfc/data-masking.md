@@ -121,7 +121,7 @@ Rule fields accepted by the API only in the same release as the wiring.
 ## Decisions
 
 Recorded from the binding security decision on epic #87
-(https://github.com/paktek123/boundary-unlimited/issues/87#issuecomment-6554773994).
+(https://github.com/paktek123/hadd/issues/87#issuecomment-6554773994).
 These replace the earlier open security questions.
 
 1. **Rule administration.** Dedicated actions
