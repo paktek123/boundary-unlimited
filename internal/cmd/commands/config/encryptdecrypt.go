@@ -17,9 +17,9 @@ import (
 	configutil "github.com/hashicorp/go-secure-stdlib/configutil/v2"
 	"github.com/hashicorp/go-secure-stdlib/pluginutil/v2"
 	"github.com/mitchellh/cli"
-	"github.com/paktek123/boundary-unlimited/globals"
-	"github.com/paktek123/boundary-unlimited/internal/cmd/base"
-	kms_plugin_assets "github.com/paktek123/boundary-unlimited/plugins/kms"
+	"github.com/paktek123/hadd/globals"
+	"github.com/paktek123/hadd/internal/cmd/base"
+	kms_plugin_assets "github.com/paktek123/hadd/plugins/kms"
 	"github.com/posener/complete"
 )
 

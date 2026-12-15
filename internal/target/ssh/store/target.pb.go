@@ -11,7 +11,7 @@ package store
 
 import (
 	_ "github.com/hashicorp/boundary/sdk/pbs/controller/protooptions"
-	timestamp "github.com/paktek123/boundary-unlimited/internal/db/timestamp"
+	timestamp "github.com/paktek123/hadd/internal/db/timestamp"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	reflect "reflect"
@@ -286,7 +286,7 @@ const file_controller_storage_target_ssh_store_v1_target_proto_rawDesc = "" +
 	"\x11storage_bucket_id\x18\xa0\x01 \x01(\tB3\xc2\xdd)/\n" +
 	"\x0fStorageBucketId\x12\x1cattributes.storage_bucket_idR\x0fstorageBucketId\x120\n" +
 	"\x14host_key_policy_keys\x18\xaa\x01 \x01(\tR\x11hostKeyPolicyKeys\x12.\n" +
-	"\x13host_key_policy_cas\x18\xb4\x01 \x01(\tR\x10hostKeyPolicyCasBIZGgithub.com/paktek123/boundary-unlimited/internal/target/ssh/store;storeb\x06proto3"
+	"\x13host_key_policy_cas\x18\xb4\x01 \x01(\tR\x10hostKeyPolicyCasB;Z9github.com/paktek123/hadd/internal/target/ssh/store;storeb\x06proto3"
 
 var (
 	file_controller_storage_target_ssh_store_v1_target_proto_rawDescOnce sync.Once

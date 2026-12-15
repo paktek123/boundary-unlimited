@@ -14,11 +14,11 @@ import (
 
 	aead "github.com/hashicorp/go-kms-wrapping/v2/aead"
 	"github.com/hashicorp/go-kms-wrapping/v2/extras/multi"
-	"github.com/paktek123/boundary-unlimited/internal/db"
-	"github.com/paktek123/boundary-unlimited/internal/errors"
-	"github.com/paktek123/boundary-unlimited/internal/iam"
-	"github.com/paktek123/boundary-unlimited/internal/kms"
-	"github.com/paktek123/boundary-unlimited/internal/types/scope"
+	"github.com/paktek123/hadd/internal/db"
+	"github.com/paktek123/hadd/internal/errors"
+	"github.com/paktek123/hadd/internal/iam"
+	"github.com/paktek123/hadd/internal/kms"
+	"github.com/paktek123/hadd/internal/types/scope"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )

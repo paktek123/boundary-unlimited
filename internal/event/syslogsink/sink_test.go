@@ -21,9 +21,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/paktek123/boundary-unlimited/internal/event/sinkqueue"
-	"github.com/paktek123/boundary-unlimited/internal/event/syslogfmt"
-	"github.com/paktek123/boundary-unlimited/internal/event/syslogsink"
+	"github.com/paktek123/hadd/internal/event/sinkqueue"
+	"github.com/paktek123/hadd/internal/event/syslogfmt"
+	"github.com/paktek123/hadd/internal/event/syslogsink"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )

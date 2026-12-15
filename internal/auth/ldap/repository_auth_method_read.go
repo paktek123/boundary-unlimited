@@ -9,10 +9,10 @@ import (
 	"strings"
 
 	"github.com/hashicorp/go-kms-wrapping/v2/extras/structwrapping"
-	"github.com/paktek123/boundary-unlimited/internal/db"
-	"github.com/paktek123/boundary-unlimited/internal/db/timestamp"
-	"github.com/paktek123/boundary-unlimited/internal/errors"
-	"github.com/paktek123/boundary-unlimited/internal/kms"
+	"github.com/paktek123/hadd/internal/db"
+	"github.com/paktek123/hadd/internal/db/timestamp"
+	"github.com/paktek123/hadd/internal/errors"
+	"github.com/paktek123/hadd/internal/kms"
 )
 
 // LookupAuthMethod will lookup an auth method in the repo, along with its

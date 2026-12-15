@@ -10,11 +10,11 @@ import (
 	"log"
 	"strings"
 
-	"github.com/paktek123/boundary-unlimited/internal/db/common"
-	"github.com/paktek123/boundary-unlimited/internal/db/schema"
-	"github.com/paktek123/boundary-unlimited/internal/db/schema/internal/edition"
-	"github.com/paktek123/boundary-unlimited/internal/db/schema/migration"
-	"github.com/paktek123/boundary-unlimited/testing/dbtest"
+	"github.com/paktek123/hadd/internal/db/common"
+	"github.com/paktek123/hadd/internal/db/schema"
+	"github.com/paktek123/hadd/internal/db/schema/internal/edition"
+	"github.com/paktek123/hadd/internal/db/schema/migration"
+	"github.com/paktek123/hadd/testing/dbtest"
 )
 
 func ExampleManager_hooks() {

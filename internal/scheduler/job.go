@@ -7,7 +7,7 @@ import (
 	"context"
 	"time"
 
-	"github.com/paktek123/boundary-unlimited/internal/errors"
+	"github.com/paktek123/hadd/internal/errors"
 )
 
 // Job defines an interface for jobs that can be invoked by the scheduler.

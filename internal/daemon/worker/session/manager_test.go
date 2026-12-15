@@ -17,7 +17,7 @@ import (
 	"time"
 
 	"github.com/hashicorp/boundary/sdk/pbs/controller/api/resources/targets"
-	pbs "github.com/paktek123/boundary-unlimited/internal/gen/controller/servers/services"
+	pbs "github.com/paktek123/hadd/internal/gen/controller/servers/services"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 	"google.golang.org/protobuf/types/known/timestamppb"

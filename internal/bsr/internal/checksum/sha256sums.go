@@ -14,8 +14,8 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/paktek123/boundary-unlimited/internal/storage"
-	"github.com/paktek123/boundary-unlimited/internal/util"
+	"github.com/paktek123/hadd/internal/storage"
+	"github.com/paktek123/hadd/internal/util"
 )
 
 // ErrShortWrite represents an error where the number of written bytes between two writers do not match

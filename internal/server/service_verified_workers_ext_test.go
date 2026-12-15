@@ -9,10 +9,10 @@ import (
 	"testing"
 
 	"github.com/google/go-cmp/cmp"
-	"github.com/paktek123/boundary-unlimited/internal/db"
-	"github.com/paktek123/boundary-unlimited/internal/kms"
-	"github.com/paktek123/boundary-unlimited/internal/server"
-	"github.com/paktek123/boundary-unlimited/internal/types/scope"
+	"github.com/paktek123/hadd/internal/db"
+	"github.com/paktek123/hadd/internal/kms"
+	"github.com/paktek123/hadd/internal/server"
+	"github.com/paktek123/hadd/internal/types/scope"
 	"github.com/stretchr/testify/require"
 )
 

@@ -5,6 +5,6 @@ package sequential
 
 import (
 	// Enable tcp target support.
-	_ "github.com/paktek123/boundary-unlimited/internal/daemon/controller/handlers/targets/tcp"
-	_ "github.com/paktek123/boundary-unlimited/internal/target/tcp"
+	_ "github.com/paktek123/hadd/internal/daemon/controller/handlers/targets/tcp"
+	_ "github.com/paktek123/hadd/internal/target/tcp"
 )

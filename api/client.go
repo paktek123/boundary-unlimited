@@ -28,7 +28,7 @@ import (
 	retryablehttp "github.com/hashicorp/go-retryablehttp"
 	rootcerts "github.com/hashicorp/go-rootcerts"
 	"github.com/hashicorp/go-secure-stdlib/parseutil"
-	"github.com/paktek123/boundary-unlimited/api/recovery"
+	"github.com/paktek123/hadd/api/recovery"
 	"golang.org/x/time/rate"
 )
 

@@ -9,9 +9,9 @@ import (
 	"testing"
 
 	"github.com/hashicorp/go-uuid"
-	"github.com/paktek123/boundary-unlimited/globals"
-	"github.com/paktek123/boundary-unlimited/internal/auth"
-	"github.com/paktek123/boundary-unlimited/internal/db"
+	"github.com/paktek123/hadd/globals"
+	"github.com/paktek123/hadd/internal/auth"
+	"github.com/paktek123/hadd/internal/db"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )

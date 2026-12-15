@@ -14,10 +14,10 @@ import (
 
 	"github.com/hashicorp/go-cleanhttp"
 	"github.com/hashicorp/go-retryablehttp"
-	"github.com/paktek123/boundary-unlimited/api"
-	"github.com/paktek123/boundary-unlimited/internal/clientcache/internal/daemon"
-	"github.com/paktek123/boundary-unlimited/internal/errors"
-	"github.com/paktek123/boundary-unlimited/version"
+	"github.com/paktek123/hadd/api"
+	"github.com/paktek123/hadd/internal/clientcache/internal/daemon"
+	"github.com/paktek123/hadd/internal/errors"
+	"github.com/paktek123/hadd/version"
 )
 
 const hostHeader = "clientcache.boundary.localhost"

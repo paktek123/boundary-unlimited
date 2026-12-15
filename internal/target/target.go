@@ -8,14 +8,14 @@ import (
 	goerrs "errors"
 	"fmt"
 
-	"github.com/paktek123/boundary-unlimited/globals"
-	"github.com/paktek123/boundary-unlimited/internal/alias/target"
-	"github.com/paktek123/boundary-unlimited/internal/boundary"
-	"github.com/paktek123/boundary-unlimited/internal/db/timestamp"
-	"github.com/paktek123/boundary-unlimited/internal/errors"
-	"github.com/paktek123/boundary-unlimited/internal/oplog"
-	"github.com/paktek123/boundary-unlimited/internal/target/store"
-	"github.com/paktek123/boundary-unlimited/internal/types/resource"
+	"github.com/paktek123/hadd/globals"
+	"github.com/paktek123/hadd/internal/alias/target"
+	"github.com/paktek123/hadd/internal/boundary"
+	"github.com/paktek123/hadd/internal/db/timestamp"
+	"github.com/paktek123/hadd/internal/errors"
+	"github.com/paktek123/hadd/internal/oplog"
+	"github.com/paktek123/hadd/internal/target/store"
+	"github.com/paktek123/hadd/internal/types/resource"
 )
 
 // ServerCertificate holds the PEM encoded certificate and key for a target

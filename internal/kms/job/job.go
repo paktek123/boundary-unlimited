@@ -6,9 +6,9 @@ package job
 import (
 	"context"
 
-	"github.com/paktek123/boundary-unlimited/internal/errors"
-	"github.com/paktek123/boundary-unlimited/internal/kms"
-	"github.com/paktek123/boundary-unlimited/internal/scheduler"
+	"github.com/paktek123/hadd/internal/errors"
+	"github.com/paktek123/hadd/internal/kms"
+	"github.com/paktek123/hadd/internal/scheduler"
 )
 
 // RegisterJobs registers kms related jobs with the provided scheduler.

@@ -9,10 +9,10 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/paktek123/boundary-unlimited/internal/credential"
-	"github.com/paktek123/boundary-unlimited/internal/db"
-	"github.com/paktek123/boundary-unlimited/internal/errors"
-	"github.com/paktek123/boundary-unlimited/internal/event"
+	"github.com/paktek123/hadd/internal/credential"
+	"github.com/paktek123/hadd/internal/db"
+	"github.com/paktek123/hadd/internal/errors"
+	"github.com/paktek123/hadd/internal/event"
 )
 
 var _ credential.Issuer = (*Repository)(nil)

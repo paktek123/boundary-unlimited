@@ -13,8 +13,8 @@ import (
 	"strings"
 
 	"github.com/hashicorp/go-secure-stdlib/parseutil"
-	"github.com/paktek123/boundary-unlimited/internal/cmd/base"
-	"github.com/paktek123/boundary-unlimited/internal/types/scope"
+	"github.com/paktek123/hadd/internal/cmd/base"
+	"github.com/paktek123/hadd/internal/types/scope"
 	"github.com/posener/complete"
 )
 

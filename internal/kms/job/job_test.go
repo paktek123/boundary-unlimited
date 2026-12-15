@@ -7,9 +7,9 @@ import (
 	"context"
 	"testing"
 
-	"github.com/paktek123/boundary-unlimited/internal/db"
-	"github.com/paktek123/boundary-unlimited/internal/kms"
-	"github.com/paktek123/boundary-unlimited/internal/scheduler"
+	"github.com/paktek123/hadd/internal/db"
+	"github.com/paktek123/hadd/internal/kms"
+	"github.com/paktek123/hadd/internal/scheduler"
 	"github.com/stretchr/testify/require"
 )
 

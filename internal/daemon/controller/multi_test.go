@@ -8,11 +8,11 @@ import (
 	"testing"
 
 	"github.com/hashicorp/go-hclog"
-	"github.com/paktek123/boundary-unlimited/api/authmethods"
-	"github.com/paktek123/boundary-unlimited/api/authtokens"
-	"github.com/paktek123/boundary-unlimited/api/scopes"
-	"github.com/paktek123/boundary-unlimited/internal/daemon/controller"
-	"github.com/paktek123/boundary-unlimited/internal/types/scope"
+	"github.com/paktek123/hadd/api/authmethods"
+	"github.com/paktek123/hadd/api/authtokens"
+	"github.com/paktek123/hadd/api/scopes"
+	"github.com/paktek123/hadd/internal/daemon/controller"
+	"github.com/paktek123/hadd/internal/types/scope"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )

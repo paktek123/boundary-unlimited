@@ -1681,9 +1681,9 @@ const file_ssh_v1_ssh_chunks_proto_rawDesc = "" +
 	"want_reply\x18\x02 \x01(\bR\twantReply\x12&\n" +
 	"\x0faddress_to_bind\x18\x03 \x01(\tR\raddressToBind\x12 \n" +
 	"\fport_to_bind\x18\x04 \x01(\rR\n" +
-	"portToBindB\x9c\x01\n" +
+	"portToBindB\x8e\x01\n" +
 	"\n" +
-	"com.ssh.v1B\x0eSshChunksProtoP\x01ZEgithub.com/paktek123/boundary-unlimited/internal/bsr/gen/ssh/v1;sshv1\xa2\x02\x03SXX\xaa\x02\x06Ssh.V1\xca\x02\x06Ssh\\V1\xe2\x02\x12Ssh\\V1\\GPBMetadata\xea\x02\aSsh::V1b\x06proto3"
+	"com.ssh.v1B\x0eSshChunksProtoP\x01Z7github.com/paktek123/hadd/internal/bsr/gen/ssh/v1;sshv1\xa2\x02\x03SXX\xaa\x02\x06Ssh.V1\xca\x02\x06Ssh\\V1\xe2\x02\x12Ssh\\V1\\GPBMetadata\xea\x02\aSsh::V1b\x06proto3"
 
 var (
 	file_ssh_v1_ssh_chunks_proto_rawDescOnce sync.Once

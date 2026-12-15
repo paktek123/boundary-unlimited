@@ -16,16 +16,16 @@ import (
 	"github.com/hashicorp/boundary/sdk/pbs/controller/api/resources/targets"
 	"github.com/hashicorp/go-hclog"
 	wrapping "github.com/hashicorp/go-kms-wrapping/v2"
-	"github.com/paktek123/boundary-unlimited/internal/cmd/config"
-	"github.com/paktek123/boundary-unlimited/internal/daemon/controller"
-	"github.com/paktek123/boundary-unlimited/internal/daemon/worker/session"
-	"github.com/paktek123/boundary-unlimited/internal/db"
-	pbs "github.com/paktek123/boundary-unlimited/internal/gen/controller/servers/services"
+	"github.com/paktek123/hadd/internal/cmd/config"
+	"github.com/paktek123/hadd/internal/daemon/controller"
+	"github.com/paktek123/hadd/internal/daemon/worker/session"
+	"github.com/paktek123/hadd/internal/db"
+	pbs "github.com/paktek123/hadd/internal/gen/controller/servers/services"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
-	_ "github.com/paktek123/boundary-unlimited/internal/daemon/controller/handlers/targets/tcp"
+	_ "github.com/paktek123/hadd/internal/daemon/controller/handlers/targets/tcp"
 )
 
 func TestTestWorkerLookupSession(t *testing.T) {

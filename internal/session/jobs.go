@@ -9,10 +9,10 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/paktek123/boundary-unlimited/internal/db"
-	"github.com/paktek123/boundary-unlimited/internal/errors"
-	"github.com/paktek123/boundary-unlimited/internal/kms"
-	"github.com/paktek123/boundary-unlimited/internal/scheduler"
+	"github.com/paktek123/hadd/internal/db"
+	"github.com/paktek123/hadd/internal/errors"
+	"github.com/paktek123/hadd/internal/kms"
+	"github.com/paktek123/hadd/internal/scheduler"
 )
 
 const deleteTerminatedThreshold = time.Hour

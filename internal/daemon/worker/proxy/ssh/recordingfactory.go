@@ -10,13 +10,13 @@ import (
 	"sync"
 	"time"
 
-	"github.com/paktek123/boundary-unlimited/internal/bsr"
-	"github.com/paktek123/boundary-unlimited/internal/bsr/kms"
-	"github.com/paktek123/boundary-unlimited/internal/bsr/ssh/recorder"
-	"github.com/paktek123/boundary-unlimited/internal/daemon/worker/proxy/ssh/recguard"
-	"github.com/paktek123/boundary-unlimited/internal/daemon/worker/recording/bsrfs"
-	"github.com/paktek123/boundary-unlimited/internal/daemon/worker/recording/upload"
-	berrors "github.com/paktek123/boundary-unlimited/internal/errors"
+	"github.com/paktek123/hadd/internal/bsr"
+	"github.com/paktek123/hadd/internal/bsr/kms"
+	"github.com/paktek123/hadd/internal/bsr/ssh/recorder"
+	"github.com/paktek123/hadd/internal/daemon/worker/proxy/ssh/recguard"
+	"github.com/paktek123/hadd/internal/daemon/worker/recording/bsrfs"
+	"github.com/paktek123/hadd/internal/daemon/worker/recording/upload"
+	berrors "github.com/paktek123/hadd/internal/errors"
 )
 
 // finalizeTimeout bounds finalisation (finish, upload, discard) of one

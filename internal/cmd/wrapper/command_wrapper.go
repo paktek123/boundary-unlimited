@@ -9,7 +9,7 @@ import (
 	"sync"
 
 	"github.com/mitchellh/cli"
-	"github.com/paktek123/boundary-unlimited/internal/cmd/base"
+	"github.com/paktek123/hadd/internal/cmd/base"
 )
 
 var ErrCallbackAlreadyRegistered = errors.New("registered callback already exists")

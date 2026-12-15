@@ -9,7 +9,7 @@ import (
 
 	"github.com/hashicorp/go-secure-stdlib/strutil"
 	"github.com/iancoleman/strcase"
-	"github.com/paktek123/boundary-unlimited/internal/types/resource"
+	"github.com/paktek123/hadd/internal/types/resource"
 )
 
 func fillTemplates() {
@@ -94,10 +94,10 @@ import (
 	"net/http"
 	"sync"
 
-	"github.com/paktek123/boundary-unlimited/api"
-	"github.com/paktek123/boundary-unlimited/api/{{ .Pkg }}"
-	"github.com/paktek123/boundary-unlimited/internal/cmd/base"
-	"github.com/paktek123/boundary-unlimited/internal/cmd/common"
+	"github.com/paktek123/hadd/api"
+	"github.com/paktek123/hadd/api/{{ .Pkg }}"
+	"github.com/paktek123/hadd/internal/cmd/base"
+	"github.com/paktek123/hadd/internal/cmd/common"
 	"github.com/hashicorp/go-secure-stdlib/strutil"
 	"github.com/mitchellh/cli"
 	"github.com/posener/complete"

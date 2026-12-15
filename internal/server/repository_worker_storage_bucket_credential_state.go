@@ -8,9 +8,9 @@ import (
 	"database/sql"
 
 	plgpb "github.com/hashicorp/boundary/sdk/pbs/plugin"
-	"github.com/paktek123/boundary-unlimited/internal/db/timestamp"
-	"github.com/paktek123/boundary-unlimited/internal/errors"
-	"github.com/paktek123/boundary-unlimited/internal/util"
+	"github.com/paktek123/hadd/internal/db/timestamp"
+	"github.com/paktek123/hadd/internal/errors"
+	"github.com/paktek123/hadd/internal/util"
 )
 
 // ListWorkerStorageBucketCredentialState returns a list of storage bucket credential states for the given worker.

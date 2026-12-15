@@ -8,12 +8,12 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/paktek123/boundary-unlimited/internal/db"
-	dbassert "github.com/paktek123/boundary-unlimited/internal/db/assert"
-	"github.com/paktek123/boundary-unlimited/internal/errors"
-	"github.com/paktek123/boundary-unlimited/internal/host/static/store"
-	"github.com/paktek123/boundary-unlimited/internal/iam"
-	"github.com/paktek123/boundary-unlimited/internal/kms"
+	"github.com/paktek123/hadd/internal/db"
+	dbassert "github.com/paktek123/hadd/internal/db/assert"
+	"github.com/paktek123/hadd/internal/errors"
+	"github.com/paktek123/hadd/internal/host/static/store"
+	"github.com/paktek123/hadd/internal/iam"
+	"github.com/paktek123/hadd/internal/kms"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )

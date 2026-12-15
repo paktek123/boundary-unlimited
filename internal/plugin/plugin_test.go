@@ -7,12 +7,12 @@ import (
 	"context"
 	"testing"
 
-	"github.com/paktek123/boundary-unlimited/internal/types/scope"
+	"github.com/paktek123/hadd/internal/types/scope"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/paktek123/boundary-unlimited/internal/db"
-	"github.com/paktek123/boundary-unlimited/internal/plugin/store"
+	"github.com/paktek123/hadd/internal/db"
+	"github.com/paktek123/hadd/internal/plugin/store"
 )
 
 func TestPlugin_Create(t *testing.T) {

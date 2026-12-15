@@ -7,8 +7,8 @@ import (
 	"context"
 	"net"
 
-	"github.com/paktek123/boundary-unlimited/internal/errors"
-	"github.com/paktek123/boundary-unlimited/internal/host/store"
+	"github.com/paktek123/hadd/internal/errors"
+	"github.com/paktek123/hadd/internal/host/store"
 	"google.golang.org/protobuf/proto"
 )
 

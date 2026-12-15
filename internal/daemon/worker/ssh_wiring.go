@@ -9,11 +9,11 @@ import (
 	"path/filepath"
 	"time"
 
-	sshproxy "github.com/paktek123/boundary-unlimited/internal/daemon/worker/proxy/ssh"
-	"github.com/paktek123/boundary-unlimited/internal/daemon/worker/recording/scratch"
-	"github.com/paktek123/boundary-unlimited/internal/event"
-	"github.com/paktek123/boundary-unlimited/internal/guardrails"
-	"github.com/paktek123/boundary-unlimited/internal/masking"
+	sshproxy "github.com/paktek123/hadd/internal/daemon/worker/proxy/ssh"
+	"github.com/paktek123/hadd/internal/daemon/worker/recording/scratch"
+	"github.com/paktek123/hadd/internal/event"
+	"github.com/paktek123/hadd/internal/guardrails"
+	"github.com/paktek123/hadd/internal/masking"
 )
 
 const (

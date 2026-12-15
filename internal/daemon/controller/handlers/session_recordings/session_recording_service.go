@@ -7,12 +7,12 @@ import (
 	"context"
 	"sync/atomic"
 
-	"github.com/paktek123/boundary-unlimited/internal/daemon/controller/common"
-	pbs "github.com/paktek123/boundary-unlimited/internal/gen/controller/api/services"
-	intglobals "github.com/paktek123/boundary-unlimited/internal/globals"
-	"github.com/paktek123/boundary-unlimited/internal/kms"
-	"github.com/paktek123/boundary-unlimited/internal/types/action"
-	"github.com/paktek123/boundary-unlimited/internal/types/resource"
+	"github.com/paktek123/hadd/internal/daemon/controller/common"
+	pbs "github.com/paktek123/hadd/internal/gen/controller/api/services"
+	intglobals "github.com/paktek123/hadd/internal/globals"
+	"github.com/paktek123/hadd/internal/kms"
+	"github.com/paktek123/hadd/internal/types/action"
+	"github.com/paktek123/hadd/internal/types/resource"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 )

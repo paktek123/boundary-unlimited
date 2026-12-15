@@ -6,8 +6,8 @@ package subtypes
 import (
 	"testing"
 
-	"github.com/paktek123/boundary-unlimited/globals"
-	"github.com/paktek123/boundary-unlimited/internal/gen/testing/attribute"
+	"github.com/paktek123/hadd/globals"
+	"github.com/paktek123/hadd/internal/gen/testing/attribute"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 	"google.golang.org/protobuf/proto"

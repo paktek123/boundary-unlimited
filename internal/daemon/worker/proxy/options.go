@@ -9,7 +9,7 @@ import (
 	"net"
 
 	"github.com/hashicorp/go-hclog"
-	serverpb "github.com/paktek123/boundary-unlimited/internal/gen/controller/servers/services"
+	serverpb "github.com/paktek123/hadd/internal/gen/controller/servers/services"
 	"golang.org/x/crypto/ssh"
 )
 

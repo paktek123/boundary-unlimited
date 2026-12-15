@@ -10,9 +10,9 @@ import (
 	"testing"
 
 	"github.com/hashicorp/go-secure-stdlib/base62"
-	"github.com/paktek123/boundary-unlimited/api"
-	"github.com/paktek123/boundary-unlimited/api/groups"
-	"github.com/paktek123/boundary-unlimited/testing/internal/e2e"
+	"github.com/paktek123/hadd/api"
+	"github.com/paktek123/hadd/api/groups"
+	"github.com/paktek123/hadd/testing/internal/e2e"
 )
 
 // CreateGroupApi uses the API to create a new group.

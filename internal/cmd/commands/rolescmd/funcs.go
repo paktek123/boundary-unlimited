@@ -9,11 +9,11 @@ import (
 	"time"
 
 	"github.com/mitchellh/go-wordwrap"
-	"github.com/paktek123/boundary-unlimited/api"
-	"github.com/paktek123/boundary-unlimited/api/roles"
-	"github.com/paktek123/boundary-unlimited/internal/cmd/base"
-	"github.com/paktek123/boundary-unlimited/internal/perms"
-	"github.com/paktek123/boundary-unlimited/internal/types/scope"
+	"github.com/paktek123/hadd/api"
+	"github.com/paktek123/hadd/api/roles"
+	"github.com/paktek123/hadd/internal/cmd/base"
+	"github.com/paktek123/hadd/internal/perms"
+	"github.com/paktek123/hadd/internal/types/scope"
 )
 
 func init() {

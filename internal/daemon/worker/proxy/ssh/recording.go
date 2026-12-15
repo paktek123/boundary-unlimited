@@ -10,10 +10,10 @@ import (
 	"io"
 	"sync"
 
-	"github.com/paktek123/boundary-unlimited/internal/bsr"
-	"github.com/paktek123/boundary-unlimited/internal/bsr/ssh/recorder"
-	"github.com/paktek123/boundary-unlimited/internal/daemon/worker/proxy/ssh/recguard"
-	berrors "github.com/paktek123/boundary-unlimited/internal/errors"
+	"github.com/paktek123/hadd/internal/bsr"
+	"github.com/paktek123/hadd/internal/bsr/ssh/recorder"
+	"github.com/paktek123/hadd/internal/daemon/worker/proxy/ssh/recguard"
+	berrors "github.com/paktek123/hadd/internal/errors"
 	"golang.org/x/crypto/ssh"
 )
 

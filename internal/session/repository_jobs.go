@@ -8,8 +8,8 @@ import (
 	"database/sql"
 	"time"
 
-	"github.com/paktek123/boundary-unlimited/internal/db/timestamp"
-	"github.com/paktek123/boundary-unlimited/internal/errors"
+	"github.com/paktek123/hadd/internal/db/timestamp"
+	"github.com/paktek123/hadd/internal/errors"
 )
 
 type deleteJobParams struct {

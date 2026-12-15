@@ -9,7 +9,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/paktek123/boundary-unlimited/internal/bsr/internal/fstest"
+	"github.com/paktek123/hadd/internal/bsr/internal/fstest"
 )
 
 type testChunk struct {

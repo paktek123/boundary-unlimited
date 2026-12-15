@@ -7,9 +7,9 @@ import (
 	"context"
 	"time"
 
-	"github.com/paktek123/boundary-unlimited/internal/auth"
-	"github.com/paktek123/boundary-unlimited/internal/errors"
-	"github.com/paktek123/boundary-unlimited/internal/pagination"
+	"github.com/paktek123/hadd/internal/auth"
+	"github.com/paktek123/hadd/internal/errors"
+	"github.com/paktek123/hadd/internal/pagination"
 )
 
 // ListAccounts lists up to page size oidc accounts, filtering out entries that

@@ -10,7 +10,7 @@ import (
 	"runtime"
 	"time"
 
-	"github.com/paktek123/boundary-unlimited/internal/test"
+	"github.com/paktek123/hadd/internal/test"
 )
 
 var (

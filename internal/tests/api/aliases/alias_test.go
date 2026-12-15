@@ -8,15 +8,15 @@ import (
 	"net/http"
 	"testing"
 
-	"github.com/paktek123/boundary-unlimited/api"
-	"github.com/paktek123/boundary-unlimited/api/aliases"
-	"github.com/paktek123/boundary-unlimited/api/targets"
-	"github.com/paktek123/boundary-unlimited/globals"
-	"github.com/paktek123/boundary-unlimited/internal/daemon/controller"
+	"github.com/paktek123/hadd/api"
+	"github.com/paktek123/hadd/api/aliases"
+	"github.com/paktek123/hadd/api/targets"
+	"github.com/paktek123/hadd/globals"
+	"github.com/paktek123/hadd/internal/daemon/controller"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	_ "github.com/paktek123/boundary-unlimited/internal/daemon/controller/handlers/targets/tcp"
+	_ "github.com/paktek123/hadd/internal/daemon/controller/handlers/targets/tcp"
 )
 
 func TestList(t *testing.T) {

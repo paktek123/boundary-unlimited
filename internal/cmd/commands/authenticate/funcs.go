@@ -12,9 +12,9 @@ import (
 	"time"
 
 	nkeyring "github.com/jefferai/keyring"
-	"github.com/paktek123/boundary-unlimited/api/authmethods"
-	"github.com/paktek123/boundary-unlimited/api/authtokens"
-	"github.com/paktek123/boundary-unlimited/internal/cmd/base"
+	"github.com/paktek123/hadd/api/authmethods"
+	"github.com/paktek123/hadd/api/authtokens"
+	"github.com/paktek123/hadd/internal/cmd/base"
 	zkeyring "github.com/zalando/go-keyring"
 )
 

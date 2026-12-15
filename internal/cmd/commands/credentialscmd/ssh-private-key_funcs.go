@@ -11,8 +11,8 @@ import (
 
 	"github.com/hashicorp/go-secure-stdlib/parseutil"
 	"github.com/hashicorp/go-secure-stdlib/password"
-	"github.com/paktek123/boundary-unlimited/api/credentials"
-	"github.com/paktek123/boundary-unlimited/internal/cmd/base"
+	"github.com/paktek123/hadd/api/credentials"
+	"github.com/paktek123/hadd/internal/cmd/base"
 	"golang.org/x/crypto/ssh"
 )
 

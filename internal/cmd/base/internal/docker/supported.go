@@ -13,8 +13,8 @@ import (
 
 	_ "github.com/jackc/pgx/v5/stdlib"
 	"github.com/ory/dockertest/v3"
-	"github.com/paktek123/boundary-unlimited/globals"
-	"github.com/paktek123/boundary-unlimited/internal/db/common"
+	"github.com/paktek123/hadd/globals"
+	"github.com/paktek123/hadd/internal/db/common"
 )
 
 func init() {

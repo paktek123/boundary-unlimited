@@ -12,8 +12,8 @@ import (
 
 	targetspb "github.com/hashicorp/boundary/sdk/pbs/controller/api/resources/targets"
 	"github.com/mr-tron/base58"
-	"github.com/paktek123/boundary-unlimited/api"
-	"github.com/paktek123/boundary-unlimited/api/scopes"
+	"github.com/paktek123/hadd/api"
+	"github.com/paktek123/hadd/api/scopes"
 	"google.golang.org/protobuf/encoding/protojson"
 	"google.golang.org/protobuf/proto"
 )

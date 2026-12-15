@@ -10,8 +10,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/paktek123/boundary-unlimited/internal/accessrequest"
-	"github.com/paktek123/boundary-unlimited/internal/event"
+	"github.com/paktek123/hadd/internal/accessrequest"
+	"github.com/paktek123/hadd/internal/event"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )

@@ -13,8 +13,8 @@ import (
 
 	"github.com/moby/moby/api/pkg/stdcopy"
 	"github.com/moby/moby/client"
-	"github.com/paktek123/boundary-unlimited/testing/internal/e2e"
-	"github.com/paktek123/boundary-unlimited/testing/internal/e2e/boundary"
+	"github.com/paktek123/hadd/testing/internal/e2e"
+	"github.com/paktek123/hadd/testing/internal/e2e/boundary"
 	"github.com/stretchr/testify/require"
 )
 

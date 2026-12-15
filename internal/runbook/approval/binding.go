@@ -15,8 +15,8 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/paktek123/boundary-unlimited/internal/runbook"
-	"github.com/paktek123/boundary-unlimited/internal/runbook/source"
+	"github.com/paktek123/hadd/internal/runbook"
+	"github.com/paktek123/hadd/internal/runbook/source"
 )
 
 // Errors returned by Bind and Verify. None of them contains a value.

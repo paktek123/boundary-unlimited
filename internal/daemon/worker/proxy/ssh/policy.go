@@ -7,7 +7,7 @@ import (
 	"context"
 	"slices"
 
-	"github.com/paktek123/boundary-unlimited/internal/errors"
+	"github.com/paktek123/hadd/internal/errors"
 )
 
 // DefaultMaxChannels is the default cap on concurrently open channels per

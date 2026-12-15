@@ -7,7 +7,7 @@ import (
 	"context"
 	"net"
 
-	"github.com/paktek123/boundary-unlimited/internal/errors"
+	"github.com/paktek123/hadd/internal/errors"
 )
 
 type preferencer struct {

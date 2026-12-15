@@ -6,10 +6,10 @@ package ldap
 import (
 	"context"
 
-	"github.com/paktek123/boundary-unlimited/internal/authtoken"
-	"github.com/paktek123/boundary-unlimited/internal/errors"
-	"github.com/paktek123/boundary-unlimited/internal/event"
-	"github.com/paktek123/boundary-unlimited/internal/iam"
+	"github.com/paktek123/hadd/internal/authtoken"
+	"github.com/paktek123/hadd/internal/errors"
+	"github.com/paktek123/hadd/internal/event"
+	"github.com/paktek123/hadd/internal/iam"
 )
 
 type (

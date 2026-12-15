@@ -14,7 +14,7 @@ import (
 	"time"
 
 	"github.com/hashicorp/go-retryablehttp"
-	"github.com/paktek123/boundary-unlimited/api"
+	"github.com/paktek123/hadd/api"
 )
 
 // userTokenToAdd is the request body to this handler.

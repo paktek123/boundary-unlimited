@@ -8,7 +8,7 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/paktek123/boundary-unlimited/api"
+	"github.com/paktek123/hadd/api"
 )
 
 func (c *Client) SetPassword(ctx context.Context, accountId, password string, version uint32, opt ...Option) (*AccountUpdateResult, error) {

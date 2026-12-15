@@ -7,7 +7,7 @@ import (
 	"crypto/rand"
 	"io"
 
-	"github.com/paktek123/boundary-unlimited/internal/pagination"
+	"github.com/paktek123/hadd/internal/pagination"
 )
 
 // GetOpts - iterate the inbound Options and return a struct.

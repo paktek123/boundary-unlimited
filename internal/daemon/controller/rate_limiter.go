@@ -7,10 +7,10 @@ import (
 	"context"
 
 	"github.com/hashicorp/go-rate"
-	"github.com/paktek123/boundary-unlimited/internal/cmd/config"
-	"github.com/paktek123/boundary-unlimited/internal/errors"
-	"github.com/paktek123/boundary-unlimited/internal/event"
-	"github.com/paktek123/boundary-unlimited/internal/ratelimit"
+	"github.com/paktek123/hadd/internal/cmd/config"
+	"github.com/paktek123/hadd/internal/errors"
+	"github.com/paktek123/hadd/internal/event"
+	"github.com/paktek123/hadd/internal/ratelimit"
 )
 
 // limit is a representation of a rate.Limit that is used when emitting a sys

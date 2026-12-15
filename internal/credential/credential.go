@@ -8,8 +8,8 @@ package credential
 import (
 	"context"
 
-	"github.com/paktek123/boundary-unlimited/globals"
-	"github.com/paktek123/boundary-unlimited/internal/boundary"
+	"github.com/paktek123/hadd/globals"
+	"github.com/paktek123/hadd/internal/boundary"
 	"google.golang.org/protobuf/types/known/structpb"
 )
 

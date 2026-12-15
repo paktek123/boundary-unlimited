@@ -8,9 +8,9 @@ import (
 	"testing"
 
 	"github.com/hashicorp/boundary/sdk/pbs/controller/api/resources/scopes"
-	"github.com/paktek123/boundary-unlimited/internal/policyhook"
-	"github.com/paktek123/boundary-unlimited/internal/target/targettest"
-	"github.com/paktek123/boundary-unlimited/internal/target/targettest/store"
+	"github.com/paktek123/hadd/internal/policyhook"
+	"github.com/paktek123/hadd/internal/target/targettest"
+	"github.com/paktek123/hadd/internal/target/targettest/store"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )

@@ -9,11 +9,11 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	emptypb "github.com/paktek123/boundary-unlimited/internal/gen/controller/api"
+	emptypb "github.com/paktek123/hadd/internal/gen/controller/api"
 
 	"github.com/grpc-ecosystem/grpc-gateway/v2/runtime"
 	pba "github.com/hashicorp/boundary/sdk/pbs/controller/api/resources/authtokens"
-	pbs "github.com/paktek123/boundary-unlimited/internal/gen/controller/api/services"
+	pbs "github.com/paktek123/hadd/internal/gen/controller/api/services"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 	"google.golang.org/grpc/metadata"

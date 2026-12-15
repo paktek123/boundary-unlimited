@@ -12,14 +12,14 @@ import (
 
 	wrapping "github.com/hashicorp/go-kms-wrapping/v2"
 	"github.com/hashicorp/go-uuid"
-	"github.com/paktek123/boundary-unlimited/globals"
-	"github.com/paktek123/boundary-unlimited/internal/auth"
-	"github.com/paktek123/boundary-unlimited/internal/auth/store"
-	"github.com/paktek123/boundary-unlimited/internal/db"
-	dbassert "github.com/paktek123/boundary-unlimited/internal/db/assert"
-	iamstore "github.com/paktek123/boundary-unlimited/internal/iam/store"
-	"github.com/paktek123/boundary-unlimited/internal/kms"
-	"github.com/paktek123/boundary-unlimited/internal/types/scope"
+	"github.com/paktek123/hadd/globals"
+	"github.com/paktek123/hadd/internal/auth"
+	"github.com/paktek123/hadd/internal/auth/store"
+	"github.com/paktek123/hadd/internal/db"
+	dbassert "github.com/paktek123/hadd/internal/db/assert"
+	iamstore "github.com/paktek123/hadd/internal/iam/store"
+	"github.com/paktek123/hadd/internal/kms"
+	"github.com/paktek123/hadd/internal/types/scope"
 	"github.com/stretchr/testify/require"
 )
 

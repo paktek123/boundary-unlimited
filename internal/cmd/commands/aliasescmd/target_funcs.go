@@ -4,8 +4,8 @@
 package aliasescmd
 
 import (
-	"github.com/paktek123/boundary-unlimited/api/aliases"
-	"github.com/paktek123/boundary-unlimited/internal/cmd/base"
+	"github.com/paktek123/hadd/api/aliases"
+	"github.com/paktek123/hadd/internal/cmd/base"
 )
 
 func init() {

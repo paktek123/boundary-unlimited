@@ -6,12 +6,12 @@ package session
 import (
 	"context"
 
-	"github.com/paktek123/boundary-unlimited/internal/db"
-	"github.com/paktek123/boundary-unlimited/internal/db/timestamp"
-	"github.com/paktek123/boundary-unlimited/internal/errors"
+	"github.com/paktek123/hadd/internal/db"
+	"github.com/paktek123/hadd/internal/db/timestamp"
+	"github.com/paktek123/hadd/internal/errors"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
-	workerpbs "github.com/paktek123/boundary-unlimited/internal/gen/controller/servers/services"
+	workerpbs "github.com/paktek123/hadd/internal/gen/controller/servers/services"
 )
 
 const (

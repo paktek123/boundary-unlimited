@@ -20,9 +20,9 @@ import (
 	"sync"
 	"time"
 
-	"github.com/paktek123/boundary-unlimited/internal/bsr"
-	bssh "github.com/paktek123/boundary-unlimited/internal/bsr/ssh"
-	"github.com/paktek123/boundary-unlimited/internal/storage"
+	"github.com/paktek123/hadd/internal/bsr"
+	bssh "github.com/paktek123/hadd/internal/bsr/ssh"
+	"github.com/paktek123/hadd/internal/storage"
 	gssh "golang.org/x/crypto/ssh"
 )
 

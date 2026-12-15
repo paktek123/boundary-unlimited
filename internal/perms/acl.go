@@ -7,10 +7,10 @@ import (
 	"strings"
 
 	"github.com/hashicorp/boundary/sdk/pbs/controller/api/resources/scopes"
-	"github.com/paktek123/boundary-unlimited/globals"
-	"github.com/paktek123/boundary-unlimited/internal/types/action"
-	"github.com/paktek123/boundary-unlimited/internal/types/resource"
-	"github.com/paktek123/boundary-unlimited/internal/types/scope"
+	"github.com/paktek123/hadd/globals"
+	"github.com/paktek123/hadd/internal/types/action"
+	"github.com/paktek123/hadd/internal/types/resource"
+	"github.com/paktek123/hadd/internal/types/scope"
 )
 
 // AclGrant is used to decouple API-based grants from those we utilize for ACLs.

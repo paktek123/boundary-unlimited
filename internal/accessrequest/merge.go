@@ -10,7 +10,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/paktek123/boundary-unlimited/internal/perms"
+	"github.com/paktek123/hadd/internal/perms"
 )
 
 // Reasons used in Dropped by MergeOverlay in addition to those in overlay.go.

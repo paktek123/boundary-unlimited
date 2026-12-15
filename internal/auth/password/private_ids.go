@@ -6,8 +6,8 @@ package password
 import (
 	"context"
 
-	"github.com/paktek123/boundary-unlimited/internal/db"
-	"github.com/paktek123/boundary-unlimited/internal/errors"
+	"github.com/paktek123/hadd/internal/db"
+	"github.com/paktek123/hadd/internal/errors"
 )
 
 // Prefixes for private ids for types in the password package.

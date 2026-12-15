@@ -10,10 +10,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/paktek123/boundary-unlimited/internal/accessrequest"
-	"github.com/paktek123/boundary-unlimited/internal/perms"
-	"github.com/paktek123/boundary-unlimited/internal/types/action"
-	"github.com/paktek123/boundary-unlimited/internal/types/resource"
+	"github.com/paktek123/hadd/internal/accessrequest"
+	"github.com/paktek123/hadd/internal/perms"
+	"github.com/paktek123/hadd/internal/types/action"
+	"github.com/paktek123/hadd/internal/types/resource"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )

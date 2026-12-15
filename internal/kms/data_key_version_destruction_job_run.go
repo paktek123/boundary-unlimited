@@ -4,7 +4,7 @@
 package kms
 
 import (
-	"github.com/paktek123/boundary-unlimited/internal/kms/store"
+	"github.com/paktek123/hadd/internal/kms/store"
 	"google.golang.org/protobuf/proto"
 )
 

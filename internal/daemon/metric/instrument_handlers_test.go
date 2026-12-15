@@ -11,7 +11,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/paktek123/boundary-unlimited/globals"
+	"github.com/paktek123/hadd/globals"
 	"github.com/prometheus/client_golang/prometheus"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"

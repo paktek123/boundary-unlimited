@@ -4,7 +4,7 @@
 package session
 
 import (
-	cred "github.com/paktek123/boundary-unlimited/internal/credential"
+	cred "github.com/paktek123/hadd/internal/credential"
 )
 
 // A DynamicCredential represents the relationship between a session, a

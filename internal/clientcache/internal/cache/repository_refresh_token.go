@@ -9,9 +9,9 @@ import (
 	stderrors "errors"
 	"time"
 
-	"github.com/paktek123/boundary-unlimited/internal/db"
-	"github.com/paktek123/boundary-unlimited/internal/errors"
-	"github.com/paktek123/boundary-unlimited/internal/util"
+	"github.com/paktek123/hadd/internal/db"
+	"github.com/paktek123/hadd/internal/errors"
+	"github.com/paktek123/hadd/internal/util"
 )
 
 // ErrRefreshNotSupported is returned whenever it is determined a boundary

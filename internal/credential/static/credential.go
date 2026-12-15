@@ -7,10 +7,10 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/paktek123/boundary-unlimited/internal/credential"
-	"github.com/paktek123/boundary-unlimited/internal/credential/static/store"
-	"github.com/paktek123/boundary-unlimited/internal/db/timestamp"
-	"github.com/paktek123/boundary-unlimited/internal/errors"
+	"github.com/paktek123/hadd/internal/credential"
+	"github.com/paktek123/hadd/internal/credential/static/store"
+	"github.com/paktek123/hadd/internal/db/timestamp"
+	"github.com/paktek123/hadd/internal/errors"
 )
 
 // listCredentialResult represents the result of the

@@ -3,7 +3,7 @@
 
 package clientcache
 
-import "github.com/paktek123/boundary-unlimited/internal/clientcache/internal/daemon"
+import "github.com/paktek123/hadd/internal/clientcache/internal/daemon"
 
 // SearchResult describes the output from a search query when using the CLI
 type SearchResult struct {

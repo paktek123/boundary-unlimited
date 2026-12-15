@@ -6,7 +6,7 @@ package metric
 import (
 	"testing"
 
-	"github.com/paktek123/boundary-unlimited/internal/gen/testing/protooptions"
+	"github.com/paktek123/hadd/internal/gen/testing/protooptions"
 	"github.com/stretchr/testify/assert"
 	"google.golang.org/protobuf/reflect/protoreflect"
 )

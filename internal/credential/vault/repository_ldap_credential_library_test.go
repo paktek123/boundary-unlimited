@@ -7,12 +7,12 @@ import (
 	"testing"
 
 	"github.com/google/go-cmp/cmp"
-	"github.com/paktek123/boundary-unlimited/globals"
-	"github.com/paktek123/boundary-unlimited/internal/credential/vault/store"
-	"github.com/paktek123/boundary-unlimited/internal/db"
-	"github.com/paktek123/boundary-unlimited/internal/iam"
-	"github.com/paktek123/boundary-unlimited/internal/kms"
-	"github.com/paktek123/boundary-unlimited/internal/scheduler"
+	"github.com/paktek123/hadd/globals"
+	"github.com/paktek123/hadd/internal/credential/vault/store"
+	"github.com/paktek123/hadd/internal/db"
+	"github.com/paktek123/hadd/internal/iam"
+	"github.com/paktek123/hadd/internal/kms"
+	"github.com/paktek123/hadd/internal/scheduler"
 	"github.com/stretchr/testify/require"
 	"google.golang.org/protobuf/testing/protocmp"
 )

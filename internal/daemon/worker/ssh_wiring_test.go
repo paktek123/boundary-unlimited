@@ -9,10 +9,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/paktek123/boundary-unlimited/internal/daemon/worker/recording/scratch"
-	"github.com/paktek123/boundary-unlimited/internal/event"
-	"github.com/paktek123/boundary-unlimited/internal/guardrails"
-	"github.com/paktek123/boundary-unlimited/internal/masking"
+	"github.com/paktek123/hadd/internal/daemon/worker/recording/scratch"
+	"github.com/paktek123/hadd/internal/event"
+	"github.com/paktek123/hadd/internal/guardrails"
+	"github.com/paktek123/hadd/internal/masking"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )

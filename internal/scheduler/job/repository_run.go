@@ -8,8 +8,8 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/paktek123/boundary-unlimited/internal/db"
-	"github.com/paktek123/boundary-unlimited/internal/errors"
+	"github.com/paktek123/hadd/internal/db"
+	"github.com/paktek123/hadd/internal/errors"
 )
 
 // RunJobs queries the job repository for jobs that need to be run. It creates new entries

@@ -6,8 +6,8 @@ package daemon
 import (
 	"net/http"
 
-	"github.com/paktek123/boundary-unlimited/internal/util"
-	"github.com/paktek123/boundary-unlimited/version"
+	"github.com/paktek123/hadd/internal/util"
+	"github.com/paktek123/hadd/version"
 )
 
 const (

@@ -33,7 +33,7 @@ import (
 	"net/url"
 	"time"
 
-	"github.com/paktek123/boundary-unlimited/internal/netguard"
+	"github.com/paktek123/hadd/internal/netguard"
 )
 
 // Format selects the request body format.

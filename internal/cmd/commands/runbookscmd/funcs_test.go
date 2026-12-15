@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/paktek123/boundary-unlimited/api/runbooks"
+	"github.com/paktek123/hadd/api/runbooks"
 	"github.com/stretchr/testify/assert"
 )
 

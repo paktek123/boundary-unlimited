@@ -7,14 +7,14 @@ import (
 	"context"
 	"testing"
 
-	"github.com/paktek123/boundary-unlimited/internal/db/common"
-	"github.com/paktek123/boundary-unlimited/internal/db/schema"
-	"github.com/paktek123/boundary-unlimited/testing/dbtest"
+	"github.com/paktek123/hadd/internal/db/common"
+	"github.com/paktek123/hadd/internal/db/schema"
+	"github.com/paktek123/hadd/testing/dbtest"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
 	// import for init side-effects to include migrations
-	_ "github.com/paktek123/boundary-unlimited/internal/db/schema/migrations/oss"
+	_ "github.com/paktek123/hadd/internal/db/schema/migrations/oss"
 )
 
 func TestApplyMigrations(t *testing.T) {

@@ -7,11 +7,11 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/paktek123/boundary-unlimited/internal/db"
-	"github.com/paktek123/boundary-unlimited/internal/errors"
-	"github.com/paktek123/boundary-unlimited/internal/kms"
-	"github.com/paktek123/boundary-unlimited/internal/oplog"
-	"github.com/paktek123/boundary-unlimited/internal/util"
+	"github.com/paktek123/hadd/internal/db"
+	"github.com/paktek123/hadd/internal/errors"
+	"github.com/paktek123/hadd/internal/kms"
+	"github.com/paktek123/hadd/internal/oplog"
+	"github.com/paktek123/hadd/internal/util"
 )
 
 // SetManagedGroupMemberships will set the managed groups for the given account

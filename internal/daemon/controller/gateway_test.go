@@ -13,12 +13,12 @@ import (
 	"testing"
 
 	"github.com/hashicorp/go-uuid"
-	"github.com/paktek123/boundary-unlimited/api/targets"
-	"github.com/paktek123/boundary-unlimited/globals"
-	_ "github.com/paktek123/boundary-unlimited/internal/daemon/controller/handlers/targets/tcp"
-	"github.com/paktek123/boundary-unlimited/internal/iam"
-	"github.com/paktek123/boundary-unlimited/internal/target"
-	"github.com/paktek123/boundary-unlimited/internal/target/tcp"
+	"github.com/paktek123/hadd/api/targets"
+	"github.com/paktek123/hadd/globals"
+	_ "github.com/paktek123/hadd/internal/daemon/controller/handlers/targets/tcp"
+	"github.com/paktek123/hadd/internal/iam"
+	"github.com/paktek123/hadd/internal/target"
+	"github.com/paktek123/hadd/internal/target/tcp"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )

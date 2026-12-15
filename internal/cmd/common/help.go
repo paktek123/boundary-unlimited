@@ -9,8 +9,8 @@ import (
 	"strings"
 
 	"github.com/mitchellh/go-wordwrap"
-	"github.com/paktek123/boundary-unlimited/internal/cmd/base"
-	"github.com/paktek123/boundary-unlimited/internal/types/resource"
+	"github.com/paktek123/hadd/internal/cmd/base"
+	"github.com/paktek123/hadd/internal/types/resource"
 )
 
 func SynopsisFunc(inFunc, resType string) string {

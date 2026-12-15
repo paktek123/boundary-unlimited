@@ -12,13 +12,13 @@ import (
 	"time"
 
 	"github.com/hashicorp/go-hclog"
-	"github.com/paktek123/boundary-unlimited/api"
-	"github.com/paktek123/boundary-unlimited/api/scopes"
-	"github.com/paktek123/boundary-unlimited/internal/cmd/config"
-	"github.com/paktek123/boundary-unlimited/internal/daemon/controller"
-	"github.com/paktek123/boundary-unlimited/internal/daemon/worker"
-	"github.com/paktek123/boundary-unlimited/internal/event"
-	"github.com/paktek123/boundary-unlimited/internal/tests/helper"
+	"github.com/paktek123/hadd/api"
+	"github.com/paktek123/hadd/api/scopes"
+	"github.com/paktek123/hadd/internal/cmd/config"
+	"github.com/paktek123/hadd/internal/daemon/controller"
+	"github.com/paktek123/hadd/internal/daemon/worker"
+	"github.com/paktek123/hadd/internal/event"
+	"github.com/paktek123/hadd/internal/tests/helper"
 	"github.com/stretchr/testify/require"
 )
 

@@ -6,7 +6,7 @@ package common
 import (
 	"time"
 
-	"github.com/paktek123/boundary-unlimited/internal/server"
+	"github.com/paktek123/hadd/internal/server"
 )
 
 // In the future we could make this configurable

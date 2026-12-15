@@ -4,8 +4,8 @@
 package target
 
 import (
-	"github.com/paktek123/boundary-unlimited/internal/credential"
-	"github.com/paktek123/boundary-unlimited/internal/target/store"
+	"github.com/paktek123/hadd/internal/credential"
+	"github.com/paktek123/hadd/internal/target/store"
 )
 
 // CredentialSourceType is the type of credential source.

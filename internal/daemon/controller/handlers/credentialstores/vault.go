@@ -9,7 +9,7 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/paktek123/boundary-unlimited/internal/errors"
+	"github.com/paktek123/hadd/internal/errors"
 )
 
 // extractClientCertAndPk takes the values passed into the api for client

@@ -9,8 +9,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/paktek123/boundary-unlimited/api"
-	"github.com/paktek123/boundary-unlimited/api/targets"
+	"github.com/paktek123/hadd/api"
+	"github.com/paktek123/hadd/api/targets"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )

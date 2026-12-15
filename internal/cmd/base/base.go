@@ -24,9 +24,9 @@ import (
 	"github.com/hashicorp/go-secure-stdlib/parseutil"
 	"github.com/hashicorp/go-secure-stdlib/pluginutil/v2"
 	"github.com/mitchellh/cli"
-	"github.com/paktek123/boundary-unlimited/api"
-	"github.com/paktek123/boundary-unlimited/globals"
-	kms_plugin_assets "github.com/paktek123/boundary-unlimited/plugins/kms"
+	"github.com/paktek123/hadd/api"
+	"github.com/paktek123/hadd/globals"
+	kms_plugin_assets "github.com/paktek123/hadd/plugins/kms"
 	"github.com/posener/complete"
 )
 

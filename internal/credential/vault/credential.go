@@ -7,11 +7,11 @@ import (
 	"context"
 	"time"
 
-	"github.com/paktek123/boundary-unlimited/internal/credential/vault/store"
-	"github.com/paktek123/boundary-unlimited/internal/db/sanitize"
-	"github.com/paktek123/boundary-unlimited/internal/db/sentinel"
-	"github.com/paktek123/boundary-unlimited/internal/errors"
-	"github.com/paktek123/boundary-unlimited/internal/oplog"
+	"github.com/paktek123/hadd/internal/credential/vault/store"
+	"github.com/paktek123/hadd/internal/db/sanitize"
+	"github.com/paktek123/hadd/internal/db/sentinel"
+	"github.com/paktek123/hadd/internal/errors"
+	"github.com/paktek123/hadd/internal/oplog"
 	"google.golang.org/protobuf/proto"
 )
 

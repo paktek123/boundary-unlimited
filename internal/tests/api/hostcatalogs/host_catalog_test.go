@@ -8,11 +8,11 @@ import (
 	"net/http"
 	"testing"
 
-	"github.com/paktek123/boundary-unlimited/api"
-	"github.com/paktek123/boundary-unlimited/api/hostcatalogs"
-	"github.com/paktek123/boundary-unlimited/globals"
-	"github.com/paktek123/boundary-unlimited/internal/daemon/controller"
-	"github.com/paktek123/boundary-unlimited/internal/iam"
+	"github.com/paktek123/hadd/api"
+	"github.com/paktek123/hadd/api/hostcatalogs"
+	"github.com/paktek123/hadd/globals"
+	"github.com/paktek123/hadd/internal/daemon/controller"
+	"github.com/paktek123/hadd/internal/iam"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )

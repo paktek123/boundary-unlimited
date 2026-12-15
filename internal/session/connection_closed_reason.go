@@ -7,7 +7,7 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/paktek123/boundary-unlimited/internal/errors"
+	"github.com/paktek123/hadd/internal/errors"
 )
 
 // ClosedReason of the connection

@@ -11,14 +11,14 @@ import (
 	"strings"
 
 	"github.com/lib/pq"
-	"github.com/paktek123/boundary-unlimited/globals"
-	"github.com/paktek123/boundary-unlimited/internal/db"
-	"github.com/paktek123/boundary-unlimited/internal/errors"
-	"github.com/paktek123/boundary-unlimited/internal/kms"
-	"github.com/paktek123/boundary-unlimited/internal/oplog"
-	"github.com/paktek123/boundary-unlimited/internal/perms"
-	"github.com/paktek123/boundary-unlimited/internal/types/resource"
-	"github.com/paktek123/boundary-unlimited/internal/types/scope"
+	"github.com/paktek123/hadd/globals"
+	"github.com/paktek123/hadd/internal/db"
+	"github.com/paktek123/hadd/internal/errors"
+	"github.com/paktek123/hadd/internal/kms"
+	"github.com/paktek123/hadd/internal/oplog"
+	"github.com/paktek123/hadd/internal/perms"
+	"github.com/paktek123/hadd/internal/types/resource"
+	"github.com/paktek123/hadd/internal/types/scope"
 )
 
 // AddRoleGrants will add role grants associated with the role ID in the

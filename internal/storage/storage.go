@@ -10,9 +10,9 @@ import (
 
 	"github.com/hashicorp/boundary/sdk/pbs/controller/api/resources/storagebuckets"
 	plgpb "github.com/hashicorp/boundary/sdk/pbs/plugin"
-	"github.com/paktek123/boundary-unlimited/internal/boundary"
-	"github.com/paktek123/boundary-unlimited/internal/server"
-	"github.com/paktek123/boundary-unlimited/internal/storage/bucket"
+	"github.com/paktek123/hadd/internal/boundary"
+	"github.com/paktek123/hadd/internal/server"
+	"github.com/paktek123/hadd/internal/storage/bucket"
 )
 
 // DefaultMinimumAvailableDiskSpace is the default value a Boundary worker will use

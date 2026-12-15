@@ -8,9 +8,9 @@ import (
 	"fmt"
 	"testing"
 
-	"github.com/paktek123/boundary-unlimited/globals"
-	"github.com/paktek123/boundary-unlimited/internal/db"
-	"github.com/paktek123/boundary-unlimited/internal/iam/store"
+	"github.com/paktek123/hadd/globals"
+	"github.com/paktek123/hadd/internal/db"
+	"github.com/paktek123/hadd/internal/iam/store"
 	"github.com/stretchr/testify/require"
 )
 

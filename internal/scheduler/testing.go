@@ -12,11 +12,11 @@ import (
 
 	wrapping "github.com/hashicorp/go-kms-wrapping/v2"
 	"github.com/hashicorp/go-uuid"
-	"github.com/paktek123/boundary-unlimited/internal/db"
-	"github.com/paktek123/boundary-unlimited/internal/iam"
-	"github.com/paktek123/boundary-unlimited/internal/kms"
-	"github.com/paktek123/boundary-unlimited/internal/scheduler/job"
-	"github.com/paktek123/boundary-unlimited/internal/server"
+	"github.com/paktek123/hadd/internal/db"
+	"github.com/paktek123/hadd/internal/iam"
+	"github.com/paktek123/hadd/internal/kms"
+	"github.com/paktek123/hadd/internal/scheduler/job"
+	"github.com/paktek123/hadd/internal/server"
 	"github.com/stretchr/testify/require"
 )
 

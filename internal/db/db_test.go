@@ -9,7 +9,7 @@ import (
 	"testing"
 
 	"github.com/hashicorp/go-dbw"
-	"github.com/paktek123/boundary-unlimited/testing/dbtest"
+	"github.com/paktek123/hadd/testing/dbtest"
 	"github.com/stretchr/testify/require"
 )
 

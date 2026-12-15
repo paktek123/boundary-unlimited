@@ -9,8 +9,8 @@ import (
 
 	"github.com/golang/protobuf/ptypes/wrappers"
 	pb "github.com/hashicorp/boundary/sdk/pbs/controller/api/resources/targets"
-	"github.com/paktek123/boundary-unlimited/internal/target"
-	"github.com/paktek123/boundary-unlimited/internal/target/kubernetes"
+	"github.com/paktek123/hadd/internal/target"
+	"github.com/paktek123/hadd/internal/target/kubernetes"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )

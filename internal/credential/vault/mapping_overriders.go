@@ -4,10 +4,10 @@
 package vault
 
 import (
-	"github.com/paktek123/boundary-unlimited/globals"
-	"github.com/paktek123/boundary-unlimited/internal/credential/vault/store"
-	"github.com/paktek123/boundary-unlimited/internal/db/sanitize"
-	"github.com/paktek123/boundary-unlimited/internal/db/sentinel"
+	"github.com/paktek123/hadd/globals"
+	"github.com/paktek123/hadd/internal/credential/vault/store"
+	"github.com/paktek123/hadd/internal/db/sanitize"
+	"github.com/paktek123/hadd/internal/db/sentinel"
 	"google.golang.org/protobuf/proto"
 )
 

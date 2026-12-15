@@ -4,7 +4,7 @@ THIS_FILE := $(lastword $(MAKEFILE_LIST))
 THIS_DIR := $(dir $(realpath $(firstword $(MAKEFILE_LIST))))
 
 TMP_DIR := $(shell mktemp -d)
-REPO_PATH := github.com/paktek123/boundary-unlimited
+REPO_PATH := github.com/paktek123/hadd
 
 TEST_PACKAGE ?= $(shell go list ./... | grep -v '/e2e')
 TEST_TIMEOUT ?= 30m
@@ -421,7 +421,7 @@ docker-build-dev: build
 # This is used for release builds by .github/workflows/build.yml
 version:
 	@go run \
-		-ldflags "-X 'github.com/paktek123/boundary-unlimited/version.Version=$(shell cat version/VERSION)'" \
+		-ldflags "-X 'github.com/paktek123/hadd/version.Version=$(shell cat version/VERSION)'" \
 		./cmd/hadd version \
 		| awk '/Version Number:/ { print $$3 }'
 

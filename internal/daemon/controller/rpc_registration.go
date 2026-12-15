@@ -9,8 +9,8 @@ import (
 
 	"github.com/hashicorp/nodeenrollment"
 	"github.com/hashicorp/nodeenrollment/multihop"
-	"github.com/paktek123/boundary-unlimited/internal/daemon/cluster/handlers"
-	pbs "github.com/paktek123/boundary-unlimited/internal/gen/controller/servers/services"
+	"github.com/paktek123/hadd/internal/daemon/cluster/handlers"
+	pbs "github.com/paktek123/hadd/internal/gen/controller/servers/services"
 	"google.golang.org/grpc"
 )
 

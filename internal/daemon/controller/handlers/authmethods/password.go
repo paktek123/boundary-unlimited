@@ -10,14 +10,14 @@ import (
 
 	pb "github.com/hashicorp/boundary/sdk/pbs/controller/api/resources/authmethods"
 	pba "github.com/hashicorp/boundary/sdk/pbs/controller/api/resources/authtokens"
-	"github.com/paktek123/boundary-unlimited/internal/auth/password"
-	pwstore "github.com/paktek123/boundary-unlimited/internal/auth/password/store"
-	"github.com/paktek123/boundary-unlimited/internal/daemon/controller/auth"
-	"github.com/paktek123/boundary-unlimited/internal/daemon/controller/handlers"
-	"github.com/paktek123/boundary-unlimited/internal/errors"
-	"github.com/paktek123/boundary-unlimited/internal/event"
-	pbs "github.com/paktek123/boundary-unlimited/internal/gen/controller/api/services"
-	"github.com/paktek123/boundary-unlimited/internal/types/action"
+	"github.com/paktek123/hadd/internal/auth/password"
+	pwstore "github.com/paktek123/hadd/internal/auth/password/store"
+	"github.com/paktek123/hadd/internal/daemon/controller/auth"
+	"github.com/paktek123/hadd/internal/daemon/controller/handlers"
+	"github.com/paktek123/hadd/internal/errors"
+	"github.com/paktek123/hadd/internal/event"
+	pbs "github.com/paktek123/hadd/internal/gen/controller/api/services"
+	"github.com/paktek123/hadd/internal/types/action"
 	"google.golang.org/grpc/codes"
 )
 

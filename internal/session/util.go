@@ -8,8 +8,8 @@ import (
 	"crypto/ed25519"
 
 	wrapping "github.com/hashicorp/go-kms-wrapping/v2"
-	"github.com/paktek123/boundary-unlimited/internal/errors"
-	"github.com/paktek123/boundary-unlimited/internal/libs/crypto"
+	"github.com/paktek123/hadd/internal/errors"
+	"github.com/paktek123/hadd/internal/libs/crypto"
 )
 
 // DeriveED25519Key generates a key based on the project's session DEK, the

@@ -14,12 +14,12 @@ import (
 
 	plgpb "github.com/hashicorp/boundary/sdk/pbs/plugin"
 	"github.com/hashicorp/go-secure-stdlib/base62"
-	"github.com/paktek123/boundary-unlimited/internal/db"
-	"github.com/paktek123/boundary-unlimited/internal/host"
-	"github.com/paktek123/boundary-unlimited/internal/host/plugin/store"
-	"github.com/paktek123/boundary-unlimited/internal/kms"
-	"github.com/paktek123/boundary-unlimited/internal/plugin"
-	"github.com/paktek123/boundary-unlimited/internal/scheduler"
+	"github.com/paktek123/hadd/internal/db"
+	"github.com/paktek123/hadd/internal/host"
+	"github.com/paktek123/hadd/internal/host/plugin/store"
+	"github.com/paktek123/hadd/internal/kms"
+	"github.com/paktek123/hadd/internal/plugin"
+	"github.com/paktek123/hadd/internal/scheduler"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )

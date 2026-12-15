@@ -8,7 +8,7 @@ import (
 	"fmt"
 
 	wrapping "github.com/hashicorp/go-kms-wrapping/v2"
-	"github.com/paktek123/boundary-unlimited/internal/db"
+	"github.com/paktek123/hadd/internal/db"
 	"golang.org/x/exp/maps"
 )
 

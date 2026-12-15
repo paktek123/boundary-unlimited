@@ -16,9 +16,9 @@ import (
 	"time"
 
 	"github.com/mitchellh/cli"
-	"github.com/paktek123/boundary-unlimited/internal/clientcache/internal/daemon"
-	"github.com/paktek123/boundary-unlimited/internal/cmd/base"
-	"github.com/paktek123/boundary-unlimited/internal/errors"
+	"github.com/paktek123/hadd/internal/clientcache/internal/daemon"
+	"github.com/paktek123/hadd/internal/cmd/base"
+	"github.com/paktek123/hadd/internal/errors"
 	"github.com/posener/complete"
 	"gopkg.in/natefinch/lumberjack.v2"
 )

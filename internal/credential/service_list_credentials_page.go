@@ -7,11 +7,11 @@ import (
 	"context"
 	"time"
 
-	"github.com/paktek123/boundary-unlimited/internal/errors"
-	"github.com/paktek123/boundary-unlimited/internal/listtoken"
-	"github.com/paktek123/boundary-unlimited/internal/pagination"
-	"github.com/paktek123/boundary-unlimited/internal/types/resource"
-	"github.com/paktek123/boundary-unlimited/internal/util"
+	"github.com/paktek123/hadd/internal/errors"
+	"github.com/paktek123/hadd/internal/listtoken"
+	"github.com/paktek123/hadd/internal/pagination"
+	"github.com/paktek123/hadd/internal/types/resource"
+	"github.com/paktek123/hadd/internal/util"
 )
 
 // ListPage lists up to page size credentials, filtering out entries that

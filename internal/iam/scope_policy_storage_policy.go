@@ -6,10 +6,10 @@ package iam
 import (
 	"context"
 
-	"github.com/paktek123/boundary-unlimited/internal/db"
-	"github.com/paktek123/boundary-unlimited/internal/errors"
-	"github.com/paktek123/boundary-unlimited/internal/iam/store"
-	"github.com/paktek123/boundary-unlimited/internal/oplog"
+	"github.com/paktek123/hadd/internal/db"
+	"github.com/paktek123/hadd/internal/errors"
+	"github.com/paktek123/hadd/internal/iam/store"
+	"github.com/paktek123/hadd/internal/oplog"
 )
 
 const (

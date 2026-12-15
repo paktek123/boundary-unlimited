@@ -10,7 +10,7 @@
 package store
 
 import (
-	timestamp "github.com/paktek123/boundary-unlimited/internal/db/timestamp"
+	timestamp "github.com/paktek123/hadd/internal/db/timestamp"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	reflect "reflect"
@@ -218,7 +218,7 @@ const file_controller_storage_runbook_store_v1_runbook_definition_proto_rawDesc 
 	"createTime\x12K\n" +
 	"\vupdate_time\x18\f \x01(\v2*.controller.storage.timestamp.v1.TimestampR\n" +
 	"updateTime\x12\x18\n" +
-	"\aversion\x18\r \x01(\rR\aversionBFZDgithub.com/paktek123/boundary-unlimited/internal/runbook/store;storeb\x06proto3"
+	"\aversion\x18\r \x01(\rR\aversionB8Z6github.com/paktek123/hadd/internal/runbook/store;storeb\x06proto3"
 
 var (
 	file_controller_storage_runbook_store_v1_runbook_definition_proto_rawDescOnce sync.Once

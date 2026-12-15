@@ -14,8 +14,8 @@ import (
 
 	"github.com/google/go-cmp/cmp"
 	"github.com/grpc-ecosystem/grpc-gateway/v2/runtime"
-	"github.com/paktek123/boundary-unlimited/internal/errors"
-	pb "github.com/paktek123/boundary-unlimited/internal/gen/controller/api"
+	"github.com/paktek123/hadd/internal/errors"
+	pb "github.com/paktek123/hadd/internal/gen/controller/api"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 	"google.golang.org/grpc/codes"

@@ -31,7 +31,7 @@ import (
 	"github.com/hashicorp/boundary/sdk/pbs/controller/api/resources/targets"
 	"github.com/hashicorp/boundary/sdk/pbs/controller/api/resources/users"
 	"github.com/hashicorp/boundary/sdk/pbs/controller/api/resources/workers"
-	"github.com/paktek123/boundary-unlimited/internal/gen/controller/api"
+	"github.com/paktek123/hadd/internal/gen/controller/api"
 	"google.golang.org/protobuf/proto"
 )
 

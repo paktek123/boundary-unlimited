@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/paktek123/boundary-unlimited/internal/event/syslogfmt"
+	"github.com/paktek123/hadd/internal/event/syslogfmt"
 	"github.com/stretchr/testify/require"
 )
 

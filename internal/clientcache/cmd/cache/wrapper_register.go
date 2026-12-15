@@ -15,10 +15,10 @@ import (
 	"time"
 
 	"github.com/mitchellh/cli"
-	"github.com/paktek123/boundary-unlimited/internal/clientcache/internal/daemon"
-	"github.com/paktek123/boundary-unlimited/internal/cmd/base"
-	"github.com/paktek123/boundary-unlimited/internal/cmd/wrapper"
-	"github.com/paktek123/boundary-unlimited/version"
+	"github.com/paktek123/hadd/internal/clientcache/internal/daemon"
+	"github.com/paktek123/hadd/internal/cmd/base"
+	"github.com/paktek123/hadd/internal/cmd/wrapper"
+	"github.com/paktek123/hadd/version"
 )
 
 func init() {

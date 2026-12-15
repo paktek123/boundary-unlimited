@@ -7,9 +7,9 @@ import (
 	"fmt"
 
 	"github.com/hashicorp/go-secure-stdlib/parseutil"
-	"github.com/paktek123/boundary-unlimited/api/hostsets"
-	"github.com/paktek123/boundary-unlimited/internal/cmd/base"
-	"github.com/paktek123/boundary-unlimited/internal/libs/endpoint"
+	"github.com/paktek123/hadd/api/hostsets"
+	"github.com/paktek123/hadd/internal/cmd/base"
+	"github.com/paktek123/hadd/internal/libs/endpoint"
 )
 
 func init() {

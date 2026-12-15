@@ -8,9 +8,9 @@ import (
 	"time"
 
 	"github.com/hashicorp/boundary/sdk/pbs/controller/api/resources/scopes"
-	"github.com/paktek123/boundary-unlimited/internal/daemon/controller/handlers"
-	"github.com/paktek123/boundary-unlimited/internal/policyhook"
-	"github.com/paktek123/boundary-unlimited/internal/target"
+	"github.com/paktek123/hadd/internal/daemon/controller/handlers"
+	"github.com/paktek123/hadd/internal/policyhook"
+	"github.com/paktek123/hadd/internal/target"
 )
 
 // authorizeSessionAction is the action name sent to the external authorizer.

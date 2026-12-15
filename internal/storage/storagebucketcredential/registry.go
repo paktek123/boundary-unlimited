@@ -8,7 +8,7 @@ import (
 	"fmt"
 	"sync"
 
-	"github.com/paktek123/boundary-unlimited/internal/errors"
+	"github.com/paktek123/hadd/internal/errors"
 )
 
 const Domain = "storage-bucket-credential"

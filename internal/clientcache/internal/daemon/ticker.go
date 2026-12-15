@@ -8,10 +8,10 @@ import (
 	"math/rand"
 	"time"
 
-	"github.com/paktek123/boundary-unlimited/internal/clientcache/internal/cache"
-	"github.com/paktek123/boundary-unlimited/internal/errors"
-	"github.com/paktek123/boundary-unlimited/internal/event"
-	"github.com/paktek123/boundary-unlimited/internal/util"
+	"github.com/paktek123/hadd/internal/clientcache/internal/cache"
+	"github.com/paktek123/hadd/internal/errors"
+	"github.com/paktek123/hadd/internal/event"
+	"github.com/paktek123/hadd/internal/util"
 )
 
 const (

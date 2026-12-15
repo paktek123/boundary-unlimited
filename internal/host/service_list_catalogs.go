@@ -7,10 +7,10 @@ import (
 	"context"
 	"time"
 
-	"github.com/paktek123/boundary-unlimited/internal/errors"
-	"github.com/paktek123/boundary-unlimited/internal/pagination"
-	ppagination "github.com/paktek123/boundary-unlimited/internal/pagination/plugin"
-	"github.com/paktek123/boundary-unlimited/internal/plugin"
+	"github.com/paktek123/hadd/internal/errors"
+	"github.com/paktek123/hadd/internal/pagination"
+	ppagination "github.com/paktek123/hadd/internal/pagination/plugin"
+	"github.com/paktek123/hadd/internal/plugin"
 )
 
 // ListCatalogs lists up to page size host catalogs, filtering out entries that

@@ -10,8 +10,8 @@ import (
 
 	plgpb "github.com/hashicorp/boundary/sdk/pbs/plugin"
 	"github.com/hashicorp/go-secure-stdlib/strutil"
-	"github.com/paktek123/boundary-unlimited/internal/errors"
-	"github.com/paktek123/boundary-unlimited/internal/host"
+	"github.com/paktek123/hadd/internal/errors"
+	"github.com/paktek123/hadd/internal/host"
 )
 
 // valueToInterfaceMap is a map that has a function to convert values into a

@@ -7,10 +7,10 @@ import (
 	"strings"
 	"testing"
 
-	amapi "github.com/paktek123/boundary-unlimited/api/authmethods"
-	rolesapi "github.com/paktek123/boundary-unlimited/api/roles"
-	"github.com/paktek123/boundary-unlimited/internal/daemon/controller"
-	"github.com/paktek123/boundary-unlimited/internal/types/scope"
+	amapi "github.com/paktek123/hadd/api/authmethods"
+	rolesapi "github.com/paktek123/hadd/api/roles"
+	"github.com/paktek123/hadd/internal/daemon/controller"
+	"github.com/paktek123/hadd/internal/types/scope"
 	"github.com/stretchr/testify/require"
 )
 

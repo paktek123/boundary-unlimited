@@ -12,9 +12,9 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/paktek123/boundary-unlimited/globals"
-	"github.com/paktek123/boundary-unlimited/internal/daemon/metric"
-	"github.com/paktek123/boundary-unlimited/internal/gen/controller/api/services"
+	"github.com/paktek123/hadd/globals"
+	"github.com/paktek123/hadd/internal/daemon/metric"
+	"github.com/paktek123/hadd/internal/gen/controller/api/services"
 	"github.com/prometheus/client_golang/prometheus"
 	"github.com/prometheus/client_golang/prometheus/promhttp"
 	grpcpb "google.golang.org/genproto/googleapis/api/annotations"

@@ -14,9 +14,9 @@ import (
 	"github.com/stretchr/testify/require"
 
 	"github.com/hashicorp/go-retryablehttp"
-	"github.com/paktek123/boundary-unlimited/internal/authtoken"
-	"github.com/paktek123/boundary-unlimited/internal/cmd/config"
-	"github.com/paktek123/boundary-unlimited/internal/iam"
+	"github.com/paktek123/hadd/internal/authtoken"
+	"github.com/paktek123/hadd/internal/cmd/config"
+	"github.com/paktek123/hadd/internal/iam"
 )
 
 const corsTestConfig = `

@@ -11,10 +11,10 @@ import (
 	"regexp"
 
 	"github.com/hashicorp/go-rate"
-	"github.com/paktek123/boundary-unlimited/globals"
-	"github.com/paktek123/boundary-unlimited/internal/event"
-	"github.com/paktek123/boundary-unlimited/internal/types/action"
-	"github.com/paktek123/boundary-unlimited/internal/types/resource"
+	"github.com/paktek123/hadd/globals"
+	"github.com/paktek123/hadd/internal/event"
+	"github.com/paktek123/hadd/internal/types/action"
+	"github.com/paktek123/hadd/internal/types/resource"
 )
 
 var (

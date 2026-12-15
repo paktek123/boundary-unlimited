@@ -4,8 +4,8 @@
 package hostscmd
 
 import (
-	"github.com/paktek123/boundary-unlimited/api/hosts"
-	"github.com/paktek123/boundary-unlimited/internal/cmd/base"
+	"github.com/paktek123/hadd/api/hosts"
+	"github.com/paktek123/hadd/internal/cmd/base"
 )
 
 func init() {

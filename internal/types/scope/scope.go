@@ -7,9 +7,9 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/paktek123/boundary-unlimited/globals"
-	"github.com/paktek123/boundary-unlimited/internal/errors"
-	"github.com/paktek123/boundary-unlimited/internal/types/resource"
+	"github.com/paktek123/hadd/globals"
+	"github.com/paktek123/hadd/internal/errors"
+	"github.com/paktek123/hadd/internal/types/resource"
 )
 
 // Type defines the possible types for Scopes

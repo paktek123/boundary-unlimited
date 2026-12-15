@@ -11,9 +11,9 @@ import (
 	"time"
 
 	pb "github.com/hashicorp/boundary/sdk/pbs/controller/api/resources/accessrequests"
-	"github.com/paktek123/boundary-unlimited/internal/accessrequest"
-	pbs "github.com/paktek123/boundary-unlimited/internal/gen/controller/api/services"
-	"github.com/paktek123/boundary-unlimited/internal/types/action"
+	"github.com/paktek123/hadd/internal/accessrequest"
+	pbs "github.com/paktek123/hadd/internal/gen/controller/api/services"
+	"github.com/paktek123/hadd/internal/types/action"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 	"google.golang.org/grpc/codes"

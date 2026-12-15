@@ -7,7 +7,7 @@ import (
 	"fmt"
 
 	"github.com/hashicorp/go-secure-stdlib/base62"
-	"github.com/paktek123/boundary-unlimited/globals"
+	"github.com/paktek123/hadd/globals"
 )
 
 const (

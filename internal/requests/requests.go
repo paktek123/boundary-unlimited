@@ -6,7 +6,7 @@ package requests
 import (
 	"context"
 
-	"github.com/paktek123/boundary-unlimited/internal/perms"
+	"github.com/paktek123/hadd/internal/perms"
 )
 
 // ContextRequestInforation is a type used solely for context keys -- see the

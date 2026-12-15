@@ -6,8 +6,8 @@ package listtoken
 import (
 	"errors"
 
-	"github.com/paktek123/boundary-unlimited/internal/db/timestamp"
-	"github.com/paktek123/boundary-unlimited/internal/types/resource"
+	"github.com/paktek123/hadd/internal/db/timestamp"
+	"github.com/paktek123/hadd/internal/types/resource"
 )
 
 // Item represents a generic resource with a public ID,

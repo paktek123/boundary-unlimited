@@ -6,10 +6,10 @@ package password
 import (
 	"context"
 
-	"github.com/paktek123/boundary-unlimited/internal/auth/password/store"
-	"github.com/paktek123/boundary-unlimited/internal/errors"
-	"github.com/paktek123/boundary-unlimited/internal/oplog"
-	"github.com/paktek123/boundary-unlimited/internal/types/resource"
+	"github.com/paktek123/hadd/internal/auth/password/store"
+	"github.com/paktek123/hadd/internal/errors"
+	"github.com/paktek123/hadd/internal/oplog"
+	"github.com/paktek123/hadd/internal/types/resource"
 	"google.golang.org/protobuf/proto"
 )
 

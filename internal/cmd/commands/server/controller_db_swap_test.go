@@ -12,11 +12,11 @@ import (
 	"time"
 
 	"github.com/mitchellh/cli"
-	"github.com/paktek123/boundary-unlimited/internal/cmd/base"
-	"github.com/paktek123/boundary-unlimited/internal/cmd/config"
-	"github.com/paktek123/boundary-unlimited/internal/daemon/controller"
-	"github.com/paktek123/boundary-unlimited/internal/db"
-	"github.com/paktek123/boundary-unlimited/testing/dbtest"
+	"github.com/paktek123/hadd/internal/cmd/base"
+	"github.com/paktek123/hadd/internal/cmd/config"
+	"github.com/paktek123/hadd/internal/daemon/controller"
+	"github.com/paktek123/hadd/internal/db"
+	"github.com/paktek123/hadd/testing/dbtest"
 	"github.com/stretchr/testify/require"
 )
 

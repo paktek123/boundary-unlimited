@@ -9,7 +9,7 @@ import (
 	"io"
 
 	"github.com/hashicorp/go-kms-wrapping/v2/extras/crypto"
-	"github.com/paktek123/boundary-unlimited/internal/bsr/internal/is"
+	"github.com/paktek123/hadd/internal/bsr/internal/is"
 )
 
 // ChunkScanner can be used to read a Chunk at a time.

@@ -11,9 +11,9 @@ import (
 	"time"
 
 	"github.com/hashicorp/go-hclog"
-	"github.com/paktek123/boundary-unlimited/internal/cmd/base"
-	"github.com/paktek123/boundary-unlimited/internal/daemon/worker/common"
-	"github.com/paktek123/boundary-unlimited/internal/event"
+	"github.com/paktek123/hadd/internal/cmd/base"
+	"github.com/paktek123/hadd/internal/daemon/worker/common"
+	"github.com/paktek123/hadd/internal/event"
 	"github.com/stretchr/testify/require"
 )
 

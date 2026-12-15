@@ -7,9 +7,9 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/paktek123/boundary-unlimited/internal/credential"
-	"github.com/paktek123/boundary-unlimited/internal/errors"
-	"github.com/paktek123/boundary-unlimited/internal/kms"
+	"github.com/paktek123/hadd/internal/credential"
+	"github.com/paktek123/hadd/internal/errors"
+	"github.com/paktek123/hadd/internal/kms"
 )
 
 // Retrieve retrieves and returns static credentials from Boundary for all the provided

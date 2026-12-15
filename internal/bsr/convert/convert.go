@@ -8,10 +8,10 @@ import (
 	"fmt"
 	"io"
 
-	"github.com/paktek123/boundary-unlimited/internal/bsr"
-	"github.com/paktek123/boundary-unlimited/internal/bsr/internal/is"
-	"github.com/paktek123/boundary-unlimited/internal/bsr/ssh"
-	"github.com/paktek123/boundary-unlimited/internal/storage"
+	"github.com/paktek123/hadd/internal/bsr"
+	"github.com/paktek123/hadd/internal/bsr/internal/is"
+	"github.com/paktek123/hadd/internal/bsr/ssh"
+	"github.com/paktek123/hadd/internal/storage"
 )
 
 // ToAsciicast accepts a bsr.Session and will convert the underlying BSR connection or channel file to an asciinema file.

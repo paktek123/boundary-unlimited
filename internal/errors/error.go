@@ -11,8 +11,8 @@ import (
 	"strings"
 
 	"github.com/jackc/pgx/v5/pgconn"
-	"github.com/paktek123/boundary-unlimited/internal/event"
-	pberrors "github.com/paktek123/boundary-unlimited/internal/gen/errors"
+	"github.com/paktek123/hadd/internal/event"
+	pberrors "github.com/paktek123/hadd/internal/gen/errors"
 )
 
 // Op represents an operation (package.function).
@@ -94,7 +94,7 @@ func E(ctx context.Context, opt ...Option) error {
 			Msg:     err.Msg,
 		}
 		if eventErr.Op == "" {
-			const has = "github.com/paktek123/boundary-unlimited/internal/errors."
+			const has = "github.com/paktek123/hadd/internal/errors."
 			for i := 0; i < 5; i++ {
 				pc, _, _, ok := runtime.Caller(i)
 				details := runtime.FuncForPC(pc)
@@ -325,7 +325,7 @@ func As(err error, target any) bool {
 
 // modulePrefix is the module path trimmed from call-stack function names when
 // an Op is derived from the stack.
-const modulePrefix = "github.com/paktek123/boundary-unlimited/"
+const modulePrefix = "github.com/paktek123/hadd/"
 
 // trimOp converts a fully qualified function name into an Op.
 func trimOp(name string) Op {

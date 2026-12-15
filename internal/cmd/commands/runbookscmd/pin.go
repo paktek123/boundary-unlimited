@@ -9,10 +9,10 @@ import (
 	"math"
 
 	"github.com/mitchellh/cli"
-	"github.com/paktek123/boundary-unlimited/api"
-	"github.com/paktek123/boundary-unlimited/api/runbooks"
-	"github.com/paktek123/boundary-unlimited/internal/cmd/base"
-	"github.com/paktek123/boundary-unlimited/internal/cmd/common"
+	"github.com/paktek123/hadd/api"
+	"github.com/paktek123/hadd/api/runbooks"
+	"github.com/paktek123/hadd/internal/cmd/base"
+	"github.com/paktek123/hadd/internal/cmd/common"
 	"github.com/posener/complete"
 )
 

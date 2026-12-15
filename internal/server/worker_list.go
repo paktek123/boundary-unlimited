@@ -16,9 +16,9 @@ import (
 	"github.com/hashicorp/go-bexpr"
 	gvers "github.com/hashicorp/go-version"
 	"github.com/mitchellh/pointerstructure"
-	"github.com/paktek123/boundary-unlimited/internal/daemon/controller/handlers"
-	"github.com/paktek123/boundary-unlimited/internal/event"
-	"github.com/paktek123/boundary-unlimited/version"
+	"github.com/paktek123/hadd/internal/daemon/controller/handlers"
+	"github.com/paktek123/hadd/internal/event"
+	"github.com/paktek123/hadd/version"
 	"google.golang.org/grpc/codes"
 )
 

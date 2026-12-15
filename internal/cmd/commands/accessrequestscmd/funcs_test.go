@@ -7,7 +7,7 @@ import (
 	"math"
 	"testing"
 
-	"github.com/paktek123/boundary-unlimited/api/accessrequests"
+	"github.com/paktek123/hadd/api/accessrequests"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )

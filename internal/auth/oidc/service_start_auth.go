@@ -11,10 +11,10 @@ import (
 
 	"github.com/hashicorp/cap/oidc"
 	"github.com/hashicorp/go-secure-stdlib/strutil"
-	"github.com/paktek123/boundary-unlimited/internal/auth/oidc/request"
-	"github.com/paktek123/boundary-unlimited/internal/authtoken"
-	"github.com/paktek123/boundary-unlimited/internal/db/timestamp"
-	"github.com/paktek123/boundary-unlimited/internal/errors"
+	"github.com/paktek123/hadd/internal/auth/oidc/request"
+	"github.com/paktek123/hadd/internal/authtoken"
+	"github.com/paktek123/hadd/internal/db/timestamp"
+	"github.com/paktek123/hadd/internal/errors"
 	"google.golang.org/protobuf/types/known/timestamppb"
 )
 

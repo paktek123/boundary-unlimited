@@ -8,8 +8,8 @@ import (
 	"net"
 	"slices"
 
-	"github.com/paktek123/boundary-unlimited/internal/daemon/worker/proxy"
-	"github.com/paktek123/boundary-unlimited/internal/errors"
+	"github.com/paktek123/hadd/internal/daemon/worker/proxy"
+	"github.com/paktek123/hadd/internal/errors"
 	"google.golang.org/protobuf/types/known/anypb"
 )
 

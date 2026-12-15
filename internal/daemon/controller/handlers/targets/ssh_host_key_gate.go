@@ -6,10 +6,10 @@ package targets
 import (
 	"context"
 
-	"github.com/paktek123/boundary-unlimited/globals"
-	"github.com/paktek123/boundary-unlimited/internal/credential"
-	"github.com/paktek123/boundary-unlimited/internal/errors"
-	"github.com/paktek123/boundary-unlimited/internal/target"
+	"github.com/paktek123/hadd/globals"
+	"github.com/paktek123/hadd/internal/credential"
+	"github.com/paktek123/hadd/internal/errors"
+	"github.com/paktek123/hadd/internal/target"
 )
 
 const sshSubtype = globals.Subtype("ssh")

@@ -14,11 +14,11 @@ import (
 	wrapping "github.com/hashicorp/go-kms-wrapping/v2"
 	"github.com/hashicorp/go-kms-wrapping/v2/extras/structwrapping"
 	kvbuilder "github.com/hashicorp/go-secure-stdlib/kv-builder"
-	"github.com/paktek123/boundary-unlimited/internal/auth/oidc/store"
-	"github.com/paktek123/boundary-unlimited/internal/errors"
-	"github.com/paktek123/boundary-unlimited/internal/libs/crypto"
-	"github.com/paktek123/boundary-unlimited/internal/oplog"
-	"github.com/paktek123/boundary-unlimited/internal/types/resource"
+	"github.com/paktek123/hadd/internal/auth/oidc/store"
+	"github.com/paktek123/hadd/internal/errors"
+	"github.com/paktek123/hadd/internal/libs/crypto"
+	"github.com/paktek123/hadd/internal/oplog"
+	"github.com/paktek123/hadd/internal/types/resource"
 	"google.golang.org/protobuf/proto"
 )
 

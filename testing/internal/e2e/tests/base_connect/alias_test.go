@@ -9,11 +9,11 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/paktek123/boundary-unlimited/api/aliases"
-	"github.com/paktek123/boundary-unlimited/api/targets"
-	"github.com/paktek123/boundary-unlimited/internal/target"
-	"github.com/paktek123/boundary-unlimited/testing/internal/e2e"
-	"github.com/paktek123/boundary-unlimited/testing/internal/e2e/boundary"
+	"github.com/paktek123/hadd/api/aliases"
+	"github.com/paktek123/hadd/api/targets"
+	"github.com/paktek123/hadd/internal/target"
+	"github.com/paktek123/hadd/testing/internal/e2e"
+	"github.com/paktek123/hadd/testing/internal/e2e/boundary"
 	"github.com/stretchr/testify/require"
 )
 

@@ -12,11 +12,11 @@ import (
 	"strings"
 
 	"github.com/hashicorp/go-hclog"
-	"github.com/paktek123/boundary-unlimited/internal/clientcache/internal/cache"
-	"github.com/paktek123/boundary-unlimited/internal/cmd/base"
-	"github.com/paktek123/boundary-unlimited/internal/errors"
-	"github.com/paktek123/boundary-unlimited/internal/event"
-	"github.com/paktek123/boundary-unlimited/internal/util"
+	"github.com/paktek123/hadd/internal/clientcache/internal/cache"
+	"github.com/paktek123/hadd/internal/cmd/base"
+	"github.com/paktek123/hadd/internal/errors"
+	"github.com/paktek123/hadd/internal/event"
+	"github.com/paktek123/hadd/internal/util"
 )
 
 const redactedString = "/*redacted*/"

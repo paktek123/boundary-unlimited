@@ -12,9 +12,9 @@ import (
 	"sync"
 	"time"
 
-	"github.com/paktek123/boundary-unlimited/internal/event"
-	pbs "github.com/paktek123/boundary-unlimited/internal/gen/controller/servers/services"
-	"github.com/paktek123/boundary-unlimited/internal/session"
+	"github.com/paktek123/hadd/internal/event"
+	pbs "github.com/paktek123/hadd/internal/gen/controller/servers/services"
+	"github.com/paktek123/hadd/internal/session"
 )
 
 // ValidateSessionTimeout is the duration of the timeout when the worker queries the

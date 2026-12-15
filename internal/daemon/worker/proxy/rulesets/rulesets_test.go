@@ -11,7 +11,7 @@ import (
 	"strings"
 	"testing"
 
-	services "github.com/paktek123/boundary-unlimited/internal/gen/controller/servers/services"
+	services "github.com/paktek123/hadd/internal/gen/controller/servers/services"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )

@@ -1,4 +1,4 @@
-module github.com/paktek123/boundary-unlimited/plugins/kms/mains/ocikms
+module github.com/paktek123/hadd/plugins/kms/mains/ocikms
 
 go 1.26.5
 

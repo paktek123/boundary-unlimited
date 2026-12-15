@@ -6,8 +6,8 @@ package controller
 import (
 	"time"
 
-	"github.com/paktek123/boundary-unlimited/internal/cmd/base"
-	"github.com/paktek123/boundary-unlimited/internal/cmd/config"
+	"github.com/paktek123/hadd/internal/cmd/base"
+	"github.com/paktek123/hadd/internal/cmd/config"
 )
 
 type Config struct {

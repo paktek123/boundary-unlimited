@@ -11,7 +11,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/paktek123/boundary-unlimited/internal/notify"
+	"github.com/paktek123/hadd/internal/notify"
 )
 
 // fakeResolver always answers with a loopback address, which the notify

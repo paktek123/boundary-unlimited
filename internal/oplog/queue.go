@@ -12,7 +12,7 @@ import (
 	"sync"
 
 	"github.com/hashicorp/go-dbw"
-	"github.com/paktek123/boundary-unlimited/internal/errors"
+	"github.com/paktek123/hadd/internal/errors"
 	"google.golang.org/genproto/protobuf/field_mask"
 	"google.golang.org/protobuf/proto"
 )

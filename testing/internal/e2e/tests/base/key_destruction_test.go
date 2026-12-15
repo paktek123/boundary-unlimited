@@ -9,11 +9,11 @@ import (
 	"testing"
 	"time"
 
-	"github.com/paktek123/boundary-unlimited/api/authmethods"
-	"github.com/paktek123/boundary-unlimited/api/scopes"
-	"github.com/paktek123/boundary-unlimited/internal/kms"
-	"github.com/paktek123/boundary-unlimited/testing/internal/e2e"
-	"github.com/paktek123/boundary-unlimited/testing/internal/e2e/boundary"
+	"github.com/paktek123/hadd/api/authmethods"
+	"github.com/paktek123/hadd/api/scopes"
+	"github.com/paktek123/hadd/internal/kms"
+	"github.com/paktek123/hadd/testing/internal/e2e"
+	"github.com/paktek123/hadd/testing/internal/e2e/boundary"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )

@@ -7,10 +7,10 @@ import (
 	"context"
 	"testing"
 
-	"github.com/paktek123/boundary-unlimited/internal/db"
-	"github.com/paktek123/boundary-unlimited/internal/kms"
-	"github.com/paktek123/boundary-unlimited/internal/plugin/store"
-	"github.com/paktek123/boundary-unlimited/internal/types/scope"
+	"github.com/paktek123/hadd/internal/db"
+	"github.com/paktek123/hadd/internal/kms"
+	"github.com/paktek123/hadd/internal/plugin/store"
+	"github.com/paktek123/hadd/internal/types/scope"
 	"github.com/stretchr/testify/require"
 )
 

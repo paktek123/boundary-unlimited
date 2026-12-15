@@ -11,9 +11,9 @@ import (
 	"time"
 
 	"github.com/hashicorp/go-dbw"
-	"github.com/paktek123/boundary-unlimited/internal/db"
-	"github.com/paktek123/boundary-unlimited/internal/errors"
-	"github.com/paktek123/boundary-unlimited/internal/util"
+	"github.com/paktek123/hadd/internal/db"
+	"github.com/paktek123/hadd/internal/errors"
+	"github.com/paktek123/hadd/internal/util"
 )
 
 //go:embed schema.sql

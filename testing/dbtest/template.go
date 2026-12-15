@@ -15,7 +15,7 @@ import (
 	wrapping "github.com/hashicorp/go-kms-wrapping/v2"
 	"github.com/hashicorp/go-kms-wrapping/v2/aead"
 	_ "github.com/jackc/pgx/v5/stdlib"
-	"github.com/paktek123/boundary-unlimited/internal/db/common"
+	"github.com/paktek123/hadd/internal/db/common"
 )
 
 var (

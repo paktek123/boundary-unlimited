@@ -8,7 +8,7 @@ import (
 	"fmt"
 
 	"github.com/mitchellh/cli"
-	"github.com/paktek123/boundary-unlimited/internal/cmd/base"
+	"github.com/paktek123/hadd/internal/cmd/base"
 )
 
 var _ cli.Command = (*UnsupportedCommand)(nil)

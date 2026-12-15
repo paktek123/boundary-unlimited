@@ -9,8 +9,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/paktek123/boundary-unlimited/internal/bsr"
-	"github.com/paktek123/boundary-unlimited/internal/daemon/worker/proxy/ssh/hostkey"
+	"github.com/paktek123/hadd/internal/bsr"
+	"github.com/paktek123/hadd/internal/daemon/worker/proxy/ssh/hostkey"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 	"golang.org/x/crypto/ssh"

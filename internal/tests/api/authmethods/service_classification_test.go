@@ -16,7 +16,7 @@ import (
 	"github.com/hashicorp/boundary/sdk/wrapper"
 	"github.com/hashicorp/eventlogger"
 	"github.com/hashicorp/eventlogger/filters/encrypt"
-	"github.com/paktek123/boundary-unlimited/internal/gen/controller/api/services"
+	"github.com/paktek123/hadd/internal/gen/controller/api/services"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 	"google.golang.org/protobuf/types/known/structpb"

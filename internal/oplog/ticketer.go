@@ -7,8 +7,8 @@ import (
 	"context"
 
 	"github.com/hashicorp/go-dbw"
-	"github.com/paktek123/boundary-unlimited/internal/errors"
-	"github.com/paktek123/boundary-unlimited/internal/oplog/store"
+	"github.com/paktek123/hadd/internal/errors"
+	"github.com/paktek123/hadd/internal/oplog/store"
 )
 
 const DefaultAggregateName = "global"

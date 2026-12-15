@@ -7,9 +7,9 @@ import (
 	"context"
 	"testing"
 
-	"github.com/paktek123/boundary-unlimited/internal/credential"
-	"github.com/paktek123/boundary-unlimited/internal/target"
-	"github.com/paktek123/boundary-unlimited/internal/target/store"
+	"github.com/paktek123/hadd/internal/credential"
+	"github.com/paktek123/hadd/internal/target"
+	"github.com/paktek123/hadd/internal/target/store"
 	"github.com/stretchr/testify/assert"
 )
 

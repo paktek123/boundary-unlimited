@@ -11,7 +11,7 @@ package store
 
 import (
 	_ "github.com/hashicorp/boundary/sdk/pbs/controller/protooptions"
-	timestamp "github.com/paktek123/boundary-unlimited/internal/db/timestamp"
+	timestamp "github.com/paktek123/hadd/internal/db/timestamp"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	reflect "reflect"
@@ -260,7 +260,7 @@ const file_controller_storage_target_rdp_store_v1_target_proto_rawDesc = "" +
 	"\x18enable_session_recording\x18\x96\x01 \x01(\bBA\xc2\xdd)=\n" +
 	"\x16EnableSessionRecording\x12#attributes.enable_session_recordingR\x16enableSessionRecording\x12`\n" +
 	"\x11storage_bucket_id\x18\xa0\x01 \x01(\tB3\xc2\xdd)/\n" +
-	"\x0fStorageBucketId\x12\x1cattributes.storage_bucket_idR\x0fstorageBucketIdBIZGgithub.com/paktek123/boundary-unlimited/internal/target/rdp/store;storeb\x06proto3"
+	"\x0fStorageBucketId\x12\x1cattributes.storage_bucket_idR\x0fstorageBucketIdB;Z9github.com/paktek123/hadd/internal/target/rdp/store;storeb\x06proto3"
 
 var (
 	file_controller_storage_target_rdp_store_v1_target_proto_rawDescOnce sync.Once

@@ -12,9 +12,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/paktek123/boundary-unlimited/globals"
-	"github.com/paktek123/boundary-unlimited/internal/auth/ldap"
-	"github.com/paktek123/boundary-unlimited/internal/db"
+	"github.com/paktek123/hadd/globals"
+	"github.com/paktek123/hadd/internal/auth/ldap"
+	"github.com/paktek123/hadd/internal/db"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )

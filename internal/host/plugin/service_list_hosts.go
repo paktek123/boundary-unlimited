@@ -7,11 +7,11 @@ import (
 	"context"
 	"time"
 
-	"github.com/paktek123/boundary-unlimited/internal/errors"
-	"github.com/paktek123/boundary-unlimited/internal/host"
-	"github.com/paktek123/boundary-unlimited/internal/pagination"
-	ppagination "github.com/paktek123/boundary-unlimited/internal/pagination/plugin"
-	"github.com/paktek123/boundary-unlimited/internal/plugin"
+	"github.com/paktek123/hadd/internal/errors"
+	"github.com/paktek123/hadd/internal/host"
+	"github.com/paktek123/hadd/internal/pagination"
+	ppagination "github.com/paktek123/hadd/internal/pagination/plugin"
+	"github.com/paktek123/hadd/internal/plugin"
 )
 
 // ListHosts lists up to page size hosts, filtering out entries that

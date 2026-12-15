@@ -6,7 +6,7 @@ package bsr_test
 import (
 	"testing"
 
-	"github.com/paktek123/boundary-unlimited/internal/bsr"
+	"github.com/paktek123/hadd/internal/bsr"
 	"github.com/stretchr/testify/assert"
 )
 

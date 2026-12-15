@@ -6,12 +6,12 @@ package ssh
 import (
 	"context"
 
-	"github.com/paktek123/boundary-unlimited/internal/errors"
-	services "github.com/paktek123/boundary-unlimited/internal/gen/controller/servers/services"
-	"github.com/paktek123/boundary-unlimited/internal/guardrails"
-	"github.com/paktek123/boundary-unlimited/internal/masking"
+	"github.com/paktek123/hadd/internal/errors"
+	services "github.com/paktek123/hadd/internal/gen/controller/servers/services"
+	"github.com/paktek123/hadd/internal/guardrails"
+	"github.com/paktek123/hadd/internal/masking"
 
-	"github.com/paktek123/boundary-unlimited/internal/daemon/worker/proxy/rulesets"
+	"github.com/paktek123/hadd/internal/daemon/worker/proxy/rulesets"
 )
 
 // recomputeRuleSetHash recomputes the hash of a delivered set from its wire

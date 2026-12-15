@@ -12,12 +12,12 @@ import (
 	wrapping "github.com/hashicorp/go-kms-wrapping/v2"
 	aead "github.com/hashicorp/go-kms-wrapping/v2/aead"
 	"github.com/mr-tron/base58"
-	"github.com/paktek123/boundary-unlimited/internal/auth/oidc/request"
-	"github.com/paktek123/boundary-unlimited/internal/authtoken"
-	"github.com/paktek123/boundary-unlimited/internal/errors"
-	"github.com/paktek123/boundary-unlimited/internal/iam"
-	"github.com/paktek123/boundary-unlimited/internal/kms"
-	"github.com/paktek123/boundary-unlimited/internal/libs/crypto"
+	"github.com/paktek123/hadd/internal/auth/oidc/request"
+	"github.com/paktek123/hadd/internal/authtoken"
+	"github.com/paktek123/hadd/internal/errors"
+	"github.com/paktek123/hadd/internal/iam"
+	"github.com/paktek123/hadd/internal/kms"
+	"github.com/paktek123/hadd/internal/libs/crypto"
 	"google.golang.org/protobuf/proto"
 )
 

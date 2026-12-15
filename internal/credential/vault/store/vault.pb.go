@@ -14,7 +14,7 @@ package store
 
 import (
 	_ "github.com/hashicorp/boundary/sdk/pbs/controller/protooptions"
-	timestamp "github.com/paktek123/boundary-unlimited/internal/db/timestamp"
+	timestamp "github.com/paktek123/hadd/internal/db/timestamp"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	reflect "reflect"
@@ -1630,7 +1630,7 @@ const file_controller_storage_credential_vault_store_v1_vault_proto_rawDesc = ""
 	"\n" +
 	"vault_path\x18\b \x01(\tB \xc2\xdd)\x1c\n" +
 	"\tVaultPath\x12\x0fattributes.pathR\tvaultPath\x12'\n" +
-	"\x0fcredential_type\x18\t \x01(\tR\x0ecredentialTypeBOZMgithub.com/paktek123/boundary-unlimited/internal/credential/vault/store;storeb\x06proto3"
+	"\x0fcredential_type\x18\t \x01(\tR\x0ecredentialTypeBAZ?github.com/paktek123/hadd/internal/credential/vault/store;storeb\x06proto3"
 
 var (
 	file_controller_storage_credential_vault_store_v1_vault_proto_rawDescOnce sync.Once

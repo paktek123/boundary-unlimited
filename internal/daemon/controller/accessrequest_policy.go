@@ -7,7 +7,7 @@ import (
 	"errors"
 	"time"
 
-	"github.com/paktek123/boundary-unlimited/internal/accessrequest"
+	"github.com/paktek123/hadd/internal/accessrequest"
 )
 
 // newAccessRequestPolicy builds the approval policy from the access_requests

@@ -9,9 +9,9 @@ import (
 	"time"
 
 	"github.com/hashicorp/go-dbw"
-	"github.com/paktek123/boundary-unlimited/internal/db/timestamp"
-	"github.com/paktek123/boundary-unlimited/internal/oplog/oplog_test"
-	"github.com/paktek123/boundary-unlimited/internal/oplog/store"
+	"github.com/paktek123/hadd/internal/db/timestamp"
+	"github.com/paktek123/hadd/internal/oplog/oplog_test"
+	"github.com/paktek123/hadd/internal/oplog/store"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 	"google.golang.org/protobuf/proto"

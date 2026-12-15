@@ -7,10 +7,10 @@ import (
 	"context"
 	"testing"
 
-	atar "github.com/paktek123/boundary-unlimited/internal/alias/target"
-	"github.com/paktek123/boundary-unlimited/internal/db"
-	"github.com/paktek123/boundary-unlimited/internal/iam"
-	"github.com/paktek123/boundary-unlimited/internal/target/tcp"
+	atar "github.com/paktek123/hadd/internal/alias/target"
+	"github.com/paktek123/hadd/internal/db"
+	"github.com/paktek123/hadd/internal/iam"
+	"github.com/paktek123/hadd/internal/target/tcp"
 	"github.com/stretchr/testify/assert"
 )
 

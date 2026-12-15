@@ -7,8 +7,8 @@ import (
 	"fmt"
 
 	"github.com/hashicorp/go-bexpr"
-	"github.com/paktek123/boundary-unlimited/api/managedgroups"
-	"github.com/paktek123/boundary-unlimited/internal/cmd/base"
+	"github.com/paktek123/hadd/api/managedgroups"
+	"github.com/paktek123/hadd/internal/cmd/base"
 )
 
 const (

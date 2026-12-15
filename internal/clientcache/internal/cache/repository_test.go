@@ -10,8 +10,8 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/paktek123/boundary-unlimited/api/authtokens"
-	cachedb "github.com/paktek123/boundary-unlimited/internal/clientcache/internal/db"
+	"github.com/paktek123/hadd/api/authtokens"
+	cachedb "github.com/paktek123/hadd/internal/clientcache/internal/db"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )

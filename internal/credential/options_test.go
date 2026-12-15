@@ -8,11 +8,11 @@ import (
 	"testing"
 	"time"
 
-	"github.com/paktek123/boundary-unlimited/internal/db"
-	"github.com/paktek123/boundary-unlimited/internal/db/timestamp"
-	"github.com/paktek123/boundary-unlimited/internal/pagination"
-	"github.com/paktek123/boundary-unlimited/internal/util"
-	"github.com/paktek123/boundary-unlimited/internal/util/template"
+	"github.com/paktek123/hadd/internal/db"
+	"github.com/paktek123/hadd/internal/db/timestamp"
+	"github.com/paktek123/hadd/internal/pagination"
+	"github.com/paktek123/hadd/internal/util"
+	"github.com/paktek123/hadd/internal/util/template"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )

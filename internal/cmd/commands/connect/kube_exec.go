@@ -8,7 +8,7 @@ import (
 	"net/url"
 	"strings"
 
-	"github.com/paktek123/boundary-unlimited/api/targets"
+	"github.com/paktek123/hadd/api/targets"
 )
 
 // kubeCredentialMap returns the decoded json credential for a session

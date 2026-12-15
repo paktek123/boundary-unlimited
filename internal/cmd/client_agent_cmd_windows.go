@@ -7,8 +7,8 @@ package cmd
 
 import (
 	"github.com/mitchellh/cli"
-	"github.com/paktek123/boundary-unlimited/internal/cmd/base"
-	"github.com/paktek123/boundary-unlimited/internal/cmd/commands/clientagentcmd"
+	"github.com/paktek123/hadd/internal/cmd/base"
+	"github.com/paktek123/hadd/internal/cmd/commands/clientagentcmd"
 )
 
 func init() {

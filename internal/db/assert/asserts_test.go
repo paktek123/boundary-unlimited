@@ -10,7 +10,7 @@ import (
 	dbassert "github.com/hashicorp/dbassert"
 	gormAssert "github.com/hashicorp/dbassert/gorm"
 	"github.com/hashicorp/go-secure-stdlib/base62"
-	"github.com/paktek123/boundary-unlimited/internal/db"
+	"github.com/paktek123/hadd/internal/db"
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"

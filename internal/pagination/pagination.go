@@ -7,9 +7,9 @@ import (
 	"context"
 	"time"
 
-	"github.com/paktek123/boundary-unlimited/internal/boundary"
-	"github.com/paktek123/boundary-unlimited/internal/errors"
-	"github.com/paktek123/boundary-unlimited/internal/listtoken"
+	"github.com/paktek123/hadd/internal/boundary"
+	"github.com/paktek123/hadd/internal/errors"
+	"github.com/paktek123/hadd/internal/listtoken"
 )
 
 // ListResponse represents the response from the paginated list operation.

@@ -14,7 +14,7 @@ import (
 	"io"
 	"io/fs"
 
-	"github.com/paktek123/boundary-unlimited/internal/bsr/internal/is"
+	"github.com/paktek123/hadd/internal/bsr/internal/is"
 )
 
 const (

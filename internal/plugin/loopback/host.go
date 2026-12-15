@@ -9,7 +9,7 @@ import (
 
 	plgpb "github.com/hashicorp/boundary/sdk/pbs/plugin"
 	"github.com/mitchellh/mapstructure"
-	"github.com/paktek123/boundary-unlimited/internal/errors"
+	"github.com/paktek123/hadd/internal/errors"
 )
 
 var _ plgpb.HostPluginServiceServer = (*TestPluginHostServer)(nil)

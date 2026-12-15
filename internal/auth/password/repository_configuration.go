@@ -7,11 +7,11 @@ import (
 	"context"
 	"database/sql"
 
-	"github.com/paktek123/boundary-unlimited/internal/auth/password/store"
-	"github.com/paktek123/boundary-unlimited/internal/db"
-	"github.com/paktek123/boundary-unlimited/internal/errors"
-	"github.com/paktek123/boundary-unlimited/internal/kms"
-	"github.com/paktek123/boundary-unlimited/internal/oplog"
+	"github.com/paktek123/hadd/internal/auth/password/store"
+	"github.com/paktek123/hadd/internal/db"
+	"github.com/paktek123/hadd/internal/errors"
+	"github.com/paktek123/hadd/internal/kms"
+	"github.com/paktek123/hadd/internal/oplog"
 )
 
 // A Configuration is an interface holding one of the configuration types

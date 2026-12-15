@@ -6,7 +6,7 @@ package target_test
 import (
 	"testing"
 
-	"github.com/paktek123/boundary-unlimited/internal/target"
+	"github.com/paktek123/hadd/internal/target"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )

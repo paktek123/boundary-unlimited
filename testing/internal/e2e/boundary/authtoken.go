@@ -9,8 +9,8 @@ import (
 	"fmt"
 	"testing"
 
-	"github.com/paktek123/boundary-unlimited/api/authtokens"
-	"github.com/paktek123/boundary-unlimited/testing/internal/e2e"
+	"github.com/paktek123/hadd/api/authtokens"
+	"github.com/paktek123/hadd/testing/internal/e2e"
 	"github.com/stretchr/testify/require"
 )
 

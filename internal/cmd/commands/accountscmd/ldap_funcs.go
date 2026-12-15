@@ -4,8 +4,8 @@
 package accountscmd
 
 import (
-	"github.com/paktek123/boundary-unlimited/api/accounts"
-	"github.com/paktek123/boundary-unlimited/internal/cmd/base"
+	"github.com/paktek123/hadd/api/accounts"
+	"github.com/paktek123/hadd/internal/cmd/base"
 )
 
 const (

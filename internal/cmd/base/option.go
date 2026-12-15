@@ -6,8 +6,8 @@ package base
 import (
 	"github.com/hashicorp/boundary/sdk/pbs/plugin"
 	wrapping "github.com/hashicorp/go-kms-wrapping/v2"
-	"github.com/paktek123/boundary-unlimited/internal/event"
-	"github.com/paktek123/boundary-unlimited/internal/iam"
+	"github.com/paktek123/hadd/internal/event"
+	"github.com/paktek123/hadd/internal/iam"
 )
 
 // GetOpts - iterate the inbound Options and return a struct.

@@ -10,10 +10,10 @@ import (
 	"time"
 
 	"github.com/google/go-cmp/cmp"
-	"github.com/paktek123/boundary-unlimited/internal/listtoken"
-	"github.com/paktek123/boundary-unlimited/internal/pagination"
-	"github.com/paktek123/boundary-unlimited/internal/plugin"
-	"github.com/paktek123/boundary-unlimited/internal/types/resource"
+	"github.com/paktek123/hadd/internal/listtoken"
+	"github.com/paktek123/hadd/internal/pagination"
+	"github.com/paktek123/hadd/internal/plugin"
+	"github.com/paktek123/hadd/internal/types/resource"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )

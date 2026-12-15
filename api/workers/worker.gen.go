@@ -11,8 +11,8 @@ import (
 	"net/url"
 	"time"
 
-	"github.com/paktek123/boundary-unlimited/api"
-	"github.com/paktek123/boundary-unlimited/api/scopes"
+	"github.com/paktek123/hadd/api"
+	"github.com/paktek123/hadd/api/scopes"
 )
 
 type Worker struct {

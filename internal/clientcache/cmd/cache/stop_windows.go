@@ -13,10 +13,10 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/paktek123/boundary-unlimited/api"
-	"github.com/paktek123/boundary-unlimited/internal/clientcache/internal/client"
-	"github.com/paktek123/boundary-unlimited/internal/clientcache/internal/daemon"
-	"github.com/paktek123/boundary-unlimited/internal/util"
+	"github.com/paktek123/hadd/api"
+	"github.com/paktek123/hadd/internal/clientcache/internal/client"
+	"github.com/paktek123/hadd/internal/clientcache/internal/daemon"
+	"github.com/paktek123/hadd/internal/util"
 )
 
 // stop will send a term signal to the cache to shut down.

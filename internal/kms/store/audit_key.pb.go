@@ -10,7 +10,7 @@
 package store
 
 import (
-	timestamp "github.com/paktek123/boundary-unlimited/internal/db/timestamp"
+	timestamp "github.com/paktek123/hadd/internal/db/timestamp"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	reflect "reflect"
@@ -222,7 +222,7 @@ const file_controller_storage_kms_store_v1_audit_key_proto_rawDesc = "" +
 	"\x06ct_key\x182 \x01(\fR\x05ctKey\x12\x18\n" +
 	"\aversion\x18< \x01(\rR\aversion\x12K\n" +
 	"\vcreate_time\x18F \x01(\v2*.controller.storage.timestamp.v1.TimestampR\n" +
-	"createTimeBBZ@github.com/paktek123/boundary-unlimited/internal/kms/store;storeb\x06proto3"
+	"createTimeB4Z2github.com/paktek123/hadd/internal/kms/store;storeb\x06proto3"
 
 var (
 	file_controller_storage_kms_store_v1_audit_key_proto_rawDescOnce sync.Once

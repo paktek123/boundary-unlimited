@@ -8,9 +8,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/paktek123/boundary-unlimited/internal/session"
-	"github.com/paktek123/boundary-unlimited/testing/internal/e2e"
-	"github.com/paktek123/boundary-unlimited/testing/internal/e2e/boundary"
+	"github.com/paktek123/hadd/internal/session"
+	"github.com/paktek123/hadd/testing/internal/e2e"
+	"github.com/paktek123/hadd/testing/internal/e2e/boundary"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )

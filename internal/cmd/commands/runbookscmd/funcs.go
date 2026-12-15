@@ -8,8 +8,8 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/paktek123/boundary-unlimited/api"
-	"github.com/paktek123/boundary-unlimited/api/runbooks"
+	"github.com/paktek123/hadd/api"
+	"github.com/paktek123/hadd/api/runbooks"
 )
 
 // printItemTable renders a runbook as a table. It prints only the pinned

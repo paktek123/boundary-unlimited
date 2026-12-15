@@ -6,7 +6,7 @@ package vault
 import (
 	"context"
 
-	"github.com/paktek123/boundary-unlimited/internal/credential"
+	"github.com/paktek123/hadd/internal/credential"
 )
 
 func init() {

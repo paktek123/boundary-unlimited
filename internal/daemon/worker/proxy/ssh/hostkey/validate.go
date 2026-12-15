@@ -11,8 +11,8 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/paktek123/boundary-unlimited/internal/errors"
-	"github.com/paktek123/boundary-unlimited/internal/target/ssh/hostkeypolicy"
+	"github.com/paktek123/hadd/internal/errors"
+	"github.com/paktek123/hadd/internal/target/ssh/hostkeypolicy"
 	"golang.org/x/crypto/ssh"
 )
 

@@ -10,7 +10,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/paktek123/boundary-unlimited/internal/guardrails"
+	"github.com/paktek123/hadd/internal/guardrails"
 	"golang.org/x/crypto/ssh"
 )
 

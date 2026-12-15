@@ -13,8 +13,8 @@ import (
 
 	wrapping "github.com/hashicorp/go-kms-wrapping/v2"
 	wrappingEd "github.com/hashicorp/go-kms-wrapping/v2/ed25519"
-	"github.com/paktek123/boundary-unlimited/internal/bsr/internal/is"
-	"github.com/paktek123/boundary-unlimited/internal/util"
+	"github.com/paktek123/hadd/internal/bsr/internal/is"
+	"github.com/paktek123/hadd/internal/util"
 
 	"github.com/hashicorp/go-kms-wrapping/v2/aead"
 	"github.com/hashicorp/go-kms-wrapping/v2/extras/crypto"

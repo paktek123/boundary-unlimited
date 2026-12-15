@@ -8,8 +8,8 @@ import (
 	"fmt"
 	"runtime/trace"
 
-	"github.com/paktek123/boundary-unlimited/globals"
-	"github.com/paktek123/boundary-unlimited/internal/daemon/controller/handlers"
+	"github.com/paktek123/hadd/globals"
+	"github.com/paktek123/hadd/internal/daemon/controller/handlers"
 	"google.golang.org/protobuf/proto"
 	"google.golang.org/protobuf/reflect/protoreflect"
 	"google.golang.org/protobuf/types/known/structpb"

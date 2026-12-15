@@ -18,9 +18,9 @@ import (
 	cleanhttp "github.com/hashicorp/go-cleanhttp"
 	"github.com/hashicorp/go-secure-stdlib/base62"
 	"github.com/hashicorp/go-secure-stdlib/temperror"
-	"github.com/paktek123/boundary-unlimited/api"
-	"github.com/paktek123/boundary-unlimited/api/sessions"
-	"github.com/paktek123/boundary-unlimited/api/targets"
+	"github.com/paktek123/hadd/api"
+	"github.com/paktek123/hadd/api/sessions"
+	"github.com/paktek123/hadd/api/targets"
 	ua "go.uber.org/atomic"
 )
 

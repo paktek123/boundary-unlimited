@@ -7,9 +7,9 @@ import (
 	"context"
 	"testing"
 
-	"github.com/paktek123/boundary-unlimited/internal/db"
-	"github.com/paktek123/boundary-unlimited/internal/storage/plugin/store"
-	"github.com/paktek123/boundary-unlimited/internal/storage/storagebucketcredential"
+	"github.com/paktek123/hadd/internal/db"
+	"github.com/paktek123/hadd/internal/storage/plugin/store"
+	"github.com/paktek123/hadd/internal/storage/storagebucketcredential"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 	"google.golang.org/protobuf/types/known/structpb"

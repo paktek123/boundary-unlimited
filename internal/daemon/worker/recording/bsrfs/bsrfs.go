@@ -19,7 +19,7 @@ import (
 	"os"
 	"path"
 
-	"github.com/paktek123/boundary-unlimited/internal/storage"
+	"github.com/paktek123/hadd/internal/storage"
 )
 
 // Store is the subset of *scratch.Store used by the adapter.

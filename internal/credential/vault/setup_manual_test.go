@@ -14,17 +14,17 @@ import (
 	"time"
 
 	"github.com/hashicorp/go-hclog"
-	"github.com/paktek123/boundary-unlimited/api/credentiallibraries"
-	"github.com/paktek123/boundary-unlimited/api/credentialstores"
-	"github.com/paktek123/boundary-unlimited/api/hosts"
-	"github.com/paktek123/boundary-unlimited/api/targets"
-	"github.com/paktek123/boundary-unlimited/internal/cmd/config"
-	"github.com/paktek123/boundary-unlimited/internal/credential/vault"
-	"github.com/paktek123/boundary-unlimited/internal/daemon/controller"
-	"github.com/paktek123/boundary-unlimited/internal/daemon/worker"
+	"github.com/paktek123/hadd/api/credentiallibraries"
+	"github.com/paktek123/hadd/api/credentialstores"
+	"github.com/paktek123/hadd/api/hosts"
+	"github.com/paktek123/hadd/api/targets"
+	"github.com/paktek123/hadd/internal/cmd/config"
+	"github.com/paktek123/hadd/internal/credential/vault"
+	"github.com/paktek123/hadd/internal/daemon/controller"
+	"github.com/paktek123/hadd/internal/daemon/worker"
 	"github.com/stretchr/testify/require"
 
-	_ "github.com/paktek123/boundary-unlimited/internal/daemon/controller/handlers/targets/tcp"
+	_ "github.com/paktek123/hadd/internal/daemon/controller/handlers/targets/tcp"
 )
 
 func TestSetupSleepyDevEnvironment(t *testing.T) {

@@ -36,10 +36,10 @@ import (
 	"io"
 
 	"github.com/jackc/pgx/v5/pgconn"
-	"github.com/paktek123/boundary-unlimited/internal/db/schema/internal/log"
-	"github.com/paktek123/boundary-unlimited/internal/db/schema/migration"
-	"github.com/paktek123/boundary-unlimited/internal/db/schema/migrations"
-	"github.com/paktek123/boundary-unlimited/internal/errors"
+	"github.com/paktek123/hadd/internal/db/schema/internal/log"
+	"github.com/paktek123/hadd/internal/db/schema/migration"
+	"github.com/paktek123/hadd/internal/db/schema/migrations"
+	"github.com/paktek123/hadd/internal/errors"
 )
 
 // schemaAccessLockId is a Lock key used to ensure a single boundary binary is operating

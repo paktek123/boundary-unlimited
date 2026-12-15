@@ -12,10 +12,10 @@ import (
 	"testing"
 
 	"github.com/hashicorp/go-secure-stdlib/listenerutil"
-	"github.com/paktek123/boundary-unlimited/internal/cmd/base"
-	"github.com/paktek123/boundary-unlimited/internal/daemon/cluster/handlers"
-	"github.com/paktek123/boundary-unlimited/internal/daemon/worker/session"
-	pbs "github.com/paktek123/boundary-unlimited/internal/gen/controller/servers/services"
+	"github.com/paktek123/hadd/internal/cmd/base"
+	"github.com/paktek123/hadd/internal/daemon/cluster/handlers"
+	"github.com/paktek123/hadd/internal/daemon/worker/session"
+	pbs "github.com/paktek123/hadd/internal/gen/controller/servers/services"
 	"github.com/stretchr/testify/require"
 )
 

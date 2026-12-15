@@ -10,9 +10,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/paktek123/boundary-unlimited/api"
-	"github.com/paktek123/boundary-unlimited/api/sessions"
-	"github.com/paktek123/boundary-unlimited/internal/cmd/base"
+	"github.com/paktek123/hadd/api"
+	"github.com/paktek123/hadd/api/sessions"
+	"github.com/paktek123/hadd/internal/cmd/base"
 )
 
 const (

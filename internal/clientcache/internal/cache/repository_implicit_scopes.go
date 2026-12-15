@@ -8,8 +8,8 @@ import (
 	"fmt"
 	"slices"
 
-	"github.com/paktek123/boundary-unlimited/api/scopes"
-	"github.com/paktek123/boundary-unlimited/internal/errors"
+	"github.com/paktek123/hadd/api/scopes"
+	"github.com/paktek123/hadd/internal/errors"
 )
 
 func (r *Repository) ListImplicitScopes(ctx context.Context, authTokenId string, opt ...Option) (*SearchResult, error) {

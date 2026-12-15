@@ -13,7 +13,7 @@ import (
 	"github.com/hashicorp/eventlogger/formatter_filters/cloudevents"
 	"github.com/hashicorp/go-bexpr"
 	wrapping "github.com/hashicorp/go-kms-wrapping/v2"
-	filterpkg "github.com/paktek123/boundary-unlimited/internal/filter"
+	filterpkg "github.com/paktek123/hadd/internal/filter"
 )
 
 // cloudEventsFormatterFilter represents an eventlogger.cloudEventsFormatterFilter which filters events based on allow and

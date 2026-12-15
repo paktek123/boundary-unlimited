@@ -16,12 +16,12 @@ import (
 	"time"
 
 	"github.com/coder/websocket"
-	apiproxy "github.com/paktek123/boundary-unlimited/api/proxy"
-	"github.com/paktek123/boundary-unlimited/api/targets"
-	"github.com/paktek123/boundary-unlimited/internal/daemon/controller"
-	"github.com/paktek123/boundary-unlimited/internal/daemon/controller/common"
-	"github.com/paktek123/boundary-unlimited/internal/daemon/worker"
-	"github.com/paktek123/boundary-unlimited/internal/session"
+	apiproxy "github.com/paktek123/hadd/api/proxy"
+	"github.com/paktek123/hadd/api/targets"
+	"github.com/paktek123/hadd/internal/daemon/controller"
+	"github.com/paktek123/hadd/internal/daemon/controller/common"
+	"github.com/paktek123/hadd/internal/daemon/worker"
+	"github.com/paktek123/hadd/internal/session"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )

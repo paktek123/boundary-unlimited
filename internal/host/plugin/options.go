@@ -4,8 +4,8 @@
 package plugin
 
 import (
-	"github.com/paktek123/boundary-unlimited/internal/db"
-	"github.com/paktek123/boundary-unlimited/internal/pagination"
+	"github.com/paktek123/hadd/internal/db"
+	"github.com/paktek123/hadd/internal/pagination"
 	"google.golang.org/protobuf/types/known/structpb"
 )
 

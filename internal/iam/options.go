@@ -6,8 +6,8 @@ package iam
 import (
 	"io"
 
-	"github.com/paktek123/boundary-unlimited/internal/db"
-	"github.com/paktek123/boundary-unlimited/internal/pagination"
+	"github.com/paktek123/hadd/internal/db"
+	"github.com/paktek123/hadd/internal/pagination"
 )
 
 // getOpts - iterate the inbound Options and return a struct

@@ -10,7 +10,7 @@ import (
 	"strings"
 
 	"github.com/hashicorp/go-secure-stdlib/listenerutil"
-	"github.com/paktek123/boundary-unlimited/internal/errors"
+	"github.com/paktek123/hadd/internal/errors"
 )
 
 // ClientIpFromRequest will determine the client IP of the http request

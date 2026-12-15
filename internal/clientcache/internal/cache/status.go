@@ -9,8 +9,8 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/paktek123/boundary-unlimited/internal/errors"
-	"github.com/paktek123/boundary-unlimited/internal/util"
+	"github.com/paktek123/hadd/internal/errors"
+	"github.com/paktek123/hadd/internal/util"
 )
 
 // RefreshTokenStatus is the status of a resource token

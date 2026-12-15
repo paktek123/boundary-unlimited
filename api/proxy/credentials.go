@@ -7,7 +7,7 @@ import (
 	"errors"
 
 	"github.com/mitchellh/mapstructure"
-	"github.com/paktek123/boundary-unlimited/api/targets"
+	"github.com/paktek123/hadd/api/targets"
 )
 
 const (

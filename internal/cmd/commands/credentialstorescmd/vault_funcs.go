@@ -8,8 +8,8 @@ import (
 
 	"github.com/hashicorp/go-bexpr"
 	"github.com/hashicorp/go-secure-stdlib/parseutil"
-	"github.com/paktek123/boundary-unlimited/api/credentialstores"
-	"github.com/paktek123/boundary-unlimited/internal/cmd/base"
+	"github.com/paktek123/hadd/api/credentialstores"
+	"github.com/paktek123/hadd/internal/cmd/base"
 )
 
 func init() {

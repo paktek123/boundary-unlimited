@@ -9,10 +9,10 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/paktek123/boundary-unlimited/internal/clientcache/internal/cache"
-	"github.com/paktek123/boundary-unlimited/internal/errors"
-	"github.com/paktek123/boundary-unlimited/internal/util"
-	"github.com/paktek123/boundary-unlimited/version"
+	"github.com/paktek123/hadd/internal/clientcache/internal/cache"
+	"github.com/paktek123/hadd/internal/errors"
+	"github.com/paktek123/hadd/internal/util"
+	"github.com/paktek123/hadd/version"
 )
 
 // RefreshTokenStatus is the status of a resource token

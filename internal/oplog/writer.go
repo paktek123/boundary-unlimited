@@ -9,7 +9,7 @@ import (
 
 	"github.com/hashicorp/go-dbw"
 
-	"github.com/paktek123/boundary-unlimited/internal/errors"
+	"github.com/paktek123/hadd/internal/errors"
 )
 
 // Writer provides a database writer for oplog operations

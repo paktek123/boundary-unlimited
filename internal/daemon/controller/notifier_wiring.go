@@ -8,10 +8,10 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/paktek123/boundary-unlimited/internal/errors"
-	"github.com/paktek123/boundary-unlimited/internal/event"
-	"github.com/paktek123/boundary-unlimited/internal/notify"
-	"github.com/paktek123/boundary-unlimited/internal/notify/sender"
+	"github.com/paktek123/hadd/internal/errors"
+	"github.com/paktek123/hadd/internal/event"
+	"github.com/paktek123/hadd/internal/notify"
+	"github.com/paktek123/hadd/internal/notify/sender"
 )
 
 // errNotifierBuild is the only error text startup sees when the notifier

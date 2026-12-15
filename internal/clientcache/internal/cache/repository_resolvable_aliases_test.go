@@ -10,18 +10,18 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/paktek123/boundary-unlimited/api/aliases"
-	"github.com/paktek123/boundary-unlimited/api/authtokens"
-	"github.com/paktek123/boundary-unlimited/api/targets"
-	"github.com/paktek123/boundary-unlimited/globals"
-	cachedb "github.com/paktek123/boundary-unlimited/internal/clientcache/internal/db"
-	"github.com/paktek123/boundary-unlimited/internal/daemon/controller"
-	"github.com/paktek123/boundary-unlimited/internal/db"
+	"github.com/paktek123/hadd/api/aliases"
+	"github.com/paktek123/hadd/api/authtokens"
+	"github.com/paktek123/hadd/api/targets"
+	"github.com/paktek123/hadd/globals"
+	cachedb "github.com/paktek123/hadd/internal/clientcache/internal/db"
+	"github.com/paktek123/hadd/internal/daemon/controller"
+	"github.com/paktek123/hadd/internal/db"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 	"golang.org/x/exp/maps"
 
-	_ "github.com/paktek123/boundary-unlimited/internal/daemon/controller/handlers/targets/tcp"
+	_ "github.com/paktek123/hadd/internal/daemon/controller/handlers/targets/tcp"
 )
 
 func TestRepository_refreshAliases(t *testing.T) {

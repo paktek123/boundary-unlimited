@@ -8,10 +8,10 @@ import (
 	"errors"
 	"testing"
 
-	sshproxy "github.com/paktek123/boundary-unlimited/internal/daemon/worker/proxy/ssh"
-	"github.com/paktek123/boundary-unlimited/internal/daemon/worker/recording/scratch"
-	"github.com/paktek123/boundary-unlimited/internal/daemon/worker/recording/upload"
-	"github.com/paktek123/boundary-unlimited/internal/event"
+	sshproxy "github.com/paktek123/hadd/internal/daemon/worker/proxy/ssh"
+	"github.com/paktek123/hadd/internal/daemon/worker/recording/scratch"
+	"github.com/paktek123/hadd/internal/daemon/worker/recording/upload"
+	"github.com/paktek123/hadd/internal/event"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )

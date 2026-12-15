@@ -11,12 +11,12 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"github.com/paktek123/boundary-unlimited/internal/bsr"
-	"github.com/paktek123/boundary-unlimited/internal/bsr/kms"
-	bssh "github.com/paktek123/boundary-unlimited/internal/bsr/ssh"
-	"github.com/paktek123/boundary-unlimited/internal/daemon/worker/recording/finalize"
-	"github.com/paktek123/boundary-unlimited/internal/daemon/worker/recording/scratch"
-	"github.com/paktek123/boundary-unlimited/internal/daemon/worker/recording/upload"
+	"github.com/paktek123/hadd/internal/bsr"
+	"github.com/paktek123/hadd/internal/bsr/kms"
+	bssh "github.com/paktek123/hadd/internal/bsr/ssh"
+	"github.com/paktek123/hadd/internal/daemon/worker/recording/finalize"
+	"github.com/paktek123/hadd/internal/daemon/worker/recording/scratch"
+	"github.com/paktek123/hadd/internal/daemon/worker/recording/upload"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )

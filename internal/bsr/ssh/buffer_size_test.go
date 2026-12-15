@@ -11,12 +11,12 @@ import (
 	"testing"
 	"time"
 
-	"github.com/paktek123/boundary-unlimited/globals"
-	"github.com/paktek123/boundary-unlimited/internal/bsr"
-	"github.com/paktek123/boundary-unlimited/internal/bsr/internal/fstest"
-	"github.com/paktek123/boundary-unlimited/internal/bsr/kms"
-	"github.com/paktek123/boundary-unlimited/internal/db"
-	"github.com/paktek123/boundary-unlimited/internal/storage"
+	"github.com/paktek123/hadd/globals"
+	"github.com/paktek123/hadd/internal/bsr"
+	"github.com/paktek123/hadd/internal/bsr/internal/fstest"
+	"github.com/paktek123/hadd/internal/bsr/kms"
+	"github.com/paktek123/hadd/internal/db"
+	"github.com/paktek123/hadd/internal/storage"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )

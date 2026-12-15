@@ -14,11 +14,11 @@ import (
 	"github.com/hashicorp/boundary/sdk/pbs/plugin"
 	"github.com/hashicorp/go-secure-stdlib/parseutil"
 	"github.com/hashicorp/go-secure-stdlib/strutil"
-	"github.com/paktek123/boundary-unlimited/internal/event"
-	pb "github.com/paktek123/boundary-unlimited/internal/gen/controller/servers"
-	pbs "github.com/paktek123/boundary-unlimited/internal/gen/controller/servers/services"
-	"github.com/paktek123/boundary-unlimited/internal/server"
-	"github.com/paktek123/boundary-unlimited/version"
+	"github.com/paktek123/hadd/internal/event"
+	pb "github.com/paktek123/hadd/internal/gen/controller/servers"
+	pbs "github.com/paktek123/hadd/internal/gen/controller/servers/services"
+	"github.com/paktek123/hadd/internal/server"
+	"github.com/paktek123/hadd/version"
 	"google.golang.org/grpc/connectivity"
 )
 

@@ -14,11 +14,11 @@ import (
 	"testing"
 
 	"github.com/hashicorp/go-hclog"
-	"github.com/paktek123/boundary-unlimited/api"
-	"github.com/paktek123/boundary-unlimited/api/authtokens"
-	"github.com/paktek123/boundary-unlimited/internal/clientcache/internal/cache"
-	cachedb "github.com/paktek123/boundary-unlimited/internal/clientcache/internal/db"
-	"github.com/paktek123/boundary-unlimited/internal/cmd/base"
+	"github.com/paktek123/hadd/api"
+	"github.com/paktek123/hadd/api/authtokens"
+	"github.com/paktek123/hadd/internal/clientcache/internal/cache"
+	cachedb "github.com/paktek123/hadd/internal/clientcache/internal/db"
+	"github.com/paktek123/hadd/internal/cmd/base"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )

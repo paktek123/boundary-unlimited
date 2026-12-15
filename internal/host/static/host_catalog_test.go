@@ -10,9 +10,9 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/paktek123/boundary-unlimited/internal/db"
-	"github.com/paktek123/boundary-unlimited/internal/host/static/store"
-	"github.com/paktek123/boundary-unlimited/internal/iam"
+	"github.com/paktek123/hadd/internal/db"
+	"github.com/paktek123/hadd/internal/host/static/store"
+	"github.com/paktek123/hadd/internal/iam"
 )
 
 func TestHostCatalog_New(t *testing.T) {

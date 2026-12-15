@@ -7,8 +7,8 @@ import (
 	"fmt"
 	"strconv"
 
-	"github.com/paktek123/boundary-unlimited/api/policies"
-	"github.com/paktek123/boundary-unlimited/internal/cmd/base"
+	"github.com/paktek123/hadd/api/policies"
+	"github.com/paktek123/hadd/internal/cmd/base"
 )
 
 func init() {

@@ -4,7 +4,7 @@
 package auth
 
 import (
-	"github.com/paktek123/boundary-unlimited/internal/boundary"
+	"github.com/paktek123/hadd/internal/boundary"
 )
 
 // Domain defines the domain for the auth package.

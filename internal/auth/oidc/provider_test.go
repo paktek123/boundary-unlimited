@@ -10,7 +10,7 @@ import (
 	"testing"
 
 	"github.com/hashicorp/cap/oidc"
-	"github.com/paktek123/boundary-unlimited/internal/errors"
+	"github.com/paktek123/hadd/internal/errors"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )

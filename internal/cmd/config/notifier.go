@@ -9,7 +9,7 @@ import (
 
 	"github.com/hashicorp/hcl"
 	"github.com/hashicorp/hcl/hcl/ast"
-	"github.com/paktek123/boundary-unlimited/internal/notify/sender"
+	"github.com/paktek123/hadd/internal/notify/sender"
 )
 
 // notifierKeys are the only keys a notifier block accepts. There is no TLS

@@ -14,7 +14,7 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/paktek123/boundary-unlimited/internal/bsr"
+	"github.com/paktek123/hadd/internal/bsr"
 )
 
 func init() {

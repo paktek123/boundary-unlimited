@@ -4,7 +4,7 @@
 package hostcatalogscmd
 
 import (
-	"github.com/paktek123/boundary-unlimited/internal/cmd/base"
+	"github.com/paktek123/hadd/internal/cmd/base"
 )
 
 func (c *StaticCommand) extraStaticHelpFunc(helpMap map[string]func() string) string {

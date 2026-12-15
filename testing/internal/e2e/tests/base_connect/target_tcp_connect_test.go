@@ -12,9 +12,9 @@ import (
 	"github.com/stretchr/testify/require"
 
 	"github.com/hashicorp/go-secure-stdlib/base62"
-	"github.com/paktek123/boundary-unlimited/internal/target"
-	"github.com/paktek123/boundary-unlimited/testing/internal/e2e"
-	"github.com/paktek123/boundary-unlimited/testing/internal/e2e/boundary"
+	"github.com/paktek123/hadd/internal/target"
+	"github.com/paktek123/hadd/testing/internal/e2e"
+	"github.com/paktek123/hadd/testing/internal/e2e/boundary"
 )
 
 // TestCliTcpTargetConnectTargetBasic uses the boundary cli to create a number of

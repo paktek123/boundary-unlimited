@@ -9,12 +9,12 @@ import (
 	"strings"
 
 	"github.com/hashicorp/go-bexpr"
-	"github.com/paktek123/boundary-unlimited/api/aliases"
-	"github.com/paktek123/boundary-unlimited/api/scopes"
-	"github.com/paktek123/boundary-unlimited/api/sessions"
-	"github.com/paktek123/boundary-unlimited/api/targets"
-	"github.com/paktek123/boundary-unlimited/internal/errors"
-	"github.com/paktek123/boundary-unlimited/internal/util"
+	"github.com/paktek123/hadd/api/aliases"
+	"github.com/paktek123/hadd/api/scopes"
+	"github.com/paktek123/hadd/api/sessions"
+	"github.com/paktek123/hadd/api/targets"
+	"github.com/paktek123/hadd/internal/errors"
+	"github.com/paktek123/hadd/internal/util"
 )
 
 type SortBy string

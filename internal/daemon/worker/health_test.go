@@ -11,9 +11,9 @@ import (
 	"testing"
 
 	"github.com/google/go-cmp/cmp"
-	opsservices "github.com/paktek123/boundary-unlimited/internal/gen/ops/services"
-	pbhealth "github.com/paktek123/boundary-unlimited/internal/gen/worker/health"
-	"github.com/paktek123/boundary-unlimited/internal/server"
+	opsservices "github.com/paktek123/hadd/internal/gen/ops/services"
+	pbhealth "github.com/paktek123/hadd/internal/gen/worker/health"
+	"github.com/paktek123/hadd/internal/server"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 	"google.golang.org/protobuf/testing/protocmp"

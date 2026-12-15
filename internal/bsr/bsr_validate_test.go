@@ -9,10 +9,10 @@ import (
 	"fmt"
 	"testing"
 
-	"github.com/paktek123/boundary-unlimited/internal/bsr/internal/checksum"
-	"github.com/paktek123/boundary-unlimited/internal/bsr/internal/fstest"
-	"github.com/paktek123/boundary-unlimited/internal/bsr/kms"
-	"github.com/paktek123/boundary-unlimited/internal/storage"
+	"github.com/paktek123/hadd/internal/bsr/internal/checksum"
+	"github.com/paktek123/hadd/internal/bsr/internal/fstest"
+	"github.com/paktek123/hadd/internal/bsr/kms"
+	"github.com/paktek123/hadd/internal/storage"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )

@@ -8,10 +8,10 @@ import (
 	"fmt"
 	"io"
 
-	"github.com/paktek123/boundary-unlimited/internal/db"
-	"github.com/paktek123/boundary-unlimited/internal/errors"
-	"github.com/paktek123/boundary-unlimited/internal/scheduler"
-	"github.com/paktek123/boundary-unlimited/internal/util"
+	"github.com/paktek123/hadd/internal/db"
+	"github.com/paktek123/hadd/internal/errors"
+	"github.com/paktek123/hadd/internal/scheduler"
+	"github.com/paktek123/hadd/internal/util"
 )
 
 // RegisterJob registers the census job with the provided scheduler.

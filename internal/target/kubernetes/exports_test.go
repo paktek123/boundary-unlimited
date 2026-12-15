@@ -6,8 +6,8 @@ package kubernetes
 import (
 	"context"
 
-	"github.com/paktek123/boundary-unlimited/internal/target"
-	"github.com/paktek123/boundary-unlimited/internal/target/store"
+	"github.com/paktek123/hadd/internal/target"
+	"github.com/paktek123/hadd/internal/target/store"
 )
 
 // Expose functions and variables for tests.

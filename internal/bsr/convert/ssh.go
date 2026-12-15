@@ -10,10 +10,10 @@ import (
 	"io"
 	"time"
 
-	"github.com/paktek123/boundary-unlimited/internal/bsr"
-	"github.com/paktek123/boundary-unlimited/internal/bsr/convert/internal/asciicast"
-	"github.com/paktek123/boundary-unlimited/internal/bsr/internal/is"
-	"github.com/paktek123/boundary-unlimited/internal/bsr/ssh"
+	"github.com/paktek123/hadd/internal/bsr"
+	"github.com/paktek123/hadd/internal/bsr/convert/internal/asciicast"
+	"github.com/paktek123/hadd/internal/bsr/internal/is"
+	"github.com/paktek123/hadd/internal/bsr/ssh"
 )
 
 // sshChannelToAsciicast will convert a recording of an ssh channel from a BSR

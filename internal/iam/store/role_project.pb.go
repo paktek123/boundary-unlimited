@@ -11,7 +11,7 @@ package store
 
 import (
 	_ "github.com/hashicorp/boundary/sdk/pbs/controller/protooptions"
-	timestamp "github.com/paktek123/boundary-unlimited/internal/db/timestamp"
+	timestamp "github.com/paktek123/hadd/internal/db/timestamp"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	reflect "reflect"
@@ -173,7 +173,7 @@ const file_controller_storage_iam_store_v1_role_project_proto_rawDesc = "" +
 	"updateTime\x12\x18\n" +
 	"\aversion\x18\a \x01(\rR\aversion\x121\n" +
 	"\x15grant_this_role_scope\x18\b \x01(\bR\x12grantThisRoleScope\x12s\n" +
-	"!grant_this_role_scope_update_time\x18\t \x01(\v2*.controller.storage.timestamp.v1.TimestampR\x1cgrantThisRoleScopeUpdateTimeBBZ@github.com/paktek123/boundary-unlimited/internal/iam/store;storeb\x06proto3"
+	"!grant_this_role_scope_update_time\x18\t \x01(\v2*.controller.storage.timestamp.v1.TimestampR\x1cgrantThisRoleScopeUpdateTimeB4Z2github.com/paktek123/hadd/internal/iam/store;storeb\x06proto3"
 
 var (
 	file_controller_storage_iam_store_v1_role_project_proto_rawDescOnce sync.Once

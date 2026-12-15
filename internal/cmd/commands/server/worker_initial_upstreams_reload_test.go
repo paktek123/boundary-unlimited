@@ -12,9 +12,9 @@ import (
 	"time"
 
 	"github.com/mitchellh/cli"
-	"github.com/paktek123/boundary-unlimited/internal/daemon/controller"
-	"github.com/paktek123/boundary-unlimited/internal/server"
-	tc "github.com/paktek123/boundary-unlimited/testing/controller"
+	"github.com/paktek123/hadd/internal/daemon/controller"
+	"github.com/paktek123/hadd/internal/server"
+	tc "github.com/paktek123/hadd/testing/controller"
 	"github.com/stretchr/testify/require"
 	"go.uber.org/atomic"
 )

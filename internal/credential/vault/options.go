@@ -7,7 +7,7 @@ import (
 	"crypto/rand"
 	"io"
 
-	"github.com/paktek123/boundary-unlimited/globals"
+	"github.com/paktek123/hadd/globals"
 )
 
 // getOpts - iterate the inbound Options and return a struct

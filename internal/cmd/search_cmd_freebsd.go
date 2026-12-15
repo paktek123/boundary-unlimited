@@ -7,10 +7,10 @@ package cmd
 
 import (
 	"github.com/mitchellh/cli"
-	"github.com/paktek123/boundary-unlimited/internal/clientcache/cmd/cache"
-	"github.com/paktek123/boundary-unlimited/internal/clientcache/cmd/search"
-	"github.com/paktek123/boundary-unlimited/internal/cmd/base"
-	"github.com/paktek123/boundary-unlimited/internal/cmd/wrapper"
+	"github.com/paktek123/hadd/internal/clientcache/cmd/cache"
+	"github.com/paktek123/hadd/internal/clientcache/cmd/search"
+	"github.com/paktek123/hadd/internal/cmd/base"
+	"github.com/paktek123/hadd/internal/cmd/wrapper"
 )
 
 func init() {

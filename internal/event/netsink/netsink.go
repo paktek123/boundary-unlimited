@@ -29,13 +29,13 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/paktek123/boundary-unlimited/internal/event"
-	"github.com/paktek123/boundary-unlimited/internal/event/httpsink"
-	"github.com/paktek123/boundary-unlimited/internal/event/sinkqueue"
-	"github.com/paktek123/boundary-unlimited/internal/event/syslogfmt"
-	"github.com/paktek123/boundary-unlimited/internal/event/syslogsink"
-	"github.com/paktek123/boundary-unlimited/internal/netguard"
-	"github.com/paktek123/boundary-unlimited/internal/notify/sender"
+	"github.com/paktek123/hadd/internal/event"
+	"github.com/paktek123/hadd/internal/event/httpsink"
+	"github.com/paktek123/hadd/internal/event/sinkqueue"
+	"github.com/paktek123/hadd/internal/event/syslogfmt"
+	"github.com/paktek123/hadd/internal/event/syslogsink"
+	"github.com/paktek123/hadd/internal/netguard"
+	"github.com/paktek123/hadd/internal/notify/sender"
 )
 
 // Queue limits for network sinks. They sit below the sinkqueue hard limits.

@@ -20,7 +20,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/paktek123/boundary-unlimited/internal/errors"
+	"github.com/paktek123/hadd/internal/errors"
 	"golang.org/x/crypto/ssh"
 )
 

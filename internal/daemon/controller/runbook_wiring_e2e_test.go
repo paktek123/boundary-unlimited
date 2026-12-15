@@ -10,11 +10,11 @@ import (
 	"os"
 	"testing"
 
-	"github.com/paktek123/boundary-unlimited/api/roles"
-	"github.com/paktek123/boundary-unlimited/internal/cmd/config"
-	"github.com/paktek123/boundary-unlimited/internal/db"
-	"github.com/paktek123/boundary-unlimited/internal/runbook"
-	runbookdb "github.com/paktek123/boundary-unlimited/internal/runbook/db"
+	"github.com/paktek123/hadd/api/roles"
+	"github.com/paktek123/hadd/internal/cmd/config"
+	"github.com/paktek123/hadd/internal/db"
+	"github.com/paktek123/hadd/internal/runbook"
+	runbookdb "github.com/paktek123/hadd/internal/runbook/db"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )

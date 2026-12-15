@@ -10,8 +10,8 @@ import (
 	"time"
 
 	"github.com/hashicorp/nodeenrollment/types"
-	"github.com/paktek123/boundary-unlimited/internal/db"
-	"github.com/paktek123/boundary-unlimited/version"
+	"github.com/paktek123/hadd/internal/db"
+	"github.com/paktek123/hadd/version"
 )
 
 // getOpts - iterate the inbound Options and return a struct

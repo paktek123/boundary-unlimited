@@ -7,8 +7,8 @@ import (
 	"context"
 
 	"github.com/hashicorp/go-bexpr"
-	"github.com/paktek123/boundary-unlimited/internal/errors"
-	"github.com/paktek123/boundary-unlimited/internal/filter"
+	"github.com/paktek123/hadd/internal/errors"
+	"github.com/paktek123/hadd/internal/filter"
 )
 
 // filterItem captures all the different namespaces that can be used when

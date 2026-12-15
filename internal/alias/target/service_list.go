@@ -7,9 +7,9 @@ import (
 	"context"
 	"time"
 
-	"github.com/paktek123/boundary-unlimited/internal/errors"
-	"github.com/paktek123/boundary-unlimited/internal/pagination"
-	"github.com/paktek123/boundary-unlimited/internal/perms"
+	"github.com/paktek123/hadd/internal/errors"
+	"github.com/paktek123/hadd/internal/pagination"
+	"github.com/paktek123/hadd/internal/perms"
 )
 
 // ListAliases lists up to page size aliases, filtering out entries that

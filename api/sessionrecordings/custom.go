@@ -14,7 +14,7 @@ import (
 	"slices"
 	"strconv"
 
-	"github.com/paktek123/boundary-unlimited/api"
+	"github.com/paktek123/hadd/api"
 )
 
 // Download makes a Boundary request to download the requested session recording

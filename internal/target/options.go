@@ -9,11 +9,11 @@ import (
 	"net"
 	"time"
 
-	"github.com/paktek123/boundary-unlimited/globals"
-	talias "github.com/paktek123/boundary-unlimited/internal/alias/target"
-	intglobals "github.com/paktek123/boundary-unlimited/internal/globals"
-	"github.com/paktek123/boundary-unlimited/internal/pagination"
-	"github.com/paktek123/boundary-unlimited/internal/perms"
+	"github.com/paktek123/hadd/globals"
+	talias "github.com/paktek123/hadd/internal/alias/target"
+	intglobals "github.com/paktek123/hadd/internal/globals"
+	"github.com/paktek123/hadd/internal/pagination"
+	"github.com/paktek123/hadd/internal/perms"
 )
 
 // GetOpts - iterate the inbound Options and return a struct

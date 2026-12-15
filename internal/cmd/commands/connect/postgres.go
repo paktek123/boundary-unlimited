@@ -8,8 +8,8 @@ import (
 	"os"
 	"strings"
 
-	"github.com/paktek123/boundary-unlimited/api/proxy"
-	"github.com/paktek123/boundary-unlimited/internal/cmd/base"
+	"github.com/paktek123/hadd/api/proxy"
+	"github.com/paktek123/hadd/internal/cmd/base"
 	"github.com/posener/complete"
 )
 

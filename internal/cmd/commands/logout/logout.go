@@ -10,9 +10,9 @@ import (
 
 	nkeyring "github.com/jefferai/keyring"
 	"github.com/mitchellh/cli"
-	"github.com/paktek123/boundary-unlimited/api"
-	"github.com/paktek123/boundary-unlimited/api/authtokens"
-	"github.com/paktek123/boundary-unlimited/internal/cmd/base"
+	"github.com/paktek123/hadd/api"
+	"github.com/paktek123/hadd/api/authtokens"
+	"github.com/paktek123/hadd/internal/cmd/base"
 	"github.com/posener/complete"
 	zkeyring "github.com/zalando/go-keyring"
 )

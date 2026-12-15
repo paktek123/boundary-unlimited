@@ -13,11 +13,11 @@ import (
 	"path/filepath"
 	"reflect"
 
-	"github.com/paktek123/boundary-unlimited/internal/bsr"
-	"github.com/paktek123/boundary-unlimited/internal/bsr/kms"
-	"github.com/paktek123/boundary-unlimited/internal/daemon/worker/recording/finalize"
-	"github.com/paktek123/boundary-unlimited/internal/daemon/worker/recording/upload"
-	"github.com/paktek123/boundary-unlimited/internal/storage"
+	"github.com/paktek123/hadd/internal/bsr"
+	"github.com/paktek123/hadd/internal/bsr/kms"
+	"github.com/paktek123/hadd/internal/daemon/worker/recording/finalize"
+	"github.com/paktek123/hadd/internal/daemon/worker/recording/upload"
+	"github.com/paktek123/hadd/internal/storage"
 )
 
 // Errors of the recording finalizer. They are fixed classes: they never carry

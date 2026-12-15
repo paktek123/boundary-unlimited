@@ -9,9 +9,9 @@ import (
 	"embed"
 	"testing"
 
-	"github.com/paktek123/boundary-unlimited/internal/db/schema"
-	"github.com/paktek123/boundary-unlimited/internal/db/schema/internal/edition"
-	"github.com/paktek123/boundary-unlimited/internal/db/schema/migration"
+	"github.com/paktek123/hadd/internal/db/schema"
+	"github.com/paktek123/hadd/internal/db/schema/internal/edition"
+	"github.com/paktek123/hadd/internal/db/schema/migration"
 	"github.com/stretchr/testify/assert"
 )
 

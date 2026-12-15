@@ -4,8 +4,8 @@
 package pagination
 
 import (
-	"github.com/paktek123/boundary-unlimited/internal/db/timestamp"
-	"github.com/paktek123/boundary-unlimited/internal/types/resource"
+	"github.com/paktek123/hadd/internal/db/timestamp"
+	"github.com/paktek123/hadd/internal/types/resource"
 )
 
 // Item defines a subset of a boundary.Resource that can

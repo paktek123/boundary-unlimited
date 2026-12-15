@@ -10,9 +10,9 @@ import (
 	"testing"
 
 	"github.com/hashicorp/go-secure-stdlib/base62"
-	"github.com/paktek123/boundary-unlimited/api"
-	"github.com/paktek123/boundary-unlimited/api/users"
-	"github.com/paktek123/boundary-unlimited/testing/internal/e2e"
+	"github.com/paktek123/hadd/api"
+	"github.com/paktek123/hadd/api/users"
+	"github.com/paktek123/hadd/testing/internal/e2e"
 )
 
 // CreateUserApi creates a new user using the Go api.

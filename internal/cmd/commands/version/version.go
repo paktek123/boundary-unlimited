@@ -7,8 +7,8 @@ import (
 	"fmt"
 
 	"github.com/mitchellh/cli"
-	"github.com/paktek123/boundary-unlimited/internal/cmd/base"
-	ver "github.com/paktek123/boundary-unlimited/version"
+	"github.com/paktek123/hadd/internal/cmd/base"
+	ver "github.com/paktek123/hadd/version"
 	"github.com/posener/complete"
 )
 

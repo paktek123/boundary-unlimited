@@ -7,8 +7,8 @@ import (
 	"context"
 	"reflect"
 
-	"github.com/paktek123/boundary-unlimited/internal/accessrequest"
-	"github.com/paktek123/boundary-unlimited/internal/perms"
+	"github.com/paktek123/hadd/internal/accessrequest"
+	"github.com/paktek123/hadd/internal/perms"
 )
 
 // GrantOverlayProvider returns extra grants for a user in a scope, used by

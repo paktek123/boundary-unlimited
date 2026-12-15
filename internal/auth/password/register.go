@@ -6,7 +6,7 @@ package password
 import (
 	"context"
 
-	"github.com/paktek123/boundary-unlimited/internal/auth"
+	"github.com/paktek123/hadd/internal/auth"
 )
 
 func init() {

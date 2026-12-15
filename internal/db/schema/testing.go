@@ -4,8 +4,8 @@
 package schema
 
 import (
-	"github.com/paktek123/boundary-unlimited/internal/db/schema/internal/edition"
-	"github.com/paktek123/boundary-unlimited/internal/db/schema/migration"
+	"github.com/paktek123/hadd/internal/db/schema/internal/edition"
+	"github.com/paktek123/hadd/internal/db/schema/migration"
 )
 
 // PartialEditions is used by TestCreatePartialEditions. It is a map of edition

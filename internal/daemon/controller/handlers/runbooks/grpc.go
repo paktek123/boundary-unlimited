@@ -8,8 +8,8 @@ import (
 	"errors"
 
 	pb "github.com/hashicorp/boundary/sdk/pbs/controller/api/resources/runbooks"
-	"github.com/paktek123/boundary-unlimited/internal/gen/controller/api/services"
-	"github.com/paktek123/boundary-unlimited/internal/runbook"
+	"github.com/paktek123/hadd/internal/gen/controller/api/services"
+	"github.com/paktek123/hadd/internal/runbook"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 )

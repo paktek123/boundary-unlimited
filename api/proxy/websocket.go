@@ -16,7 +16,7 @@ import (
 	"github.com/coder/websocket"
 	pb "github.com/hashicorp/boundary/sdk/pbs/proxy"
 	"github.com/hashicorp/boundary/sdk/wspb"
-	"github.com/paktek123/boundary-unlimited/api/consts"
+	"github.com/paktek123/hadd/api/consts"
 )
 
 func (p *ClientProxy) getWsConn(ctx context.Context) (*websocket.Conn, error) {

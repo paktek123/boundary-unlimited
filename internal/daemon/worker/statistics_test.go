@@ -10,8 +10,8 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/paktek123/boundary-unlimited/internal/daemon/worker/session"
-	pbs "github.com/paktek123/boundary-unlimited/internal/gen/controller/servers/services"
+	"github.com/paktek123/hadd/internal/daemon/worker/session"
+	pbs "github.com/paktek123/hadd/internal/gen/controller/servers/services"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 	"google.golang.org/grpc"

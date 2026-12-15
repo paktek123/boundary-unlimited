@@ -12,7 +12,7 @@ import (
 	"time"
 
 	"github.com/mitchellh/cli"
-	"github.com/paktek123/boundary-unlimited/internal/cmd/config"
+	"github.com/paktek123/hadd/internal/cmd/config"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )

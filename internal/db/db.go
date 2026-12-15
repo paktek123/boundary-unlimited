@@ -12,8 +12,8 @@ import (
 
 	"github.com/hashicorp/go-dbw"
 	_ "github.com/jackc/pgx/v5"
-	"github.com/paktek123/boundary-unlimited/internal/errors"
-	"github.com/paktek123/boundary-unlimited/internal/event"
+	"github.com/paktek123/hadd/internal/errors"
+	"github.com/paktek123/hadd/internal/event"
 
 	"gorm.io/driver/postgres"
 )

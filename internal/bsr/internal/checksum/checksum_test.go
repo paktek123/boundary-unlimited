@@ -11,8 +11,8 @@ import (
 	"io/fs"
 	"testing"
 
-	"github.com/paktek123/boundary-unlimited/internal/bsr/internal/checksum"
-	"github.com/paktek123/boundary-unlimited/internal/bsr/internal/fstest"
+	"github.com/paktek123/hadd/internal/bsr/internal/checksum"
+	"github.com/paktek123/hadd/internal/bsr/internal/fstest"
 	"github.com/stretchr/testify/require"
 )
 

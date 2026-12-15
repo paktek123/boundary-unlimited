@@ -9,12 +9,12 @@ import (
 	"io/fs"
 	"testing"
 
-	"github.com/paktek123/boundary-unlimited/internal/bsr"
-	"github.com/paktek123/boundary-unlimited/internal/bsr/kms"
-	bssh "github.com/paktek123/boundary-unlimited/internal/bsr/ssh"
-	"github.com/paktek123/boundary-unlimited/internal/bsr/ssh/recorder"
-	"github.com/paktek123/boundary-unlimited/internal/daemon/worker/recording/scratch"
-	"github.com/paktek123/boundary-unlimited/internal/storage"
+	"github.com/paktek123/hadd/internal/bsr"
+	"github.com/paktek123/hadd/internal/bsr/kms"
+	bssh "github.com/paktek123/hadd/internal/bsr/ssh"
+	"github.com/paktek123/hadd/internal/bsr/ssh/recorder"
+	"github.com/paktek123/hadd/internal/daemon/worker/recording/scratch"
+	"github.com/paktek123/hadd/internal/storage"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )

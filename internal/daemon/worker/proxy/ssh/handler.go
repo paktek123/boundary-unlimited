@@ -11,10 +11,10 @@ import (
 	"sync"
 	"time"
 
-	"github.com/paktek123/boundary-unlimited/internal/daemon/worker/proxy/ssh/hostkey"
-	"github.com/paktek123/boundary-unlimited/internal/daemon/worker/proxy/ssh/injectauth"
-	"github.com/paktek123/boundary-unlimited/internal/errors"
-	"github.com/paktek123/boundary-unlimited/internal/masking"
+	"github.com/paktek123/hadd/internal/daemon/worker/proxy/ssh/hostkey"
+	"github.com/paktek123/hadd/internal/daemon/worker/proxy/ssh/injectauth"
+	"github.com/paktek123/hadd/internal/errors"
+	"github.com/paktek123/hadd/internal/masking"
 	"golang.org/x/crypto/ssh"
 )
 

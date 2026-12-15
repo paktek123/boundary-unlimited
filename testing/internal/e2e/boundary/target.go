@@ -10,10 +10,10 @@ import (
 	"testing"
 
 	"github.com/hashicorp/go-secure-stdlib/base62"
-	"github.com/paktek123/boundary-unlimited/api"
-	"github.com/paktek123/boundary-unlimited/api/targets"
-	"github.com/paktek123/boundary-unlimited/internal/target"
-	"github.com/paktek123/boundary-unlimited/testing/internal/e2e"
+	"github.com/paktek123/hadd/api"
+	"github.com/paktek123/hadd/api/targets"
+	"github.com/paktek123/hadd/internal/target"
+	"github.com/paktek123/hadd/testing/internal/e2e"
 )
 
 // ReadTargetApi uses the Go API to read a target given its id.

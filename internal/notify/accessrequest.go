@@ -8,7 +8,7 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/paktek123/boundary-unlimited/internal/accessrequest"
+	"github.com/paktek123/hadd/internal/accessrequest"
 )
 
 // Kind is the lifecycle step an access request notification reports.

@@ -8,7 +8,7 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/paktek123/boundary-unlimited/api"
+	"github.com/paktek123/hadd/api"
 )
 
 const (

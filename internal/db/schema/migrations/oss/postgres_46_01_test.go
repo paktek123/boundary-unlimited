@@ -9,12 +9,12 @@ import (
 	"fmt"
 	"testing"
 
-	"github.com/paktek123/boundary-unlimited/internal/db"
-	"github.com/paktek123/boundary-unlimited/internal/db/common"
-	"github.com/paktek123/boundary-unlimited/internal/db/schema/migration"
-	"github.com/paktek123/boundary-unlimited/internal/db/schema/migrations/oss"
-	"github.com/paktek123/boundary-unlimited/internal/db/schema/migrations/oss/internal/hook46001"
-	"github.com/paktek123/boundary-unlimited/testing/dbtest"
+	"github.com/paktek123/hadd/internal/db"
+	"github.com/paktek123/hadd/internal/db/common"
+	"github.com/paktek123/hadd/internal/db/schema/migration"
+	"github.com/paktek123/hadd/internal/db/schema/migrations/oss"
+	"github.com/paktek123/hadd/internal/db/schema/migrations/oss/internal/hook46001"
+	"github.com/paktek123/hadd/testing/dbtest"
 	"github.com/stretchr/testify/require"
 )
 
