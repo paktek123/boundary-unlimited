@@ -130,7 +130,7 @@ func (c *StaticCommand) Run(args []string) int {
 		switch c.Func {
 		case "create":
 			if c.FlagHostCatalogId == "" {
-				c.PrintCliError(errors.New("HostCatalog ID must be passed in via -host-catalog-id or BOUNDARY_HOST_CATALOG_ID"))
+				c.PrintCliError(errors.New("HostCatalog ID must be passed in via -host-catalog-id or HADD_HOST_CATALOG_ID"))
 				return base.CommandUserError
 			}
 		}

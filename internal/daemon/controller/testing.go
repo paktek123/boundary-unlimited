@@ -821,7 +821,7 @@ func TestControllerConfig(t testing.TB, ctx context.Context, tc *TestController,
 			createOpts = append(createOpts, base.WithSkipLdapAuthMethodCreation())
 		}
 		if !opts.DisableDatabaseTemplate {
-			createOpts = append(createOpts, base.WithDatabaseTemplate("boundary_template"))
+			createOpts = append(createOpts, base.WithDatabaseTemplate("hadd_template"))
 		}
 		if err := tc.b.CreateDevDatabase(ctx, createOpts...); err != nil {
 			t.Fatal(err)

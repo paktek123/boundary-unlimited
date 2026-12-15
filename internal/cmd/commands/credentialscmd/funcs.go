@@ -26,37 +26,37 @@ func (c *Command) extraHelpFunc(helpMap map[string]func() string) string {
 	switch c.Func {
 	case "":
 		return base.WrapForHelpText([]string{
-			"Usage: boundary credentials [sub command] [options] [args]",
+			"Usage: hadd credentials [sub command] [options] [args]",
 			"",
 			"  This command allows operations on Boundary credential resources. Example:",
 			"",
 			"    Read a credential:",
 			"",
-			`      $ boundary credentials read -id cred_1234567890`,
+			`      $ hadd credentials read -id cred_1234567890`,
 			"",
 			"  Please see the credentials subcommand help for detailed usage information.",
 		})
 	case "create":
 		helpStr = base.WrapForHelpText([]string{
-			"Usage: boundary credentials create [type] [sub command] [options] [args]",
+			"Usage: hadd credentials create [type] [sub command] [options] [args]",
 			"",
 			"  This command allows create operations on Boundary credential resources. Example:",
 			"",
 			"    Create a credential:",
 			"",
-			`      $ boundary credentials create username-password -credential-store-id cs_1234567890 -username user -password pass`,
+			`      $ hadd credentials create username-password -credential-store-id cs_1234567890 -username user -password pass`,
 			"",
 			"  Please see the typed subcommand help for detailed usage information.",
 		})
 	case "update":
 		helpStr = base.WrapForHelpText([]string{
-			"Usage: boundary credentials update [type] [sub command] [options] [args]",
+			"Usage: hadd credentials update [type] [sub command] [options] [args]",
 			"",
 			"  This command allows update operations on Boundary credential resources. Example:",
 			"",
 			"    Update a username/password credential:",
 			"",
-			`      $ boundary credentials update username-password -id cred_1234567890 -name devops -description "For DevOps usage"`,
+			`      $ hadd credentials update username-password -id cred_1234567890 -name devops -description "For DevOps usage"`,
 			"",
 			"  Please see the typed subcommand help for detailed usage information.",
 		})

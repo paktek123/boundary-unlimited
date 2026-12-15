@@ -83,6 +83,7 @@ where
 `
 
 func TestReloadControllerDatabase(t *testing.T) {
+	skipWithoutEmbeddedPlugins(t)
 	td := t.TempDir()
 
 	// Set the close time to something small
@@ -229,6 +230,7 @@ func TestReloadControllerDatabase(t *testing.T) {
 }
 
 func TestReloadControllerDatabase_InvalidNewDatabaseState(t *testing.T) {
+	skipWithoutEmbeddedPlugins(t)
 	td := t.TempDir()
 
 	// Create and migrate database A and B.

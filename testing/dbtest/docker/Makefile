@@ -40,9 +40,9 @@ database-up:
 		$(DOCKER_ARGS) \
 		--name $(TEST_CONTAINER_NAME) \
 		-p $(TEST_DB_PORT):5432 \
-		-e POSTGRES_PASSWORD=boundary \
-		-e POSTGRES_USER=boundary \
-		-e POSTGRES_DB=boundary \
+		-e POSTGRES_PASSWORD=hadd \
+		-e POSTGRES_USER=hadd \
+		-e POSTGRES_DB=hadd \
 		-e TEST_DATABASE_UP_WITH_OP=$(TEST_DATABASE_UP_WITH_OP) \
 		-e PGDATA=/pgdata \
 		--mount type=tmpfs,destination=/pgdata \
@@ -61,7 +61,7 @@ clean:
 	docker rm -v $(TEST_CONTAINER_NAME) || true
 
 generate-database-dumps:
-	BOUNDARY_DB_TEST_GENERATE_SESSION_BENCHMARK_TEMPLATE_DUMPS=1 go test \
+	HADD_DB_TEST_GENERATE_SESSION_BENCHMARK_TEMPLATE_DUMPS=1 go test \
 		-v \
 		-run '^TestGenerateSessionBenchmarkTemplateDumps$$' \
 		--timeout=1000h \

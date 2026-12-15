@@ -27,7 +27,7 @@ func (c *Command) Synopsis() string {
 
 func (c *Command) Help() string {
 	return base.WrapForHelpText([]string{
-		"Usage: boundary version",
+		"Usage: hadd version",
 		"",
 		"  This command displays the version of the local Boundary binary.",
 	}) + c.Flags().Help()

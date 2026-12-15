@@ -45,7 +45,7 @@ const BoundaryBenchmarksUserPassword = "testpassword"
 
 // Template Database Names
 const (
-	BoundaryTemplate                                 = "boundary_template"
+	BoundaryTemplate                                 = "hadd_template"
 	Template1                                        = "template1"
 	Boundary1000Sessions10ConnsPerSession10Template  = "boundary_session_1000_10_10_template"
 	Boundary1000Sessions10ConnsPerSession25Template  = "boundary_session_1000_10_25_template"
@@ -120,7 +120,7 @@ func StartUsingTemplate(dialect string, opt ...Option) (cleanup func() error, re
 	if dialect == "postgres" {
 		dialect = "pgx"
 	}
-	db, err := common.SqlOpen(dialect, fmt.Sprintf("postgres://boundary:boundary@%s:%s/boundary?sslmode=disable", testDBHost, testDBPort))
+	db, err := common.SqlOpen(dialect, fmt.Sprintf("postgres://hadd:hadd@%s:%s/hadd?sslmode=disable", testDBHost, testDBPort))
 	if err != nil {
 		return func() error { return nil }, "", "", fmt.Errorf("could not connect to source database: %w", err)
 	}
@@ -142,7 +142,7 @@ func StartUsingTemplate(dialect string, opt ...Option) (cleanup func() error, re
 		return func() error { return nil }, "", "", fmt.Errorf("could not create test database: %w", err)
 	}
 
-	url := fmt.Sprintf("postgres://boundary:boundary@127.0.0.1:%s/%s?sslmode=disable", testDBPort, dbname)
+	url := fmt.Sprintf("postgres://hadd:hadd@127.0.0.1:%s/%s?sslmode=disable", testDBPort, dbname)
 
 	cleanup = func() error {
 		return dropDatabase(dialect, dbname)
@@ -175,7 +175,7 @@ func dropDatabase(dialect, dbname string) error {
 		return fmt.Errorf("empty dbname")
 	}
 
-	db, err := common.SqlOpen(dialect, fmt.Sprintf("postgres://boundary:boundary@127.0.0.1:%s/boundary?sslmode=disable", testDBPort))
+	db, err := common.SqlOpen(dialect, fmt.Sprintf("postgres://hadd:hadd@127.0.0.1:%s/hadd?sslmode=disable", testDBPort))
 	if err != nil {
 		return err
 	}

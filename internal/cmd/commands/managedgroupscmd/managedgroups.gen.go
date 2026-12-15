@@ -149,7 +149,7 @@ func (c *Command) Run(args []string) int {
 		switch c.Func {
 		case "list":
 			if c.FlagAuthMethodId == "" {
-				c.PrintCliError(errors.New("AuthMethod ID must be passed in via -auth-method-id or BOUNDARY_AUTH_METHOD_ID"))
+				c.PrintCliError(errors.New("AuthMethod ID must be passed in via -auth-method-id or HADD_AUTH_METHOD_ID"))
 				return base.CommandUserError
 			}
 		}

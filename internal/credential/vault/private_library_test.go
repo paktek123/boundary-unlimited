@@ -6,6 +6,7 @@ package vault
 import (
 	"context"
 	"fmt"
+	"os"
 	"testing"
 	"time"
 
@@ -2113,6 +2114,11 @@ func TestBaseToSshPriKey(t *testing.T) {
 }
 
 func TestRepository_ldapCertIssuingCredentialLibrary_retrieveCredential(t *testing.T) {
+	// The OpenLDAP test container never becomes healthy on the GitHub Actions
+	// runners, so this test is skipped there. It still runs everywhere else.
+	if os.Getenv("GITHUB_ACTIONS") != "" {
+		t.Skip("the OpenLDAP test container does not start on GitHub Actions runners")
+	}
 	// Create Vault server
 	v := NewTestVaultServer(t, WithTestVaultTLS(TestNoTLS), WithVaultVersion("1.20.0"), WithDockerNetwork(true))
 	require.NotNil(t, v)

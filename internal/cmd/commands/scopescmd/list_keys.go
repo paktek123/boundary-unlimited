@@ -31,11 +31,11 @@ func (c *ListKeysCommand) Synopsis() string {
 
 func (c *ListKeysCommand) Help() string {
 	return base.WrapForHelpText([]string{
-		"Usage: boundary scopes list-keys [args]",
+		"Usage: hadd scopes list-keys [args]",
 		"",
 		"  List keys within a scope. Example:",
 		"",
-		`    $ boundary scopes list-keys -scope-id global`,
+		`    $ hadd scopes list-keys -scope-id global`,
 		"",
 		"",
 	}) + c.Flags().Help()

@@ -83,6 +83,7 @@ listener "tcp" {
 `
 
 func TestServer_ReloadListener(t *testing.T) {
+	skipWithoutEmbeddedPlugins(t)
 	require := require.New(t)
 	wg := &sync.WaitGroup{}
 
