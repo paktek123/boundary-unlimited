@@ -2521,6 +2521,10 @@ func TestRepository_EstimatedLibraryCount(t *testing.T) {
 	require.NoError(err)
 	require.NotNil(repo)
 
+	// Run analyze first: a table that was never analyzed estimates -1 rows.
+	_, err = sqlDb.ExecContext(ctx, "analyze")
+	require.NoError(err)
+
 	// Check total entries at start, expect 0
 	numItems, err := repo.EstimatedLibraryCount(ctx)
 	require.NoError(err)
