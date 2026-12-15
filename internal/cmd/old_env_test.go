@@ -18,16 +18,16 @@ import (
 func TestWarnOldEnv(t *testing.T) {
 	t.Setenv("BOUNDARY_TOKEN", "secret-token-value")
 	t.Setenv("BOUNDARY_ADDR", "http://old")
-	t.Setenv("BOUNDARY_UNLIMITED_ADDR", "http://new")
+	t.Setenv("HADD_ADDR", "http://new")
 	var out bytes.Buffer
 	warnOldEnv(&out)
-	assert.Contains(t, out.String(), "BOUNDARY_TOKEN is set but no longer read. Use BOUNDARY_UNLIMITED_TOKEN.")
+	assert.Contains(t, out.String(), "BOUNDARY_TOKEN is set but no longer read. Use HADD_TOKEN.")
 	assert.NotContains(t, out.String(), "secret-token-value")
 	assert.NotContains(t, out.String(), "BOUNDARY_ADDR")
 }
 
 // TestOldEnvSuffixesComplete keeps oldEnvSuffixes in step with the variables
-// the code reads: every BOUNDARY_UNLIMITED_<suffix> literal in the cmd and api
+// the code reads: every HADD_<suffix> literal in the cmd and api
 // sources must have its suffix in the list, so a script using the old
 // BOUNDARY_<suffix> name still gets the warning.
 func TestOldEnvSuffixesComplete(t *testing.T) {
@@ -35,7 +35,7 @@ func TestOldEnvSuffixesComplete(t *testing.T) {
 	for _, s := range oldEnvSuffixes {
 		listed[s] = true
 	}
-	re := regexp.MustCompile(`"BOUNDARY_UNLIMITED_([A-Z0-9_]+)"`)
+	re := regexp.MustCompile(`"HADD_([A-Z0-9_]+)"`)
 	found := map[string]bool{}
 	for _, root := range []string{".", filepath.Join("..", "..", "api")} {
 		err := filepath.WalkDir(root, func(p string, d fs.DirEntry, err error) error {
@@ -59,7 +59,7 @@ func TestOldEnvSuffixesComplete(t *testing.T) {
 		}
 	}
 	if len(found) == 0 {
-		t.Fatal("no BOUNDARY_UNLIMITED_ variables found; the scan is broken")
+		t.Fatal("no HADD_ variables found; the scan is broken")
 	}
 	for s := range found {
 		// Test-only switches are not part of the user-facing contract.
@@ -67,7 +67,7 @@ func TestOldEnvSuffixesComplete(t *testing.T) {
 			continue
 		}
 		if !listed[s] {
-			t.Errorf("BOUNDARY_UNLIMITED_%s is read but missing from oldEnvSuffixes", s)
+			t.Errorf("HADD_%s is read but missing from oldEnvSuffixes", s)
 		}
 	}
 }

@@ -18,7 +18,7 @@ UI_EDITION=$(make --no-print-directory edition)
 function rename_csp_placeholder() {
     local index="${UI_CLONE_DIR}/ui/admin/dist/index.html"
     if [ -f "${index}" ]; then
-        sed -i.bak 's/__BOUNDARY_CSP_NONCE__/__BOUNDARY_UNLIMITED_CSP_NONCE__/g' "${index}"
+        sed -i.bak 's/__BOUNDARY_CSP_NONCE__/__HADD_CSP_NONCE__/g' "${index}"
         rm -f "${index}.bak"
     fi
 }

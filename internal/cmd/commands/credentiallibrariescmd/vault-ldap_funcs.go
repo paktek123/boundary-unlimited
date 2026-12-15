@@ -59,22 +59,22 @@ func (c *VaultLdapCommand) extraVaultLdapHelpFunc(_ map[string]func() string) st
 	switch c.Func {
 	case "create":
 		helpStr = base.WrapForHelpText([]string{
-			"Usage: boundary-unlimited credential-libraries create vault-ldap -credential-store-id [options] [args]",
+			"Usage: hadd credential-libraries create vault-ldap -credential-store-id [options] [args]",
 			"",
 			"  Create a vault-ldap-type credential library. Example:",
 			"",
-			`    $ boundary-unlimited credential-libraries create vault-ldap -credential-store-id csvlt_1234567890 -vault-path "/ldap/static-cred/einstein"`,
+			`    $ hadd credential-libraries create vault-ldap -credential-store-id csvlt_1234567890 -vault-path "/ldap/static-cred/einstein"`,
 			"",
 			"",
 		})
 
 	case "update":
 		helpStr = base.WrapForHelpText([]string{
-			"Usage: boundary-unlimited credential-libraries update vault-ldap [options] [args]",
+			"Usage: hadd credential-libraries update vault-ldap [options] [args]",
 			"",
 			"  Update a vault-ldap-type credential library given its ID. Example:",
 			"",
-			`    $ boundary-unlimited credential-libraries update vault-ldap -id clvllt_1234567890 -name devops -description "For DevOps usage"`,
+			`    $ hadd credential-libraries update vault-ldap -id clvllt_1234567890 -name devops -description "For DevOps usage"`,
 			"",
 			"",
 		})

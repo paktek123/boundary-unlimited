@@ -33,22 +33,22 @@ func (c *LdapCommand) extraLdapHelpFunc(helpMap map[string]func() string) string
 	switch c.Func {
 	case "create":
 		helpStr = base.WrapForHelpText([]string{
-			"Usage: boundary-unlimited accounts create ldap [options] [args]",
+			"Usage: hadd accounts create ldap [options] [args]",
 			"",
 			"  Create an ldap-type account. Example:",
 			"",
-			`    $ boundary-unlimited accounts create ldap -login-name prodops -description "ldap account for ProdOps"`,
+			`    $ hadd accounts create ldap -login-name prodops -description "ldap account for ProdOps"`,
 			"",
 			"",
 		})
 
 	case "update":
 		helpStr = base.WrapForHelpText([]string{
-			"Usage: boundary-unlimited accounts update ldap [options] [args]",
+			"Usage: hadd accounts update ldap [options] [args]",
 			"",
 			"  Update an ldap-type account given its ID. Example:",
 			"",
-			`    $ boundary-unlimited accounts update ldap -id acctldap_1234567890 -name "devops" -description "ldap account for DevOps"`,
+			`    $ hadd accounts update ldap -id acctldap_1234567890 -name "devops" -description "ldap account for DevOps"`,
 			"",
 			"",
 		})

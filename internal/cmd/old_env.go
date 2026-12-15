@@ -9,7 +9,7 @@ import (
 	"os"
 )
 
-// oldEnvSuffixes are the variables read as BOUNDARY_UNLIMITED_<suffix> that
+// oldEnvSuffixes are the variables read as HADD_<suffix> that
 // were previously read as BOUNDARY_<suffix>.
 var oldEnvSuffixes = []string{
 	"ADDR",
@@ -107,7 +107,7 @@ var oldEnvSuffixes = []string{
 // would silently run with a stored token. Values are never printed.
 func warnOldEnv(w io.Writer) {
 	for _, suffix := range oldEnvSuffixes {
-		oldName, newName := "BOUNDARY_"+suffix, "BOUNDARY_UNLIMITED_"+suffix
+		oldName, newName := "BOUNDARY_"+suffix, "HADD_"+suffix
 		if _, ok := os.LookupEnv(oldName); !ok {
 			continue
 		}

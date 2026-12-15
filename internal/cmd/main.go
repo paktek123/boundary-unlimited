@@ -245,7 +245,7 @@ func RunCustom(args []string, runOpts *RunOptions) (exitCode int) {
 	// Set args back
 	if compLine != "" {
 		// We need to add back the program name as well
-		os.Setenv("COMP_LINE", strings.Join(append([]string{"boundary-unlimited"}, args...), " "))
+		os.Setenv("COMP_LINE", strings.Join(append([]string{"hadd"}, args...), " "))
 	}
 
 	initCommands(ui, serverCmdUi, runOpts)
@@ -253,11 +253,11 @@ func RunCustom(args []string, runOpts *RunOptions) (exitCode int) {
 	hiddenCommands := []string{"version"}
 
 	cli := &cli.CLI{
-		Name:     "boundary-unlimited",
+		Name:     "hadd",
 		Args:     args,
 		Commands: Commands,
 		HelpFunc: groupedHelpFunc(
-			cli.BasicHelpFunc("boundary-unlimited"),
+			cli.BasicHelpFunc("hadd"),
 		),
 		HelpWriter:                 runOpts.Stderr,
 		HiddenCommands:             hiddenCommands,
@@ -300,7 +300,7 @@ func groupedHelpFunc(f cli.HelpFunc) cli.HelpFunc {
 		var b bytes.Buffer
 		tw := tabwriter.NewWriter(&b, 0, 2, 6, ' ', 0)
 
-		fmt.Fprintf(tw, "Usage: boundary-unlimited <command> [args]\n")
+		fmt.Fprintf(tw, "Usage: hadd <command> [args]\n")
 
 		genericCommands := make([]string, 0, 3)
 		clientCommands := make([]string, 0, 9)

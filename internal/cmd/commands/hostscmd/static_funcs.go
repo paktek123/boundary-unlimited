@@ -30,22 +30,22 @@ func (c *StaticCommand) extraStaticHelpFunc(helpMap map[string]func() string) st
 	switch c.Func {
 	case "create":
 		helpStr = base.WrapForHelpText([]string{
-			"Usage: boundary-unlimited hosts create static [options] [args]",
+			"Usage: hadd hosts create static [options] [args]",
 			"",
 			"  Create a static-type host. Example:",
 			"",
-			`    $ boundary-unlimited hosts create static -name prodops -description "Static host for ProdOps" -address "127.0.0.1"`,
+			`    $ hadd hosts create static -name prodops -description "Static host for ProdOps" -address "127.0.0.1"`,
 			"",
 			"",
 		})
 
 	case "update":
 		helpStr = base.WrapForHelpText([]string{
-			"Usage: boundary-unlimited hosts update static [options] [args]",
+			"Usage: hadd hosts update static [options] [args]",
 			"",
 			"  Update a static-type host given its ID. Example:",
 			"",
-			`    $ boundary-unlimited hosts update static -id hst_1234567890 -name "devops" -description "Static host for DevOps" -address "10.20.30.40"`,
+			`    $ hadd hosts update static -id hst_1234567890 -name "devops" -description "Static host for DevOps" -address "10.20.30.40"`,
 			"",
 			"",
 		})

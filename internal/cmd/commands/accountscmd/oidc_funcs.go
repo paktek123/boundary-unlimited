@@ -35,22 +35,22 @@ func (c *OidcCommand) extraOidcHelpFunc(helpMap map[string]func() string) string
 	switch c.Func {
 	case "create":
 		helpStr = base.WrapForHelpText([]string{
-			"Usage: boundary-unlimited accounts create oidc [options] [args]",
+			"Usage: hadd accounts create oidc [options] [args]",
 			"",
 			"  Create a oidc-type account. Example:",
 			"",
-			`    $ boundary-unlimited accounts create oidc -subject "prodops" -description "Oidc account for ProdOps"`,
+			`    $ hadd accounts create oidc -subject "prodops" -description "Oidc account for ProdOps"`,
 			"",
 			"",
 		})
 
 	case "update":
 		helpStr = base.WrapForHelpText([]string{
-			"Usage: boundary-unlimited accounts update oidc [options] [args]",
+			"Usage: hadd accounts update oidc [options] [args]",
 			"",
 			"  Update a oidc-type account given its ID. Example:",
 			"",
-			`    $ boundary-unlimited accounts update oidc -id acctoidc_1234567890 -name "devops" -description "Oidc account for DevOps"`,
+			`    $ hadd accounts update oidc -id acctoidc_1234567890 -name "devops" -description "Oidc account for DevOps"`,
 			"",
 			"",
 		})

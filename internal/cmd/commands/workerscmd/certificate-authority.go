@@ -47,33 +47,33 @@ func (c *WorkerCACommand) Help() string {
 	switch c.Func {
 	case "read":
 		return base.WrapForHelpText([]string{
-			"Usage: boundary-unlimited workers certificate-authority read",
+			"Usage: hadd workers certificate-authority read",
 			"",
 			"  Read the certificate authority used to authorize Boundary workers:",
 			"",
-			`    $ boundary-unlimited workers certificate-authority read`,
+			`    $ hadd workers certificate-authority read`,
 			"",
 			"",
 		}) + c.Flags().Help()
 	case "reinitialize":
 		return base.WrapForHelpText([]string{
-			"Usage: boundary-unlimited workers certificate-authority reinitialize",
+			"Usage: hadd workers certificate-authority reinitialize",
 			"",
 			"  Reinitialize the certificate authority used to authorize Boundary workers:",
 			"",
-			`    $ boundary-unlimited workers certificate-authority reinitialize`,
+			`    $ hadd workers certificate-authority reinitialize`,
 			"",
 			"",
 		}) + c.Flags().Help()
 	}
 	return base.WrapForHelpText([]string{
-		"Usage: boundary-unlimited workers certificate-authority [options]",
+		"Usage: hadd workers certificate-authority [options]",
 		"",
 		"  This command allows for management of the certificate authority used to authorize Boundary workers. Example:",
 		"",
 		"    Read the current certificate authority:",
 		"",
-		`    $ boundary-unlimited workers certificate-authority read`,
+		`    $ hadd workers certificate-authority read`,
 		"",
 		"  Please see the certificate-authority subcommand help for detailed usage information.",
 		"",
@@ -169,7 +169,7 @@ func (c *WorkerCACommand) Run(args []string) int {
 		case "read":
 		case "reinitialize":
 			if c.FlagScopeId == "" {
-				c.PrintCliError(errors.New("Scope ID must be passed in via -scope-id or BOUNDARY_UNLIMITED_SCOPE_ID"))
+				c.PrintCliError(errors.New("Scope ID must be passed in via -scope-id or HADD_SCOPE_ID"))
 				return base.CommandUserError
 			}
 

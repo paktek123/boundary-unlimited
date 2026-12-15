@@ -28,7 +28,7 @@ func TestCspWriter_Write(t *testing.T) {
 	}{
 		{
 			name:     "replaces placeholder with nonce",
-			input:    "foo __BOUNDARY_UNLIMITED_CSP_NONCE__ bar",
+			input:    "foo __HADD_CSP_NONCE__ bar",
 			nonce:    "'nonce-abc123'",
 			wantBody: "foo 'nonce-abc123' bar",
 		},

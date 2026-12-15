@@ -52,13 +52,13 @@ func HelpMap(resType string) map[string]func() string {
 	return map[string]func() string{
 		"base": func() string {
 			return base.WrapForHelpText(subtype([]string{
-				"Usage: boundary-unlimited {{hyphentypes}} [sub command] [options] [args]",
+				"Usage: hadd {{hyphentypes}} [sub command] [options] [args]",
 				"",
 				"  This command allows operations on Boundary {{type}} resources. Example:",
 				"",
 				"    Create {{articletype}}:",
 				"",
-				`      $ boundary-unlimited {{hyphentypes}} create -name prodops -description "For ProdOps usage"`,
+				`      $ hadd {{hyphentypes}} create -name prodops -description "For ProdOps usage"`,
 				"",
 				"  Please see the {{hyphentypes}} subcommand help for detailed usage information.",
 			}, resType, prefixMap))
@@ -66,11 +66,11 @@ func HelpMap(resType string) map[string]func() string {
 
 		"create": func() string {
 			return base.WrapForHelpText(subtype([]string{
-				"Usage: boundary-unlimited {{hyphentypes}} create [options] [args]",
+				"Usage: hadd {{hyphentypes}} create [options] [args]",
 				"",
 				"  Create {{articletype}}. Example:",
 				"",
-				`    $ boundary-unlimited {{hyphentypes}} create -name prodops -description "{{uppertype}} for ProdOps"`,
+				`    $ hadd {{hyphentypes}} create -name prodops -description "{{uppertype}} for ProdOps"`,
 				"",
 				"",
 			}, resType, prefixMap))
@@ -78,11 +78,11 @@ func HelpMap(resType string) map[string]func() string {
 
 		"update": func() string {
 			return base.WrapForHelpText(subtype([]string{
-				"Usage: boundary-unlimited {{hyphentypes}} update [options] [args]",
+				"Usage: hadd {{hyphentypes}} update [options] [args]",
 				"",
 				"  Update {{articletype}} given its ID. Example:",
 				"",
-				`    $ boundary-unlimited {{hyphentypes}} update -id {{prefix}}_1234567890 -name "devops" -description "{{uppertype}} for DevOps"`,
+				`    $ hadd {{hyphentypes}} update -id {{prefix}}_1234567890 -name "devops" -description "{{uppertype}} for DevOps"`,
 				"",
 				"",
 			}, resType, prefixMap))
@@ -90,11 +90,11 @@ func HelpMap(resType string) map[string]func() string {
 
 		"read": func() string {
 			return base.WrapForHelpText(subtype([]string{
-				"Usage: boundary-unlimited {{hyphentypes}} read [options] [args]",
+				"Usage: hadd {{hyphentypes}} read [options] [args]",
 				"",
 				"  Read {{articletype}} given its ID. Example:",
 				"",
-				`    $ boundary-unlimited {{hyphentypes}} read -id {{prefix}}_1234567890`,
+				`    $ hadd {{hyphentypes}} read -id {{prefix}}_1234567890`,
 				"",
 				"",
 			}, resType, prefixMap))
@@ -102,11 +102,11 @@ func HelpMap(resType string) map[string]func() string {
 
 		"delete": func() string {
 			return base.WrapForHelpText(subtype([]string{
-				"Usage: boundary-unlimited {{hyphentypes}} delete [options] [args]",
+				"Usage: hadd {{hyphentypes}} delete [options] [args]",
 				"",
 				"  Delete {{articletype}} given its ID. Example:",
 				"",
-				`    $ boundary-unlimited {{hyphentypes}} delete -id {{prefix}}_1234567890`,
+				`    $ hadd {{hyphentypes}} delete -id {{prefix}}_1234567890`,
 				"",
 				"",
 			}, resType, prefixMap))
@@ -114,11 +114,11 @@ func HelpMap(resType string) map[string]func() string {
 
 		"list": func() string {
 			return base.WrapForHelpText(subtype([]string{
-				"Usage: boundary-unlimited {{hyphentypes}} list [options] [args]",
+				"Usage: hadd {{hyphentypes}} list [options] [args]",
 				"",
 				"  List {{pluraltypes}} within an enclosing scope or resource. Example:",
 				"",
-				`    $ boundary-unlimited {{hyphentypes}} list`,
+				`    $ hadd {{hyphentypes}} list`,
 				"",
 				"",
 			}, resType, prefixMap))

@@ -39,22 +39,22 @@ func (c *PasswordCommand) extraPasswordHelpFunc(helpMap map[string]func() string
 	switch c.Func {
 	case "create":
 		helpStr = base.WrapForHelpText([]string{
-			"Usage: boundary-unlimited accounts create password [options] [args]",
+			"Usage: hadd accounts create password [options] [args]",
 			"",
 			"  Create a password-type account. Example:",
 			"",
-			`    $ boundary-unlimited accounts create password -login-name prodops -description "Password account for ProdOps"`,
+			`    $ hadd accounts create password -login-name prodops -description "Password account for ProdOps"`,
 			"",
 			"",
 		})
 
 	case "update":
 		helpStr = base.WrapForHelpText([]string{
-			"Usage: boundary-unlimited accounts update password [options] [args]",
+			"Usage: hadd accounts update password [options] [args]",
 			"",
 			"  Update a password-type account given its ID. Example:",
 			"",
-			`    $ boundary-unlimited accounts update password -id acctpw_1234567890 -name "devops" -description "Password account for DevOps"`,
+			`    $ hadd accounts update password -id acctpw_1234567890 -name "devops" -description "Password account for DevOps"`,
 			"",
 			"",
 		})

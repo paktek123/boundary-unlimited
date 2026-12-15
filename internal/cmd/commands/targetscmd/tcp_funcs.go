@@ -53,22 +53,22 @@ func (c *TcpCommand) extraTcpHelpFunc(helpMap map[string]func() string) string {
 	switch c.Func {
 	case "create":
 		helpStr = base.WrapForHelpText([]string{
-			"Usage: boundary-unlimited targets create tcp [options] [args]",
+			"Usage: hadd targets create tcp [options] [args]",
 			"",
 			"  Create a tcp-type target. Example:",
 			"",
-			`    $ boundary-unlimited targets create tcp -name prodops -description "Tcp target for ProdOps"`,
+			`    $ hadd targets create tcp -name prodops -description "Tcp target for ProdOps"`,
 			"",
 			"",
 		})
 
 	case "update":
 		helpStr = base.WrapForHelpText([]string{
-			"Usage: boundary-unlimited targets update tcp [options] [args]",
+			"Usage: hadd targets update tcp [options] [args]",
 			"",
 			"  Update a tcp-type target given its ID. Example:",
 			"",
-			`    $ boundary-unlimited targets update tcp -id ttcp_1234567890 -name "devops" -description "Tcp target for DevOps"`,
+			`    $ hadd targets update tcp -id ttcp_1234567890 -name "devops" -description "Tcp target for DevOps"`,
 			"",
 			"",
 		})

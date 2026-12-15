@@ -154,22 +154,22 @@ func (c *SshPrivateKeyCommand) extraSshPrivateKeyHelpFunc(_ map[string]func() st
 	switch c.Func {
 	case "create":
 		helpStr = base.WrapForHelpText([]string{
-			"Usage: boundary-unlimited credentials create ssh-private-key -credential-store-id [options] [args]",
+			"Usage: hadd credentials create ssh-private-key -credential-store-id [options] [args]",
 			"",
 			"  Create an SSH private key credential. Example:",
 			"",
-			`    $ boundary-unlimited credentials create ssh-private-key -credential-store-id csvlt_1234567890 -username user -private-key file:///home/user/.ssh/id_ed25519`,
+			`    $ hadd credentials create ssh-private-key -credential-store-id csvlt_1234567890 -username user -private-key file:///home/user/.ssh/id_ed25519`,
 			"",
 			"",
 		})
 
 	case "update":
 		helpStr = base.WrapForHelpText([]string{
-			"Usage: boundary-unlimited credentials update ssh-private-key [options] [args]",
+			"Usage: hadd credentials update ssh-private-key [options] [args]",
 			"",
 			"  Update an SSH private key credential given its ID. Example:",
 			"",
-			`    $ boundary-unlimited credentials update ssh-private-key -id clvlt_1234567890 -name devops -description "For DevOps usage"`,
+			`    $ hadd credentials update ssh-private-key -id clvlt_1234567890 -name devops -description "For DevOps usage"`,
 			"",
 			"",
 		})

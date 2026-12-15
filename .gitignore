@@ -155,6 +155,6 @@ out
 
 # rdp e2e automation
 test_output*
-# Local "go build ./cmd/boundary-unlimited" output in the repo root
+# Local "go build ./cmd/hadd" output in the repo root
 /boundary
-/boundary-unlimited
+/hadd

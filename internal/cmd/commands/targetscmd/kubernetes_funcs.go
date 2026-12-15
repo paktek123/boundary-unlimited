@@ -53,22 +53,22 @@ func (c *KubernetesCommand) extraKubernetesHelpFunc(helpMap map[string]func() st
 	switch c.Func {
 	case "create":
 		helpStr = base.WrapForHelpText([]string{
-			"Usage: boundary-unlimited targets create kubernetes [options] [args]",
+			"Usage: hadd targets create kubernetes [options] [args]",
 			"",
 			"  Create a kubernetes-type target. Example:",
 			"",
-			`    $ boundary-unlimited targets create kubernetes -name prodops -description "Kubernetes target for ProdOps"`,
+			`    $ hadd targets create kubernetes -name prodops -description "Kubernetes target for ProdOps"`,
 			"",
 			"",
 		})
 
 	case "update":
 		helpStr = base.WrapForHelpText([]string{
-			"Usage: boundary-unlimited targets update kubernetes [options] [args]",
+			"Usage: hadd targets update kubernetes [options] [args]",
 			"",
 			"  Update a kubernetes-type target given its ID. Example:",
 			"",
-			`    $ boundary-unlimited targets update kubernetes -id tkube_1234567890 -name "devops" -description "Kubernetes target for DevOps"`,
+			`    $ hadd targets update kubernetes -id tkube_1234567890 -name "devops" -description "Kubernetes target for DevOps"`,
 			"",
 			"",
 		})

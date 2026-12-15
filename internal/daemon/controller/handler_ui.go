@@ -21,7 +21,7 @@ func init() {
 }
 
 const (
-	cspPlaceholder = "__BOUNDARY_UNLIMITED_CSP_NONCE__"
+	cspPlaceholder = "__HADD_CSP_NONCE__"
 	// upstreamCspPlaceholder is what UI assets built by the upstream UI
 	// project contain when scripts/build-ui.sh has not rewritten them, for
 	// example assets built earlier or served from a passthrough directory.

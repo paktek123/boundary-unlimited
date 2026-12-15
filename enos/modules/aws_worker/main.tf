@@ -199,7 +199,7 @@ resource "enos_remote_exec" "update_path_worker" {
   depends_on = [enos_bundle_install.worker]
 
   environment = {
-    BOUNDARY_UNLIMITED_INSTALL_DIR = var.boundary_install_dir
+    HADD_INSTALL_DIR = var.boundary_install_dir
   }
 
   scripts = [abspath("${path.module}/scripts/set-up-login-shell-profile.sh")]

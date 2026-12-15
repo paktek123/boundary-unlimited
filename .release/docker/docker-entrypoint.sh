@@ -12,11 +12,11 @@ set -e
 # Prevent core dumps
 ulimit -c 0
 
-# The dev image ships "boundary-unlimited"; images built from upstream release
+# The dev image ships "hadd"; images built from upstream release
 # binaries ship "boundary".
 BIN=boundary
-if command -v boundary-unlimited >/dev/null 2>&1; then
-    BIN=boundary-unlimited
+if command -v hadd >/dev/null 2>&1; then
+    BIN=hadd
 fi
 
 # If the user is trying to run Boundary directly with some arguments, then

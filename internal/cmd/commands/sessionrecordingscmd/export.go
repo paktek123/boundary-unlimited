@@ -65,11 +65,11 @@ func (c *ExportCommand) Help() string {
 	switch c.Action {
 	case ExportCommandActionCreate:
 		out = append(out,
-			"Usage: boundary-unlimited session-recordings export [action] [args]",
+			"Usage: hadd session-recordings export [action] [args]",
 			"",
 			"  Create a new export. Example:",
 			"",
-			`    $ boundary-unlimited session-recordings export -id cr_1234567890 -mime-type video/webm`,
+			`    $ hadd session-recordings export -id cr_1234567890 -mime-type video/webm`,
 			"",
 			"  Also used as an entrypoint to read or cancel an existing export.",
 			"",
@@ -77,27 +77,27 @@ func (c *ExportCommand) Help() string {
 		)
 	case ExportCommandActionRead:
 		out = append(out,
-			"Usage: boundary-unlimited session-recordings export read [args]",
+			"Usage: hadd session-recordings export read [args]",
 			"",
 			"  Read an existing export. Example:",
 			"",
-			`    $ boundary-unlimited session-recordings export read -id exp_1234567890`,
+			`    $ hadd session-recordings export read -id exp_1234567890`,
 		)
 	case ExportCommandActionCancel:
 		out = append(out,
-			"Usage: boundary-unlimited session-recordings export cancel [args]",
+			"Usage: hadd session-recordings export cancel [args]",
 			"",
 			"  Cancel an existing export. Example:",
 			"",
-			`    $ boundary-unlimited session-recordings export cancel -id exp_1234567890`,
+			`    $ hadd session-recordings export cancel -id exp_1234567890`,
 		)
 	case ExportCommandActionList:
 		out = append(out,
-			"Usage: boundary-unlimited session-recordings list-exports [args]",
+			"Usage: hadd session-recordings list-exports [args]",
 			"",
 			"  List exports within an enclosing scope or resource. Example:",
 			"",
-			`    $ boundary-unlimited session-recordings list-exports -scope-id global -recursive true`,
+			`    $ hadd session-recordings list-exports -scope-id global -recursive true`,
 		)
 	}
 	out = append(out, "", "")
@@ -134,7 +134,7 @@ func (c *ExportCommand) Flags() *base.FlagSets {
 			Name:    "scope-id",
 			Target:  &c.FlagScopeId,
 			Usage:   "The scope in which to make the request.",
-			EnvVar:  "BOUNDARY_UNLIMITED_SCOPE_ID",
+			EnvVar:  "HADD_SCOPE_ID",
 			Default: "global",
 		})
 		fs.BoolVar(&base.BoolVar{

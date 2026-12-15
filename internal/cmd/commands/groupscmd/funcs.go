@@ -61,33 +61,33 @@ func (c *Command) extraHelpFunc(helpMap map[string]func() string) string {
 
 	case "add-members":
 		return base.WrapForHelpText([]string{
-			"Usage: boundary-unlimited groups add-members [options] [args]",
+			"Usage: hadd groups add-members [options] [args]",
 			"",
 			`  Adds members (users) to a group given its ID. The "member" flag can be specified multiple times. Example:`,
 			"",
-			`    $ boundary-unlimited groups add-members -id g_1234567890 -member u_1234567890`,
+			`    $ hadd groups add-members -id g_1234567890 -member u_1234567890`,
 			"",
 			"",
 		})
 
 	case "set-members":
 		return base.WrapForHelpText([]string{
-			"Usage: boundary-unlimited groups set-members [options] [args]",
+			"Usage: hadd groups set-members [options] [args]",
 			"",
 			`  Sets the complete set of members (users) on a group given its ID. The "member" flag can be specified multiple times. Example:`,
 			"",
-			`    $ boundary-unlimited groups set-principals -id g_1234567890 -member u_anon -member u_1234567890`,
+			`    $ hadd groups set-principals -id g_1234567890 -member u_anon -member u_1234567890`,
 			"",
 			"",
 		})
 
 	case "remove-members":
 		return base.WrapForHelpText([]string{
-			"Usage: boundary-unlimited groups remove-members [options] [args]",
+			"Usage: hadd groups remove-members [options] [args]",
 			"",
 			`  Removes members (users) from a group given its ID. The "member" flag can be specified multiple times. Example:`,
 			"",
-			`    $ boundary-unlimited groups remove-members -id g_1234567890 -member u_1234567890`,
+			`    $ hadd groups remove-members -id g_1234567890 -member u_1234567890`,
 			"",
 			"",
 		})
