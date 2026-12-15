@@ -6,5 +6,5 @@ set -eu -o pipefail
 
 boundary workers create worker-led \
   -worker-generated-auth-token $WORKER_TOKEN \
-  -token env://BOUNDARY_TOKEN \
+  -token env://HADD_TOKEN \
   -format json
