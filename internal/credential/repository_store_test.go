@@ -202,6 +202,10 @@ func TestStoreRepository_EstimatedCount(t *testing.T) {
 	repo, err := credential.NewStoreRepository(ctx, rw, rw)
 	require.NoError(err)
 
+	// A table that was never analyzed estimates -1 rows, so analyze first.
+	_, err = sqlDb.ExecContext(ctx, "analyze")
+	require.NoError(err)
+
 	// Check total entries at start, expect 0
 	numItems, err := repo.EstimatedCount(ctx)
 	require.NoError(err)

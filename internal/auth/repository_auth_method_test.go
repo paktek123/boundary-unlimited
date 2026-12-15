@@ -248,6 +248,10 @@ func TestAuthMethodRepository_EstimatedCount(t *testing.T) {
 	repo, err := auth.NewAuthMethodRepository(ctx, rw, rw, testKms)
 	require.NoError(t, err)
 
+	// A table that was never analyzed estimates -1 rows, so analyze first.
+	_, err = sqlDb.ExecContext(ctx, "analyze")
+	require.NoError(t, err)
+
 	// Check total entries at start, expect 0
 	numItems, err := repo.EstimatedCount(ctx)
 	require.NoError(t, err)
@@ -317,6 +321,12 @@ func TestRepository_ListDeletedStoreIds(t *testing.T) {
 	require.NoError(t, err)
 
 	repo, err := auth.NewAuthMethodRepository(ctx, rw, rw, testKms)
+	require.NoError(t, err)
+
+	// A table that was never analyzed estimates -1 rows, so analyze first.
+	analyzeDb, err := conn.SqlDB(ctx)
+	require.NoError(t, err)
+	_, err = analyzeDb.ExecContext(ctx, "analyze")
 	require.NoError(t, err)
 
 	// Check total entries at start, expect 0
