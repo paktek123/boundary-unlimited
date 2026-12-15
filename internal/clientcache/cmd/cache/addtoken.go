@@ -33,11 +33,11 @@ func (c *AddTokenCommand) Synopsis() string {
 
 func (c *AddTokenCommand) Help() string {
 	helpText := `
-Usage: boundary cache add-token [options]
+Usage: hadd cache add-token [options]
 
   Add an auth token to the cache:
 
-      $ boundary cache add-token
+      $ hadd cache add-token
 
   For a full list of examples, please see the documentation.
 
