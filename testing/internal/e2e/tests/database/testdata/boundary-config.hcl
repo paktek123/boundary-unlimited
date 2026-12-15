@@ -8,7 +8,7 @@ controller {
   description = "A controller for a docker demo!"
 
   database {
-    url = "env://BOUNDARY_POSTGRES_URL"
+    url = "env://HADD_POSTGRES_URL"
   }
 }
 
