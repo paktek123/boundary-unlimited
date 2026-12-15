@@ -315,7 +315,8 @@ func gotLdapServer(t testing.TB, v *TestVaultServer, opt ...TestOption) *TestLda
 	server.Url = fmt.Sprintf("ldap://%s", resource.GetIPInNetwork(nw))
 
 	// Wait until the container is healthy or timeout.
-	timeout := 10 * time.Second
+	// A shared CI runner can take well over 10s to start the OpenLDAP container.
+	timeout := 60 * time.Second
 	ctx, cancel := context.WithTimeout(t.Context(), timeout)
 	t.Cleanup(cancel)
 	for loop := true; loop; {
