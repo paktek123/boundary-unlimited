@@ -28,6 +28,6 @@ const (
 )
 
 const (
-	EnvBoundaryCLINoColor = `BOUNDARY_CLI_NO_COLOR`
-	EnvBoundaryCLIFormat  = `BOUNDARY_CLI_FORMAT`
+	EnvBoundaryCLINoColor = `HADD_CLI_NO_COLOR`
+	EnvBoundaryCLIFormat  = `HADD_CLI_FORMAT`
 )
