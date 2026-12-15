@@ -185,6 +185,7 @@ listener "tcp" {
 )
 
 func TestReloadControllerRateLimits(t *testing.T) {
+	skipWithoutEmbeddedPlugins(t)
 	td := t.TempDir()
 
 	controllerKey := config.DevKeyGeneration()
@@ -289,6 +290,7 @@ func TestReloadControllerRateLimits(t *testing.T) {
 }
 
 func TestReloadControllerRateLimitsSameConfig(t *testing.T) {
+	skipWithoutEmbeddedPlugins(t)
 	td := t.TempDir()
 
 	// Create and migrate database A and B.
@@ -391,6 +393,7 @@ func TestReloadControllerRateLimitsSameConfig(t *testing.T) {
 }
 
 func TestReloadControllerRateLimitsDisable(t *testing.T) {
+	skipWithoutEmbeddedPlugins(t)
 	td := t.TempDir()
 
 	controllerKey := config.DevKeyGeneration()
@@ -496,6 +499,7 @@ func TestReloadControllerRateLimitsDisable(t *testing.T) {
 }
 
 func TestReloadControllerRateLimitsEnable(t *testing.T) {
+	skipWithoutEmbeddedPlugins(t)
 	td := t.TempDir()
 
 	controllerKey := config.DevKeyGeneration()
