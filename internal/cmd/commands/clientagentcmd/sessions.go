@@ -36,11 +36,11 @@ func (c *SessionsCommand) Synopsis() string {
 
 func (c *SessionsCommand) Help() string {
 	helpText := `
-Usage: boundary client-agent sessions [options]
+Usage: hadd client-agent sessions [options]
 
   List the active transparent sessions:
 
-      $ boundary client-agent sessions
+      $ hadd client-agent sessions
 
   For a full list of examples, please see the documentation.
 
