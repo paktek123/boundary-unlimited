@@ -89,18 +89,18 @@ jobs:
       postgres:
         image: postgres:16-alpine
         env:
-          POSTGRES_USER: boundary
-          POSTGRES_PASSWORD: boundary
-          POSTGRES_DB: boundary
+          POSTGRES_USER: hadd
+          POSTGRES_PASSWORD: hadd
+          POSTGRES_DB: hadd
         ports:
           - 5432:5432
         options: >-
-          --health-cmd "pg_isready -U boundary"
+          --health-cmd "pg_isready -U hadd"
           --health-interval 5s
           --health-timeout 5s
           --health-retries 20
     env:
-      PGPASSWORD: boundary
+      PGPASSWORD: hadd
       TEST_DB_HOST: 127.0.0.1
       TEST_DB_PORT: "5432"
     steps:
@@ -137,22 +137,22 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          psql_() { psql -v ON_ERROR_STOP=1 -q -h 127.0.0.1 -p 5432 -U boundary "$@"; }
-          psql_ -d postgres -c "create user postgres superuser login" -c "create database boundary_template owner boundary"
+          psql_() { psql -v ON_ERROR_STOP=1 -q -h 127.0.0.1 -p 5432 -U hadd "$@"; }
+          psql_ -d postgres -c "create user postgres superuser login" -c "create database hadd_template owner hadd"
           # Base migrations first, then the oss migrations in numeric order.
           for f in $(ls internal/db/schema/migrations/base/postgres/*.up.sql | sort); do
-            psql_ -d boundary_template -f "$f" > /dev/null
+            psql_ -d hadd_template -f "$f" > /dev/null
           done
           cd internal/db/schema/migrations/oss/postgres
           last=""
           for f in $(python3 -c "import glob; print('\n'.join(sorted(glob.glob('*/*.up.sql'), key=lambda p: (int(p.split('/')[0]), p.split('/')[1]))))"); do
-            psql_ -d boundary_template -f "$f" > /dev/null
+            psql_ -d hadd_template -f "$f" > /dev/null
             last="$f"
           done
           major=$((10#${last%%/*}))
           minor=$((10#$(basename "$last" | cut -d_ -f1)))
-          psql_ -d boundary_template -c "insert into boundary_schema_version (edition, version) values ('oss', $((major*1000+minor)))"
-          psql_ -d postgres -c "update pg_database set datistemplate = true, datallowconn = false where datname = 'boundary_template'"
+          psql_ -d hadd_template -c "insert into hadd_schema_version (edition, version) values ('oss', $((major*1000+minor)))"
+          psql_ -d postgres -c "update pg_database set datistemplate = true, datallowconn = false where datname = 'hadd_template'"
           echo "Template database ready at schema version $((major*1000+minor))"
       - name: go test
         if: steps.pkgs.outputs.run == 'true'
@@ -160,4 +160,4 @@ jobs:
         run: |
           set -euo pipefail
           # -count=1 disables result caching; the timeout keeps a hung test from burning the whole job.
-          xargs go test -count=1 -timeout 30m < pkgs.txt
+          xargs go test -p 2 -count=1 -timeout 30m < pkgs.txt
