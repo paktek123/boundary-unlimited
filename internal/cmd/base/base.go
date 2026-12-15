@@ -72,16 +72,16 @@ const (
 	// maxLineLength is the maximum width of any line.
 	maxLineLength int = 78
 
-	envToken                             = "BOUNDARY_TOKEN"
-	EnvTokenName                         = "BOUNDARY_TOKEN_NAME"
-	EnvKeyringType                       = "BOUNDARY_KEYRING_TYPE"
-	envRecoveryConfig                    = "BOUNDARY_RECOVERY_CONFIG"
-	envSkipCacheDaemon                   = "BOUNDARY_SKIP_CACHE_DAEMON"
-	envSkipClientAgent                   = "BOUNDARY_SKIP_CLIENT_AGENT"
-	EnvClientAgentPort                   = "BOUNDARY_CLIENT_AGENT_LISTENING_PORT"
-	EnvBoundaryClientAgentCliErrorOutput = "BOUNDARY_CLIENT_AGENT_CLI_ERROR_OUTPUT"
+	envToken                             = "HADD_TOKEN"
+	EnvTokenName                         = "HADD_TOKEN_NAME"
+	EnvKeyringType                       = "HADD_KEYRING_TYPE"
+	envRecoveryConfig                    = "HADD_RECOVERY_CONFIG"
+	envSkipCacheDaemon                   = "HADD_SKIP_CACHE_DAEMON"
+	envSkipClientAgent                   = "HADD_SKIP_CLIENT_AGENT"
+	EnvClientAgentPort                   = "HADD_CLIENT_AGENT_LISTENING_PORT"
+	EnvBoundaryClientAgentCliErrorOutput = "HADD_CLIENT_AGENT_CLI_ERROR_OUTPUT"
 
-	StoredTokenName = "HashiCorp Boundary Auth Token"
+	StoredTokenName = "hadd Auth Token"
 )
 
 // reRemoveWhitespace is a regular expression for stripping whitespace from
@@ -340,8 +340,8 @@ func (c *Command) Client(opt ...Option) (*api.Client, error) {
 		c.client.SetToken(token)
 
 	case os.Getenv(envToken) != "":
-		// Backwards compat: allow reading from existing BOUNDARY_TOKEN env var
-		c.UI.Warn(`Direct usage of BOUNDARY_TOKEN env var is deprecated; please use "-token env://<env var name>" format, e.g. "-token env://BOUNDARY_TOKEN" to specify an env var to use.`)
+		// Backwards compat: allow reading from existing HADD_TOKEN env var
+		c.UI.Warn(`Direct usage of HADD_TOKEN env var is deprecated; please use "-token env://<env var name>" format, e.g. "-token env://HADD_TOKEN" to specify an env var to use.`)
 		c.client.SetToken(os.Getenv(envToken))
 
 	case c.client.Token() == "" && strings.ToLower(c.FlagKeyringType) != "none":

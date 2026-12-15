@@ -337,7 +337,7 @@ func (w *WebhookNotifier) attempt(ctx context.Context, body []byte) (bool, error
 		return false, errTransport
 	}
 	req.Header.Set("Content-Type", "application/json")
-	req.Header.Set("User-Agent", "boundary-unlimited-notify/1")
+	req.Header.Set("User-Agent", "hadd-notify/1")
 	req.Header.Set(TimestampHeader, strconv.FormatInt(ts, 10))
 	req.Header.Set(SignatureHeader, Sign(w.secret, ts, body))
 
