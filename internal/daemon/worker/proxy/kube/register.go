@@ -1,4 +1,4 @@
-// Copyright Boundary Unlimited contributors 2026
+// Copyright hadd contributors 2026
 // SPDX-License-Identifier: MIT
 
 package kube
@@ -7,8 +7,8 @@ import (
 	"context"
 	"net"
 
-	"github.com/hashicorp/boundary/internal/daemon/worker/proxy"
-	"github.com/hashicorp/boundary/internal/errors"
+	"github.com/paktek123/hadd/internal/daemon/worker/proxy"
+	"github.com/paktek123/hadd/internal/errors"
 	"google.golang.org/protobuf/types/known/anypb"
 )
 

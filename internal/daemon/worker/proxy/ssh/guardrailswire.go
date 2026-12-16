@@ -1,4 +1,4 @@
-// Copyright Boundary Unlimited contributors 2026
+// Copyright hadd contributors 2026
 // SPDX-License-Identifier: MIT
 
 package ssh
@@ -7,7 +7,7 @@ import (
 	"context"
 	"sync"
 
-	"github.com/hashicorp/boundary/internal/guardrails"
+	"github.com/paktek123/hadd/internal/guardrails"
 )
 
 // GuardrailsInput is the plain, decoded guardrails configuration of one

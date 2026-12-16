@@ -11,8 +11,8 @@ import (
 	"net/url"
 	"sync/atomic"
 
-	"github.com/hashicorp/boundary/internal/errors"
 	"github.com/miekg/dns"
+	"github.com/paktek123/hadd/internal/errors"
 	"google.golang.org/protobuf/proto"
 )
 

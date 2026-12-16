@@ -8,9 +8,9 @@ import (
 	"fmt"
 	"testing"
 
-	"github.com/hashicorp/boundary/internal/db"
-	"github.com/hashicorp/boundary/internal/oplog"
 	wrapping "github.com/hashicorp/go-kms-wrapping/v2"
+	"github.com/paktek123/hadd/internal/db"
+	"github.com/paktek123/hadd/internal/oplog"
 	"github.com/stretchr/testify/require"
 )
 

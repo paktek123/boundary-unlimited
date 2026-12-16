@@ -6,9 +6,9 @@ package version
 import (
 	"fmt"
 
-	"github.com/hashicorp/boundary/internal/cmd/base"
-	ver "github.com/hashicorp/boundary/version"
 	"github.com/mitchellh/cli"
+	"github.com/paktek123/hadd/internal/cmd/base"
+	ver "github.com/paktek123/hadd/version"
 	"github.com/posener/complete"
 )
 

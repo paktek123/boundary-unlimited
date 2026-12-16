@@ -4,8 +4,8 @@
 package password
 
 import (
-	"github.com/hashicorp/boundary/internal/auth/password/store"
-	"github.com/hashicorp/boundary/internal/oplog"
+	"github.com/paktek123/hadd/internal/auth/password/store"
+	"github.com/paktek123/hadd/internal/oplog"
 	"google.golang.org/protobuf/proto"
 )
 

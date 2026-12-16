@@ -8,7 +8,7 @@ import (
 	"net/http"
 	"path/filepath"
 
-	"github.com/hashicorp/boundary/internal/event"
+	"github.com/paktek123/hadd/internal/event"
 )
 
 func devUiPassthroughHandler(uiPassthroughDir string) http.Handler {

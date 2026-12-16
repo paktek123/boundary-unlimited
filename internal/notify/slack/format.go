@@ -1,4 +1,4 @@
-// Copyright Boundary Unlimited contributors 2026
+// Copyright hadd contributors 2026
 // SPDX-License-Identifier: MIT
 
 // Package slack formats notify.Event values as Slack incoming-webhook Block
@@ -12,7 +12,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/hashicorp/boundary/internal/notify"
+	"github.com/paktek123/hadd/internal/notify"
 )
 
 // Slack block limits (header text 150, section text 3000, field text 2000).

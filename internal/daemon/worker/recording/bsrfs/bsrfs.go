@@ -1,4 +1,4 @@
-// Copyright Boundary Unlimited contributors 2026
+// Copyright hadd contributors 2026
 // SPDX-License-Identifier: MIT
 
 // Package bsrfs adapts the bounded scratch store to the storage.FS interface
@@ -19,7 +19,7 @@ import (
 	"os"
 	"path"
 
-	"github.com/hashicorp/boundary/internal/storage"
+	"github.com/paktek123/hadd/internal/storage"
 )
 
 // Store is the subset of *scratch.Store used by the adapter.

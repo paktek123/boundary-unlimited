@@ -1,4 +1,4 @@
-// Copyright Boundary Unlimited contributors 2026
+// Copyright hadd contributors 2026
 // SPDX-License-Identifier: MIT
 
 package worker
@@ -6,7 +6,7 @@ package worker
 import (
 	"context"
 
-	"github.com/hashicorp/boundary/internal/gen/controller/servers/services"
+	"github.com/paktek123/hadd/internal/gen/controller/servers/services"
 )
 
 // SessionLookupFunc fetches the controller's LookupSession response for a
