@@ -1,4 +1,4 @@
-// Copyright Boundary Unlimited contributors 2026
+// Copyright hadd contributors 2026
 // SPDX-License-Identifier: MIT
 
 package runbook
@@ -10,7 +10,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/hashicorp/boundary/internal/runbook/source"
+	"github.com/paktek123/hadd/internal/runbook/source"
 )
 
 const testSHA = "0123456789abcdef0123456789abcdef01234567"

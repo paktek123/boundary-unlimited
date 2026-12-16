@@ -6,7 +6,7 @@ package worker
 import (
 	"context"
 
-	pbs "github.com/hashicorp/boundary/internal/gen/controller/servers/services"
+	pbs "github.com/paktek123/hadd/internal/gen/controller/servers/services"
 	"google.golang.org/grpc"
 )
 

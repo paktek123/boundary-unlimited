@@ -1,4 +1,4 @@
-// Copyright Boundary Unlimited contributors 2026
+// Copyright hadd contributors 2026
 // SPDX-License-Identifier: MIT
 
 // Package kube relays an already-authorized client connection to a Kubernetes
@@ -18,7 +18,7 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/hashicorp/boundary/internal/errors"
+	"github.com/paktek123/hadd/internal/errors"
 )
 
 const dialTimeout = 10 * time.Second

@@ -13,16 +13,16 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/hashicorp/boundary/api"
-	"github.com/hashicorp/boundary/api/aliases"
-	"github.com/hashicorp/boundary/api/scopes"
-	"github.com/hashicorp/boundary/api/sessions"
-	"github.com/hashicorp/boundary/api/targets"
-	"github.com/hashicorp/boundary/internal/clientcache/internal/cache"
-	"github.com/hashicorp/boundary/internal/errors"
-	"github.com/hashicorp/boundary/internal/event"
-	"github.com/hashicorp/boundary/internal/util"
 	"github.com/hashicorp/go-hclog"
+	"github.com/paktek123/hadd/api"
+	"github.com/paktek123/hadd/api/aliases"
+	"github.com/paktek123/hadd/api/scopes"
+	"github.com/paktek123/hadd/api/sessions"
+	"github.com/paktek123/hadd/api/targets"
+	"github.com/paktek123/hadd/internal/clientcache/internal/cache"
+	"github.com/paktek123/hadd/internal/errors"
+	"github.com/paktek123/hadd/internal/event"
+	"github.com/paktek123/hadd/internal/util"
 )
 
 type RefreshStatus string

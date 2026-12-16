@@ -9,9 +9,9 @@ import (
 	"os"
 	"strings"
 
-	apiproxy "github.com/hashicorp/boundary/api/proxy"
-	"github.com/hashicorp/boundary/internal/cmd/base"
-	"github.com/hashicorp/boundary/internal/target"
+	apiproxy "github.com/paktek123/hadd/api/proxy"
+	"github.com/paktek123/hadd/internal/cmd/base"
+	"github.com/paktek123/hadd/internal/target"
 	"github.com/posener/complete"
 )
 
