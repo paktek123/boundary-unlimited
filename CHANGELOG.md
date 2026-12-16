@@ -1,4 +1,4 @@
-# Boundary CHANGELOG
+# Hadd CHANGELOG
 
 Canonical reference for changes, improvements, and bugfixes for Boundary.
 
@@ -12,6 +12,19 @@ fork, which is independent of HashiCorp.
 
 * **Breaking:** the CLI binary is now named `hadd` instead of `boundary`, in local builds, release zips and the dev Docker image, and the CLI help uses the new name. Update scripts, service files and shell completion that call `boundary`. Environment variables are renamed from `BOUNDARY_*` to `HADD_*`; old names are no longer read and the CLI warns when one is set. The saved token name changes, so authenticate again after upgrading, and the client cache directory is now `~/.hadd`. The command directory is `cmd/hadd`. Test and end-to-end variables are renamed the same way, and the UI nonce placeholder is `__HADD_CSP_NONCE__` (the upstream one is still accepted). Configuration file syntax is unchanged.
 * **Breaking:** the database table `boundary_schema_version` is now `hadd_schema_version`. A database initialized with the old name is not recognized: initialize a new database, or rename the table and re-create the `log_migration` function by hand. The Go test database helpers (`testing/dbtest`) now use the user, password and database `hadd` and the template `hadd_template`.
+* ssh targets: add the optional `host_key_policy_keys` and `host_key_policy_cas` attributes to the API proto and SDK options; the handler refuses both with a fixed "not yet supported" error until validation and storage land (Refs #444, #364).
+* ssh host key policy: add `SshPolicyFromTarget`, which reads the injection/recording state and the stored host key policy from a looked-up ssh target with the same fail-closed rules as the authorization gate (an unreadable policy is empty, never skipped). Not called yet, so nothing is enabled by it (Refs #347).
+* ssh host key policy: add `hostkeypolicy.EmitChange`, which writes the fingerprints-only audit event for a policy change through the event system (nothing is written for an unchanged policy; a write failure is returned). Not called by the API handler yet, so no event is emitted today (Refs #446).
+* docs: list the merged worker rule set builders (`MaskingInputFromRuleSets`, `GuardrailsInputFromRuleSets`) on the data masking and guardrails pages and state that nothing calls them yet (Refs #408, #409).
+* recording: add `RecordingBucketCredentialAllowed`, a fail-closed pure decision for when `LookupSession` may hand a worker its session recording bucket credential (target requires recording, session active, requesting worker is the session's worker, bucket write permission OK). Not called from `LookupSession` yet, so nothing is enabled by it (Refs #365).
+* ssh host key policy: add `hostkeypolicy.RequireForFeatures`, the pure mandatory-policy rule (a valid pinned key or host CA is required when credential injection or recording is enabled; no trust-on-first-use). Not called by the API handler yet, so nothing is enforced by it today (Refs #445).
+* ssh host key policy: add `NewSshProtocolContext`, a fail-closed `getProtocolContext` hook builder that encodes the stored host key policy of an ssh target as `SshSessionInput`, with the connection id bound from the connection just created. Not wired into the worker service yet, so nothing is enabled by it (Refs #347, #519).
+* docs: remove stale and duplicated rows from the access requests page building-blocks table (Refs #18).
+* docs: remove a duplicated worker authentication library section from the ssh credential injection page (Refs #9).
+* docs: remove a stale duplicate status block from the kubernetes target page (Refs #339).
+* docs: remove a stale duplicate row about the session bucket source from the ssh session recording page (Refs #348).
+* event sinks: tests through the real sink queue show the OTLP sink retries a 5xx, drops a 4xx without retry with a counted drop, and never blocks `Enqueue` when the collector hangs (Refs #452).
+* kubernetes targets: recreate the `target_all_subtypes` view (migration 124) and the target lookup queries so the stored `ca_certificate` and `tls_server_name` read back through the repository; they were stored but a lookup returned them empty. The API still refuses both attributes, so nothing new is accepted. Refs #405.
 * kubernetes target: add `BuildSessionInput` in the controller kubernetes handler package, which builds the `KubernetesSessionInput` from the target's stored CA and server name only and fails closed on anything missing or invalid (Refs #397). Nothing calls it from AuthorizeSession yet.
 * worker ssh: the registered ssh handler now builds masking and guardrails input from a `SessionRuleSets` handed to it through the new `proxy.WithSessionRuleSets` option, verifying every delivered set and refusing the session on a bad one (Refs #497). Nothing selects the ssh handler or delivers rule sets yet, so no behaviour changes for existing sessions.
 * notifier: add `sender.SMTPClient` (`internal/notify/sender/smtp_client.go`), a library that sends one message over implicit TLS or STARTTLS through the guarded dialer (TLS 1.2+, system roots, hostname verified, AUTH PLAIN only after TLS, bounded server output, 15 s timeout, fixed-reason errors). No caller yet and `type = "email"` stays rejected (Refs #493).
@@ -22,6 +35,9 @@ fork, which is independent of HashiCorp.
 * **Breaking for Go importers:** the Go module is now `github.com/paktek123/hadd`, and the API client module is `github.com/paktek123/hadd/api`. The `sdk` module keeps `github.com/hashicorp/boundary/sdk`, because the external host and storage plugin libraries import it.
 * docs: the README uses the `hadd` name, lists what differs from Boundary CE and links the pages for the added features, and uses a new logo, `hadd.png` (the README pointed at a file that did not exist). The project name is now `hadd` everywhere: the copyright header of fork-written files is `// Copyright hadd contributors 2026` (previously `Boundary Unlimited contributors`), as is the copyright line of `LICENSES/MIT.txt`, and the changelog section is `## Unreleased (hadd)`. Links to this repository's issues and pull requests in the changelog use the `paktek123/hadd` address.
 * notifier: add config tests that a non-list, non-string-element or mixed `events` value in the `notifier` stanza is rejected (Refs #475).
+* fix: the worker ssh rule set wiring (`internal/daemon/worker/proxy/ssh/session_rulesets.go`) and the kubernetes session input (`internal/daemon/controller/handlers/targets/kubernetes/session_input.go`) imported `github.com/hashicorp/boundary/internal/...` after the module rename, so those packages did not build. They now import `github.com/paktek123/hadd/internal/...` (Refs #497, #397).
+* cli: `boundary connect kube` refuses a session for a `kubernetes` target that carries no usable brokered json credential instead of falling back to bare `--server` flags (Refs #398)
+* kubernetes targets: test that `CreateTarget` stores validated `ca_certificate` and `tls_server_name` and refuses unvalidated trust material on write (test only, no behaviour change). Refs #405.
 
 ## 0.22.0 (2026/12/10)
 
