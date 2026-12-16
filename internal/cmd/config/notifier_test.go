@@ -235,6 +235,9 @@ func TestParseNotifier_EmailRejected(t *testing.T) {
 		"no recipients":    strings.Replace(emailBase, `to = ["ops@example.com"]`, "to = []", 1),
 		"display name":     strings.Replace(emailBase, `"boundary@example.com"`, `"Boundary <boundary@example.com>"`, 1),
 		"empty events":     emailBase + "events = []",
+		"events not list":  emailBase + `events = "requested"`,
+		"port too high":    strings.Replace(emailBase, "port = 465", "port = 70000", 1),
+		"no controller":    strings.Replace(emailBase, `controller_address = "https://boundary.example.com"`, "", 1),
 		"webhook key mail": `type = "email"` + "\n" + `secret = "env://X"`,
 	}
 	for name, body := range cases {

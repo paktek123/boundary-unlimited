@@ -7,6 +7,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"net"
 	"net/netip"
 	"strings"
 	"time"
@@ -74,11 +75,7 @@ func buildEmailDestination(d Destination, idx int, deps Deps, resolve SecretReso
 		}
 		password = string(b)
 	}
-	dialer := &netguard.Dialer{
-		Resolver: deps.Resolver,
-		Allow:    append([]netip.Prefix(nil), deps.AllowedCIDRs...),
-		Timeout:  emailSendTimeout,
-	}
+	dialer := newEmailDialer(deps)
 	client, err := NewSMTPClient(SMTPSettings{
 		Host: c.Host, Port: c.Port, TLSMode: c.TLSMode, From: c.From, To: c.To,
 		Username: c.Username, Password: password,
@@ -99,4 +96,20 @@ func buildEmailDestination(d Destination, idx int, deps Deps, resolve SecretReso
 		return nil, invalid(d.Name, "kinds must be known and unique")
 	}
 	return n, nil
+}
+
+// newEmailDialer builds the guarded dialer for the SMTP client. A nil
+// Deps.Resolver means the system resolver (see Deps.Resolver); the guarded
+// dialer refuses every host name when its own resolver is nil, so the
+// fallback must be set here.
+func newEmailDialer(deps Deps) *netguard.Dialer {
+	res := deps.Resolver
+	if res == nil {
+		res = net.DefaultResolver
+	}
+	return &netguard.Dialer{
+		Resolver: res,
+		Allow:    append([]netip.Prefix(nil), deps.AllowedCIDRs...),
+		Timeout:  emailSendTimeout,
+	}
 }

@@ -125,3 +125,9 @@ func TestEmailNotifierErrorsNeverLeak(t *testing.T) {
 type failingEmailSender struct{}
 
 func (failingEmailSender) Send(context.Context, []byte) error { return errors.New("send failed") }
+
+func TestNewEmailDialerDefaultsResolver(t *testing.T) {
+	d := newEmailDialer(Deps{})
+	require.NotNil(t, d.Resolver, "a nil Deps.Resolver must fall back to the system resolver")
+	assert.Equal(t, emailSendTimeout, d.Timeout)
+}
