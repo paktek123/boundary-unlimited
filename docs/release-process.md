@@ -5,11 +5,17 @@ merging a release pull request.
 
 ## When a release happens
 
-A release is prepared once, since the previous release, the merged pull requests contain at
-least:
+Two counters run since the previous release, and each has its own tracker issue:
 
-* **3 major changes**, and
-* **5 minor changes or bug fixes**.
+* **3 major changes** make a **major release**: the minor number goes up, for example
+  `0.22.0` to `0.23.0`. This is counted in the issue `Release tracker: major`.
+* **5 minor changes or bug fixes** make a **minor release**: the patch number goes up, for
+  example `0.22.0` to `0.22.1`. This is counted in the issue `Release tracker: minor`.
+
+If both thresholds are met, the major release is made. A release always ships everything on
+`main` at that moment, because individual changes cannot be picked out, so a minor release
+can contain one or two major changes that had not yet reached 3. They are listed under
+"Major changes" in the changelog. Every release resets both counters.
 
 Pull requests are classified by reading what they actually change, not what they say about
 themselves:
@@ -24,20 +30,32 @@ Groundwork that is not wired up does not count until the pull request that enabl
 
 ## Version numbers
 
-Semantic versioning. A release that contains major changes bumps the **minor** number
-(`0.22.0` after `0.21.x`). The next version is computed from the highest of the latest
-`v*` release tag, `version/VERSION` and the newest released section in `CHANGELOG.md`.
+Semantic versioning, while the project is below 1.0:
+
+| Release | Trigger | Example |
+|---|---|---|
+| Major release | 3 major changes | `0.22.0` to `0.23.0` |
+| Minor release | 5 minor changes or bug fixes (and fewer than 3 major) | `0.22.0` to `0.22.1` |
+
+The next version is computed from the highest of the latest `v*` release tag,
+`version/VERSION` and the newest released section in `CHANGELOG.md`.
 
 ## How it works
 
 1. The **release manager routine** reads the pull requests merged since the last release,
-   classifies them and keeps a **Release tracker** issue up to date with the counts.
-2. When both thresholds are met it opens a pull request `Release vX.Y.Z` from the branch
+   classifies them and keeps the two tracker issues up to date: `Release tracker: major`
+   (count out of 3, version it would produce) and `Release tracker: minor` (count out of 5,
+   version it would produce).
+2. When a threshold is met (the major one first) it opens a pull request `Release vX.Y.Z` from the branch
    `claude/release-vX.Y.Z`. That pull request only changes:
    * `version/VERSION` to `X.Y.Z`, and
    * `CHANGELOG.md`: the `Unreleased (hadd)` section becomes
      `## X.Y.Z (YYYY/MM/DD)`, grouped into major and minor changes, and a fresh empty
      `Unreleased` section is added above it.
+
+   Only one release pull request is open at a time. If a minor release pull request is
+   open and the major threshold is then reached, the routine changes that pull request in
+   place to the major version instead of opening a second one.
 3. The normal code and security reviews and CI run on that pull request.
 4. **A human merges it.** That merge is the approval to publish.
 5. The `release` workflow (`.github/workflows/release.yml`) runs because `version/VERSION`
@@ -55,5 +73,6 @@ to check the pipeline.
 
 ## Changing the rules
 
-The thresholds (3 major, 5 minor) and the classification above are enforced by the release
-manager routine's prompt. Change them there and update this document.
+The thresholds (3 major, 5 minor), the version bumps and the classification above are
+enforced by the release manager routine's prompt. Change them there and update this
+document. If the two disagree, the routine's prompt is what runs.
