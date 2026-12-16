@@ -19,8 +19,8 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/hashicorp/boundary/internal/event/syslogfmt"
-	"github.com/hashicorp/boundary/internal/netguard"
+	"github.com/paktek123/hadd/internal/event/syslogfmt"
+	"github.com/paktek123/hadd/internal/netguard"
 )
 
 // Network is the transport.

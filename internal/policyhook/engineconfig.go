@@ -17,7 +17,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/hashicorp/boundary/internal/netguard"
+	"github.com/paktek123/hadd/internal/netguard"
 )
 
 // ErrSecretUnavailable is returned when the secret reference cannot be

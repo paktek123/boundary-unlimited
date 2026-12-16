@@ -6,7 +6,7 @@ package kubernetes
 import (
 	"context"
 
-	"github.com/hashicorp/boundary/internal/errors"
+	"github.com/paktek123/hadd/internal/errors"
 )
 
 // TLSTrust returns the CA bundle and TLS server name stored on the target. The

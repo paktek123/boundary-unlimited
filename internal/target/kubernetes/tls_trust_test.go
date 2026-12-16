@@ -8,8 +8,8 @@ import (
 	"encoding/pem"
 	"testing"
 
-	"github.com/hashicorp/boundary/internal/db"
-	"github.com/hashicorp/boundary/internal/target/kubernetes/store"
+	"github.com/paktek123/hadd/internal/db"
+	"github.com/paktek123/hadd/internal/target/kubernetes/store"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )

@@ -7,9 +7,9 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/hashicorp/boundary/internal/event"
-	"github.com/hashicorp/boundary/internal/event/otlpsink"
-	"github.com/hashicorp/boundary/internal/notify/sender"
+	"github.com/paktek123/hadd/internal/event"
+	"github.com/paktek123/hadd/internal/event/otlpsink"
+	"github.com/paktek123/hadd/internal/notify/sender"
 )
 
 // NewOTLP builds the pipeline for an otlp sink. cfg must already have passed

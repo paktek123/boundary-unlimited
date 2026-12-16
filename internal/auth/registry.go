@@ -8,7 +8,7 @@ import (
 	"fmt"
 	"sync"
 
-	"github.com/hashicorp/boundary/globals"
+	"github.com/paktek123/hadd/globals"
 )
 
 // newAuthMethodFunc is a function that creates an AuthMethod from the provided result.

@@ -6,7 +6,7 @@ package policyhook
 import (
 	"context"
 
-	"github.com/hashicorp/boundary/internal/event"
+	"github.com/paktek123/hadd/internal/event"
 	"google.golang.org/protobuf/types/known/structpb"
 )
 
