@@ -1,4 +1,4 @@
-// Copyright Boundary Unlimited contributors 2026
+// Copyright hadd contributors 2026
 // SPDX-License-Identifier: MIT
 
 package runbookscmd
@@ -8,11 +8,11 @@ import (
 	"fmt"
 	"math"
 
-	"github.com/hashicorp/boundary/api"
-	"github.com/hashicorp/boundary/api/runbooks"
-	"github.com/hashicorp/boundary/internal/cmd/base"
-	"github.com/hashicorp/boundary/internal/cmd/common"
 	"github.com/mitchellh/cli"
+	"github.com/paktek123/hadd/api"
+	"github.com/paktek123/hadd/api/runbooks"
+	"github.com/paktek123/hadd/internal/cmd/base"
+	"github.com/paktek123/hadd/internal/cmd/common"
 	"github.com/posener/complete"
 )
 
@@ -86,7 +86,7 @@ func (c *PinCommand) Flags() *base.FlagSets {
 			Name:   "scope-id",
 			Target: &c.flagScopeId,
 			Usage:  "The scope to create the runbook in. Required for create.",
-			EnvVar: "BOUNDARY_SCOPE_ID",
+			EnvVar: "HADD_SCOPE_ID",
 		})
 	}
 	f.StringVar(&base.StringVar{
@@ -134,7 +134,7 @@ func (c *PinCommand) Run(args []string) int {
 		return base.CommandUserError
 	}
 	if c.Func == "create" && c.flagScopeId == "" {
-		c.PrintCliError(fmt.Errorf("Scope ID must be passed in via -scope-id or BOUNDARY_SCOPE_ID"))
+		c.PrintCliError(fmt.Errorf("Scope ID must be passed in via -scope-id or HADD_SCOPE_ID"))
 		return base.CommandUserError
 	}
 	if c.Func == "update" {

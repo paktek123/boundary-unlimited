@@ -9,14 +9,14 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/hashicorp/boundary/globals"
-	"github.com/hashicorp/boundary/internal/db"
-	"github.com/hashicorp/boundary/internal/errors"
-	"github.com/hashicorp/boundary/internal/iam/store"
-	"github.com/hashicorp/boundary/internal/kms"
-	"github.com/hashicorp/boundary/internal/oplog"
-	"github.com/hashicorp/boundary/internal/types/scope"
-	"github.com/hashicorp/boundary/internal/util"
+	"github.com/paktek123/hadd/globals"
+	"github.com/paktek123/hadd/internal/db"
+	"github.com/paktek123/hadd/internal/errors"
+	"github.com/paktek123/hadd/internal/iam/store"
+	"github.com/paktek123/hadd/internal/kms"
+	"github.com/paktek123/hadd/internal/oplog"
+	"github.com/paktek123/hadd/internal/types/scope"
+	"github.com/paktek123/hadd/internal/util"
 )
 
 // AddRoleGrantScopes will add role grant scopes associated with the role ID in

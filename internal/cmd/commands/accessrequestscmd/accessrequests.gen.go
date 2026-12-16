@@ -9,12 +9,12 @@ import (
 	"fmt"
 	"sync"
 
-	"github.com/hashicorp/boundary/api"
-	"github.com/hashicorp/boundary/api/accessrequests"
-	"github.com/hashicorp/boundary/internal/cmd/base"
-	"github.com/hashicorp/boundary/internal/cmd/common"
 	"github.com/hashicorp/go-secure-stdlib/strutil"
 	"github.com/mitchellh/cli"
+	"github.com/paktek123/hadd/api"
+	"github.com/paktek123/hadd/api/accessrequests"
+	"github.com/paktek123/hadd/internal/cmd/base"
+	"github.com/paktek123/hadd/internal/cmd/common"
 	"github.com/posener/complete"
 )
 
@@ -91,7 +91,6 @@ func (c *Command) Help() string {
 }
 
 var flagsMap = map[string][]string{
-
 	"create": {"scope-id", "name", "description"},
 
 	"read": {"id"},
@@ -150,13 +149,13 @@ func (c *Command) Run(args []string) int {
 
 		case "create":
 			if c.FlagScopeId == "" {
-				c.PrintCliError(errors.New("Scope ID must be passed in via -scope-id or BOUNDARY_SCOPE_ID"))
+				c.PrintCliError(errors.New("Scope ID must be passed in via -scope-id or HADD_SCOPE_ID"))
 				return base.CommandUserError
 			}
 
 		case "list":
 			if c.FlagScopeId == "" {
-				c.PrintCliError(errors.New("Scope ID must be passed in via -scope-id or BOUNDARY_SCOPE_ID"))
+				c.PrintCliError(errors.New("Scope ID must be passed in via -scope-id or HADD_SCOPE_ID"))
 				return base.CommandUserError
 			}
 
@@ -282,7 +281,6 @@ func (c *Command) Run(args []string) int {
 	}
 
 	switch c.Func {
-
 	case "list":
 		switch base.Format(c.UI) {
 		case "json":
@@ -295,7 +293,6 @@ func (c *Command) Run(args []string) int {
 		}
 
 		return base.CommandSuccess
-
 	}
 
 	switch base.Format(c.UI) {

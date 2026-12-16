@@ -7,9 +7,9 @@ import (
 	"path/filepath"
 	"text/template"
 
-	"github.com/hashicorp/boundary/internal/types/resource"
 	"github.com/hashicorp/go-secure-stdlib/strutil"
 	"github.com/iancoleman/strcase"
+	"github.com/paktek123/hadd/internal/types/resource"
 )
 
 func fillTemplates() {
@@ -94,10 +94,10 @@ import (
 	"net/http"
 	"sync"
 
-	"github.com/hashicorp/boundary/api"
-	"github.com/hashicorp/boundary/api/{{ .Pkg }}"
-	"github.com/hashicorp/boundary/internal/cmd/base"
-	"github.com/hashicorp/boundary/internal/cmd/common"
+	"github.com/paktek123/hadd/api"
+	"github.com/paktek123/hadd/api/{{ .Pkg }}"
+	"github.com/paktek123/hadd/internal/cmd/base"
+	"github.com/paktek123/hadd/internal/cmd/common"
 	"github.com/hashicorp/go-secure-stdlib/strutil"
 	"github.com/mitchellh/cli"
 	"github.com/posener/complete"
@@ -260,7 +260,7 @@ func (c *{{ camelCase .SubActionPrefix }}Command) Run(args []string) int {
 	init{{ camelCase .SubActionPrefix }}Flags()
 
 	{{ if .HasExampleCliOutput }}
-	if os.Getenv("BOUNDARY_EXAMPLE_CLI_OUTPUT") != "" {
+	if os.Getenv("HADD_EXAMPLE_CLI_OUTPUT") != "" {
 		c.UI.Output(exampleOutput())
 		return base.CommandSuccess
 	}
@@ -340,14 +340,14 @@ func (c *{{ camelCase .SubActionPrefix }}Command) Run(args []string) int {
 		{{ if hasAction .StdActions "create" }}
 		case "create":
 			if c.Flag{{ .Container }}Id == "" {
-				c.PrintCliError(errors.New("{{ .Container }} ID must be passed in via -{{ kebabCase .Container }}-id or BOUNDARY_{{ envCase .Container }}_ID"))
+				c.PrintCliError(errors.New("{{ .Container }} ID must be passed in via -{{ kebabCase .Container }}-id or HADD_{{ envCase .Container }}_ID"))
 				return base.CommandUserError
 			}
 		{{ end }}
 		{{ if hasAction .StdActions "list" }}
 		case "list":
 			if c.Flag{{ .Container }}Id == "" {
-				c.PrintCliError(errors.New("{{ .Container }} ID must be passed in via -{{ kebabCase .Container }}-id or BOUNDARY_{{ envCase .Container }}_ID"))
+				c.PrintCliError(errors.New("{{ .Container }} ID must be passed in via -{{ kebabCase .Container }}-id or HADD_{{ envCase .Container }}_ID"))
 				return base.CommandUserError
 			}
 		{{ end }}

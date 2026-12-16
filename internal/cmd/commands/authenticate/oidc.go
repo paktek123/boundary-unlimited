@@ -11,13 +11,13 @@ import (
 	"sync"
 	"time"
 
-	"github.com/hashicorp/boundary/api"
-	"github.com/hashicorp/boundary/api/authmethods"
-	"github.com/hashicorp/boundary/internal/cmd/base"
-	"github.com/hashicorp/boundary/internal/types/scope"
 	"github.com/hashicorp/cap/util"
 	"github.com/mitchellh/cli"
 	"github.com/mitchellh/go-wordwrap"
+	"github.com/paktek123/hadd/api"
+	"github.com/paktek123/hadd/api/authmethods"
+	"github.com/paktek123/hadd/internal/cmd/base"
+	"github.com/paktek123/hadd/internal/types/scope"
 	"github.com/posener/complete"
 )
 
@@ -38,11 +38,11 @@ func (c *OidcCommand) Synopsis() string {
 
 func (c *OidcCommand) Help() string {
 	return base.WrapForHelpText([]string{
-		"Usage: boundary authenticate oidc [options] [args]",
+		"Usage: hadd authenticate oidc [options] [args]",
 		"",
 		"  Invoke the OIDC auth method to authenticate the Boundary CLI. Example:",
 		"",
-		`    $ boundary authenticate oidc -auth-method-id amoidc_1234567890`,
+		`    $ hadd authenticate oidc -auth-method-id amoidc_1234567890`,
 		"",
 		"",
 	}) + c.Flags().Help()
@@ -54,7 +54,7 @@ func (c *OidcCommand) Flags() *base.FlagSets {
 
 	f.StringVar(&base.StringVar{
 		Name:   "auth-method-id",
-		EnvVar: "BOUNDARY_AUTH_METHOD_ID",
+		EnvVar: "HADD_AUTH_METHOD_ID",
 		Target: &c.FlagAuthMethodId,
 		Usage:  "The auth-method resource to use for the operation",
 	})
@@ -62,7 +62,7 @@ func (c *OidcCommand) Flags() *base.FlagSets {
 	if !c.parsedOpts.WithSkipScopeIdFlag {
 		f.StringVar(&base.StringVar{
 			Name:   "scope-id",
-			EnvVar: "BOUNDARY_SCOPE_ID",
+			EnvVar: "HADD_SCOPE_ID",
 			Target: &c.FlagScopeId,
 			Usage:  "The scope ID to use for the operation.",
 		})

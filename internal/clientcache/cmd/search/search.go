@@ -14,17 +14,17 @@ import (
 	"strings"
 	"time"
 
-	"github.com/hashicorp/boundary/api"
-	"github.com/hashicorp/boundary/api/aliases"
-	"github.com/hashicorp/boundary/api/scopes"
-	"github.com/hashicorp/boundary/api/sessions"
-	"github.com/hashicorp/boundary/api/targets"
-	cachecmd "github.com/hashicorp/boundary/internal/clientcache/cmd/cache"
-	"github.com/hashicorp/boundary/internal/clientcache/internal/cache"
-	"github.com/hashicorp/boundary/internal/clientcache/internal/client"
-	"github.com/hashicorp/boundary/internal/clientcache/internal/daemon"
-	"github.com/hashicorp/boundary/internal/cmd/base"
 	"github.com/mitchellh/cli"
+	"github.com/paktek123/hadd/api"
+	"github.com/paktek123/hadd/api/aliases"
+	"github.com/paktek123/hadd/api/scopes"
+	"github.com/paktek123/hadd/api/sessions"
+	"github.com/paktek123/hadd/api/targets"
+	cachecmd "github.com/paktek123/hadd/internal/clientcache/cmd/cache"
+	"github.com/paktek123/hadd/internal/clientcache/internal/cache"
+	"github.com/paktek123/hadd/internal/clientcache/internal/client"
+	"github.com/paktek123/hadd/internal/clientcache/internal/daemon"
+	"github.com/paktek123/hadd/internal/cmd/base"
 	"github.com/posener/complete"
 )
 
@@ -59,11 +59,11 @@ func (c *SearchCommand) Synopsis() string {
 
 func (c *SearchCommand) Help() string {
 	helpText := `
-Usage: boundary search [options]
+Usage: hadd search [options]
 
   Search a boundary resource:
 
-      $ boundary search -resource targets -query 'name="foo"'
+      $ hadd search -resource targets -query 'name="foo"'
 
   For a full list of examples, please see the documentation.
 

@@ -21,19 +21,7 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/hashicorp/boundary/globals"
-	"github.com/hashicorp/boundary/internal/cmd/base/internal/metric"
-	"github.com/hashicorp/boundary/internal/cmd/base/logging"
-	"github.com/hashicorp/boundary/internal/cmd/config"
-	"github.com/hashicorp/boundary/internal/db"
-	berrors "github.com/hashicorp/boundary/internal/errors"
-	"github.com/hashicorp/boundary/internal/event"
-	"github.com/hashicorp/boundary/internal/kms"
-	"github.com/hashicorp/boundary/internal/types/scope"
-	"github.com/hashicorp/boundary/internal/util"
-	kms_plugin_assets "github.com/hashicorp/boundary/plugins/kms"
 	plgpb "github.com/hashicorp/boundary/sdk/pbs/plugin"
-	"github.com/hashicorp/boundary/version"
 	"github.com/hashicorp/go-hclog"
 	wrapping "github.com/hashicorp/go-kms-wrapping/v2"
 	"github.com/hashicorp/go-kms-wrapping/v2/extras/multi"
@@ -46,6 +34,18 @@ import (
 	"github.com/hashicorp/go-secure-stdlib/reloadutil"
 	"github.com/hashicorp/go-secure-stdlib/strutil"
 	"github.com/mitchellh/cli"
+	"github.com/paktek123/hadd/globals"
+	"github.com/paktek123/hadd/internal/cmd/base/internal/metric"
+	"github.com/paktek123/hadd/internal/cmd/base/logging"
+	"github.com/paktek123/hadd/internal/cmd/config"
+	"github.com/paktek123/hadd/internal/db"
+	berrors "github.com/paktek123/hadd/internal/errors"
+	"github.com/paktek123/hadd/internal/event"
+	"github.com/paktek123/hadd/internal/kms"
+	"github.com/paktek123/hadd/internal/types/scope"
+	"github.com/paktek123/hadd/internal/util"
+	kms_plugin_assets "github.com/paktek123/hadd/plugins/kms"
+	"github.com/paktek123/hadd/version"
 	"github.com/prometheus/client_golang/prometheus"
 	"golang.org/x/text/cases"
 	"golang.org/x/text/language"
@@ -284,7 +284,7 @@ func (b *Server) SetupLogging(flagLogLevel, flagLogFormat, configLogLevel, confi
 
 	// create GRPC logger
 	namedGRPCLogFaker := b.Logger.Named("grpclogfaker")
-	grpcLogFaker.SetLogOnOff(os.Getenv("BOUNDARY_GRPC_LOGGING") != "")
+	grpcLogFaker.SetLogOnOff(os.Getenv("HADD_GRPC_LOGGING") != "")
 	grpcLogFaker.SetLogger(namedGRPCLogFaker)
 
 	b.Info["log level"] = logLevel.String()
@@ -760,7 +760,7 @@ func (b *Server) OpenDatabase(ctx context.Context, dialect, url string) (*db.DB,
 		db.WithMaxIdleConnections(b.DatabaseMaxIdleConnections),
 		db.WithConnMaxIdleTimeDuration(b.DatabaseConnMaxIdleTimeDuration),
 	}
-	if os.Getenv("BOUNDARY_DISABLE_GORM_FORMATTER") == "" {
+	if os.Getenv("HADD_DISABLE_GORM_FORMATTER") == "" {
 		opts = append(opts, db.WithGormFormatter(b.Logger))
 	}
 

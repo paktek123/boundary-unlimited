@@ -11,15 +11,15 @@ import (
 	"os"
 	"strings"
 
-	"github.com/hashicorp/boundary/globals"
-	"github.com/hashicorp/boundary/internal/cmd/base"
-	kms_plugin_assets "github.com/hashicorp/boundary/plugins/kms"
 	"github.com/hashicorp/boundary/sdk/wrapper"
 	"github.com/hashicorp/go-hclog"
 	wrapping "github.com/hashicorp/go-kms-wrapping/v2"
 	configutil "github.com/hashicorp/go-secure-stdlib/configutil/v2"
 	"github.com/hashicorp/go-secure-stdlib/pluginutil/v2"
 	"github.com/mitchellh/cli"
+	"github.com/paktek123/hadd/globals"
+	"github.com/paktek123/hadd/internal/cmd/base"
+	kms_plugin_assets "github.com/paktek123/hadd/plugins/kms"
 	"github.com/posener/complete"
 )
 
@@ -45,7 +45,7 @@ func (c *EncryptDecryptCommand) Synopsis() string {
 func (c *EncryptDecryptCommand) Help() string {
 	var args []string
 	args = append(args,
-		"Usage: boundary config {{func}} [options] [args]",
+		"Usage: hadd config {{func}} [options] [args]",
 		"",
 		"  {{upperfunc}} sensitive values in a Boundary's configuration file. These values must be marked with {{{{func}}()}} as appropriate. Example:",
 		"",
@@ -53,7 +53,7 @@ func (c *EncryptDecryptCommand) Help() string {
 		"",
 		"  By default this will print out the new configuration. To overwrite into the same file use the -overwrite flag.",
 		"",
-		"    $ boundary config {{func}} -overwrite config.hcl",
+		"    $ hadd config {{func}} -overwrite config.hcl",
 		"",
 		`  In order for this command to perform its task, a "kms" block must be defined within a configuration file. Example:`,
 		"",

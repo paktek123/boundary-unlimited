@@ -8,11 +8,11 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/hashicorp/boundary/api"
-	"github.com/hashicorp/boundary/api/scopes"
-	"github.com/hashicorp/boundary/internal/cmd/base"
 	"github.com/mitchellh/cli"
 	"github.com/mitchellh/go-wordwrap"
+	"github.com/paktek123/hadd/api"
+	"github.com/paktek123/hadd/api/scopes"
+	"github.com/paktek123/hadd/internal/cmd/base"
 	"github.com/posener/complete"
 )
 
@@ -31,11 +31,11 @@ func (c *ListKeysCommand) Synopsis() string {
 
 func (c *ListKeysCommand) Help() string {
 	return base.WrapForHelpText([]string{
-		"Usage: boundary scopes list-keys [args]",
+		"Usage: hadd scopes list-keys [args]",
 		"",
 		"  List keys within a scope. Example:",
 		"",
-		`    $ boundary scopes list-keys -scope-id global`,
+		`    $ hadd scopes list-keys -scope-id global`,
 		"",
 		"",
 	}) + c.Flags().Help()

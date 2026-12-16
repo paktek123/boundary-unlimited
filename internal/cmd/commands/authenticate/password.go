@@ -9,14 +9,14 @@ import (
 	"os"
 	"strings"
 
-	"github.com/hashicorp/boundary/api"
-	"github.com/hashicorp/boundary/api/authmethods"
-	"github.com/hashicorp/boundary/globals"
-	"github.com/hashicorp/boundary/internal/cmd/base"
 	"github.com/hashicorp/go-secure-stdlib/parseutil"
 	"github.com/hashicorp/go-secure-stdlib/password"
 	"github.com/mitchellh/cli"
 	"github.com/mitchellh/go-wordwrap"
+	"github.com/paktek123/hadd/api"
+	"github.com/paktek123/hadd/api/authmethods"
+	"github.com/paktek123/hadd/globals"
+	"github.com/paktek123/hadd/internal/cmd/base"
 	"github.com/posener/complete"
 )
 
@@ -26,8 +26,8 @@ var (
 )
 
 var (
-	envPassword  = "BOUNDARY_AUTHENTICATE_PASSWORD_PASSWORD"
-	envLoginName = "BOUNDARY_AUTHENTICATE_PASSWORD_LOGIN_NAME"
+	envPassword  = "HADD_AUTHENTICATE_PASSWORD_PASSWORD"
+	envLoginName = "HADD_AUTHENTICATE_PASSWORD_LOGIN_NAME"
 )
 
 type PasswordCommand struct {
@@ -45,11 +45,11 @@ func (c *PasswordCommand) Synopsis() string {
 
 func (c *PasswordCommand) Help() string {
 	return base.WrapForHelpText([]string{
-		"Usage: boundary authenticate password [options] [args]",
+		"Usage: hadd authenticate password [options] [args]",
 		"",
 		"  Invoke the password auth method to authenticate the Boundary CLI. Example:",
 		"",
-		`    $ boundary authenticate password -auth-method-id ampw_1234567890 -login-name foo`,
+		`    $ hadd authenticate password -auth-method-id ampw_1234567890 -login-name foo`,
 		"",
 		"",
 	}) + c.Flags().Help()
@@ -75,7 +75,7 @@ func (c *PasswordCommand) Flags() *base.FlagSets {
 
 	f.StringVar(&base.StringVar{
 		Name:   "auth-method-id",
-		EnvVar: "BOUNDARY_AUTH_METHOD_ID",
+		EnvVar: "HADD_AUTH_METHOD_ID",
 		Target: &c.FlagAuthMethodId,
 		Usage:  "The auth-method resource to use for the operation.",
 	})
@@ -83,7 +83,7 @@ func (c *PasswordCommand) Flags() *base.FlagSets {
 	if !c.parsedOpts.WithSkipScopeIdFlag {
 		f.StringVar(&base.StringVar{
 			Name:   "scope-id",
-			EnvVar: "BOUNDARY_SCOPE_ID",
+			EnvVar: "HADD_SCOPE_ID",
 			Target: &c.FlagScopeId,
 			Usage:  "The scope ID to use for the operation.",
 		})

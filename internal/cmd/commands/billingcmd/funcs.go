@@ -7,10 +7,10 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/hashicorp/boundary/api"
-	"github.com/hashicorp/boundary/api/billing"
-	"github.com/hashicorp/boundary/internal/cmd/base"
 	"github.com/mitchellh/go-wordwrap"
+	"github.com/paktek123/hadd/api"
+	"github.com/paktek123/hadd/api/billing"
+	"github.com/paktek123/hadd/internal/cmd/base"
 )
 
 func init() {
@@ -129,25 +129,25 @@ func (c *Command) extraHelpFunc(helpMap map[string]func() string) string {
 	switch c.Func {
 	case "":
 		helpStr = base.WrapForHelpText([]string{
-			"Usage: boundary billing [sub command] [options] [args]",
+			"Usage: hadd billing [sub command] [options] [args]",
 			"",
 			"  This command allows for collecting Boundary billing reports. Example:",
 			"",
 			"    Monthly active users:",
 			"",
-			`      $ boundary billing monthly-active-users`,
+			`      $ hadd billing monthly-active-users`,
 			"",
 			"  Please see the billing subcommand help for detailed usage information.",
 		})
 	case "monthly-active-users":
 		helpStr = base.WrapForHelpText([]string{
-			"Usage: boundary billing monthly-active-users [options]",
+			"Usage: hadd billing monthly-active-users [options]",
 			"",
 			"  This command allows for collecting active Boundary user reports, by month. Example:",
 			"",
 			"    Monthly active users between September 2023 and February 2024:",
 			"",
-			`      $ boundary billing monthly-active-users -start-time="2023-09" -end-time="2024-02"`,
+			`      $ hadd billing monthly-active-users -start-time="2023-09" -end-time="2024-02"`,
 			"",
 			"  Please see the billing subcommand help for detailed usage information.",
 		})

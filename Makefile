@@ -4,7 +4,7 @@ THIS_FILE := $(lastword $(MAKEFILE_LIST))
 THIS_DIR := $(dir $(realpath $(firstword $(MAKEFILE_LIST))))
 
 TMP_DIR := $(shell mktemp -d)
-REPO_PATH := github.com/hashicorp/boundary
+REPO_PATH := github.com/paktek123/hadd
 
 TEST_PACKAGE ?= $(shell go list ./... | grep -v '/e2e')
 TEST_TIMEOUT ?= 30m
@@ -64,7 +64,7 @@ build-no-ui:
 	@CGO_ENABLED=$(CGO_ENABLED) BUILD_TAGS='$(BUILD_TAGS)' sh -c "'$(CURDIR)/scripts/build.sh'"
 
 .PHONY: install
-install: export BOUNDARY_INSTALL_BINARY=1
+install: export HADD_INSTALL_BINARY=1
 install: build
 
 .PHONY: install-no-plugins
@@ -152,6 +152,8 @@ protobuild:
 
 	# Move the generated files from the tmp file subdirectories into the current repo.
 	cp -R ${TMP_DIR}/${REPO_PATH}/* ${THIS_DIR}
+	# The sdk module keeps the upstream path: the plugin libraries import it.
+	cp -R ${TMP_DIR}/github.com/hashicorp/boundary/sdk ${THIS_DIR}
 
 	@buf generate --template buf.openapiv2.gen.yaml --path internal/proto/controller/api/services/v1/ --path internal/proto/controller/api/v1/
 	cd internal/bsr/ && buf generate proto/
@@ -419,8 +421,8 @@ docker-build-dev: build
 # This is used for release builds by .github/workflows/build.yml
 version:
 	@go run \
-		-ldflags "-X 'github.com/hashicorp/boundary/version.Version=$(shell cat version/VERSION)'" \
-		./cmd/boundary version \
+		-ldflags "-X 'github.com/paktek123/hadd/version.Version=$(shell cat version/VERSION)'" \
+		./cmd/hadd version \
 		| awk '/Version Number:/ { print $$3 }'
 
 EDITION?=
@@ -428,7 +430,7 @@ EDITION?=
 # This is used for release builds by .github/workflows/build.yml
 edition:
 	@if [ -z "$(EDITION)" ]; then \
-		go run ./cmd/boundary version -format=json | jq -r '.version_metadata // "oss"'; \
+		go run ./cmd/hadd version -format=json | jq -r '.version_metadata // "oss"'; \
 	else \
 		echo $(EDITION); \
 	fi; \

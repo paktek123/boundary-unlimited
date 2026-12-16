@@ -8,10 +8,10 @@ import (
 	"strings"
 	"time"
 
-	"github.com/hashicorp/boundary/api"
-	"github.com/hashicorp/boundary/api/groups"
-	"github.com/hashicorp/boundary/internal/cmd/base"
 	"github.com/mitchellh/go-wordwrap"
+	"github.com/paktek123/hadd/api"
+	"github.com/paktek123/hadd/api/groups"
+	"github.com/paktek123/hadd/internal/cmd/base"
 )
 
 func init() {
@@ -61,33 +61,33 @@ func (c *Command) extraHelpFunc(helpMap map[string]func() string) string {
 
 	case "add-members":
 		return base.WrapForHelpText([]string{
-			"Usage: boundary groups add-members [options] [args]",
+			"Usage: hadd groups add-members [options] [args]",
 			"",
 			`  Adds members (users) to a group given its ID. The "member" flag can be specified multiple times. Example:`,
 			"",
-			`    $ boundary groups add-members -id g_1234567890 -member u_1234567890`,
+			`    $ hadd groups add-members -id g_1234567890 -member u_1234567890`,
 			"",
 			"",
 		})
 
 	case "set-members":
 		return base.WrapForHelpText([]string{
-			"Usage: boundary groups set-members [options] [args]",
+			"Usage: hadd groups set-members [options] [args]",
 			"",
 			`  Sets the complete set of members (users) on a group given its ID. The "member" flag can be specified multiple times. Example:`,
 			"",
-			`    $ boundary groups set-principals -id g_1234567890 -member u_anon -member u_1234567890`,
+			`    $ hadd groups set-principals -id g_1234567890 -member u_anon -member u_1234567890`,
 			"",
 			"",
 		})
 
 	case "remove-members":
 		return base.WrapForHelpText([]string{
-			"Usage: boundary groups remove-members [options] [args]",
+			"Usage: hadd groups remove-members [options] [args]",
 			"",
 			`  Removes members (users) from a group given its ID. The "member" flag can be specified multiple times. Example:`,
 			"",
-			`    $ boundary groups remove-members -id g_1234567890 -member u_1234567890`,
+			`    $ hadd groups remove-members -id g_1234567890 -member u_1234567890`,
 			"",
 			"",
 		})

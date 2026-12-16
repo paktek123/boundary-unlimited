@@ -11,12 +11,12 @@ import (
 	"strings"
 	"time"
 
-	"github.com/hashicorp/boundary/api"
-	"github.com/hashicorp/boundary/internal/clientcache/internal/client"
-	"github.com/hashicorp/boundary/internal/clientcache/internal/daemon"
-	"github.com/hashicorp/boundary/internal/cmd/base"
-	"github.com/hashicorp/boundary/internal/errors"
 	"github.com/mitchellh/cli"
+	"github.com/paktek123/hadd/api"
+	"github.com/paktek123/hadd/internal/clientcache/internal/client"
+	"github.com/paktek123/hadd/internal/clientcache/internal/daemon"
+	"github.com/paktek123/hadd/internal/cmd/base"
+	"github.com/paktek123/hadd/internal/errors"
 	"github.com/posener/complete"
 	"golang.org/x/text/cases"
 	"golang.org/x/text/language"
@@ -39,11 +39,11 @@ func (c *StatusCommand) Synopsis() string {
 
 func (c *StatusCommand) Help() string {
 	helpText := `
-Usage: boundary cache status [options]
+Usage: hadd cache status [options]
 
   Get the status of the boundary cache:
 
-      $ boundary cache status
+      $ hadd cache status
 
   For a full list of examples, please see the documentation.
 

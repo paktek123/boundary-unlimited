@@ -8,11 +8,11 @@ import (
 	"fmt"
 	"net/http"
 
-	"github.com/hashicorp/boundary/api"
-	"github.com/hashicorp/boundary/api/authtokens"
-	"github.com/hashicorp/boundary/internal/cmd/base"
 	nkeyring "github.com/jefferai/keyring"
 	"github.com/mitchellh/cli"
+	"github.com/paktek123/hadd/api"
+	"github.com/paktek123/hadd/api/authtokens"
+	"github.com/paktek123/hadd/internal/cmd/base"
 	"github.com/posener/complete"
 	zkeyring "github.com/zalando/go-keyring"
 )
@@ -35,11 +35,11 @@ func (c *LogoutCommand) Synopsis() string {
 func (c *LogoutCommand) Help() string {
 	var args []string
 	args = append(args,
-		"Usage: boundary logout [options]",
+		"Usage: hadd logout [options]",
 		"",
 		"  Delete the current token (as selected by -token-name) within Boundary and forget it from the local store. Example:",
 		"",
-		`    $ boundary logout`,
+		`    $ hadd logout`,
 		"",
 	)
 

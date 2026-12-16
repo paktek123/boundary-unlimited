@@ -12,12 +12,12 @@ import (
 	"strings"
 	"time"
 
-	"github.com/hashicorp/boundary/api"
-	"github.com/hashicorp/boundary/api/targets"
-	"github.com/hashicorp/boundary/internal/cmd/base"
-	"github.com/hashicorp/boundary/internal/errors"
 	"github.com/hashicorp/go-retryablehttp"
 	"github.com/mitchellh/cli"
+	"github.com/paktek123/hadd/api"
+	"github.com/paktek123/hadd/api/targets"
+	"github.com/paktek123/hadd/internal/cmd/base"
+	"github.com/paktek123/hadd/internal/errors"
 	"github.com/posener/complete"
 )
 
@@ -36,11 +36,11 @@ func (c *SessionsCommand) Synopsis() string {
 
 func (c *SessionsCommand) Help() string {
 	helpText := `
-Usage: boundary client-agent sessions [options]
+Usage: hadd client-agent sessions [options]
 
   List the active transparent sessions:
 
-      $ boundary client-agent sessions
+      $ hadd client-agent sessions
 
   For a full list of examples, please see the documentation.
 

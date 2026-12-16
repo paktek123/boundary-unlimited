@@ -6,8 +6,8 @@ package genericcmd
 import (
 	"fmt"
 
-	"github.com/hashicorp/boundary/internal/cmd/base"
 	"github.com/mitchellh/cli"
+	"github.com/paktek123/hadd/internal/cmd/base"
 )
 
 var _ cli.Command = (*Command)(nil)
@@ -28,7 +28,7 @@ func (c *Command) Help() string {
 		aAn = "an"
 	}
 	return base.WrapForHelpText([]string{
-		fmt.Sprintf("Usage: boundary %s [resource ID] [args]", c.Func),
+		fmt.Sprintf("Usage: hadd %s [resource ID] [args]", c.Func),
 		"",
 		fmt.Sprintf("  This command runs %s %s command against the given resource ID. Arguments are the same as the type-specific command.", aAn, c.Func),
 		"",

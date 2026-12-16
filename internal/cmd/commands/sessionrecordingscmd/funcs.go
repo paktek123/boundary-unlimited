@@ -8,12 +8,12 @@ import (
 	"strings"
 	"time"
 
-	"github.com/hashicorp/boundary/api"
-	"github.com/hashicorp/boundary/api/scopes"
-	"github.com/hashicorp/boundary/api/sessionrecordings"
-	"github.com/hashicorp/boundary/internal/cmd/base"
-	"github.com/hashicorp/boundary/internal/recording"
-	"github.com/hashicorp/boundary/internal/util"
+	"github.com/paktek123/hadd/api"
+	"github.com/paktek123/hadd/api/scopes"
+	"github.com/paktek123/hadd/api/sessionrecordings"
+	"github.com/paktek123/hadd/internal/cmd/base"
+	"github.com/paktek123/hadd/internal/recording"
+	"github.com/paktek123/hadd/internal/util"
 )
 
 type extraCmdVars struct{}
@@ -23,25 +23,25 @@ func (c *Command) extraHelpFunc(helpMap map[string]func() string) string {
 	switch c.Func {
 	case "":
 		return base.WrapForHelpText([]string{
-			"Usage: boundary session-recordings [sub command] [options] [args]",
+			"Usage: hadd session-recordings [sub command] [options] [args]",
 			"",
 			"  This command allows operations on Boundary session recordings.",
 			"",
 			"    Read a session recording:",
 			"",
-			`      $ boundary session-recordings read -id s_1234567890`,
+			`      $ hadd session-recordings read -id s_1234567890`,
 			"",
 			"    List session recording:",
 			"",
-			`      $ boundary session-recordings list -scope-id global`,
+			`      $ hadd session-recordings list -scope-id global`,
 			"",
 			"    Download a session recording:",
 			"",
-			`      $ boundary session-recordings download -id chr_1234567890`,
+			`      $ hadd session-recordings download -id chr_1234567890`,
 			"",
 			"   Export a session recording:",
 			"",
-			`      $ boundary session-recordings export -connection-recording-id cr_1234567890 -mime-type video/webm`,
+			`      $ hadd session-recordings export -connection-recording-id cr_1234567890 -mime-type video/webm`,
 			"",
 			"  Please see subcommand help for detailed usage information.",
 		})

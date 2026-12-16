@@ -11,12 +11,12 @@ import (
 	"testing"
 	"time"
 
-	"github.com/hashicorp/boundary/internal/cmd/base"
-	"github.com/hashicorp/boundary/internal/cmd/config"
-	"github.com/hashicorp/boundary/internal/daemon/controller"
-	"github.com/hashicorp/boundary/internal/db"
-	"github.com/hashicorp/boundary/testing/dbtest"
 	"github.com/mitchellh/cli"
+	"github.com/paktek123/hadd/internal/cmd/base"
+	"github.com/paktek123/hadd/internal/cmd/config"
+	"github.com/paktek123/hadd/internal/daemon/controller"
+	"github.com/paktek123/hadd/internal/db"
+	"github.com/paktek123/hadd/testing/dbtest"
 	"github.com/stretchr/testify/require"
 )
 
@@ -83,6 +83,7 @@ where
 `
 
 func TestReloadControllerDatabase(t *testing.T) {
+	skipWithoutEmbeddedPlugins(t)
 	td := t.TempDir()
 
 	// Set the close time to something small
@@ -229,6 +230,7 @@ func TestReloadControllerDatabase(t *testing.T) {
 }
 
 func TestReloadControllerDatabase_InvalidNewDatabaseState(t *testing.T) {
+	skipWithoutEmbeddedPlugins(t)
 	td := t.TempDir()
 
 	// Create and migrate database A and B.

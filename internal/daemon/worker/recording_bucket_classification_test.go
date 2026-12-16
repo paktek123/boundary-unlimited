@@ -1,4 +1,4 @@
-// Copyright Boundary Unlimited contributors 2026
+// Copyright hadd contributors 2026
 // SPDX-License-Identifier: MIT
 
 package worker
@@ -7,7 +7,7 @@ import (
 	"reflect"
 	"testing"
 
-	services "github.com/hashicorp/boundary/internal/gen/controller/servers/services"
+	services "github.com/paktek123/hadd/internal/gen/controller/servers/services"
 	"github.com/stretchr/testify/require"
 )
 

@@ -11,10 +11,10 @@ import (
 	"os"
 	"strings"
 
-	"github.com/hashicorp/boundary/globals"
-	"github.com/hashicorp/boundary/internal/db/common"
 	_ "github.com/jackc/pgx/v5/stdlib"
 	"github.com/ory/dockertest/v3"
+	"github.com/paktek123/hadd/globals"
+	"github.com/paktek123/hadd/internal/db/common"
 )
 
 func init() {
@@ -54,8 +54,8 @@ func startDbInDockerSupported(dialect string, opt ...Option) (cleanup func() err
 	switch dialect {
 	case "postgres", "pgx":
 		switch {
-		case os.Getenv("BOUNDARY_TESTING_PG_URL") != "":
-			url = os.Getenv("BOUNDARY_TESTING_PG_URL")
+		case os.Getenv("HADD_TESTING_PG_URL") != "":
+			url = os.Getenv("HADD_TESTING_PG_URL")
 			return func() error { return nil }, url, "", nil
 		case repository != "":
 			runOpts.Repository = repository

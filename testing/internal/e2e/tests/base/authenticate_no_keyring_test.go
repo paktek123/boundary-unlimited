@@ -11,10 +11,10 @@ import (
 	"net/http"
 	"testing"
 
-	"github.com/hashicorp/boundary/testing/internal/e2e"
-	"github.com/hashicorp/boundary/testing/internal/e2e/boundary"
 	"github.com/moby/moby/api/pkg/stdcopy"
 	"github.com/moby/moby/client"
+	"github.com/paktek123/hadd/testing/internal/e2e"
+	"github.com/paktek123/hadd/testing/internal/e2e/boundary"
 	"github.com/stretchr/testify/require"
 )
 
@@ -85,7 +85,7 @@ func TestCliAuthenticateNoKeyring(t *testing.T) {
 			"-format", "json",
 		},
 		Env: []string{
-			fmt.Sprintf("BOUNDARY_ADDR=%s", bc.Address),
+			fmt.Sprintf("HADD_ADDR=%s", bc.Address),
 			fmt.Sprintf("E2E_PASSWORD=%s", bc.AdminLoginPassword),
 		},
 	}

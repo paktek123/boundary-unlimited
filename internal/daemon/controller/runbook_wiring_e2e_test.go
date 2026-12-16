@@ -1,4 +1,4 @@
-// Copyright Boundary Unlimited contributors 2026
+// Copyright hadd contributors 2026
 // SPDX-License-Identifier: MIT
 
 package controller
@@ -10,23 +10,23 @@ import (
 	"os"
 	"testing"
 
-	"github.com/hashicorp/boundary/api/roles"
-	"github.com/hashicorp/boundary/internal/cmd/config"
-	"github.com/hashicorp/boundary/internal/db"
-	"github.com/hashicorp/boundary/internal/runbook"
-	runbookdb "github.com/hashicorp/boundary/internal/runbook/db"
+	"github.com/paktek123/hadd/api/roles"
+	"github.com/paktek123/hadd/internal/cmd/config"
+	"github.com/paktek123/hadd/internal/db"
+	"github.com/paktek123/hadd/internal/runbook"
+	runbookdb "github.com/paktek123/hadd/internal/runbook/db"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
 
 // runbookE2EController starts a controller with a real database. By default it
-// uses the standard test database. Setting BOUNDARY_RUNBOOK_E2E_PG_URL points
+// uses the standard test database. Setting HADD_RUNBOOK_E2E_PG_URL points
 // it at an existing database (and disables IPv6) for sandboxes without Docker
 // or IPv6.
 func runbookE2EController(t *testing.T) *TestController {
 	t.Helper()
 	opts := &TestControllerOpts{}
-	if url := os.Getenv("BOUNDARY_RUNBOOK_E2E_PG_URL"); url != "" {
+	if url := os.Getenv("HADD_RUNBOOK_E2E_PG_URL"); url != "" {
 		cfg, err := config.DevController()
 		require.NoError(t, err)
 		opts.Config = cfg

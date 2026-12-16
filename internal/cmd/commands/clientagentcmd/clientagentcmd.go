@@ -7,8 +7,8 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/hashicorp/boundary/internal/cmd/base"
 	"github.com/mitchellh/cli"
+	"github.com/paktek123/hadd/internal/cmd/base"
 	"github.com/posener/complete"
 )
 
@@ -27,22 +27,22 @@ func (c *ClientAgentCommand) Synopsis() string {
 
 func (c *ClientAgentCommand) Help() string {
 	helpText := `
-Usage: boundary client-agent [sub command] [options]
+Usage: hadd client-agent [sub command] [options]
 
   This command allows interacting with the Boundary client agent.
 
   Get the status of the agent:
 
-      $ boundary client-agent status
+      $ hadd client-agent status
 
   Pause and resume the agent:
 
-      $ boundary client-agent pause
-      $ boundary client-agent resume
+      $ hadd client-agent pause
+      $ hadd client-agent resume
 
   List active transparent sessions:
 
-      $ boundary client-agent sessions
+      $ hadd client-agent sessions
 
   For a full list of examples, please see the documentation.
 

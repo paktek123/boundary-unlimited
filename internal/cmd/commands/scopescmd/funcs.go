@@ -8,9 +8,9 @@ import (
 	"sort"
 	"time"
 
-	"github.com/hashicorp/boundary/api"
-	"github.com/hashicorp/boundary/api/scopes"
-	"github.com/hashicorp/boundary/internal/cmd/base"
+	"github.com/paktek123/hadd/api"
+	"github.com/paktek123/hadd/api/scopes"
+	"github.com/paktek123/hadd/internal/cmd/base"
 )
 
 const (
@@ -249,25 +249,25 @@ func (c *Command) extraHelpFunc(_ map[string]func() string) string {
 	switch c.Func {
 	case "attach-storage-policy":
 		helpStr = base.WrapForHelpText([]string{
-			"Usage: boundary scopes attach-storage-policy [options] [args]",
+			"Usage: hadd scopes attach-storage-policy [options] [args]",
 			"",
 			"  This command allows attaching a storage policy to scope resources. Example:",
 			"",
 			"    Attach storage policy to a scope:",
 			"",
-			`      $ boundary scopes attach-storage-policy -id o_1234567890 -storage-policy-id pst_1234567890`,
+			`      $ hadd scopes attach-storage-policy -id o_1234567890 -storage-policy-id pst_1234567890`,
 			"",
 			"",
 		})
 	case "detach-storage-policy":
 		helpStr = base.WrapForHelpText([]string{
-			"Usage: boundary scope detach-storage-policy [options] [args]",
+			"Usage: hadd scope detach-storage-policy [options] [args]",
 			"",
 			"  This command allows detaching a storage policy from scope resources. Example:",
 			"",
 			"    Detach storage policy from scope:",
 			"",
-			`      $ boundary scopes detach-storage-policy -id o_1234567890`,
+			`      $ hadd scopes detach-storage-policy -id o_1234567890`,
 			"",
 			"",
 		})

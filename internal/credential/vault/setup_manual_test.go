@@ -13,24 +13,24 @@ import (
 	"testing"
 	"time"
 
-	"github.com/hashicorp/boundary/api/credentiallibraries"
-	"github.com/hashicorp/boundary/api/credentialstores"
-	"github.com/hashicorp/boundary/api/hosts"
-	"github.com/hashicorp/boundary/api/targets"
-	"github.com/hashicorp/boundary/internal/cmd/config"
-	"github.com/hashicorp/boundary/internal/credential/vault"
-	"github.com/hashicorp/boundary/internal/daemon/controller"
-	"github.com/hashicorp/boundary/internal/daemon/worker"
 	"github.com/hashicorp/go-hclog"
+	"github.com/paktek123/hadd/api/credentiallibraries"
+	"github.com/paktek123/hadd/api/credentialstores"
+	"github.com/paktek123/hadd/api/hosts"
+	"github.com/paktek123/hadd/api/targets"
+	"github.com/paktek123/hadd/internal/cmd/config"
+	"github.com/paktek123/hadd/internal/credential/vault"
+	"github.com/paktek123/hadd/internal/daemon/controller"
+	"github.com/paktek123/hadd/internal/daemon/worker"
 	"github.com/stretchr/testify/require"
 
-	_ "github.com/hashicorp/boundary/internal/daemon/controller/handlers/targets/tcp"
+	_ "github.com/paktek123/hadd/internal/daemon/controller/handlers/targets/tcp"
 )
 
 func TestSetupSleepyDevEnvironment(t *testing.T) {
-	if os.Getenv("BOUNDARY_SLEEPY_TESTS") == "" {
+	if os.Getenv("HADD_SLEEPY_TESTS") == "" {
 		t.Skip("This test exists to make manual testing and debugging easier by setting up an environment to test against.\n" +
-			"Set BOUNDARY_SLEEPY_TESTS to something non-zero to run the environment establishing test.")
+			"Set HADD_SLEEPY_TESTS to something non-zero to run the environment establishing test.")
 	}
 
 	logger := hclog.New(&hclog.LoggerOptions{

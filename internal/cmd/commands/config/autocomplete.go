@@ -6,8 +6,8 @@ package config
 import (
 	"fmt"
 
-	"github.com/hashicorp/boundary/internal/cmd/base"
 	"github.com/mitchellh/cli"
+	"github.com/paktek123/hadd/internal/cmd/base"
 )
 
 var _ cli.Command = (*Command)(nil)
@@ -47,7 +47,7 @@ func (c *AutocompleteCommand) Help() string {
 		subcmd = " install"
 	}
 	return base.WrapForHelpText([]string{
-		fmt.Sprintf("Usage: boundary config autocomplete%s [options] [args]", subcmd),
+		fmt.Sprintf("Usage: hadd config autocomplete%s [options] [args]", subcmd),
 		"",
 		fmt.Sprintf("  This command %s autocompletion support for Boundary's CLI", verb),
 	})

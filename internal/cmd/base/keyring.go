@@ -12,9 +12,9 @@ import (
 	"runtime"
 	"strings"
 
-	"github.com/hashicorp/boundary/api/authtokens"
 	nkeyring "github.com/jefferai/keyring"
 	"github.com/mitchellh/cli"
+	"github.com/paktek123/hadd/api/authtokens"
 	zkeyring "github.com/zalando/go-keyring"
 )
 
@@ -129,7 +129,7 @@ func ReadTokenFromKeyring(ui cli.Ui, keyringType, tokenName string) (*authtokens
 			if err == zkeyring.ErrNotFound {
 				ui.Error("No saved credential found, continuing without")
 			} else {
-				ui.Warn("Token must be provided via BOUNDARY_TOKEN env var or -token flag. Reading the token can also be disabled via -keyring-type=none.")
+				ui.Warn("Token must be provided via HADD_TOKEN env var or -token flag. Reading the token can also be disabled via -keyring-type=none.")
 				return nil, fmt.Errorf("%s: error reading auth token from keyring: %w", op, err)
 			}
 		}
@@ -143,13 +143,13 @@ func ReadTokenFromKeyring(ui cli.Ui, keyringType, tokenName string) (*authtokens
 
 		kr, err := nkeyring.Open(krConfig)
 		if err != nil {
-			ui.Warn("Token must be provided via BOUNDARY_TOKEN env var or -token flag. Reading the token can also be disabled via -keyring-type=none.")
+			ui.Warn("Token must be provided via HADD_TOKEN env var or -token flag. Reading the token can also be disabled via -keyring-type=none.")
 			return nil, fmt.Errorf("%s: failed to open keyring: %w", op, err)
 		}
 
 		item, err := kr.Get(tokenName)
 		if err != nil {
-			ui.Warn("Token must be provided via BOUNDARY_TOKEN env var or -token flag. Reading the token can also be disabled via -keyring-type=none.")
+			ui.Warn("Token must be provided via HADD_TOKEN env var or -token flag. Reading the token can also be disabled via -keyring-type=none.")
 			return nil, fmt.Errorf("%s: failed to get token from keyring: %w", op, err)
 		}
 

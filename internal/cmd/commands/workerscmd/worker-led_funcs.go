@@ -4,9 +4,9 @@
 package workerscmd
 
 import (
-	"github.com/hashicorp/boundary/api"
-	"github.com/hashicorp/boundary/api/workers"
-	"github.com/hashicorp/boundary/internal/cmd/base"
+	"github.com/paktek123/hadd/api"
+	"github.com/paktek123/hadd/api/workers"
+	"github.com/paktek123/hadd/internal/cmd/base"
 )
 
 func init() {
@@ -30,11 +30,11 @@ func (c *WorkerLedCommand) extraWorkerLedHelpFunc(helpMap map[string]func() stri
 	switch c.Func {
 	case "create":
 		helpStr = base.WrapForHelpText([]string{
-			"Usage: boundary workers create worker-led [options] [args]",
+			"Usage: hadd workers create worker-led [options] [args]",
 			"",
 			"  Create a worker using the worker-led approach by providing an auth token from the worker. Example:",
 			"",
-			`    $ boundary workers create worker-led -name us-east-1-1 -worker-generated-auth-token <token>"`,
+			`    $ hadd workers create worker-led -name us-east-1-1 -worker-generated-auth-token <token>"`,
 			"",
 			"",
 		})

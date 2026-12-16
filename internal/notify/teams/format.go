@@ -1,4 +1,4 @@
-// Copyright Boundary Unlimited contributors 2026
+// Copyright hadd contributors 2026
 // SPDX-License-Identifier: MIT
 
 // Package teams formats notify.Event values as Microsoft Teams Adaptive Card
@@ -11,7 +11,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/hashicorp/boundary/internal/notify"
+	"github.com/paktek123/hadd/internal/notify"
 )
 
 // MaxPayload bounds the encoded message (Teams allows about 28 KB).

@@ -1,4 +1,4 @@
-// Copyright Boundary Unlimited contributors 2026
+// Copyright hadd contributors 2026
 // SPDX-License-Identifier: MIT
 
 // Package rulesource holds the controller's in-memory, immutable snapshot of
@@ -16,7 +16,7 @@ import (
 	"errors"
 	"sync"
 
-	services "github.com/hashicorp/boundary/internal/gen/controller/servers/services"
+	services "github.com/paktek123/hadd/internal/gen/controller/servers/services"
 )
 
 // Errors. They never carry rule sources or compiled bytes.

@@ -15,16 +15,16 @@ import (
 	"sync"
 	"time"
 
-	"github.com/hashicorp/boundary/internal/clientcache/internal/daemon"
-	"github.com/hashicorp/boundary/internal/cmd/base"
-	"github.com/hashicorp/boundary/internal/errors"
 	"github.com/mitchellh/cli"
+	"github.com/paktek123/hadd/internal/clientcache/internal/daemon"
+	"github.com/paktek123/hadd/internal/cmd/base"
+	"github.com/paktek123/hadd/internal/errors"
 	"github.com/posener/complete"
 	"gopkg.in/natefinch/lumberjack.v2"
 )
 
 const (
-	dotDirname  = ".boundary"
+	dotDirname  = ".hadd"
 	pidFileName = "cache.pid"
 	logFileName = "cache.log"
 
@@ -59,11 +59,11 @@ func (c *StartCommand) Synopsis() string {
 
 func (c *StartCommand) Help() string {
 	helpText := `
-Usage: boundary cache start [options]
+Usage: hadd cache start [options]
 
   Start a cache:
 
-      $ boundary cache start
+      $ hadd cache start
 
   For a full list of examples, please see the documentation.
 
@@ -78,7 +78,7 @@ func (c *StartCommand) Flags() *base.FlagSets {
 	f.StringVar(&base.StringVar{
 		Name:       "log-level",
 		Target:     &c.flagLogLevel,
-		EnvVar:     "BOUNDARY_LOG_LEVEL",
+		EnvVar:     "HADD_LOG_LEVEL",
 		Completion: complete.PredictSet("trace", "debug", "info", "warn", "err"),
 		Usage: "Log verbosity level, mostly as a fallback for events. Supported values (in order of more detail to less) are " +
 			"\"trace\", \"debug\", \"info\", \"warn\", and \"err\".",

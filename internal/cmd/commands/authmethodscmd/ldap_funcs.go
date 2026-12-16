@@ -11,10 +11,10 @@ import (
 	"net/url"
 	"strings"
 
-	"github.com/hashicorp/boundary/api/authmethods"
-	"github.com/hashicorp/boundary/internal/auth/ldap"
-	"github.com/hashicorp/boundary/internal/cmd/base"
 	"github.com/hashicorp/go-secure-stdlib/parseutil"
+	"github.com/paktek123/hadd/api/authmethods"
+	"github.com/paktek123/hadd/internal/auth/ldap"
+	"github.com/paktek123/hadd/internal/cmd/base"
 )
 
 func init() {
@@ -258,22 +258,22 @@ func (c *LdapCommand) extraLdapHelpFunc(helpMap map[string]func() string) string
 	switch c.Func {
 	case "create":
 		helpStr = base.WrapForHelpText([]string{
-			"Usage: boundary auth-methods create ldap [options] [args]",
+			"Usage: hadd auth-methods create ldap [options] [args]",
 			"",
 			"  Create an ldap-type auth method. Example:",
 			"",
-			`    $ boundary auth-methods create ldap -name prodops -description "LDAP auth-method for ProdOps"`,
+			`    $ hadd auth-methods create ldap -name prodops -description "LDAP auth-method for ProdOps"`,
 			"",
 			"",
 		})
 
 	case "update":
 		helpStr = base.WrapForHelpText([]string{
-			"Usage: boundary auth-methods update ldap [options] [args]",
+			"Usage: hadd auth-methods update ldap [options] [args]",
 			"",
 			"  Update an ldap-type auth method given its ID. Example:",
 			"",
-			`    $ boundary auth-methods update ldap -id amldap_1234567890 -name "devops" -description "LDAP auth-method for DevOps"`,
+			`    $ hadd auth-methods update ldap -id amldap_1234567890 -name "devops" -description "LDAP auth-method for DevOps"`,
 			"",
 			"",
 		})

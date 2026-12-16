@@ -15,15 +15,15 @@ import (
 	"testing"
 	"time"
 
-	"github.com/hashicorp/boundary/api/workers"
-	"github.com/hashicorp/boundary/internal/target"
-	"github.com/hashicorp/boundary/testing/internal/e2e"
-	"github.com/hashicorp/boundary/testing/internal/e2e/boundary"
-	"github.com/hashicorp/boundary/testing/internal/e2e/infra"
-	"github.com/hashicorp/boundary/testing/internal/e2e/vault"
 	_ "github.com/jackc/pgx/v5/stdlib"
 	"github.com/ory/dockertest/v3"
 	"github.com/ory/dockertest/v3/docker"
+	"github.com/paktek123/hadd/api/workers"
+	"github.com/paktek123/hadd/internal/target"
+	"github.com/paktek123/hadd/testing/internal/e2e"
+	"github.com/paktek123/hadd/testing/internal/e2e/boundary"
+	"github.com/paktek123/hadd/testing/internal/e2e/infra"
+	"github.com/paktek123/hadd/testing/internal/e2e/vault"
 	"github.com/stretchr/testify/require"
 )
 
@@ -67,7 +67,7 @@ func TestDatabaseMigration(t *testing.T) {
 	t.Log("Starting database migration...")
 	output = e2e.RunCommand(ctx, "boundary",
 		e2e.WithArgs("database", "migrate", "-config", bConfigFilePath),
-		e2e.WithEnv("BOUNDARY_POSTGRES_URL", te.Database.UriLocalhost),
+		e2e.WithEnv("HADD_POSTGRES_URL", te.Database.UriLocalhost),
 	)
 	require.NoError(t, output.Err, string(output.Stderr))
 	t.Logf("%s", output.Stdout)
@@ -170,7 +170,7 @@ func setupEnvironment(t testing.TB, c *config, boundaryRepo, boundaryTag string)
 			t.Logf("error purging pool: %v", err)
 		}
 	})
-	os.Setenv("BOUNDARY_ADDR", b.UriLocalhost)
+	os.Setenv("HADD_ADDR", b.UriLocalhost)
 
 	buf := bytes.NewBuffer(nil)
 	ebuf := bytes.NewBuffer(nil)

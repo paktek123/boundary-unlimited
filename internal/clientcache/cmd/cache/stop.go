@@ -7,8 +7,8 @@ import (
 	"context"
 	"strings"
 
-	"github.com/hashicorp/boundary/internal/cmd/base"
-	"github.com/hashicorp/boundary/internal/errors"
+	"github.com/paktek123/hadd/internal/cmd/base"
+	"github.com/paktek123/hadd/internal/errors"
 	"github.com/posener/complete"
 )
 
@@ -22,11 +22,11 @@ func (c *StopCommand) Synopsis() string {
 
 func (c *StopCommand) Help() string {
 	helpText := `
-Usage: boundary cache stop
+Usage: hadd cache stop
 
   Stop a cache:
 
-      $ boundary cache stop
+      $ hadd cache stop
 
   For a full list of examples, please see the documentation.
 

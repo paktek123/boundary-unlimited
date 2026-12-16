@@ -23,28 +23,28 @@ import (
 	"time"
 	"unicode"
 
-	"github.com/hashicorp/boundary/api/recovery"
 	cleanhttp "github.com/hashicorp/go-cleanhttp"
 	wrapping "github.com/hashicorp/go-kms-wrapping/v2"
 	retryablehttp "github.com/hashicorp/go-retryablehttp"
 	rootcerts "github.com/hashicorp/go-rootcerts"
 	"github.com/hashicorp/go-secure-stdlib/parseutil"
+	"github.com/paktek123/hadd/api/recovery"
 	"golang.org/x/time/rate"
 )
 
 const (
-	EnvBoundaryAddr          = "BOUNDARY_ADDR"
-	EnvBoundaryCACert        = "BOUNDARY_CACERT"
-	EnvBoundaryCAPath        = "BOUNDARY_CAPATH"
-	EnvBoundaryClientCert    = "BOUNDARY_CLIENT_CERT"
-	EnvBoundaryClientKey     = "BOUNDARY_CLIENT_KEY"
-	EnvBoundaryClientTimeout = "BOUNDARY_CLIENT_TIMEOUT"
-	EnvBoundaryTLSInsecure   = "BOUNDARY_TLS_INSECURE"
-	EnvBoundaryTLSServerName = "BOUNDARY_TLS_SERVER_NAME"
-	EnvBoundaryMaxRetries    = "BOUNDARY_MAX_RETRIES"
-	EnvBoundaryToken         = "BOUNDARY_TOKEN"
-	EnvBoundaryRateLimit     = "BOUNDARY_RATE_LIMIT"
-	EnvBoundarySRVLookup     = "BOUNDARY_SRV_LOOKUP"
+	EnvBoundaryAddr          = "HADD_ADDR"
+	EnvBoundaryCACert        = "HADD_CACERT"
+	EnvBoundaryCAPath        = "HADD_CAPATH"
+	EnvBoundaryClientCert    = "HADD_CLIENT_CERT"
+	EnvBoundaryClientKey     = "HADD_CLIENT_KEY"
+	EnvBoundaryClientTimeout = "HADD_CLIENT_TIMEOUT"
+	EnvBoundaryTLSInsecure   = "HADD_TLS_INSECURE"
+	EnvBoundaryTLSServerName = "HADD_TLS_SERVER_NAME"
+	EnvBoundaryMaxRetries    = "HADD_MAX_RETRIES"
+	EnvBoundaryToken         = "HADD_TOKEN"
+	EnvBoundaryRateLimit     = "HADD_RATE_LIMIT"
+	EnvBoundarySRVLookup     = "HADD_SRV_LOOKUP"
 
 	AsciiCastMimeType = "application/x-asciicast"
 	VideoMimeType     = "video/webm"
@@ -162,7 +162,7 @@ func RateLimitLinearJitterBackoff(min, max time.Duration, attemptNum int, resp *
 // safe to modify the return value of this function.
 //
 // The default Addr is http://127.0.0.1:9200, but this can be overridden by
-// setting the `BOUNDARY_ADDR` environment variable.
+// setting the `HADD_ADDR` environment variable.
 //
 // If an error is encountered, this will return nil.
 func DefaultConfig() (*Config, error) {
@@ -367,7 +367,7 @@ func (c *Config) ReadEnvironment() error {
 			var err error
 			envInsecure, err = strconv.ParseBool(v)
 			if err != nil {
-				return fmt.Errorf("could not parse BOUNDARY_TLS_INSECURE")
+				return fmt.Errorf("could not parse HADD_TLS_INSECURE")
 			}
 		}
 		if v := os.Getenv(EnvBoundaryTLSServerName); v != "" {
@@ -416,7 +416,7 @@ type Client struct {
 // If the configuration is nil, Boundary will use configuration from
 // DefaultConfig(), which is the recommended starting configuration.
 //
-// If the environment variable `BOUNDARY_TOKEN` is present, the token will be
+// If the environment variable `HADD_TOKEN` is present, the token will be
 // automatically added to the client. Otherwise, you must manually call
 // `SetToken()`.
 func NewClient(c *Config) (*Client, error) {
@@ -467,7 +467,7 @@ func (c *Client) Addr() string {
 
 // Sets the address of Boundary in the client. The format of address should
 // be "<Scheme>://<Host>:<Port>". Setting this on a client will override the
-// value of the BOUNDARY_ADDR environment variable.
+// value of the HADD_ADDR environment variable.
 func (c *Client) SetAddr(addr string) error {
 	c.modifyLock.Lock()
 	defer c.modifyLock.Unlock()
@@ -849,8 +849,8 @@ func (c *Client) Do(r *retryablehttp.Request, opt ...Option) (*Response, error) 
 					"on the server or run the client with -address set to an address\n"+
 					"that uses the http protocol:\n\n"+
 					"    boundary <command> -address http://<address>\n\n"+
-					"You can also set the BOUNDARY_ADDR environment variable:\n\n\n"+
-					"    BOUNDARY_ADDR=http://<address> boundary <command>\n\n"+
+					"You can also set the HADD_ADDR environment variable:\n\n\n"+
+					"    HADD_ADDR=http://<address> boundary <command>\n\n"+
 					"where <address> is replaced by the actual address to the controller.",
 				err)
 		}

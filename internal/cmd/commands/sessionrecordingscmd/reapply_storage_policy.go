@@ -7,11 +7,11 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/hashicorp/boundary/api"
-	"github.com/hashicorp/boundary/api/sessionrecordings"
-	"github.com/hashicorp/boundary/internal/cmd/base"
 	"github.com/mitchellh/cli"
 	"github.com/mitchellh/go-wordwrap"
+	"github.com/paktek123/hadd/api"
+	"github.com/paktek123/hadd/api/sessionrecordings"
+	"github.com/paktek123/hadd/internal/cmd/base"
 	"github.com/posener/complete"
 )
 
@@ -30,11 +30,11 @@ func (c *ReApplyStoragePolicyCommand) Synopsis() string {
 
 func (c *ReApplyStoragePolicyCommand) Help() string {
 	return base.WrapForHelpText([]string{
-		"Usage: boundary session-recordings reapply-storage-policy [args]",
+		"Usage: hadd session-recordings reapply-storage-policy [args]",
 		"",
 		"  Reapply a storage policy to a session recording resource. Example:",
 		"",
-		`    $ boundary session-recordings reapply-storage-policy -id sr_0123456789`,
+		`    $ hadd session-recordings reapply-storage-policy -id sr_0123456789`,
 		"",
 		"",
 	}) + c.Flags().Help()

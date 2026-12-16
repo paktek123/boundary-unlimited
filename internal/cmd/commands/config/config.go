@@ -4,8 +4,8 @@
 package config
 
 import (
-	"github.com/hashicorp/boundary/internal/cmd/base"
 	"github.com/mitchellh/cli"
+	"github.com/paktek123/hadd/internal/cmd/base"
 )
 
 var _ cli.Command = (*Command)(nil)
@@ -20,21 +20,21 @@ func (c *Command) Synopsis() string {
 
 func (c *Command) Help() string {
 	return base.WrapForHelpText([]string{
-		"Usage: boundary config <subcommand> [options] [args]",
+		"Usage: hadd config <subcommand> [options] [args]",
 		"",
 		"  This command groups subcommands for operators interacting with Boundary's config files. Here are a few examples of config commands:",
 		"",
 		"    Encrypt sensitive values in a config file:",
 		"",
-		"      $ boundary config encrypt config.hcl",
+		"      $ hadd config encrypt config.hcl",
 		"",
 		"    Decrypt sensitive values in a config file:",
 		"",
-		"      $ boundary config decrypt config.hcl",
+		"      $ hadd config decrypt config.hcl",
 		"",
 		"    Read a stored token out:",
 		"",
-		"      $ boundary config get-token",
+		"      $ hadd config get-token",
 		"",
 		"  Please see the individual subcommand help for detailed usage information.",
 	})

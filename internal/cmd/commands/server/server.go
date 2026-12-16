@@ -15,24 +15,24 @@ import (
 	atm "sync/atomic"
 	"time"
 
-	"github.com/hashicorp/boundary/globals"
-	"github.com/hashicorp/boundary/internal/auth/password"
-	"github.com/hashicorp/boundary/internal/cmd/base"
-	"github.com/hashicorp/boundary/internal/cmd/config"
-	"github.com/hashicorp/boundary/internal/cmd/ops"
-	"github.com/hashicorp/boundary/internal/daemon/controller"
-	"github.com/hashicorp/boundary/internal/daemon/worker"
-	"github.com/hashicorp/boundary/internal/db"
-	"github.com/hashicorp/boundary/internal/db/schema"
-	"github.com/hashicorp/boundary/internal/errors"
-	"github.com/hashicorp/boundary/internal/event"
-	"github.com/hashicorp/boundary/internal/kms"
-	"github.com/hashicorp/boundary/internal/util"
 	"github.com/hashicorp/go-hclog"
 	"github.com/hashicorp/go-secure-stdlib/mlock"
 	"github.com/hashicorp/go-secure-stdlib/parseutil"
 	"github.com/hashicorp/go-uuid"
 	"github.com/mitchellh/cli"
+	"github.com/paktek123/hadd/globals"
+	"github.com/paktek123/hadd/internal/auth/password"
+	"github.com/paktek123/hadd/internal/cmd/base"
+	"github.com/paktek123/hadd/internal/cmd/config"
+	"github.com/paktek123/hadd/internal/cmd/ops"
+	"github.com/paktek123/hadd/internal/daemon/controller"
+	"github.com/paktek123/hadd/internal/daemon/worker"
+	"github.com/paktek123/hadd/internal/db"
+	"github.com/paktek123/hadd/internal/db/schema"
+	"github.com/paktek123/hadd/internal/errors"
+	"github.com/paktek123/hadd/internal/event"
+	"github.com/paktek123/hadd/internal/kms"
+	"github.com/paktek123/hadd/internal/util"
 	"github.com/posener/complete"
 	"go.uber.org/atomic"
 )
@@ -81,11 +81,11 @@ func (c *Command) Synopsis() string {
 
 func (c *Command) Help() string {
 	helpText := `
-Usage: boundary server [options]
+Usage: hadd server [options]
 
   Start a server (controller, worker, or both) with a configuration file:
 
-      $ boundary server -config=/etc/boundary/controller.hcl
+      $ hadd server -config=/etc/boundary/controller.hcl
 
   For a full list of examples, please see the documentation.
 
@@ -121,7 +121,7 @@ func (c *Command) Flags() *base.FlagSets {
 	f.StringVar(&base.StringVar{
 		Name:       "log-level",
 		Target:     &c.flagLogLevel,
-		EnvVar:     "BOUNDARY_LOG_LEVEL",
+		EnvVar:     "HADD_LOG_LEVEL",
 		Completion: complete.PredictSet("trace", "debug", "info", "warn", "err"),
 		Usage: "Log verbosity level, mostly as a fallback for events. Supported values (in order of more detail to less) are " +
 			"\"trace\", \"debug\", \"info\", \"warn\", and \"err\".",
@@ -1032,7 +1032,7 @@ func verifyDatabaseState(ctx context.Context, db *db.DB, schemaManager *schema.M
 	}
 	if !s.Initialized {
 		return fmt.Errorf("The database has not been initialized. Please ensure your database user " +
-			"has access to all Boundary tables, or run 'boundary database init' if you haven't initialized " +
+			"has access to all Boundary tables, or run 'hadd database init' if you haven't initialized " +
 			"your database for Boundary.")
 	}
 	if !s.MigrationsApplied() {
@@ -1044,7 +1044,7 @@ func verifyDatabaseState(ctx context.Context, db *db.DB, schemaManager *schema.M
 			}
 		}
 		return fmt.Errorf("Database schema must be updated to use this version. " +
-			"Run 'boundary database migrate' to update the database. " +
+			"Run 'hadd database migrate' to update the database. " +
 			"NOTE: Boundary does not currently support live migration; " +
 			"Ensure all controllers are shut down before running the migration command.")
 	}

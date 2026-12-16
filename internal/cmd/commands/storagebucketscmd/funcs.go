@@ -7,10 +7,10 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/hashicorp/boundary/api"
-	"github.com/hashicorp/boundary/api/storagebuckets"
-	"github.com/hashicorp/boundary/internal/cmd/base"
 	"github.com/hashicorp/go-bexpr"
+	"github.com/paktek123/hadd/api"
+	"github.com/paktek123/hadd/api/storagebuckets"
+	"github.com/paktek123/hadd/internal/cmd/base"
 )
 
 func init() {
@@ -105,37 +105,37 @@ func (c *Command) extraHelpFunc(helpMap map[string]func() string) string {
 	switch c.Func {
 	case "":
 		return base.WrapForHelpText([]string{
-			"Usage: boundary storage-buckets [sub command] [options] [args]",
+			"Usage: hadd storage-buckets [sub command] [options] [args]",
 			"",
 			"  This command allows operations on Boundary storage bucket resources. Example:",
 			"",
 			"    Read a storage bucket:",
 			"",
-			`      $ boundary storage-buckets read -id sb_1234567890`,
+			`      $ hadd storage-buckets read -id sb_1234567890`,
 			"",
 			"  Please see the storage-buckets subcommand help for detailed usage information.",
 		})
 	case "create":
 		helpStr = base.WrapForHelpText([]string{
-			"Usage: boundary storage-buckets create [sub command] [options] [args]",
+			"Usage: hadd storage-buckets create [sub command] [options] [args]",
 			"",
 			"  This command allows create operations on Boundary storage bucket resources. Example:",
 			"",
 			"    Create a storage bucket:",
 			"",
-			`      $ boundary storage-buckets create -plugin-name aws -bucket-name prod_bucket`,
+			`      $ hadd storage-buckets create -plugin-name aws -bucket-name prod_bucket`,
 			"",
 			"  Please see the subcommand help for detailed usage information.",
 		})
 	case "update":
 		helpStr = base.WrapForHelpText([]string{
-			"Usage: boundary storage-buckets update [sub command] [options] [args]",
+			"Usage: hadd storage-buckets update [sub command] [options] [args]",
 			"",
 			"  This command allows update operations on Boundary storage bucket resources. Example:",
 			"",
 			"    Update a storage bucket:",
 			"",
-			`      $ boundary storage-buckets update -id sb_1234567890 -name devops -description "For DevOps usage"`,
+			`      $ hadd storage-buckets update -id sb_1234567890 -name devops -description "For DevOps usage"`,
 			"",
 			"  Please see the subcommand help for detailed usage information.",
 		})

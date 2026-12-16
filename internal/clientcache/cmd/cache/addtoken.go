@@ -10,11 +10,11 @@ import (
 	"os"
 	"strings"
 
-	"github.com/hashicorp/boundary/api"
-	"github.com/hashicorp/boundary/internal/clientcache/internal/client"
-	"github.com/hashicorp/boundary/internal/clientcache/internal/daemon"
-	"github.com/hashicorp/boundary/internal/cmd/base"
 	"github.com/mitchellh/cli"
+	"github.com/paktek123/hadd/api"
+	"github.com/paktek123/hadd/internal/clientcache/internal/client"
+	"github.com/paktek123/hadd/internal/clientcache/internal/daemon"
+	"github.com/paktek123/hadd/internal/cmd/base"
 	"github.com/posener/complete"
 )
 
@@ -33,11 +33,11 @@ func (c *AddTokenCommand) Synopsis() string {
 
 func (c *AddTokenCommand) Help() string {
 	helpText := `
-Usage: boundary cache add-token [options]
+Usage: hadd cache add-token [options]
 
   Add an auth token to the cache:
 
-      $ boundary cache add-token
+      $ hadd cache add-token
 
   For a full list of examples, please see the documentation.
 

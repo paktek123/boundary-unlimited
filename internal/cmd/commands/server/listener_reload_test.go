@@ -20,8 +20,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/hashicorp/boundary/internal/cmd/config"
 	"github.com/mitchellh/cli"
+	"github.com/paktek123/hadd/internal/cmd/config"
 	"github.com/stretchr/testify/require"
 )
 
@@ -83,6 +83,7 @@ listener "tcp" {
 `
 
 func TestServer_ReloadListener(t *testing.T) {
+	skipWithoutEmbeddedPlugins(t)
 	require := require.New(t)
 	wg := &sync.WaitGroup{}
 

@@ -61,7 +61,7 @@ fi
 BASE_PRODUCT_VERSION=${BASE_PRODUCT_VERSION:=$(cat version/VERSION)}
 
 # Declare binary paths!
-BINARY_NAME="boundary${BINARY_SUFFIX}"
+BINARY_NAME="hadd${BINARY_SUFFIX}"
 BIN_PATH=${BIN_PATH:=bin/${BINARY_NAME}}
 BIN_PARENT_DIR="${BIN_PATH%/*}"
 BIN_PARENT_DIR="${BIN_PARENT_DIR##*/}"
@@ -78,17 +78,17 @@ ${GO_CMD} build \
     -trimpath \
     -buildvcs=false \
     -ldflags "
-      -X 'github.com/hashicorp/boundary/version.GitCommit=${GIT_COMMIT}${GIT_DIRTY}'
-      -X 'github.com/hashicorp/boundary/version.Version=$BASE_PRODUCT_VERSION'
-      -X 'github.com/hashicorp/boundary/version.VersionPrerelease=$PRERELEASE_PRODUCT_VERSION'
-      -X 'github.com/hashicorp/boundary/version.VersionMetadata=$METADATA_PRODUCT_VERSION'
-      -X 'github.com/hashicorp/boundary/version.BuildDate=$BUILD_DATE'
+      -X 'github.com/paktek123/hadd/version.GitCommit=${GIT_COMMIT}${GIT_DIRTY}'
+      -X 'github.com/paktek123/hadd/version.Version=$BASE_PRODUCT_VERSION'
+      -X 'github.com/paktek123/hadd/version.VersionPrerelease=$PRERELEASE_PRODUCT_VERSION'
+      -X 'github.com/paktek123/hadd/version.VersionMetadata=$METADATA_PRODUCT_VERSION'
+      -X 'github.com/paktek123/hadd/version.BuildDate=$BUILD_DATE'
       " \
     -o "$BIN_PATH" \
-    ./cmd/boundary
+    ./cmd/hadd
 
 # Copy binary into gopath if desired
-if [ "${BOUNDARY_INSTALL_BINARY}x" != "x" ]; then
+if [ "${HADD_INSTALL_BINARY}x" != "x" ]; then
     echo "==> Moving binary into GOPATH/bin..."
     mv -f "${BIN_PATH}" "${GOPATH}/bin/"
 fi

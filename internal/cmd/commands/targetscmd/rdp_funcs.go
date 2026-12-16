@@ -8,9 +8,9 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/hashicorp/boundary/api/targets"
-	"github.com/hashicorp/boundary/internal/cmd/base"
 	"github.com/hashicorp/go-bexpr"
+	"github.com/paktek123/hadd/api/targets"
+	"github.com/paktek123/hadd/internal/cmd/base"
 )
 
 func init() {
@@ -56,22 +56,22 @@ func (c *RdpCommand) extraRdpHelpFunc(helpMap map[string]func() string) string {
 	switch c.Func {
 	case "create":
 		helpStr = base.WrapForHelpText([]string{
-			"Usage: boundary targets create rdp [options] [args]",
+			"Usage: hadd targets create rdp [options] [args]",
 			"",
 			"  Create a rdp-type target. Example:",
 			"",
-			`    $ boundary targets create rdp -name prodops -description "Rdp target for ProdOps"`,
+			`    $ hadd targets create rdp -name prodops -description "Rdp target for ProdOps"`,
 			"",
 			"",
 		})
 
 	case "update":
 		helpStr = base.WrapForHelpText([]string{
-			"Usage: boundary targets update rdp [options] [args]",
+			"Usage: hadd targets update rdp [options] [args]",
 			"",
 			"  Update a rdp-type target given its ID. Example:",
 			"",
-			`    $ boundary targets update rdp -id trdp_1234567890 -name "devops" -description "Rdp target for DevOps"`,
+			`    $ hadd targets update rdp -id trdp_1234567890 -name "devops" -description "Rdp target for DevOps"`,
 			"",
 			"",
 		})

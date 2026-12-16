@@ -6,9 +6,9 @@ package version
 import (
 	"fmt"
 
-	"github.com/hashicorp/boundary/internal/cmd/base"
-	ver "github.com/hashicorp/boundary/version"
 	"github.com/mitchellh/cli"
+	"github.com/paktek123/hadd/internal/cmd/base"
+	ver "github.com/paktek123/hadd/version"
 	"github.com/posener/complete"
 )
 
@@ -27,7 +27,7 @@ func (c *Command) Synopsis() string {
 
 func (c *Command) Help() string {
 	return base.WrapForHelpText([]string{
-		"Usage: boundary version",
+		"Usage: hadd version",
 		"",
 		"  This command displays the version of the local Boundary binary.",
 	}) + c.Flags().Help()
