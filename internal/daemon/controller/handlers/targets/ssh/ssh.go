@@ -23,6 +23,12 @@ const (
 	defaultClientPortField = "attributes.default_client_port"
 	storageBucketIdField   = "attributes.storage_bucket_id"
 	enableRecordingField   = "attributes.enable_session_recording"
+	hostKeyPolicyKeysField = "attributes.host_key_policy_keys"
+	hostKeyPolicyCasField  = "attributes.host_key_policy_cas"
+
+	// hostKeyPolicyNotSupported is the fixed refusal for the host key policy
+	// attributes until validation and enforcement are accepted by the API.
+	hostKeyPolicyNotSupported = "Host key policy is not yet supported."
 
 	// defaultTargetPort is used when a default port is not provided.
 	defaultTargetPort = 22
@@ -56,6 +62,7 @@ func (a *attribute) Vet() map[string]string {
 		}
 	}
 	vetRecording(a.SshTargetAttributes, badFields)
+	vetHostKeyPolicy(a.SshTargetAttributes, badFields)
 	if a.GetDefaultClientPort() != nil {
 		if a.GetDefaultClientPort().GetValue() == 0 {
 			badFields[defaultClientPortField] = "This field cannot be set to zero."
@@ -71,6 +78,12 @@ func (a *attribute) VetForUpdate(p []string) map[string]string {
 	badFields := map[string]string{}
 	if handlers.MaskContains(p, storageBucketIdField) || handlers.MaskContains(p, enableRecordingField) {
 		vetRecording(a.SshTargetAttributes, badFields)
+	}
+	if handlers.MaskContains(p, hostKeyPolicyKeysField) {
+		badFields[hostKeyPolicyKeysField] = hostKeyPolicyNotSupported
+	}
+	if handlers.MaskContains(p, hostKeyPolicyCasField) {
+		badFields[hostKeyPolicyCasField] = hostKeyPolicyNotSupported
 	}
 	if handlers.MaskContains(p, defaultPortField) {
 		if a.GetDefaultPort() == nil {
@@ -103,6 +116,18 @@ func vetRecording(a *pb.SshTargetAttributes, badFields map[string]string) {
 	}
 	if a.GetStorageBucketId().GetValue() != "" {
 		badFields[storageBucketIdField] = "Storage buckets are not supported."
+	}
+}
+
+// vetHostKeyPolicy refuses the host key policy attributes: nothing in the API
+// validates or stores them yet (issue #364), so accepting them would give a
+// false assurance. Any set entry, even an empty list element, is refused.
+func vetHostKeyPolicy(a *pb.SshTargetAttributes, badFields map[string]string) {
+	if len(a.GetHostKeyPolicyKeys()) > 0 {
+		badFields[hostKeyPolicyKeysField] = hostKeyPolicyNotSupported
+	}
+	if len(a.GetHostKeyPolicyCas()) > 0 {
+		badFields[hostKeyPolicyCasField] = hostKeyPolicyNotSupported
 	}
 }
 
