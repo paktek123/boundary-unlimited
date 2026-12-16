@@ -6,8 +6,8 @@ package oidc
 import (
 	"context"
 
-	"github.com/hashicorp/boundary/internal/auth/oidc/store"
-	"github.com/hashicorp/boundary/internal/errors"
+	"github.com/paktek123/hadd/internal/auth/oidc/store"
+	"github.com/paktek123/hadd/internal/errors"
 	"google.golang.org/protobuf/proto"
 )
 

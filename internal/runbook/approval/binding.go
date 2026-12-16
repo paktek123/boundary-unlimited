@@ -1,4 +1,4 @@
-// Copyright Boundary Unlimited contributors 2026
+// Copyright hadd contributors 2026
 // SPDX-License-Identifier: MIT
 
 // Package approval binds a runbook approval to exactly what was reviewed: the
@@ -15,8 +15,8 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/hashicorp/boundary/internal/runbook"
-	"github.com/hashicorp/boundary/internal/runbook/source"
+	"github.com/paktek123/hadd/internal/runbook"
+	"github.com/paktek123/hadd/internal/runbook/source"
 )
 
 // Errors returned by Bind and Verify. None of them contains a value.

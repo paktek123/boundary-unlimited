@@ -1,4 +1,4 @@
-// Copyright Boundary Unlimited contributors 2026
+// Copyright hadd contributors 2026
 // SPDX-License-Identifier: MIT
 
 // Package finalize completes a session recording: it finishes the recording
@@ -16,8 +16,8 @@ import (
 	"fmt"
 	"sync"
 
-	"github.com/hashicorp/boundary/internal/daemon/worker/recording/scratch"
-	"github.com/hashicorp/boundary/internal/daemon/worker/recording/upload"
+	"github.com/paktek123/hadd/internal/daemon/worker/recording/scratch"
+	"github.com/paktek123/hadd/internal/daemon/worker/recording/upload"
 )
 
 // Scratch is the subset of scratch.Store used by the Finalizer.

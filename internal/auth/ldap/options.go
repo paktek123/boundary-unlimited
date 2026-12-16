@@ -10,9 +10,9 @@ import (
 	"fmt"
 	"net/url"
 
-	"github.com/hashicorp/boundary/internal/errors"
-	"github.com/hashicorp/boundary/internal/pagination"
-	"github.com/hashicorp/boundary/internal/util"
+	"github.com/paktek123/hadd/internal/errors"
+	"github.com/paktek123/hadd/internal/pagination"
+	"github.com/paktek123/hadd/internal/util"
 )
 
 type options struct {

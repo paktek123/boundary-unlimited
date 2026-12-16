@@ -1,4 +1,4 @@
-// Copyright Boundary Unlimited contributors 2026
+// Copyright hadd contributors 2026
 // SPDX-License-Identifier: MIT
 
 package recorder
@@ -9,11 +9,11 @@ import (
 	"testing"
 	"time"
 
-	"github.com/hashicorp/boundary/internal/bsr"
-	"github.com/hashicorp/boundary/internal/bsr/convert"
-	"github.com/hashicorp/boundary/internal/bsr/internal/fstest"
-	"github.com/hashicorp/boundary/internal/bsr/kms"
-	bssh "github.com/hashicorp/boundary/internal/bsr/ssh"
+	"github.com/paktek123/hadd/internal/bsr"
+	"github.com/paktek123/hadd/internal/bsr/convert"
+	"github.com/paktek123/hadd/internal/bsr/internal/fstest"
+	"github.com/paktek123/hadd/internal/bsr/kms"
+	bssh "github.com/paktek123/hadd/internal/bsr/ssh"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 	gssh "golang.org/x/crypto/ssh"

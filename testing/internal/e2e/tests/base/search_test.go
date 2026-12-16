@@ -18,11 +18,11 @@ import (
 	"github.com/cenkalti/backoff/v4"
 	"github.com/google/go-cmp/cmp"
 	"github.com/google/go-cmp/cmp/cmpopts"
-	"github.com/hashicorp/boundary/api/targets"
-	"github.com/hashicorp/boundary/internal/clientcache"
-	"github.com/hashicorp/boundary/testing/internal/e2e"
-	"github.com/hashicorp/boundary/testing/internal/e2e/boundary"
-	"github.com/hashicorp/boundary/version"
+	"github.com/paktek123/hadd/api/targets"
+	"github.com/paktek123/hadd/internal/clientcache"
+	"github.com/paktek123/hadd/testing/internal/e2e"
+	"github.com/paktek123/hadd/testing/internal/e2e/boundary"
+	"github.com/paktek123/hadd/version"
 	"github.com/stretchr/testify/require"
 )
 

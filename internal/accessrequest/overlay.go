@@ -1,4 +1,4 @@
-// Copyright Boundary Unlimited contributors 2026
+// Copyright hadd contributors 2026
 // SPDX-License-Identifier: MIT
 
 package accessrequest
@@ -7,7 +7,7 @@ import (
 	"context"
 	"time"
 
-	"github.com/hashicorp/boundary/internal/perms"
+	"github.com/paktek123/hadd/internal/perms"
 )
 
 // TimedGrant is a grant string contributed by an approved request, valid in

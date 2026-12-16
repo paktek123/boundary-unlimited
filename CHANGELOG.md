@@ -2,46 +2,56 @@
 
 Canonical reference for changes, improvements, and bugfixes for Boundary.
 
-## Unreleased (Boundary Unlimited)
+## Unreleased (hadd)
 
-This section covers changes made in the community-maintained Boundary Unlimited
+This section covers changes made in the community-maintained hadd
 fork, which is independent of HashiCorp.
 * access requests: fix every approval being refused with "forbidden" because the approver's grants were never loaded. An approver needs the explicit approve grant and must hold what is requested, either as the same grant or through broader permissions on the named resources (Refs #322).
+* docs: de-duplicate and correct the kubernetes target status page against main (Refs #339).
 * docs: `docs/event-sinks.md` describes the `otlp` sink (https only, secret-reference headers, batch size, timeout, best-effort delivery, `<url>/v1/logs`) with an example collector receiver and an example stanza. Documents only options that the code enforces (Refs #432).
 
 * **Breaking:** the CLI binary is now named `hadd` instead of `boundary`, in local builds, release zips and the dev Docker image, and the CLI help uses the new name. Update scripts, service files and shell completion that call `boundary`. Environment variables are renamed from `BOUNDARY_*` to `HADD_*`; old names are no longer read and the CLI warns when one is set. The saved token name changes, so authenticate again after upgrading, and the client cache directory is now `~/.hadd`. The command directory is `cmd/hadd`. Test and end-to-end variables are renamed the same way, and the UI nonce placeholder is `__HADD_CSP_NONCE__` (the upstream one is still accepted). Configuration file syntax is unchanged.
 * **Breaking:** the database table `boundary_schema_version` is now `hadd_schema_version`. A database initialized with the old name is not recognized: initialize a new database, or rename the table and re-create the `log_migration` function by hand. The Go test database helpers (`testing/dbtest`) now use the user, password and database `hadd` and the template `hadd_template`.
 * ssh targets: add the optional `host_key_policy_keys` and `host_key_policy_cas` attributes to the API proto and SDK options; the handler refuses both with a fixed "not yet supported" error until validation and storage land (Refs #444, #364).
+* kubernetes target: add `BuildSessionInput` in the controller kubernetes handler package, which builds the `KubernetesSessionInput` from the target's stored CA and server name only and fails closed on anything missing or invalid (Refs #397). Nothing calls it from AuthorizeSession yet.
+* worker ssh: the registered ssh handler now builds masking and guardrails input from a `SessionRuleSets` handed to it through the new `proxy.WithSessionRuleSets` option, verifying every delivered set and refusing the session on a bad one (Refs #497). Nothing selects the ssh handler or delivers rule sets yet, so no behaviour changes for existing sessions.
+* notifier: add `sender.SMTPClient` (`internal/notify/sender/smtp_client.go`), a library that sends one message over implicit TLS or STARTTLS through the guarded dialer (TLS 1.2+, system roots, hostname verified, AUTH PLAIN only after TLS, bounded server output, 15 s timeout, fixed-reason errors). No caller yet and `type = "email"` stays rejected (Refs #493).
+* notifier: add `sender.NewEmailLimiter` (`internal/notify/sender/email_limit.go`), a per-destination token bucket (30/min, burst 10, excess dropped) and failure reporting (3 consecutive failures, then at most one event per 10 minutes, carrying only a destination index and recipient count) around a future email sender. Library only; `type = "email"` stays rejected (Refs #495).
+* notifier: the `notifier` stanza accepts an optional `events` allow-list (requested, approved, denied, expired, cancelled), validated at startup and enforced per destination by the fan-out kind filter; an unknown, duplicate or empty list stops startup (Refs #475).
+* notifier: add `sender.BuildEmailMessage` (`internal/notify/sender/email_message.go`), a library that renders the fixed per-kind email from compiled-in templates (kind, validated request id and a link built from the configured controller address only; 4 KiB cap). Nothing sends mail yet and `type = "email"` stays rejected (Refs #494).
+* notifier: add `sender.EmailConfig` and `Validate` (`internal/notify/sender/email_config.go`), the validated settings of a future email destination (tls_mode implicit or starttls only, bare addr-spec from/to, password only as an env:// or absolute file:// reference). Nothing sends mail yet and `type = "email"` is still rejected in the notifier stanza (Refs #492).
+* **Breaking for Go importers:** the Go module is now `github.com/paktek123/hadd`, and the API client module is `github.com/paktek123/hadd/api`. The `sdk` module keeps `github.com/hashicorp/boundary/sdk`, because the external host and storage plugin libraries import it.
+* docs: the README uses the `hadd` name, lists what differs from Boundary CE and links the pages for the added features, and uses a new logo, `hadd.png` (the README pointed at a file that did not exist). The project name is now `hadd` everywhere: the copyright header of fork-written files is `// Copyright hadd contributors 2026` (previously `Boundary Unlimited contributors`), as is the copyright line of `LICENSES/MIT.txt`, and the changelog section is `## Unreleased (hadd)`. Links to this repository's issues and pull requests in the changelog use the `paktek123/hadd` address.
 
 ## 0.22.0 (2026/12/10)
 
 ### Major changes
 
-* controller config: Add the `policy_engine { authorizer_id, url, secret, timeout, cache_ttl }` stanza. When present the controller builds the fail-closed external authorizer (`policyhook.Build`, https only, `env://`/`file://` secret reference, guarded dialer, per-decision audit event) and installs it with `Service.WithSessionAuthorizer`, so `AuthorizeSession` consults it after the grants; an invalid block or unresolvable secret stops startup (see `docs/policy-engine.md`, [#64](https://github.com/paktek123/boundary-unlimited/issues/64)). ([PR #266](https://github.com/paktek123/boundary-unlimited/pull/266))
-* event sinks: `http` and `syslog` sinks are now delivered. `event.RegisterNetworkSinkFactory` (registered by `internal/event/netsink` and linked in `cmd/boundary`) builds a bounded, best-effort, non-blocking writer for each network sink and `NewEventer` attaches it as the sink node; without a registered factory (or if building it fails) the configuration is still refused with `ErrNetworkSinkNotSupported`/an error (fail closed). Known limit: there is no shutdown hook yet, so entries still queued when the process exits may be dropped. Refs #55, #56, #54. ([PR #308](https://github.com/paktek123/boundary-unlimited/pull/308))
-* event sinks: `http` and `syslog` sinks are now delivered. `event.RegisterNetworkSinkFactory` (registered by `internal/event/netsink` and linked in `cmd/boundary`) builds a bounded, best-effort, non-blocking writer for each network sink and `NewEventer` attaches it as the sink node; without a registered factory (or if building it fails) the configuration is still refused with `ErrNetworkSinkNotSupported`/an error (fail closed). Entries still queued when the process is killed (rather than shut down normally) may be dropped; normal shutdown drains the queues through `Eventer.FlushNodes`. Refs #55, #56, #54. ([PR #308](https://github.com/paktek123/boundary-unlimited/pull/308))
-* access requests API: the controller registers `AccessRequestService` only when the `access_requests` stanza is enabled and valid (`internal/daemon/controller/accessrequest_server.go`); otherwise it stays unregistered (fail closed). Every RPC still needs an explicit `access_requests:*` grant. No notifier is wired in this slice (see #346), so no notification is sent. Refs #322. ([PR #436](https://github.com/paktek123/boundary-unlimited/pull/436))
+* controller config: Add the `policy_engine { authorizer_id, url, secret, timeout, cache_ttl }` stanza. When present the controller builds the fail-closed external authorizer (`policyhook.Build`, https only, `env://`/`file://` secret reference, guarded dialer, per-decision audit event) and installs it with `Service.WithSessionAuthorizer`, so `AuthorizeSession` consults it after the grants; an invalid block or unresolvable secret stops startup (see `docs/policy-engine.md`, [#64](https://github.com/paktek123/hadd/issues/64)). ([PR #266](https://github.com/paktek123/hadd/pull/266))
+* event sinks: `http` and `syslog` sinks are now delivered. `event.RegisterNetworkSinkFactory` (registered by `internal/event/netsink` and linked in `cmd/boundary`) builds a bounded, best-effort, non-blocking writer for each network sink and `NewEventer` attaches it as the sink node; without a registered factory (or if building it fails) the configuration is still refused with `ErrNetworkSinkNotSupported`/an error (fail closed). Known limit: there is no shutdown hook yet, so entries still queued when the process exits may be dropped. Refs #55, #56, #54. ([PR #308](https://github.com/paktek123/hadd/pull/308))
+* event sinks: `http` and `syslog` sinks are now delivered. `event.RegisterNetworkSinkFactory` (registered by `internal/event/netsink` and linked in `cmd/boundary`) builds a bounded, best-effort, non-blocking writer for each network sink and `NewEventer` attaches it as the sink node; without a registered factory (or if building it fails) the configuration is still refused with `ErrNetworkSinkNotSupported`/an error (fail closed). Entries still queued when the process is killed (rather than shut down normally) may be dropped; normal shutdown drains the queues through `Eventer.FlushNodes`. Refs #55, #56, #54. ([PR #308](https://github.com/paktek123/hadd/pull/308))
+* access requests API: the controller registers `AccessRequestService` only when the `access_requests` stanza is enabled and valid (`internal/daemon/controller/accessrequest_server.go`); otherwise it stays unregistered (fail closed). Every RPC still needs an explicit `access_requests:*` grant. No notifier is wired in this slice (see #346), so no notification is sent. Refs #322. ([PR #436](https://github.com/paktek123/hadd/pull/436))
 
 ### Minor changes and bug fixes
 
-* event sinks: `Eventer.FlushNodes` (called at controller and worker shutdown) now also closes network sink writers, draining their bounded queue (the context bounds the drain; leftovers are counted as dropped), so queued `http`/`syslog` entries are not silently lost at exit. Refs #55, #56. ([PR #311](https://github.com/paktek123/boundary-unlimited/pull/311))
-* api: Generate the Go SDK options for `KubernetesTargetAttributes` (`api/targets/kubernetes_target_attributes.gen.go`, `WithKubernetesTarget*` options). The API still rejects `kubernetes` targets (Refs #25). ([PR #393](https://github.com/paktek123/boundary-unlimited/pull/393))
-* cli: Add `boundary targets create kubernetes` and `targets update kubernetes` (generated `kubernetes_targets.gen.go` plus `kubernetes_funcs.go`, adapted from the rdp commands without session-recording flags). The controller still rejects `kubernetes` targets, so these commands fail closed until the handler lands (Refs #25). ([PR #393](https://github.com/paktek123/boundary-unlimited/pull/393))
-* cli: Add `boundary access-requests create|read|list|approve|deny|cancel|revoke` over the new `api/accessrequests` SDK. The controller does not serve the access-request API yet (#322), so the commands fail closed; authorization (explicit grants, no self-approval) is enforced server side (Refs #323). The commands take an optional `-version` and are covered by httptest tests. ([PR #392](https://github.com/paktek123/boundary-unlimited/pull/392))
-* runbooks: Register the `RunbookService` gRPC server and HTTP gateway in the controller (`internal/daemon/controller/runbook_wiring.go`), serving only `GetRunbook`, `ListRunbooks` and `DeleteRunbook` over the DB repository. Every RPC is authorised by `VerifiedCallerResolver` (`auth.Verify`) and the explicit `runbooks:*` grants; create and update stay `Unimplemented`, and the API stays unregistered when the repository, emitter or resolver cannot be built. Failures are returned as API errors, so the HTTP gateway answers 401 and 403 instead of 500 (Refs #320). ([PR #353](https://github.com/paktek123/boundary-unlimited/pull/353))
-* runbooks: The controller now serves the pin-only `CreateRunbook` and `UpdateRunbook` RPCs (`internal/daemon/controller/runbook_wiring.go`). Each call is gated by the explicit `runbook` create or update grant (no wildcard coverage), and created or changed definitions are `unverified`, so run and approval refuse them. Run stays unimplemented. Refs #279. ([PR #394](https://github.com/paktek123/boundary-unlimited/pull/394))
-* targets: The boundary binary now links the `kubernetes` target subtype and its controller handler (`cmd/boundary/package_registry_oss.go`), so `kubernetes` targets can be created and updated through the API. Worker relay refuses every kubernetes session until #26 lands, so sessions stay fail closed. The guard test in `cmd/boundary/kube_unregistered_test.go` now allows only these two imports. Refs #336. ([PR #395](https://github.com/paktek123/boundary-unlimited/pull/395))
+* event sinks: `Eventer.FlushNodes` (called at controller and worker shutdown) now also closes network sink writers, draining their bounded queue (the context bounds the drain; leftovers are counted as dropped), so queued `http`/`syslog` entries are not silently lost at exit. Refs #55, #56. ([PR #311](https://github.com/paktek123/hadd/pull/311))
+* api: Generate the Go SDK options for `KubernetesTargetAttributes` (`api/targets/kubernetes_target_attributes.gen.go`, `WithKubernetesTarget*` options). The API still rejects `kubernetes` targets (Refs #25). ([PR #393](https://github.com/paktek123/hadd/pull/393))
+* cli: Add `boundary targets create kubernetes` and `targets update kubernetes` (generated `kubernetes_targets.gen.go` plus `kubernetes_funcs.go`, adapted from the rdp commands without session-recording flags). The controller still rejects `kubernetes` targets, so these commands fail closed until the handler lands (Refs #25). ([PR #393](https://github.com/paktek123/hadd/pull/393))
+* cli: Add `boundary access-requests create|read|list|approve|deny|cancel|revoke` over the new `api/accessrequests` SDK. The controller does not serve the access-request API yet (#322), so the commands fail closed; authorization (explicit grants, no self-approval) is enforced server side (Refs #323). The commands take an optional `-version` and are covered by httptest tests. ([PR #392](https://github.com/paktek123/hadd/pull/392))
+* runbooks: Register the `RunbookService` gRPC server and HTTP gateway in the controller (`internal/daemon/controller/runbook_wiring.go`), serving only `GetRunbook`, `ListRunbooks` and `DeleteRunbook` over the DB repository. Every RPC is authorised by `VerifiedCallerResolver` (`auth.Verify`) and the explicit `runbooks:*` grants; create and update stay `Unimplemented`, and the API stays unregistered when the repository, emitter or resolver cannot be built. Failures are returned as API errors, so the HTTP gateway answers 401 and 403 instead of 500 (Refs #320). ([PR #353](https://github.com/paktek123/hadd/pull/353))
+* runbooks: The controller now serves the pin-only `CreateRunbook` and `UpdateRunbook` RPCs (`internal/daemon/controller/runbook_wiring.go`). Each call is gated by the explicit `runbook` create or update grant (no wildcard coverage), and created or changed definitions are `unverified`, so run and approval refuse them. Run stays unimplemented. Refs #279. ([PR #394](https://github.com/paktek123/hadd/pull/394))
+* targets: The boundary binary now links the `kubernetes` target subtype and its controller handler (`cmd/boundary/package_registry_oss.go`), so `kubernetes` targets can be created and updated through the API. Worker relay refuses every kubernetes session until #26 lands, so sessions stay fail closed. The guard test in `cmd/boundary/kube_unregistered_test.go` now allows only these two imports. Refs #336. ([PR #395](https://github.com/paktek123/hadd/pull/395))
 * targets cli: `boundary targets create|update kubernetes` now rejects a non-positive or out-of-range `-session-max-seconds` duration instead of wrapping it, and the flag handling has table-driven tests (follow-up to review of #329).
 * targets: `ListTargets` now includes `kubernetes` targets. The list templates in `internal/target/query.go` had no `kubernetes_targets` branch, so kubernetes targets were silently dropped from every list page (Refs #336).
-* runbooks CLI: Add `boundary runbooks read` and `boundary runbooks delete` (`internal/cmd/commands/runbookscmd`), mirroring the generated CLI layout, with the `runbooks` entry in `internal/cmd/gencli/input.go`. Output shows the pinned reference and metadata only; the script body is never printed. `create`, `update` and `list` are not included because the SDK does not generate them yet (Refs #427). ([PR #429](https://github.com/paktek123/boundary-unlimited/pull/429))
-* config: `access_requests.max_ttl` now has a hard ceiling of 7 days (`168h`). A larger value fails at startup with a configuration error; it is never clamped. Refs #426 (ceiling for #322). ([PR #428](https://github.com/paktek123/boundary-unlimited/pull/428))
-* config: a `masking_rules` or `guardrail_rules` block now fails the load with "not yet supported". Before, an unknown block was ignored, so a controller could look configured while nothing masked or guarded (Refs #411). ([PR #439](https://github.com/paktek123/boundary-unlimited/pull/439))
-* api: the runbooks client gains hand-written `Create`, `Update` and `List` (`api/runbooks/runbooks_ext.go`). Create and Update refuse an unpinned reference client-side and send only pin fields; `List` returns one page. The CLI does not use them yet. Refs #433. ([PR #435](https://github.com/paktek123/boundary-unlimited/pull/435))
-* runbooks CLI: add `boundary runbooks list` (`internal/cmd/commands/runbookscmd`), generated from the `runbooks` entry in `internal/cmd/gencli/input.go`. It shows the pinned reference and metadata only, never a script body. `create` and `update` are not added yet because they need parameter and selector flags that the generator does not produce (Refs #434). The SDK's `RunbookListResult` gains `GetItems` and `GetResponse` so the generated command can read a page. `list` takes `-scope-id` (default `global`). The gencli `Scope` container now has a `SkipRecursive` option, so the runbooks list command does not expose a `-recursive` flag that the runbooks API does not support. ([PR #450](https://github.com/paktek123/boundary-unlimited/pull/450))
-* runbooks CLI: add `boundary runbooks create` and `boundary runbooks update`, hand-written in `internal/cmd/commands/runbookscmd/pin.go`. They take the pinned reference only (`-name`, `-description`, `-scope-id`, `-interpreter`, `-commit-sha`, `-script-path`; update also takes `-id` and `-version`). They accept no parameters, no selector and no script body, and the SDK refuses an unpinned commit before sending (Refs #453). ([PR #459](https://github.com/paktek123/boundary-unlimited/pull/459))
-* docs: `docs/runbooks.md` now documents `boundary runbooks create|read|list|update|delete` and their flags, states that only a pinned reference is accepted (no script body, parameters or selector), that CLI-created definitions are `unverified`, and that running a runbook is not supported. The stale "no CLI for create and update" statements are removed. Docs only (Refs #463). ([PR #464](https://github.com/paktek123/boundary-unlimited/pull/464))
-* access requests: the `notifier` stanza is now accepted. At controller startup the validated destinations are built into one notifier fan-out and handed to the access-request service, which notifies on committed transitions. Delivery is best-effort: a failed notification never changes request state. If the fan-out cannot be built, the access-request API is not registered (fail closed) and a fixed-reason system event is written (Refs #346). ([PR #457](https://github.com/paktek123/boundary-unlimited/pull/457))
-* access requests: security fix. Create, get, list and cancel previously needed only an authenticated caller; every RPC now requires the explicit `access_requests` grant for its action (create, read, list, cancel, approve, deny) in the request's scope, and wildcard grants never count. A caller without the grant gets `PermissionDenied` and nothing changes (Refs #322). ([PR #472](https://github.com/paktek123/boundary-unlimited/pull/472))
+* runbooks CLI: Add `boundary runbooks read` and `boundary runbooks delete` (`internal/cmd/commands/runbookscmd`), mirroring the generated CLI layout, with the `runbooks` entry in `internal/cmd/gencli/input.go`. Output shows the pinned reference and metadata only; the script body is never printed. `create`, `update` and `list` are not included because the SDK does not generate them yet (Refs #427). ([PR #429](https://github.com/paktek123/hadd/pull/429))
+* config: `access_requests.max_ttl` now has a hard ceiling of 7 days (`168h`). A larger value fails at startup with a configuration error; it is never clamped. Refs #426 (ceiling for #322). ([PR #428](https://github.com/paktek123/hadd/pull/428))
+* config: a `masking_rules` or `guardrail_rules` block now fails the load with "not yet supported". Before, an unknown block was ignored, so a controller could look configured while nothing masked or guarded (Refs #411). ([PR #439](https://github.com/paktek123/hadd/pull/439))
+* api: the runbooks client gains hand-written `Create`, `Update` and `List` (`api/runbooks/runbooks_ext.go`). Create and Update refuse an unpinned reference client-side and send only pin fields; `List` returns one page. The CLI does not use them yet. Refs #433. ([PR #435](https://github.com/paktek123/hadd/pull/435))
+* runbooks CLI: add `boundary runbooks list` (`internal/cmd/commands/runbookscmd`), generated from the `runbooks` entry in `internal/cmd/gencli/input.go`. It shows the pinned reference and metadata only, never a script body. `create` and `update` are not added yet because they need parameter and selector flags that the generator does not produce (Refs #434). The SDK's `RunbookListResult` gains `GetItems` and `GetResponse` so the generated command can read a page. `list` takes `-scope-id` (default `global`). The gencli `Scope` container now has a `SkipRecursive` option, so the runbooks list command does not expose a `-recursive` flag that the runbooks API does not support. ([PR #450](https://github.com/paktek123/hadd/pull/450))
+* runbooks CLI: add `boundary runbooks create` and `boundary runbooks update`, hand-written in `internal/cmd/commands/runbookscmd/pin.go`. They take the pinned reference only (`-name`, `-description`, `-scope-id`, `-interpreter`, `-commit-sha`, `-script-path`; update also takes `-id` and `-version`). They accept no parameters, no selector and no script body, and the SDK refuses an unpinned commit before sending (Refs #453). ([PR #459](https://github.com/paktek123/hadd/pull/459))
+* docs: `docs/runbooks.md` now documents `boundary runbooks create|read|list|update|delete` and their flags, states that only a pinned reference is accepted (no script body, parameters or selector), that CLI-created definitions are `unverified`, and that running a runbook is not supported. The stale "no CLI for create and update" statements are removed. Docs only (Refs #463). ([PR #464](https://github.com/paktek123/hadd/pull/464))
+* access requests: the `notifier` stanza is now accepted. At controller startup the validated destinations are built into one notifier fan-out and handed to the access-request service, which notifies on committed transitions. Delivery is best-effort: a failed notification never changes request state. If the fan-out cannot be built, the access-request API is not registered (fail closed) and a fixed-reason system event is written (Refs #346). ([PR #457](https://github.com/paktek123/hadd/pull/457))
+* access requests: security fix. Create, get, list and cancel previously needed only an authenticated caller; every RPC now requires the explicit `access_requests` grant for its action (create, read, list, cancel, approve, deny) in the request's scope, and wildcard grants never count. A caller without the grant gets `PermissionDenied` and nothing changes (Refs #322). ([PR #472](https://github.com/paktek123/hadd/pull/472))
 
 ### Internal
 
@@ -58,7 +68,7 @@ fork, which is independent of HashiCorp.
   (`internal/daemon/worker/proxy/ssh/hostkey`): pinned keys and/or host CAs,
   no trust-on-first-use. Nothing is enabled by this change.
 * Added a design RFC for a `kubernetes` target type (`docs/rfc/kubernetes-target.md`).
-* Added a design RFC for data masking of proxied sessions (`docs/rfc/data-masking.md`, [#148](https://github.com/paktek123/boundary-unlimited/issues/148)). Docs only.
+* Added a design RFC for data masking of proxied sessions (`docs/rfc/data-masking.md`, [#148](https://github.com/paktek123/hadd/issues/148)). Docs only.
 * Added the `injectauth` library (`internal/daemon/worker/proxy/ssh/injectauth`) that converts injected ssh credentials (password, private key with optional passphrase) into `x/crypto/ssh` auth methods with fail-closed parsing. Library only; not wired into the worker yet.
 * Added `internal/bsr/playback`, a validate-then-convert export pipeline for
   session recordings that writes nothing unless validation passes (library
@@ -79,7 +89,7 @@ fork, which is independent of HashiCorp.
 * Added the `recording/bsrfs` library, a BSR `storage.FS` backed by the bounded
   scratch store (new `scratch.Store.WriteFile`/`FilePath`), so BSR bytes count
   against the quota and fail closed. Library only; not wired into the worker.
-  ([Issue #132](https://github.com/paktek123/boundary-unlimited/issues/132))
+  ([Issue #132](https://github.com/paktek123/hadd/issues/132))
 * Added an AST-based guard test that forbids `InsecureIgnoreHostKey` and nil or
   missing `HostKeyCallback` in the worker SSH proxy packages.
 * Added pure-Go helpers for the SSH client-facing host key: a per-session
@@ -95,7 +105,7 @@ fork, which is independent of HashiCorp.
   `boundary connect kube` command (builds a TLS-verifying kubeconfig, writes it
   to a private 0600 temp file, and rejects exec-plugin kubeconfigs). No new
   target type or flag is enabled by this change.
-* Added Boundary Unlimited logo and updated `README.md` to describe the
+* Added hadd logo and updated `README.md` to describe the
   community-maintained fork and how to contribute.
 * Added an internal, not-yet-wired SSH channel recorder library that writes
   channel data and requests into BSR containers (`internal/bsr/ssh/recorder`).
@@ -115,8 +125,8 @@ fork, which is independent of HashiCorp.
   that turns a brokered Kubernetes credential into a private local kubeconfig
   (library only; composes `kubecreds.Parse` and the kubeconfig builder). No
   `connect kube` flag or target type is enabled by this change.
-* Added `RecordingUpstream` (`internal/daemon/worker/proxy/ssh/recording.go`), an `Upstream` wrapper that records every channel's data and requests through the BSR recorder before delivery, reserves scratch capacity before dialling and fails closed through `recguard`. Library only; not wired into the worker. ([Issue #119](https://github.com/paktek123/boundary-unlimited/issues/119))
-* Added SSH certificate support to the `injectauth` library: `Input.Certificate` (authorized-key format user certificate) is wrapped with the private key via `ssh.NewCertSigner`; non-user, expired, not-yet-valid, unparsable and key-mismatched certificates are rejected with `ErrBadCertificate`. Library only; not wired into the worker yet. ([Issue #120](https://github.com/paktek123/boundary-unlimited/issues/120))
+* Added `RecordingUpstream` (`internal/daemon/worker/proxy/ssh/recording.go`), an `Upstream` wrapper that records every channel's data and requests through the BSR recorder before delivery, reserves scratch capacity before dialling and fails closed through `recguard`. Library only; not wired into the worker. ([Issue #119](https://github.com/paktek123/hadd/issues/119))
+* Added SSH certificate support to the `injectauth` library: `Input.Certificate` (authorized-key format user certificate) is wrapped with the private key via `ssh.NewCertSigner`; non-user, expired, not-yet-valid, unparsable and key-mismatched certificates are rejected with `ErrBadCertificate`. Library only; not wired into the worker yet. ([Issue #120](https://github.com/paktek123/hadd/issues/120))
 * Added an internal, not-yet-wired `ssh.HandleSession` in
   `internal/daemon/worker/proxy/ssh` that composes the client-facing server,
   an immutable host key policy snapshot, credential injection and the upstream
@@ -154,188 +164,188 @@ fork, which is independent of HashiCorp.
 * worker: Add the standalone `recording/finalize` library (finish, upload, then
   discard scratch data only after a verified upload). Library only: it is not
   wired into the worker and enables nothing.
-  ([Issue](https://github.com/paktek123/boundary-unlimited/issues/130))
+  ([Issue](https://github.com/paktek123/hadd/issues/130))
 * worker: Add `finalize.Recover`, a startup orphan-recovery driver that pushes
   recordings left by a crashed worker through finalisation (incomplete ones are
   kept, never deleted). Library only; not wired into the worker.
-  ([Issue](https://github.com/paktek123/boundary-unlimited/issues/131))
+  ([Issue](https://github.com/paktek123/hadd/issues/131))
 * Added `NewRecordingFactory` to the worker SSH proxy: the concrete
   `RecordingFactory` composing the BSR recorder, the scratch store `storage.FS`
   adapter and finalisation on close. Quota or recorder errors refuse the
   session; a failed finalisation keeps the scratch data and is reported. Not
   wired into the worker; nothing is enabled by this change.
-  ([Issue](https://github.com/paktek123/boundary-unlimited/issues/141))
+  ([Issue](https://github.com/paktek123/hadd/issues/141))
 * Added `WithRecordingRequired` to the worker SSH `HandleSession`: when set,
   the session is refused (reason `recording_unavailable`) before the upstream
   is dialled unless a working recording factory is configured, including when
   the factory is nil or returns a (typed) nil upstream. Off by default; nothing
   in the worker uses it yet.
-  ([Issue](https://github.com/paktek123/boundary-unlimited/issues/140))
+  ([Issue](https://github.com/paktek123/hadd/issues/140))
 * Added the standalone `internal/masking` package: a pure-Go streaming redactor
   with built-in detectors (Luhn-validated card numbers, email, AWS access key
   id, JWT, PEM private key) and custom RE2 detectors. Redacts across write
   boundaries and fails closed. Library only; not wired and nothing accepts
   masking rules yet.
-  ([Issue](https://github.com/paktek123/boundary-unlimited/issues/147))
+  ([Issue](https://github.com/paktek123/hadd/issues/147))
 * Added the standalone `internal/accessrequest` package: a pure-Go just-in-time
   access request lifecycle state machine (create, approve, deny, cancel, revoke,
   expire) with an injected clock and fail-closed validation. Library only; not
   wired into the controller and nothing is enabled by this change.
-  ([Issue](https://github.com/paktek123/boundary-unlimited/issues/144))
+  ([Issue](https://github.com/paktek123/hadd/issues/144))
 * Added the `accessrequest.Repository` interface, a concurrency-safe in-memory
   implementation and `Sweeper` that expires due pending and approved requests
   (version conflicts retried once, then skipped). Library only; not wired.
-  ([Issue](https://github.com/paktek123/boundary-unlimited/issues/145))
-* Added a design RFC for guardrails on proxied sessions (`docs/rfc/guardrails.md`, [#156](https://github.com/paktek123/boundary-unlimited/issues/156)). Docs only.
+  ([Issue](https://github.com/paktek123/hadd/issues/145))
+* Added a design RFC for guardrails on proxied sessions (`docs/rfc/guardrails.md`, [#156](https://github.com/paktek123/hadd/issues/156)). Docs only.
 * Added `accessrequest.EffectiveGrants`, a pure time-bounded grant overlay
   evaluator: only approved, decided and unexpired requests contribute grants
   (expiry instant counts as expired); unparsable grants and malformed requests
   contribute nothing and are reported. Library only; not wired into
   authorization.
-  ([Issue](https://github.com/paktek123/boundary-unlimited/issues/146))
+  ([Issue](https://github.com/paktek123/hadd/issues/146))
 * Added masking rule model and `masking.Compile`: selects enabled rules for a
   session (empty selectors match nothing; `AllTargets` must be explicit),
   enforces regex/rule-count/replacement limits and fails closed. Library only;
   not wired and nothing accepts rules yet.
-  ([Issue](https://github.com/paktek123/boundary-unlimited/issues/155))
+  ([Issue](https://github.com/paktek123/hadd/issues/155))
 * Added audit event types for the access request lifecycle (create, approve,
   deny, cancel, expire, overlay-authorized) to `internal/accessrequest`, with
   an `Emitter` interface, a recording fake, and constructors that reject
   credential-looking input. Library only; nothing emits them yet.
-  ([Issue](https://github.com/paktek123/boundary-unlimited/issues/154))
+  ([Issue](https://github.com/paktek123/hadd/issues/154))
 * Added approval policy checks to `internal/accessrequest`: `ValidateApproval`,
   `RecordApproval`, `GrantHash` and `VerifyApprovedGrants` (no self-approval,
   approver must hold the approve action and every requested grant, wildcard
   grants need an exact match, bounded TTL, grant-hash binding). Library only;
   not wired.
-  ([Issue](https://github.com/paktek123/boundary-unlimited/issues/153))
+  ([Issue](https://github.com/paktek123/hadd/issues/153))
 * Added counts-only masking audit events to `internal/masking` (`Event`,
   `Emitter`, `Aggregator`): one event per rule and time window carrying only
   session id, rule id, detector, count, window and principal id, with canary
   leak tests. Library only; nothing emits them yet.
-  ([Issue](https://github.com/paktek123/boundary-unlimited/issues/165))
+  ([Issue](https://github.com/paktek123/hadd/issues/165))
 * Hardened the `internal/masking` redactor buffer: bounded held buffer with a
   compile-time maximum pattern length, backing array zeroed on Close, error and
   panic, and panics recovered without leaking buffer content. Library only;
   not wired.
-  ([Issue](https://github.com/paktek123/boundary-unlimited/issues/163))
+  ([Issue](https://github.com/paktek123/hadd/issues/163))
 * Added database migration 113 creating the inert `target_kubernetes` subtype
   table (with history and deleted tables, triggers, and the updated
   `target_all_subtypes` and warehouse views) and its SQL tests. No protos, API,
   CLI or domain code: the target type cannot be created by users yet.
-  ([Issue](https://github.com/paktek123/boundary-unlimited/issues/166))
+  ([Issue](https://github.com/paktek123/hadd/issues/166))
 * Added `WithMasking` and `WithMaskingRequired` handle options to the SSH
   session handler. When set, all target-to-client channel and extended data
   is redacted by a per-channel `internal/masking` redactor below the recording
   wrapper (recordings hold masked bytes only); a redactor error or panic ends
   the channel and the session with no unscanned bytes delivered. Not wired:
   nothing calls the options yet.
-  ([Issue](https://github.com/paktek123/boundary-unlimited/issues/173))
+  ([Issue](https://github.com/paktek123/hadd/issues/173))
 * Added `internal/notify`, a pure-Go library with a signed webhook notifier
   (HMAC-SHA256 over timestamp and body, HTTPS only, SSRF-safe dialer that
   re-checks the dialed address, no redirects or proxies, size caps, bounded
   retries, no secrets or URLs in errors). Library only; not wired.
-  ([Issue](https://github.com/paktek123/boundary-unlimited/issues/175))
+  ([Issue](https://github.com/paktek123/hadd/issues/175))
 * Added database migration 114 creating the inert `access_request` and
   `access_request_approval` tables (with state and decision enum tables,
   immutability, forward-only state and self-approval triggers) and their SQL
   tests. No protos, API, CLI or domain code, and no new grant actions: nothing
   reads or writes these tables yet.
-  ([Issue](https://github.com/paktek123/boundary-unlimited/issues/174))
+  ([Issue](https://github.com/paktek123/hadd/issues/174))
 * Recorded the security reviewer's binding decisions in the data masking RFC
   (`docs/rfc/data-masking.md`), replacing its open security questions. Docs
   only.
-  ([Issue](https://github.com/paktek123/boundary-unlimited/issues/162))
+  ([Issue](https://github.com/paktek123/hadd/issues/162))
 * Added `masking.EffectivePolicy`: computes the effective masking rules for a
   session (mandatory built-in detectors on recording-enabled targets, parent
   scope rules that child scopes cannot disable or override, stable rule-set
   hash, fails closed, no implicit pass-through). Library only; not wired and
   nothing accepts rules yet.
-  ([Issue](https://github.com/paktek123/boundary-unlimited/issues/164))
+  ([Issue](https://github.com/paktek123/hadd/issues/164))
 * Added `internal/guardrails`: guardrail rule model and compiler (prefix and
   RE2 matchers, deny/require_review actions, explicit selectors where empty
   means none, length and rule-count limits with hard maxima, stable rule-set
   hash, fails closed). Library only; not wired and nothing accepts rules yet.
-  ([Issue](https://github.com/paktek123/boundary-unlimited/issues/172))
+  ([Issue](https://github.com/paktek123/hadd/issues/172))
 * Recorded the security reviewer's binding decisions in the guardrails RFC
   (`docs/rfc/guardrails.md`), replacing its open security questions. Docs only.
-  ([Issue](https://github.com/paktek123/boundary-unlimited/issues/180))
+  ([Issue](https://github.com/paktek123/hadd/issues/180))
 * Added the guardrails command normaliser, evaluator and block counter
   (`internal/guardrails`: raw-or-NFKC-normalised matching, 8 KiB cap, fail closed,
   optional default-deny allow list, per-session block counter). Library only;
   not wired and nothing accepts rules yet.
-  ([Issue](https://github.com/paktek123/boundary-unlimited/issues/181))
+  ([Issue](https://github.com/paktek123/hadd/issues/181))
 * Added counts-only guardrails audit event types, constructors and an `Emitter`
   interface with a recording fake (`internal/guardrails`). Events hold no command
   text, fragments, offsets or command hash; canary and reflection tests enforce
   it. Library only; not wired.
-  ([Issue](https://github.com/paktek123/boundary-unlimited/issues/182))
+  ([Issue](https://github.com/paktek123/hadd/issues/182))
 * Added `notify.FromAccessRequest` (fixed-template, no free text), a fail-isolated
   concurrent `notify.FanOut` with per-notifier timeouts and secret-free aggregated
   errors, and a `RecorderNotifier` fake (`internal/notify`). Library only; not wired.
-  ([Issue](https://github.com/paktek123/boundary-unlimited/issues/183))
+  ([Issue](https://github.com/paktek123/hadd/issues/183))
 * Added the access requests RFC (`docs/rfc/access-requests.md`) recording the
   security reviewer's decision (overlay at authorization time, approver model 3).
   Docs only.
-  ([Issue](https://github.com/paktek123/boundary-unlimited/issues/15))
+  ([Issue](https://github.com/paktek123/hadd/issues/15))
 * Added `accessrequest.Service` composing the state machine, approval policy,
   audit events and notifier behind `Create`, `Approve`, `Deny` and `Cancel`
   (audit emitted before commit and fail closed; notifier never sees the
   justification and cannot fail the operation). Library only; not wired.
-  ([Issue](https://github.com/paktek123/boundary-unlimited/issues/191))
+  ([Issue](https://github.com/paktek123/hadd/issues/191))
 * Added the optional `WithGuardrails` option for the SSH session handler
   (`internal/daemon/worker/proxy/ssh`): exec requests are evaluated before they
   are forwarded, block/review forward nothing, shell and subsystem requests are
   refused unless `WithGuardrailAllowInteractive`, and the session ends after the
   Nth block. Off by default; not wired.
-  ([Issue](https://github.com/paktek123/boundary-unlimited/issues/184))
+  ([Issue](https://github.com/paktek123/hadd/issues/184))
 * Added `MergeOverlay` and `GrantOverlaySource` (`internal/accessrequest`), a fail-closed
   merge of approved, unexpired access-request grants after base grant resolution.
   Library only; not wired.
-  ([Issue](https://github.com/paktek123/boundary-unlimited/issues/190))
+  ([Issue](https://github.com/paktek123/hadd/issues/190))
 * Added a design RFC for runbooks (`docs/rfc/runbooks.md`) recording the security
   reviewer's binding-only parameter decision. Docs only; nothing is enabled.
-  ([Issue](https://github.com/paktek123/boundary-unlimited/issues/192))
+  ([Issue](https://github.com/paktek123/hadd/issues/192))
 * runbook: Add `internal/runbook/source`, a pure-Go pinned-commit Git source library (full 40-hex SHA only, path checks, size/file-count limits, script-hash pin with pre-execution verification, fake fetcher and conformance helper). No git or network code; not wired. Refs #201.
 * runbook: Add `internal/runbook`, a pure-Go runbook definition model and parameter validator (types, RE2 regex, enum/int/bool, length caps, reserved variable names, fail closed, values never in errors). Not wired: nothing accepts runbooks yet. Refs #197.
 * runbook: Add `runbook.Render`, a binding-only renderer: the pinned script is passed byte for byte and parameter values travel only as `RB_`-namespaced environment variables (no text substitution); `Invocation` never prints values. Not wired. Refs #198.
 * runbook: Add `runbook.Lint`, a static tripwire for unsafe re-evaluation in script bodies (eval, `sh -c` with a parameter, sourcing a parameter, command substitution around a parameter, unquoted expansion), and make `Compile` reject findings unless the caller passes `WithLintPassMarker`. Lint is a tripwire, not a guarantee. Not wired. Refs #199.
 * runbook: Add names-only audit events (`runbook.run_requested/started/finished/rejected`) to `internal/runbook` with canary leak tests; events carry parameter names, never values or value hashes. Not wired. Refs #200.
-* notify: Add an integration test (tests only) proving `accessrequest.Service` -> `FromAccessRequest` -> `FanOut` -> `WebhookNotifier` compose: one signed delivery per step, no justification or grants leaked, failing/hanging endpoints do not break the Service, private destinations refused. ([Issue](https://github.com/paktek123/boundary-unlimited/issues/220))
-* accessrequest: `Sweeper` now emits an `access-request.expire` audit event before expiring a request and skips the request (state unchanged) if the emit fails or panics; new `NewSweeper` requires an emitter unless `WithoutAudit()` is given. Library only; not wired. ([Issue](https://github.com/paktek123/boundary-unlimited/issues/219))
-* notify: Add `WebhookConfig.Format`, an optional body formatter for `WebhookNotifier` (validated first, size-capped, signed, formatter error/panic fails with a fixed error); default JSON unchanged. Library only; not wired. ([Issue](https://github.com/paktek123/boundary-unlimited/issues/218))
-* masking: Add `masking.WithOnRedact` (counts-only per-detector redaction callback, exact across chunk splits, panic fails closed) and `Aggregator.RedactorCallback`. Library only; not wired. ([Issue](https://github.com/paktek123/boundary-unlimited/issues/217))
-* event: Add `internal/event/sinkqueue`, a pure-Go bounded batching queue with retry/backoff for event sinks that honours the delivery guarantee (Enforced fails closed, BestEffort drops oldest and counts drops). Library only, no network, not wired. ([Issue #207](https://github.com/paktek123/boundary-unlimited/issues/207))
-* event: Add `internal/event/syslogfmt`, a pure-Go RFC 5424 syslog message formatter (header validation, SD-PARAM escaping, control-character escaping so one event cannot forge a second line, size caps, RFC 6587 octet counting). Library only, no sockets, not wired. ([Issue #208](https://github.com/paktek123/boundary-unlimited/issues/208))
-* runbook: Add `internal/runbook/approval`, a pure-Go approval binding (runbook ref, pinned commit SHA, script hash and parameter-name set) whose `Verify` fails closed on any mismatch; parameter values never appear in it. Library only, not wired. ([Issue #211](https://github.com/paktek123/boundary-unlimited/issues/211))
-* notify: Add `internal/notify/teams`, a pure, not-yet-wired Microsoft Teams Adaptive Card formatter for `notify.Event` (markdown/mention-escaped, no actions or URLs). No behaviour change ([#210](https://github.com/paktek123/boundary-unlimited/issues/210)).
-* notify: Add `internal/notify/slack`, a pure, not-yet-wired Slack Block Kit formatter for `notify.Event` (mrkdwn-escaped, mention-neutralised, rejects over-long content, no buttons or URLs). No behaviour change ([#209](https://github.com/paktek123/boundary-unlimited/issues/209)).
-* licensing: Go files written from scratch for this fork (access requests, runbooks, masking, guardrails, notifications, event sink libraries, recording finalisation) now carry a `Copyright Boundary Unlimited contributors` / `SPDX-License-Identifier: MIT` header instead of the upstream IBM/BUSL one. Upstream and adapted files are unchanged. See `NOTICE.md`.
+* notify: Add an integration test (tests only) proving `accessrequest.Service` -> `FromAccessRequest` -> `FanOut` -> `WebhookNotifier` compose: one signed delivery per step, no justification or grants leaked, failing/hanging endpoints do not break the Service, private destinations refused. ([Issue](https://github.com/paktek123/hadd/issues/220))
+* accessrequest: `Sweeper` now emits an `access-request.expire` audit event before expiring a request and skips the request (state unchanged) if the emit fails or panics; new `NewSweeper` requires an emitter unless `WithoutAudit()` is given. Library only; not wired. ([Issue](https://github.com/paktek123/hadd/issues/219))
+* notify: Add `WebhookConfig.Format`, an optional body formatter for `WebhookNotifier` (validated first, size-capped, signed, formatter error/panic fails with a fixed error); default JSON unchanged. Library only; not wired. ([Issue](https://github.com/paktek123/hadd/issues/218))
+* masking: Add `masking.WithOnRedact` (counts-only per-detector redaction callback, exact across chunk splits, panic fails closed) and `Aggregator.RedactorCallback`. Library only; not wired. ([Issue](https://github.com/paktek123/hadd/issues/217))
+* event: Add `internal/event/sinkqueue`, a pure-Go bounded batching queue with retry/backoff for event sinks that honours the delivery guarantee (Enforced fails closed, BestEffort drops oldest and counts drops). Library only, no network, not wired. ([Issue #207](https://github.com/paktek123/hadd/issues/207))
+* event: Add `internal/event/syslogfmt`, a pure-Go RFC 5424 syslog message formatter (header validation, SD-PARAM escaping, control-character escaping so one event cannot forge a second line, size caps, RFC 6587 octet counting). Library only, no sockets, not wired. ([Issue #208](https://github.com/paktek123/hadd/issues/208))
+* runbook: Add `internal/runbook/approval`, a pure-Go approval binding (runbook ref, pinned commit SHA, script hash and parameter-name set) whose `Verify` fails closed on any mismatch; parameter values never appear in it. Library only, not wired. ([Issue #211](https://github.com/paktek123/hadd/issues/211))
+* notify: Add `internal/notify/teams`, a pure, not-yet-wired Microsoft Teams Adaptive Card formatter for `notify.Event` (markdown/mention-escaped, no actions or URLs). No behaviour change ([#210](https://github.com/paktek123/hadd/issues/210)).
+* notify: Add `internal/notify/slack`, a pure, not-yet-wired Slack Block Kit formatter for `notify.Event` (mrkdwn-escaped, mention-neutralised, rejects over-long content, no buttons or URLs). No behaviour change ([#209](https://github.com/paktek123/hadd/issues/209)).
+* licensing: Go files written from scratch for this fork (access requests, runbooks, masking, guardrails, notifications, event sink libraries, recording finalisation) now carry a `Copyright hadd contributors` / `SPDX-License-Identifier: MIT` header instead of the upstream IBM/BUSL one. Upstream and adapted files are unchanged. See `NOTICE.md`.
 * licensing: the same MIT header now also covers the worker SSH proxy and Kubernetes proxy, BSR playback and SSH recorder, and the new `boundary connect` Kubernetes and SSH pinning files; `NOTICE.md` now lists the MIT-licensed files and points to the original BUSL text for upstream files.
 * notify: Add `slack.NewSender`, a Slack webhook `notify.Notifier` that reuses the `notify.WebhookNotifier` transport (https only, SSRF-safe dialer, no redirects, caps) with the `slack.Format` body; the webhook URL never appears in errors. Not wired to any runtime path.
 * notify: Add `teams.NewSender`, a Teams webhook `notify.Notifier` that reuses the `notify.WebhookNotifier` transport (https only, SSRF-safe dialer, no redirects, caps) with the `teams.Format` body; the webhook URL never appears in errors. Not wired to any runtime path.
-* Moved the SSRF-safe dialer out of `internal/notify` into the shared package `internal/netguard` ([#54](https://github.com/paktek123/boundary-unlimited/issues/54)) so the webhook senders and future audit sinks use one audited implementation. No behaviour change; `notify.ErrBlockedDestination` and `notify.Resolver` are kept as aliases.
-* Added `internal/policyhook` ([#62](https://github.com/paktek123/boundary-unlimited/issues/62)), a not-wired client library for the external authorizer RFC: additive-only (AND with grants), fail closed on every error, bounded response, DENY-only opt-in cache, every decision audited and an unauditable allow denied. Nothing selects or calls it yet.
-* Added a design RFC for an external authorizer hook on session authorization (`docs/rfc/external-authorizer.md`, [#63](https://github.com/paktek123/boundary-unlimited/issues/63)): additive-only, always fail closed, DENY-only short cache. Docs only.
-* kubernetes target: Add the generated `controller.storage.target.kubernetes.store.v1.Target` store proto (`internal/target/kubernetes/store`, [#24](https://github.com/paktek123/boundary-unlimited/issues/24)) matching the `target_kubernetes` table of migration 113. Nothing registers or uses it yet; no `kubernetes` target type is enabled.
-* ssh proxy: Add the `WithMaskingAudit` handler option ([#173](https://github.com/paktek123/boundary-unlimited/issues/173)): when masking is enabled, counts-only `masking.redactions` audit events (session, rule set, detector label, count, window; never matched values) are emitted through the supplied emitter, and an emitter failure terminates the channel and session. `MaskingPolicy.NewRedactor` and `masking.Policy.NewRedactor` now accept `masking.Option`s (policy settings always win). Not wired to any production caller.
-* runbook: Add `internal/runbook/run` ([#230](https://github.com/paktek123/boundary-unlimited/issues/230)), a fail-closed run orchestrator (fetch pinned script, re-verify hash, validate params, check target selector and approval binding, render, emit start audit event, then call an `Executor`). Fakes only; not wired to any runtime path.
-* kubernetes target: Add the `internal/target/kubernetes` domain subtype ([#24](https://github.com/paktek123/boundary-unlimited/issues/24)) mirroring `internal/target/rdp`, and the `tkube` public id prefix in `globals`. Brokered credential purpose only; session recording is a no-op. The package is not blank-imported by any binary, so no `kubernetes` target type is enabled and nothing in the API/CLI accepts it.
-* notify: Add `sender.NewSenderFromConfig` (`internal/notify/sender`, [#231](https://github.com/paktek123/boundary-unlimited/issues/231)), a fail-closed factory that selects the webhook, Slack or Teams notifier from a plain `SenderConfig` struct; unknown types, empty and non-https URLs are rejected, every sender uses the guarded dialer, and the config never prints its URL or secret. Not wired to any runtime path or configuration key.
-* ssh proxy: Register the `ssh` worker proxy handler ([#242](https://github.com/paktek123/boundary-unlimited/issues/242)). It refuses every session, before any byte is relayed, unless a session input decoder supplies an upstream host key policy; no decoder exists yet and the worker does not select the handler, so no ssh session can be served and nothing new is enabled.
-* targets: `AuthorizeSession` can now consult an external authorizer (`Service.WithSessionAuthorizer`, satisfied by `policyhook.Hook`) after the built-in grants allowed the request; the result is the AND of both and any deny, error, timeout or invalid response returns the generic forbidden error. No controller configuration selects an authorizer yet, so nothing changes at runtime. ([#64](https://github.com/paktek123/boundary-unlimited/issues/64))
-* connect: `boundary connect kube` now builds a private (mode 0600) kubeconfig from a brokered `json` credential (bearer token, client certificate, or a complete kubeconfig), pointing kubectl at the local listener with `tls-server-name` set; TLS verification is never disabled, exec-plugin kubeconfigs and unsupported shapes are refused before kubectl starts, the credential is not printed, and the file is removed on exit. Without a json credential the previous flag-only behaviour is unchanged. No `kubernetes` target type is enabled yet. ([#26](https://github.com/paktek123/boundary-unlimited/issues/26))
-* targets: `AuthorizeSession` can now add the grants of approved, unexpired access requests to the user's role grants (`Service.WithGrantOverlay`, `targets.AccessRequestOverlay`, `auth.WithGrantOverlay`). The overlay only ever adds the exact approved grant strings, in the request scope, only for session authorization and an identified user; wildcard grants are dropped; any source, clock or audit failure, panic or missing audit sink yields no extra grants (never fail open); each overlay grant is audited (`access-request.overlay-authorized`, ids only) before use. Without a provider behaviour is unchanged, and no controller configuration or API can create access requests yet. ([#251](https://github.com/paktek123/boundary-unlimited/issues/251))
-* notify: Add `notify.AccessRequestNotifier`, an `accessrequest.Notifier` adapter over `notify.FanOut` (minimal payload: ids, kind, timestamp and a fixed summary), and make the access-request `Service` and `Sweeper` bound each Notify call (`NotifyTimeout`, default 15s) and record a failed, panicking or timed-out notification as an `access-request.notify-failed` audit event (identifiers only, never the error text, URL or secret). The `Sweeper` gains `WithSweeperNotifier` and a `NotifyExpired` kind. Delivery failures never change request state. No controller configuration constructs a notifier yet, so nothing changes at runtime. ([#249](https://github.com/paktek123/boundary-unlimited/issues/249))
-* runbook: Add the inert `runbook_definition` table (migration 115, scope-owned, pinned 40-hex commit SHA, script path, script SHA-256, JSON parameter declarations and target selector) with a sqltest, and a `runbook.Repository` (in-memory implementation) whose writes re-validate every definition: floating refs, short SHAs, reserved or duplicate parameter names and unsafe paths are rejected (`runbook.NewStoredDefinition` compiles with the same validator the executor uses). No proto, API, CLI or `runbooks:*` grant exists, so nothing accepts runbooks yet. ([#246](https://github.com/paktek123/boundary-unlimited/issues/246))
-* ssh proxy: The registered `ssh` handler now fails closed for sessions whose decoded input enables recording (`SessionConfig.RecordingEnabled`): it refuses them, before dialling upstream, unless a `RecordingFactory` was installed with `InstallRecordingFactory`, and otherwise passes `WithRecordingFactory` + `WithRecordingRequired`. Adds `RecoverScratch` for startup orphan recovery ([#243](https://github.com/paktek123/boundary-unlimited/issues/243)). Still no decoder, no worker startup wiring and no API/CLI option, so recording is not yet enabled for any session.
-* event: Add `internal/event/syslogsink`, the UDP/TCP/TLS transport for RFC 5424 syslog sinks (implements `sinkqueue.Sender`; octet-counted framing via `syslogfmt`; TLS 1.2 minimum, certificate verification always on with no skip option; errors never echo entries or addresses). Not wired: there is no sink type or HCL option, so nothing can enable it yet ([#56](https://github.com/paktek123/boundary-unlimited/issues/56)).
-* event: Add `internal/event/httpsink`, the HTTPS transport for event sinks (Splunk HEC `Authorization: Splunk` and a generic JSON-array webhook with a bearer token; implements `sinkqueue.Sender`). https only, TLS 1.2+, no redirects or proxy, guarded dialer, errors never carry the URL, token or body. Not selectable from configuration yet ([#55](https://github.com/paktek123/boundary-unlimited/issues/55)).
-* ssh proxy: The registered `ssh` handler now fails closed for sessions whose decoded input carries guardrails (`SessionConfig.Guardrails`): it refuses them, before dialling upstream, unless the rules compile (`guardrails.Compile`), a principal id is present and a counts-only audit emitter was installed with `InstallGuardrailsEmitter`, and otherwise passes `WithGuardrails` (interactive shells refused unless allowed by the input, session ends after N blocks) ([#245](https://github.com/paktek123/boundary-unlimited/issues/245)). Still no decoder, no worker startup wiring and no rule API, so guardrails are not yet enabled for any session.
-* ssh proxy: The registered `ssh` handler now fails closed for sessions whose decoded input carries masking (`SessionConfig.Masking`): it refuses them, before dialling upstream, unless a counts-only audit emitter was installed with `InstallMaskingEmitter` and the effective policy (`masking.EffectivePolicy`, built-ins mandatory on recorded sessions) compiles, and otherwise passes `WithMasking`, `WithMaskingRequired` and `WithMaskingAudit` ([#244](https://github.com/paktek123/boundary-unlimited/issues/244)). Still no decoder, no worker startup wiring and no rule API, so masking is not yet enabled for any session.
-* controller config: Add the `notifier "<name>" { type, url, secret }` stanza (parsed into the config parser) and `sender.BuildFanOut`; https only, no userinfo, secrets only as `env://` / `file://` references of at least 16 bytes, unknown keys rejected (see `docs/notifier.md`). The stanza is currently rejected at config load with "not yet supported" until the access-request service consumes the fan-out ([#250](https://github.com/paktek123/boundary-unlimited/issues/250)).
-* perms: Add the `runbook` resource type and the `execute` action. `ids=*;type=runbook;actions=...` grants parse for create, list, read, update and delete, but wildcard-type grants (`type=*`, e.g. the admin `ids=*;type=*;actions=*`) never cover runbooks, and `execute` is never authorized (a grant that names only `execute` is rejected at parse time) until the runbook executor exists. No handler, API or CLI yet ([#267](https://github.com/paktek123/boundary-unlimited/issues/267)).
-* worker: Worker startup now installs the counts-only masking and guardrails audit emitters on the registered `ssh` handler and, when `recording_storage_path` is set, builds the ssh recording scratch store (`<path>/ssh-scratch`) and runs `RecoverScratch` once before the worker connects to controllers (nothing is deleted). The recording factory is NOT installed yet, so sessions that require recording are still refused ([#259](https://github.com/paktek123/boundary-unlimited/issues/259)). Also fixes a missing brace in `proxy/ssh/register.go` left by merging #256 and #257.
+* Moved the SSRF-safe dialer out of `internal/notify` into the shared package `internal/netguard` ([#54](https://github.com/paktek123/hadd/issues/54)) so the webhook senders and future audit sinks use one audited implementation. No behaviour change; `notify.ErrBlockedDestination` and `notify.Resolver` are kept as aliases.
+* Added `internal/policyhook` ([#62](https://github.com/paktek123/hadd/issues/62)), a not-wired client library for the external authorizer RFC: additive-only (AND with grants), fail closed on every error, bounded response, DENY-only opt-in cache, every decision audited and an unauditable allow denied. Nothing selects or calls it yet.
+* Added a design RFC for an external authorizer hook on session authorization (`docs/rfc/external-authorizer.md`, [#63](https://github.com/paktek123/hadd/issues/63)): additive-only, always fail closed, DENY-only short cache. Docs only.
+* kubernetes target: Add the generated `controller.storage.target.kubernetes.store.v1.Target` store proto (`internal/target/kubernetes/store`, [#24](https://github.com/paktek123/hadd/issues/24)) matching the `target_kubernetes` table of migration 113. Nothing registers or uses it yet; no `kubernetes` target type is enabled.
+* ssh proxy: Add the `WithMaskingAudit` handler option ([#173](https://github.com/paktek123/hadd/issues/173)): when masking is enabled, counts-only `masking.redactions` audit events (session, rule set, detector label, count, window; never matched values) are emitted through the supplied emitter, and an emitter failure terminates the channel and session. `MaskingPolicy.NewRedactor` and `masking.Policy.NewRedactor` now accept `masking.Option`s (policy settings always win). Not wired to any production caller.
+* runbook: Add `internal/runbook/run` ([#230](https://github.com/paktek123/hadd/issues/230)), a fail-closed run orchestrator (fetch pinned script, re-verify hash, validate params, check target selector and approval binding, render, emit start audit event, then call an `Executor`). Fakes only; not wired to any runtime path.
+* kubernetes target: Add the `internal/target/kubernetes` domain subtype ([#24](https://github.com/paktek123/hadd/issues/24)) mirroring `internal/target/rdp`, and the `tkube` public id prefix in `globals`. Brokered credential purpose only; session recording is a no-op. The package is not blank-imported by any binary, so no `kubernetes` target type is enabled and nothing in the API/CLI accepts it.
+* notify: Add `sender.NewSenderFromConfig` (`internal/notify/sender`, [#231](https://github.com/paktek123/hadd/issues/231)), a fail-closed factory that selects the webhook, Slack or Teams notifier from a plain `SenderConfig` struct; unknown types, empty and non-https URLs are rejected, every sender uses the guarded dialer, and the config never prints its URL or secret. Not wired to any runtime path or configuration key.
+* ssh proxy: Register the `ssh` worker proxy handler ([#242](https://github.com/paktek123/hadd/issues/242)). It refuses every session, before any byte is relayed, unless a session input decoder supplies an upstream host key policy; no decoder exists yet and the worker does not select the handler, so no ssh session can be served and nothing new is enabled.
+* targets: `AuthorizeSession` can now consult an external authorizer (`Service.WithSessionAuthorizer`, satisfied by `policyhook.Hook`) after the built-in grants allowed the request; the result is the AND of both and any deny, error, timeout or invalid response returns the generic forbidden error. No controller configuration selects an authorizer yet, so nothing changes at runtime. ([#64](https://github.com/paktek123/hadd/issues/64))
+* connect: `boundary connect kube` now builds a private (mode 0600) kubeconfig from a brokered `json` credential (bearer token, client certificate, or a complete kubeconfig), pointing kubectl at the local listener with `tls-server-name` set; TLS verification is never disabled, exec-plugin kubeconfigs and unsupported shapes are refused before kubectl starts, the credential is not printed, and the file is removed on exit. Without a json credential the previous flag-only behaviour is unchanged. No `kubernetes` target type is enabled yet. ([#26](https://github.com/paktek123/hadd/issues/26))
+* targets: `AuthorizeSession` can now add the grants of approved, unexpired access requests to the user's role grants (`Service.WithGrantOverlay`, `targets.AccessRequestOverlay`, `auth.WithGrantOverlay`). The overlay only ever adds the exact approved grant strings, in the request scope, only for session authorization and an identified user; wildcard grants are dropped; any source, clock or audit failure, panic or missing audit sink yields no extra grants (never fail open); each overlay grant is audited (`access-request.overlay-authorized`, ids only) before use. Without a provider behaviour is unchanged, and no controller configuration or API can create access requests yet. ([#251](https://github.com/paktek123/hadd/issues/251))
+* notify: Add `notify.AccessRequestNotifier`, an `accessrequest.Notifier` adapter over `notify.FanOut` (minimal payload: ids, kind, timestamp and a fixed summary), and make the access-request `Service` and `Sweeper` bound each Notify call (`NotifyTimeout`, default 15s) and record a failed, panicking or timed-out notification as an `access-request.notify-failed` audit event (identifiers only, never the error text, URL or secret). The `Sweeper` gains `WithSweeperNotifier` and a `NotifyExpired` kind. Delivery failures never change request state. No controller configuration constructs a notifier yet, so nothing changes at runtime. ([#249](https://github.com/paktek123/hadd/issues/249))
+* runbook: Add the inert `runbook_definition` table (migration 115, scope-owned, pinned 40-hex commit SHA, script path, script SHA-256, JSON parameter declarations and target selector) with a sqltest, and a `runbook.Repository` (in-memory implementation) whose writes re-validate every definition: floating refs, short SHAs, reserved or duplicate parameter names and unsafe paths are rejected (`runbook.NewStoredDefinition` compiles with the same validator the executor uses). No proto, API, CLI or `runbooks:*` grant exists, so nothing accepts runbooks yet. ([#246](https://github.com/paktek123/hadd/issues/246))
+* ssh proxy: The registered `ssh` handler now fails closed for sessions whose decoded input enables recording (`SessionConfig.RecordingEnabled`): it refuses them, before dialling upstream, unless a `RecordingFactory` was installed with `InstallRecordingFactory`, and otherwise passes `WithRecordingFactory` + `WithRecordingRequired`. Adds `RecoverScratch` for startup orphan recovery ([#243](https://github.com/paktek123/hadd/issues/243)). Still no decoder, no worker startup wiring and no API/CLI option, so recording is not yet enabled for any session.
+* event: Add `internal/event/syslogsink`, the UDP/TCP/TLS transport for RFC 5424 syslog sinks (implements `sinkqueue.Sender`; octet-counted framing via `syslogfmt`; TLS 1.2 minimum, certificate verification always on with no skip option; errors never echo entries or addresses). Not wired: there is no sink type or HCL option, so nothing can enable it yet ([#56](https://github.com/paktek123/hadd/issues/56)).
+* event: Add `internal/event/httpsink`, the HTTPS transport for event sinks (Splunk HEC `Authorization: Splunk` and a generic JSON-array webhook with a bearer token; implements `sinkqueue.Sender`). https only, TLS 1.2+, no redirects or proxy, guarded dialer, errors never carry the URL, token or body. Not selectable from configuration yet ([#55](https://github.com/paktek123/hadd/issues/55)).
+* ssh proxy: The registered `ssh` handler now fails closed for sessions whose decoded input carries guardrails (`SessionConfig.Guardrails`): it refuses them, before dialling upstream, unless the rules compile (`guardrails.Compile`), a principal id is present and a counts-only audit emitter was installed with `InstallGuardrailsEmitter`, and otherwise passes `WithGuardrails` (interactive shells refused unless allowed by the input, session ends after N blocks) ([#245](https://github.com/paktek123/hadd/issues/245)). Still no decoder, no worker startup wiring and no rule API, so guardrails are not yet enabled for any session.
+* ssh proxy: The registered `ssh` handler now fails closed for sessions whose decoded input carries masking (`SessionConfig.Masking`): it refuses them, before dialling upstream, unless a counts-only audit emitter was installed with `InstallMaskingEmitter` and the effective policy (`masking.EffectivePolicy`, built-ins mandatory on recorded sessions) compiles, and otherwise passes `WithMasking`, `WithMaskingRequired` and `WithMaskingAudit` ([#244](https://github.com/paktek123/hadd/issues/244)). Still no decoder, no worker startup wiring and no rule API, so masking is not yet enabled for any session.
+* controller config: Add the `notifier "<name>" { type, url, secret }` stanza (parsed into the config parser) and `sender.BuildFanOut`; https only, no userinfo, secrets only as `env://` / `file://` references of at least 16 bytes, unknown keys rejected (see `docs/notifier.md`). The stanza is currently rejected at config load with "not yet supported" until the access-request service consumes the fan-out ([#250](https://github.com/paktek123/hadd/issues/250)).
+* perms: Add the `runbook` resource type and the `execute` action. `ids=*;type=runbook;actions=...` grants parse for create, list, read, update and delete, but wildcard-type grants (`type=*`, e.g. the admin `ids=*;type=*;actions=*`) never cover runbooks, and `execute` is never authorized (a grant that names only `execute` is rejected at parse time) until the runbook executor exists. No handler, API or CLI yet ([#267](https://github.com/paktek123/hadd/issues/267)).
+* worker: Worker startup now installs the counts-only masking and guardrails audit emitters on the registered `ssh` handler and, when `recording_storage_path` is set, builds the ssh recording scratch store (`<path>/ssh-scratch`) and runs `RecoverScratch` once before the worker connects to controllers (nothing is deleted). The recording factory is NOT installed yet, so sessions that require recording are still refused ([#259](https://github.com/paktek123/hadd/issues/259)). Also fixes a missing brace in `proxy/ssh/register.go` left by merging #256 and #257.
 * access requests: `accessrequest.DBRepository` now implements `List` (filter by scope, requester, approver and state) and `ListActive`, which returns only approved, unexpired requests (`expires_at == now` is expired) using one injected clock (`WithClock`), never SQL `now()`. `MemRepository` gains the same `ScopeId` filter and `ListActive`. Not wired into the overlay or any API yet. Refs #270.
 * runbooks: Add `internal/daemon/controller/handlers/runbooks`, the definition service (create/get/list/update/delete) over `runbook.Repository`: validation via `runbook.NewStoredDefinition` (full 40-hex commit only, lint, reserved names), explicit `type=runbook` grants (wildcards never cover runbooks), ids-only write audit events that fail closed, and run always returning "not yet supported". Not registered in the controller; no API, CLI or database repository yet. (Refs #269)
 * access requests: Add `accessrequest.DBRepository`, a database-backed `Repository` over migration 114 written through the oplog (`Create` and `Get` only; `List` and `Update` return `ErrNotImplemented` until the next slices). It only creates pending requests, computes the grant hash itself and is not wired into the controller or any API (Refs #268, #261).
@@ -442,7 +452,7 @@ fork, which is independent of HashiCorp.
 * docs: `docs/kubernetes-target.md` now lists the stored CA bundle and TLS server name columns (migration 122) and their validators, and says they are not used by any API or controller code yet (Refs #339).
 * kubernetes target: add the stored `ca_certificate` and `tls_server_name` fields to the store message and `Target.TLSTrust`/`SetTLSTrust`, validated (public CERTIFICATE PEM only, plain DNS name) on every write and read. Not accepted by the API yet (Refs #405).
 * ssh targets: AuthorizeSession now refuses (no session created, fixed error) an ssh target that has injected credentials or session recording enabled but no valid host key policy, per the security decision on #347. Targets with neither feature, and other target types, are unchanged. The worker handler argument is not delivered yet (Refs #347).
-* rule sets: add the optional `session_rule_sets` field to the worker-facing `LookupSessionResponse` (proto and generated code only). Nothing populates or reads it yet, so required targets stay refused. ([#443](https://github.com/paktek123/boundary-unlimited/issues/443))
+* rule sets: add the optional `session_rule_sets` field to the worker-facing `LookupSessionResponse` (proto and generated code only). Nothing populates or reads it yet, so required targets stay refused. ([#443](https://github.com/paktek123/hadd/issues/443))
 * docs: `docs/data-masking.md` and `docs/guardrails.md` now list the merged rule set wire format, holder, proto field and worker verifier, and say delivery is not merged and the config stanzas stay rejected (Refs #87, #88). Docs only.
 * docs: `docs/access-requests.md` status corrected: the API is registered when the `access_requests` stanza is enabled and valid, the CLI and SDK work against it, and the `notifier` stanza is accepted (Refs #322). Docs only.
 * docs: `docs/ssh-host-key-policy.md` now documents the merged AuthorizeSession host key policy gate and says the controller does not yet fill `SshSessionInput` (Refs #347). Docs only.
