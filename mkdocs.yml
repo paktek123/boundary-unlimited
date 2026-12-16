@@ -1,0 +1,65 @@
+site_name: hadd
+site_description: hadd, a community-maintained fork of Boundary Community Edition
+site_url: https://paktek123.github.io/hadd/
+repo_url: https://github.com/paktek123/hadd
+repo_name: paktek123/hadd
+edit_uri: edit/main/docs/
+
+docs_dir: docs
+strict: true
+
+# The design documents are not published on the site.
+exclude_docs: |
+  rfc/
+
+hooks:
+  - docs-site/strip_rfc_links.py
+
+theme:
+  name: material
+  logo: assets/hadd.png
+  favicon: assets/hadd.png
+  features:
+    - navigation.sections
+    - navigation.top
+    - search.highlight
+    - content.action.edit
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+
+markdown_extensions:
+  - admonition
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.highlight
+  - pymdownx.superfences
+
+nav:
+  - Home: index.md
+  - Access and sessions:
+      - Access requests: access-requests.md
+      - Runbooks: runbooks.md
+      - Kubernetes target: kubernetes-target.md
+  - SSH:
+      - Credential injection: ssh-credential-injection.md
+      - Host key policy: ssh-host-key-policy.md
+      - Session recording: ssh-session-recording.md
+  - Session protection:
+      - Data masking: data-masking.md
+      - Guardrails: guardrails.md
+  - Controller configuration:
+      - Notifier: notifier.md
+      - Policy engine: policy-engine.md
+      - Event sinks: event-sinks.md
+  - Project:
+      - Release process: release-process.md
