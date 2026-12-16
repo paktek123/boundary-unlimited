@@ -7,11 +7,11 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/hashicorp/boundary/api"
-	"github.com/hashicorp/boundary/api/sessionrecordings"
-	"github.com/hashicorp/boundary/internal/cmd/base"
 	"github.com/mitchellh/cli"
 	"github.com/mitchellh/go-wordwrap"
+	"github.com/paktek123/hadd/api"
+	"github.com/paktek123/hadd/api/sessionrecordings"
+	"github.com/paktek123/hadd/internal/cmd/base"
 	"github.com/posener/complete"
 )
 

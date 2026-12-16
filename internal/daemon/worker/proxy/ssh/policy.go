@@ -1,4 +1,4 @@
-// Copyright Boundary Unlimited contributors 2026
+// Copyright hadd contributors 2026
 // SPDX-License-Identifier: MIT
 
 package ssh
@@ -7,7 +7,7 @@ import (
 	"context"
 	"slices"
 
-	"github.com/hashicorp/boundary/internal/errors"
+	"github.com/paktek123/hadd/internal/errors"
 )
 
 // DefaultMaxChannels is the default cap on concurrently open channels per
@@ -63,6 +63,7 @@ func (p Policy) allowChannelType(t string) bool { return slices.Contains(p.Allow
 func (p Policy) allowChannelRequest(t string) bool {
 	return slices.Contains(p.AllowedChannelRequests, t)
 }
+
 func (p Policy) allowUpstreamRequest(t string) bool {
 	return slices.Contains(p.AllowedUpstreamRequests, t)
 }

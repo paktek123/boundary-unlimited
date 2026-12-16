@@ -1,4 +1,4 @@
-// Copyright Boundary Unlimited contributors 2026
+// Copyright hadd contributors 2026
 // SPDX-License-Identifier: MIT
 
 package kubernetes
@@ -11,7 +11,7 @@ import (
 	"net"
 	"strings"
 
-	"github.com/hashicorp/boundary/internal/errors"
+	"github.com/paktek123/hadd/internal/errors"
 )
 
 const (

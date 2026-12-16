@@ -11,15 +11,15 @@ import (
 
 	"github.com/google/go-cmp/cmp"
 	"github.com/google/go-cmp/cmp/cmpopts"
-	"github.com/hashicorp/boundary/internal/credential"
-	"github.com/hashicorp/boundary/internal/credential/static"
-	sstore "github.com/hashicorp/boundary/internal/credential/static/store"
-	"github.com/hashicorp/boundary/internal/credential/vault"
-	vstore "github.com/hashicorp/boundary/internal/credential/vault/store"
-	"github.com/hashicorp/boundary/internal/db"
-	"github.com/hashicorp/boundary/internal/db/timestamp"
-	"github.com/hashicorp/boundary/internal/iam"
-	"github.com/hashicorp/boundary/internal/kms"
+	"github.com/paktek123/hadd/internal/credential"
+	"github.com/paktek123/hadd/internal/credential/static"
+	sstore "github.com/paktek123/hadd/internal/credential/static/store"
+	"github.com/paktek123/hadd/internal/credential/vault"
+	vstore "github.com/paktek123/hadd/internal/credential/vault/store"
+	"github.com/paktek123/hadd/internal/db"
+	"github.com/paktek123/hadd/internal/db/timestamp"
+	"github.com/paktek123/hadd/internal/iam"
+	"github.com/paktek123/hadd/internal/kms"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 	"google.golang.org/protobuf/types/known/timestamppb"
@@ -200,6 +200,10 @@ func TestStoreRepository_EstimatedCount(t *testing.T) {
 	_, prj := iam.TestScopes(t, iam.TestRepo(t, conn, wrapper))
 
 	repo, err := credential.NewStoreRepository(ctx, rw, rw)
+	require.NoError(err)
+
+	// A table that was never analyzed estimates -1 rows, so analyze first.
+	_, err = sqlDb.ExecContext(ctx, "analyze")
 	require.NoError(err)
 
 	// Check total entries at start, expect 0

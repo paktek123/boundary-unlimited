@@ -11,18 +11,18 @@ import (
 
 	"github.com/google/go-cmp/cmp"
 	"github.com/google/go-cmp/cmp/cmpopts"
-	"github.com/hashicorp/boundary/internal/auth"
-	"github.com/hashicorp/boundary/internal/auth/ldap"
-	lstore "github.com/hashicorp/boundary/internal/auth/ldap/store"
-	"github.com/hashicorp/boundary/internal/auth/oidc"
-	ostore "github.com/hashicorp/boundary/internal/auth/oidc/store"
-	"github.com/hashicorp/boundary/internal/auth/password"
-	pstore "github.com/hashicorp/boundary/internal/auth/password/store"
-	"github.com/hashicorp/boundary/internal/auth/store"
-	"github.com/hashicorp/boundary/internal/db"
-	"github.com/hashicorp/boundary/internal/db/timestamp"
-	"github.com/hashicorp/boundary/internal/iam"
-	"github.com/hashicorp/boundary/internal/kms"
+	"github.com/paktek123/hadd/internal/auth"
+	"github.com/paktek123/hadd/internal/auth/ldap"
+	lstore "github.com/paktek123/hadd/internal/auth/ldap/store"
+	"github.com/paktek123/hadd/internal/auth/oidc"
+	ostore "github.com/paktek123/hadd/internal/auth/oidc/store"
+	"github.com/paktek123/hadd/internal/auth/password"
+	pstore "github.com/paktek123/hadd/internal/auth/password/store"
+	"github.com/paktek123/hadd/internal/auth/store"
+	"github.com/paktek123/hadd/internal/db"
+	"github.com/paktek123/hadd/internal/db/timestamp"
+	"github.com/paktek123/hadd/internal/iam"
+	"github.com/paktek123/hadd/internal/kms"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 	"google.golang.org/protobuf/types/known/timestamppb"
@@ -248,6 +248,10 @@ func TestAuthMethodRepository_EstimatedCount(t *testing.T) {
 	repo, err := auth.NewAuthMethodRepository(ctx, rw, rw, testKms)
 	require.NoError(t, err)
 
+	// A table that was never analyzed estimates -1 rows, so analyze first.
+	_, err = sqlDb.ExecContext(ctx, "analyze")
+	require.NoError(t, err)
+
 	// Check total entries at start, expect 0
 	numItems, err := repo.EstimatedCount(ctx)
 	require.NoError(t, err)
@@ -317,6 +321,12 @@ func TestRepository_ListDeletedStoreIds(t *testing.T) {
 	require.NoError(t, err)
 
 	repo, err := auth.NewAuthMethodRepository(ctx, rw, rw, testKms)
+	require.NoError(t, err)
+
+	// A table that was never analyzed estimates -1 rows, so analyze first.
+	analyzeDb, err := conn.SqlDB(ctx)
+	require.NoError(t, err)
+	_, err = analyzeDb.ExecContext(ctx, "analyze")
 	require.NoError(t, err)
 
 	// Check total entries at start, expect 0

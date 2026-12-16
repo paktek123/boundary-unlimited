@@ -10,14 +10,14 @@ import (
 	stderrors "errors"
 	"fmt"
 
-	"github.com/hashicorp/boundary/api"
-	"github.com/hashicorp/boundary/api/aliases"
-	"github.com/hashicorp/boundary/api/users"
-	"github.com/hashicorp/boundary/internal/db"
-	"github.com/hashicorp/boundary/internal/errors"
-	"github.com/hashicorp/boundary/internal/event"
-	"github.com/hashicorp/boundary/internal/util"
 	"github.com/hashicorp/mql"
+	"github.com/paktek123/hadd/api"
+	"github.com/paktek123/hadd/api/aliases"
+	"github.com/paktek123/hadd/api/users"
+	"github.com/paktek123/hadd/internal/db"
+	"github.com/paktek123/hadd/internal/errors"
+	"github.com/paktek123/hadd/internal/event"
+	"github.com/paktek123/hadd/internal/util"
 )
 
 // ResolvableAliasRetrievalFunc is a function that retrieves aliases
