@@ -7,8 +7,8 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/hashicorp/boundary/internal/types/action"
-	"github.com/hashicorp/boundary/internal/types/resource"
+	"github.com/paktek123/hadd/internal/types/action"
+	"github.com/paktek123/hadd/internal/types/resource"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )

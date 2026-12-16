@@ -1,4 +1,4 @@
-// Copyright Boundary Unlimited contributors 2026
+// Copyright hadd contributors 2026
 // SPDX-License-Identifier: MIT
 
 // Package syslogsink is the network transport for RFC 5424 syslog event
@@ -19,8 +19,8 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/hashicorp/boundary/internal/event/syslogfmt"
-	"github.com/hashicorp/boundary/internal/netguard"
+	"github.com/paktek123/hadd/internal/event/syslogfmt"
+	"github.com/paktek123/hadd/internal/netguard"
 )
 
 // Network is the transport.

@@ -8,9 +8,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/hashicorp/boundary/internal/credential"
-	"github.com/hashicorp/boundary/internal/db"
-	"github.com/hashicorp/boundary/internal/target/store"
+	"github.com/paktek123/hadd/internal/credential"
+	"github.com/paktek123/hadd/internal/db"
+	"github.com/paktek123/hadd/internal/target/store"
 	"github.com/stretchr/testify/require"
 )
 
