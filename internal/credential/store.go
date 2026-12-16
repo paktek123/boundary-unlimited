@@ -7,9 +7,9 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/hashicorp/boundary/globals"
-	"github.com/hashicorp/boundary/internal/db/timestamp"
-	"github.com/hashicorp/boundary/internal/errors"
+	"github.com/paktek123/hadd/globals"
+	"github.com/paktek123/hadd/internal/db/timestamp"
+	"github.com/paktek123/hadd/internal/errors"
 )
 
 // StoreListQueryResult describes the result from the

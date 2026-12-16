@@ -10,11 +10,11 @@ import (
 	"os"
 	"strings"
 
-	"github.com/hashicorp/boundary/api"
-	"github.com/hashicorp/boundary/internal/clientcache/internal/client"
-	"github.com/hashicorp/boundary/internal/clientcache/internal/daemon"
-	"github.com/hashicorp/boundary/internal/cmd/base"
 	"github.com/mitchellh/cli"
+	"github.com/paktek123/hadd/api"
+	"github.com/paktek123/hadd/internal/clientcache/internal/client"
+	"github.com/paktek123/hadd/internal/clientcache/internal/daemon"
+	"github.com/paktek123/hadd/internal/cmd/base"
 	"github.com/posener/complete"
 )
 

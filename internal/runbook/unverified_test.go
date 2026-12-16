@@ -1,4 +1,4 @@
-// Copyright Boundary Unlimited contributors 2026
+// Copyright hadd contributors 2026
 // SPDX-License-Identifier: MIT
 
 package runbook
@@ -7,7 +7,7 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/hashicorp/boundary/internal/runbook/source"
+	"github.com/paktek123/hadd/internal/runbook/source"
 )
 
 func mustUnverified(t *testing.T) StoredDefinition {

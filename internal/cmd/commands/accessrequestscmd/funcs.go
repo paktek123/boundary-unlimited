@@ -14,9 +14,9 @@ import (
 	"time"
 	"unicode"
 
-	"github.com/hashicorp/boundary/api"
-	"github.com/hashicorp/boundary/api/accessrequests"
-	"github.com/hashicorp/boundary/internal/cmd/base"
+	"github.com/paktek123/hadd/api"
+	"github.com/paktek123/hadd/api/accessrequests"
+	"github.com/paktek123/hadd/internal/cmd/base"
 )
 
 const (

@@ -6,7 +6,7 @@ package session
 import (
 	"context"
 
-	"github.com/hashicorp/boundary/internal/errors"
+	"github.com/paktek123/hadd/internal/errors"
 )
 
 // AuthorizeConnection is a domain service function that will create a Connection

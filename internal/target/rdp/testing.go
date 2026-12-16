@@ -8,9 +8,9 @@ import (
 	"fmt"
 	"testing"
 
-	"github.com/hashicorp/boundary/internal/db"
-	"github.com/hashicorp/boundary/internal/target"
 	"github.com/hashicorp/go-uuid"
+	"github.com/paktek123/hadd/internal/db"
+	"github.com/paktek123/hadd/internal/target"
 	"github.com/stretchr/testify/require"
 )
 

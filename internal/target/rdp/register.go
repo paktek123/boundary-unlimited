@@ -9,9 +9,9 @@ import (
 	"math"
 	"strings"
 
-	"github.com/hashicorp/boundary/internal/credential"
-	"github.com/hashicorp/boundary/internal/errors"
-	"github.com/hashicorp/boundary/internal/target"
+	"github.com/paktek123/hadd/internal/credential"
+	"github.com/paktek123/hadd/internal/errors"
+	"github.com/paktek123/hadd/internal/target"
 )
 
 type targetHooks struct{}

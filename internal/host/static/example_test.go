@@ -7,7 +7,7 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/hashicorp/boundary/internal/host/static"
+	"github.com/paktek123/hadd/internal/host/static"
 )
 
 func ExampleNewHostCatalog() {
