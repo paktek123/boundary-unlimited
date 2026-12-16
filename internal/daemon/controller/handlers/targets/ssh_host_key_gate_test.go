@@ -8,9 +8,9 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/hashicorp/boundary/globals"
-	"github.com/hashicorp/boundary/internal/credential"
-	"github.com/hashicorp/boundary/internal/target"
+	"github.com/paktek123/hadd/globals"
+	"github.com/paktek123/hadd/internal/credential"
+	"github.com/paktek123/hadd/internal/target"
 	"github.com/stretchr/testify/assert"
 )
 

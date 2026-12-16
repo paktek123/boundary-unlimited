@@ -12,13 +12,13 @@ import (
 	"io"
 	"sync"
 
-	"github.com/hashicorp/boundary/internal/db/schema/internal/edition"
-	"github.com/hashicorp/boundary/internal/db/schema/internal/log"
-	"github.com/hashicorp/boundary/internal/db/schema/internal/postgres"
-	"github.com/hashicorp/boundary/internal/db/schema/internal/provider"
-	"github.com/hashicorp/boundary/internal/db/schema/migration"
-	"github.com/hashicorp/boundary/internal/errors"
-	"github.com/hashicorp/boundary/internal/event"
+	"github.com/paktek123/hadd/internal/db/schema/internal/edition"
+	"github.com/paktek123/hadd/internal/db/schema/internal/log"
+	"github.com/paktek123/hadd/internal/db/schema/internal/postgres"
+	"github.com/paktek123/hadd/internal/db/schema/internal/provider"
+	"github.com/paktek123/hadd/internal/db/schema/migration"
+	"github.com/paktek123/hadd/internal/errors"
+	"github.com/paktek123/hadd/internal/event"
 )
 
 // driver provides functionality to a database.

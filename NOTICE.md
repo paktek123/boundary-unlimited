@@ -1,18 +1,23 @@
 # Licensing notice
 
-Boundary Unlimited is a community-maintained fork of HashiCorp Boundary. The
-repository contains two kinds of code, and they are licensed differently.
+hadd (Boundary Unlimited) is a community-maintained fork of HashiCorp Boundary.
+The repository contains two kinds of code, and they are licensed differently.
 
 ## Code written for this fork: MIT
 
 Files that were written from scratch for this fork carry the header
 
 ```go
-// Copyright Boundary Unlimited contributors 2026
+// Copyright hadd contributors 2026
 // SPDX-License-Identifier: MIT
 ```
 
-and are licensed under the MIT License. The license text is in
+Files written before the project was renamed carry the same header with
+"Boundary Unlimited contributors" in place of "hadd contributors". The
+copyright holders are the same and the license is the same, so those headers are
+valid and are not rewritten. New files use the `hadd` form.
+
+These files are licensed under the MIT License. The license text is in
 [`LICENSE`](LICENSE) (the repository's license file) and in
 [`LICENSES/MIT.txt`](LICENSES/MIT.txt). At the time of writing these are the Go
 files in:

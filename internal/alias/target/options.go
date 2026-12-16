@@ -6,7 +6,7 @@ package target
 import (
 	"errors"
 
-	"github.com/hashicorp/boundary/internal/pagination"
+	"github.com/paktek123/hadd/internal/pagination"
 )
 
 // getOpts - iterate the inbound Options and return a struct

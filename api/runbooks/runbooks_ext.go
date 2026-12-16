@@ -9,7 +9,7 @@ import (
 	"net/url"
 	"strings"
 
-	"github.com/hashicorp/boundary/api"
+	"github.com/paktek123/hadd/api"
 )
 
 // This file is hand-written, not generated. The generator only produces read

@@ -8,12 +8,12 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/hashicorp/boundary/internal/bsr"
-	"github.com/hashicorp/boundary/internal/bsr/kms"
-	bsrssh "github.com/hashicorp/boundary/internal/bsr/ssh"
-	sshproxy "github.com/hashicorp/boundary/internal/daemon/worker/proxy/ssh"
-	"github.com/hashicorp/boundary/internal/daemon/worker/proxy/ssh/recguard"
 	wrapping "github.com/hashicorp/go-kms-wrapping/v2"
+	"github.com/paktek123/hadd/internal/bsr"
+	"github.com/paktek123/hadd/internal/bsr/kms"
+	bsrssh "github.com/paktek123/hadd/internal/bsr/ssh"
+	sshproxy "github.com/paktek123/hadd/internal/daemon/worker/proxy/ssh"
+	"github.com/paktek123/hadd/internal/daemon/worker/proxy/ssh/recguard"
 )
 
 // ErrRecordingSpec is returned for every failure to build a recording spec.
