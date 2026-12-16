@@ -7,6 +7,7 @@ Canonical reference for changes, improvements, and bugfixes for Boundary.
 This section covers changes made in the community-maintained hadd
 fork, which is independent of HashiCorp.
 * access requests: fix every approval being refused with "forbidden" because the approver's grants were never loaded. An approver needs the explicit approve grant and must hold what is requested, either as the same grant or through broader permissions on the named resources (Refs #322).
+* docs: de-duplicate and correct the kubernetes target status page against main (Refs #339).
 * docs: `docs/event-sinks.md` describes the `otlp` sink (https only, secret-reference headers, batch size, timeout, best-effort delivery, `<url>/v1/logs`) with an example collector receiver and an example stanza. Documents only options that the code enforces (Refs #432).
 
 * **Breaking:** the CLI binary is now named `hadd` instead of `boundary`, in local builds, release zips and the dev Docker image, and the CLI help uses the new name. Update scripts, service files and shell completion that call `boundary`. Environment variables are renamed from `BOUNDARY_*` to `HADD_*`; old names are no longer read and the CLI warns when one is set. The saved token name changes, so authenticate again after upgrading, and the client cache directory is now `~/.hadd`. The command directory is `cmd/hadd`. Test and end-to-end variables are renamed the same way, and the UI nonce placeholder is `__HADD_CSP_NONCE__` (the upstream one is still accepted). Configuration file syntax is unchanged.
