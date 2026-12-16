@@ -6,15 +6,15 @@ package controller
 import (
 	"context"
 
-	"github.com/hashicorp/boundary/internal/accessrequest"
-	"github.com/hashicorp/boundary/internal/cmd/config"
-	accessrequestshandler "github.com/hashicorp/boundary/internal/daemon/controller/handlers/accessrequests"
-	"github.com/hashicorp/boundary/internal/db"
-	"github.com/hashicorp/boundary/internal/event"
-	pbs "github.com/hashicorp/boundary/internal/gen/controller/api/services"
-	"github.com/hashicorp/boundary/internal/kms"
-	"github.com/hashicorp/boundary/internal/notify"
-	"github.com/hashicorp/boundary/internal/notify/sender"
+	"github.com/paktek123/hadd/internal/accessrequest"
+	"github.com/paktek123/hadd/internal/cmd/config"
+	accessrequestshandler "github.com/paktek123/hadd/internal/daemon/controller/handlers/accessrequests"
+	"github.com/paktek123/hadd/internal/db"
+	"github.com/paktek123/hadd/internal/event"
+	pbs "github.com/paktek123/hadd/internal/gen/controller/api/services"
+	"github.com/paktek123/hadd/internal/kms"
+	"github.com/paktek123/hadd/internal/notify"
+	"github.com/paktek123/hadd/internal/notify/sender"
 )
 
 // buildAccessRequestServer builds the access-request API service. It returns

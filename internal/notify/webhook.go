@@ -22,7 +22,7 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/hashicorp/boundary/internal/netguard"
+	"github.com/paktek123/hadd/internal/netguard"
 )
 
 // Hard limits. Configuration above a maximum is rejected, never clamped.

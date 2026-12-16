@@ -9,9 +9,9 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/hashicorp/boundary/internal/db"
-	"github.com/hashicorp/boundary/internal/errors"
-	"github.com/hashicorp/boundary/internal/plugin"
+	"github.com/paktek123/hadd/internal/db"
+	"github.com/paktek123/hadd/internal/errors"
+	"github.com/paktek123/hadd/internal/plugin"
 )
 
 // LookupHost will look up a host in the repository. If the host is not
