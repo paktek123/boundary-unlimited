@@ -1,4 +1,4 @@
-// Copyright Boundary Unlimited contributors 2026
+// Copyright hadd contributors 2026
 // SPDX-License-Identifier: MIT
 
 package accessrequest
@@ -10,7 +10,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/hashicorp/boundary/internal/perms"
+	"github.com/paktek123/hadd/internal/perms"
 )
 
 // Reasons used in Dropped by MergeOverlay in addition to those in overlay.go.
