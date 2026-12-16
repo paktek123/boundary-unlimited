@@ -1,4 +1,4 @@
-// Copyright Boundary Unlimited contributors 2026
+// Copyright hadd contributors 2026
 // SPDX-License-Identifier: MIT
 
 package ssh
@@ -18,13 +18,13 @@ import (
 	"testing"
 	"time"
 
-	"github.com/hashicorp/boundary/internal/bsr"
-	"github.com/hashicorp/boundary/internal/bsr/kms"
-	bssh "github.com/hashicorp/boundary/internal/bsr/ssh"
-	"github.com/hashicorp/boundary/internal/bsr/ssh/recorder"
-	"github.com/hashicorp/boundary/internal/daemon/worker/proxy/ssh/injectauth"
-	"github.com/hashicorp/boundary/internal/daemon/worker/recording/scratch"
-	"github.com/hashicorp/boundary/internal/storage"
+	"github.com/paktek123/hadd/internal/bsr"
+	"github.com/paktek123/hadd/internal/bsr/kms"
+	bssh "github.com/paktek123/hadd/internal/bsr/ssh"
+	"github.com/paktek123/hadd/internal/bsr/ssh/recorder"
+	"github.com/paktek123/hadd/internal/daemon/worker/proxy/ssh/injectauth"
+	"github.com/paktek123/hadd/internal/daemon/worker/recording/scratch"
+	"github.com/paktek123/hadd/internal/storage"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 	"golang.org/x/crypto/ssh"
@@ -258,8 +258,10 @@ func newRecHarness(t *testing.T, quota, capacity int64, inner Upstream) (*recHar
 
 	cu := &countingUpstream{Upstream: inner}
 	h := &recHarness{fs: fs, store: store, sess: sess, keyFn: keyFn, rec: rec, term: &fakeTerminator{}, mark: &fakeMarker{}}
-	h.deps = RecordingDeps{SessionId: recSessionId, Capacity: capacity, Scratch: &reserveFlag{Store: store, flag: &reserved}, Recorder: rec, Terminator: h.term, Marker: h.mark,
-		NewChannelId: func() (string, error) { return recChanId, nil }}
+	h.deps = RecordingDeps{
+		SessionId: recSessionId, Capacity: capacity, Scratch: &reserveFlag{Store: store, flag: &reserved}, Recorder: rec, Terminator: h.term, Marker: h.mark,
+		NewChannelId: func() (string, error) { return recChanId, nil },
+	}
 	return h, cu
 }
 

@@ -1,4 +1,4 @@
-// Copyright Boundary Unlimited contributors 2026
+// Copyright hadd contributors 2026
 // SPDX-License-Identifier: MIT
 
 package targets
@@ -7,8 +7,8 @@ import (
 	"context"
 	"reflect"
 
-	"github.com/hashicorp/boundary/internal/accessrequest"
-	"github.com/hashicorp/boundary/internal/perms"
+	"github.com/paktek123/hadd/internal/accessrequest"
+	"github.com/paktek123/hadd/internal/perms"
 )
 
 // GrantOverlayProvider returns extra grants for a user in a scope, used by

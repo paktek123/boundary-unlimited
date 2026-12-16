@@ -7,7 +7,7 @@ package sessionrecordings
 import (
 	"time"
 
-	"github.com/hashicorp/boundary/api"
+	"github.com/paktek123/hadd/api"
 )
 
 type ConnectionRecording struct {

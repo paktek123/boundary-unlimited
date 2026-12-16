@@ -1,4 +1,4 @@
-// Copyright Boundary Unlimited contributors 2026
+// Copyright hadd contributors 2026
 // SPDX-License-Identifier: MIT
 
 package otlpsink
@@ -15,7 +15,7 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/hashicorp/boundary/internal/event/sinkqueue"
+	"github.com/paktek123/hadd/internal/event/sinkqueue"
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"

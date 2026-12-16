@@ -1,4 +1,4 @@
-// Copyright Boundary Unlimited contributors 2026
+// Copyright hadd contributors 2026
 // SPDX-License-Identifier: MIT
 
 package ssh
@@ -7,10 +7,10 @@ import (
 	"context"
 	stderrors "errors"
 
-	"github.com/hashicorp/boundary/internal/daemon/worker/proxy/rulesets"
-	"github.com/hashicorp/boundary/internal/errors"
-	services "github.com/hashicorp/boundary/internal/gen/controller/servers/services"
-	"github.com/hashicorp/boundary/internal/guardrails"
+	"github.com/paktek123/hadd/internal/daemon/worker/proxy/rulesets"
+	"github.com/paktek123/hadd/internal/errors"
+	services "github.com/paktek123/hadd/internal/gen/controller/servers/services"
+	"github.com/paktek123/hadd/internal/guardrails"
 )
 
 // Fixed sentinel errors: they carry no rule text and need no context.
