@@ -152,7 +152,7 @@ func decodeInjectedCredential(ctx context.Context, df proxy.DecryptFn, enc []byt
 	case u == "":
 		return injectauth.Input{}, errors.New(ctx, errors.InvalidParameter, dcOp, "ssh session input injected credential is missing a username or password")
 	case p == "" && len(key) == 0:
-		return injectauth.Input{}, errors.New(ctx, errors.InvalidParameter, dcOp, "ssh session input injected credential is missing a username or password")
+		return injectauth.Input{}, errors.New(ctx, errors.InvalidParameter, dcOp, "ssh session input injected credential is missing a password or private key")
 	case p != "" && len(key) > 0:
 		return injectauth.Input{}, errors.New(ctx, errors.InvalidParameter, dcOp, "ssh session input injected credential must hold a password or a private key, not both")
 	case len(pass) > 0 && len(key) == 0:
@@ -162,7 +162,11 @@ func decodeInjectedCredential(ctx context.Context, df proxy.DecryptFn, enc []byt
 		return injectauth.Input{}, errors.New(ctx, errors.InvalidParameter, dcOp, "ssh session input injected credential field is too large")
 	}
 	if len(key) > 0 {
-		return injectauth.Input{Username: u, PrivateKey: append([]byte(nil), key...), Passphrase: append([]byte(nil), pass...)}, nil
+		in := injectauth.Input{Username: u, PrivateKey: append([]byte(nil), key...), Passphrase: append([]byte(nil), pass...)}
+		// Do not leave a second copy of the key material in the decoded message.
+		clear(plain.PrivateKey)
+		clear(plain.Passphrase)
+		return in, nil
 	}
 	return injectauth.Input{Username: u, Password: p}, nil
 }
