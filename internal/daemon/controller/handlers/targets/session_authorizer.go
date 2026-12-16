@@ -1,4 +1,4 @@
-// Copyright Boundary Unlimited contributors 2026
+// Copyright hadd contributors 2026
 // SPDX-License-Identifier: MIT
 
 package targets
@@ -7,10 +7,10 @@ import (
 	"context"
 	"time"
 
-	"github.com/hashicorp/boundary/internal/daemon/controller/handlers"
-	"github.com/hashicorp/boundary/internal/policyhook"
-	"github.com/hashicorp/boundary/internal/target"
 	"github.com/hashicorp/boundary/sdk/pbs/controller/api/resources/scopes"
+	"github.com/paktek123/hadd/internal/daemon/controller/handlers"
+	"github.com/paktek123/hadd/internal/policyhook"
+	"github.com/paktek123/hadd/internal/target"
 )
 
 // authorizeSessionAction is the action name sent to the external authorizer.

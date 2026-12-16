@@ -1,6 +1,6 @@
 # Licensing notice
 
-Boundary Unlimited is a community-maintained fork of HashiCorp Boundary. The
+hadd is a community-maintained fork of HashiCorp Boundary. The
 repository contains two kinds of code, and they are licensed differently.
 
 ## Code written for this fork: MIT
@@ -8,7 +8,7 @@ repository contains two kinds of code, and they are licensed differently.
 Files that were written from scratch for this fork carry the header
 
 ```go
-// Copyright Boundary Unlimited contributors 2026
+// Copyright hadd contributors 2026
 // SPDX-License-Identifier: MIT
 ```
 

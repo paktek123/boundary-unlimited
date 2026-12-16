@@ -7,7 +7,7 @@ import (
 	"fmt"
 	"testing"
 
-	"github.com/hashicorp/boundary/globals"
+	"github.com/paktek123/hadd/globals"
 	"github.com/stretchr/testify/assert"
 )
 
