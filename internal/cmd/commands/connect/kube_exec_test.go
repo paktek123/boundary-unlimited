@@ -114,3 +114,33 @@ func TestPrepareKubeconfig(t *testing.T) {
 		}
 	})
 }
+
+func TestRequireKubeconfigForKubernetesTarget(t *testing.T) {
+	assert.Error(t, requireKubeconfigForKubernetesTarget("kubernetes", nil))
+	assert.NoError(t, requireKubeconfigForKubernetesTarget("kubernetes", &kubeExecInputs{}))
+	assert.NoError(t, requireKubeconfigForKubernetesTarget("tcp", nil))
+	assert.NoError(t, requireKubeconfigForKubernetesTarget("", nil))
+}
+
+// TestKubernetesSessionRefusedWithoutBrokeredCredential chains the two steps
+// the exec path runs: prepareKubeconfig on the session credentials, then the
+// refusal predicate. A kubernetes session with no usable json credential must
+// be refused and must not produce kubeconfig inputs; other target types keep
+// the flag behaviour.
+func TestKubernetesSessionRefusedWithoutBrokeredCredential(t *testing.T) {
+	f := &kubeFlags{flagKubeScheme: "https"}
+	other := &targets.SessionCredential{CredentialSource: &targets.CredentialSource{CredentialType: "username_password"}}
+
+	in, err := f.prepareKubeconfig("tcp://k8s.example.com:6443", "127.0.0.1:45000", []*targets.SessionCredential{other})
+	require.NoError(t, err)
+	require.Nil(t, in)
+
+	require.Error(t, requireKubeconfigForKubernetesTarget("kubernetes", in))
+	require.NoError(t, requireKubeconfigForKubernetesTarget("tcp", in))
+
+	in, err = f.prepareKubeconfig("tcp://k8s.example.com:6443", "127.0.0.1:45000", []*targets.SessionCredential{jsonCred(map[string]any{"token": "tok-sentinel-1234"})})
+	require.NoError(t, err)
+	require.NotNil(t, in)
+	t.Cleanup(func() { _ = in.Cleanup() })
+	require.NoError(t, requireKubeconfigForKubernetesTarget("kubernetes", in))
+}
