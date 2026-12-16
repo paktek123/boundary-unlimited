@@ -7,11 +7,11 @@ import (
 	"context"
 	"time"
 
-	"github.com/hashicorp/boundary/internal/boundary"
-	"github.com/hashicorp/boundary/internal/errors"
-	"github.com/hashicorp/boundary/internal/listtoken"
-	"github.com/hashicorp/boundary/internal/pagination"
-	"github.com/hashicorp/boundary/internal/plugin"
+	"github.com/paktek123/hadd/internal/boundary"
+	"github.com/paktek123/hadd/internal/errors"
+	"github.com/paktek123/hadd/internal/listtoken"
+	"github.com/paktek123/hadd/internal/pagination"
+	"github.com/paktek123/hadd/internal/plugin"
 )
 
 // ListPluginsFilterFunc is a callback used to filter out resources that don't match

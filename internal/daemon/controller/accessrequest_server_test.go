@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/hashicorp/boundary/internal/cmd/config"
+	"github.com/paktek123/hadd/internal/cmd/config"
 	"github.com/stretchr/testify/assert"
 )
 

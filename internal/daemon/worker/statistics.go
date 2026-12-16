@@ -8,10 +8,10 @@ import (
 	"math/rand"
 	"time"
 
-	"github.com/hashicorp/boundary/internal/daemon/worker/session"
-	"github.com/hashicorp/boundary/internal/errors"
-	"github.com/hashicorp/boundary/internal/event"
-	pbs "github.com/hashicorp/boundary/internal/gen/controller/servers/services"
+	"github.com/paktek123/hadd/internal/daemon/worker/session"
+	"github.com/paktek123/hadd/internal/errors"
+	"github.com/paktek123/hadd/internal/event"
+	pbs "github.com/paktek123/hadd/internal/gen/controller/servers/services"
 )
 
 // lastStatistics holds the last successful statistics RPC time.

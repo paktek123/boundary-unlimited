@@ -9,7 +9,7 @@ import (
 	"io"
 	"net/http"
 
-	"github.com/hashicorp/boundary/internal/event"
+	"github.com/paktek123/hadd/internal/event"
 )
 
 // LogRequest is the request body to this handler.

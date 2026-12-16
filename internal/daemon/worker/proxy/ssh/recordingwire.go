@@ -7,7 +7,7 @@ import (
 	"context"
 	"sync"
 
-	"github.com/hashicorp/boundary/internal/daemon/worker/recording/scratch"
+	"github.com/paktek123/hadd/internal/daemon/worker/recording/scratch"
 )
 
 var (

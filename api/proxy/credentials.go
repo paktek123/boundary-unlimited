@@ -6,8 +6,8 @@ package proxy
 import (
 	"errors"
 
-	"github.com/hashicorp/boundary/api/targets"
 	"github.com/mitchellh/mapstructure"
+	"github.com/paktek123/hadd/api/targets"
 )
 
 const (
