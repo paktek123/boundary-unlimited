@@ -80,3 +80,16 @@ func (f *kubeFlags) prepareKubeconfig(endpoint, localAddr string, sessionCreds [
 		Used:    picked,
 	}, nil
 }
+
+// requireKubeconfigForKubernetesTarget refuses a session for a target of type
+// "kubernetes" that carries no usable brokered credential. Such a session must
+// connect through the generated kubeconfig (server, TLS server name and
+// credential); falling back to bare --server flags would connect without the
+// brokered credential and without the TLS server name. Other target types are
+// unchanged. The error never contains credential material.
+func requireKubeconfigForKubernetesTarget(targetType string, in *kubeExecInputs) error {
+	if targetType != "kubernetes" || in != nil {
+		return nil
+	}
+	return errors.New("the kubernetes target session carries no usable brokered json credential; refusing to connect without it")
+}
