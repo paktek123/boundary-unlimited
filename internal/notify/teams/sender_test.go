@@ -1,4 +1,4 @@
-// Copyright Boundary Unlimited contributors 2026
+// Copyright hadd contributors 2026
 // SPDX-License-Identifier: MIT
 
 package teams
@@ -11,7 +11,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/hashicorp/boundary/internal/notify"
+	"github.com/paktek123/hadd/internal/notify"
 )
 
 // fakeResolver always answers with a loopback address, which the notify

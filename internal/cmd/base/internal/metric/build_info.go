@@ -8,8 +8,8 @@ package metric
 import (
 	"runtime"
 
-	"github.com/hashicorp/boundary/globals"
-	"github.com/hashicorp/boundary/version"
+	"github.com/paktek123/hadd/globals"
+	"github.com/paktek123/hadd/version"
 	"github.com/prometheus/client_golang/prometheus"
 )
 

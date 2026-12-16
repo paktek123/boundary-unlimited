@@ -7,8 +7,8 @@ import (
 	"context"
 	"strings"
 
-	"github.com/hashicorp/boundary/internal/cmd/base"
-	"github.com/hashicorp/boundary/internal/errors"
+	"github.com/paktek123/hadd/internal/cmd/base"
+	"github.com/paktek123/hadd/internal/errors"
 	"github.com/posener/complete"
 )
 

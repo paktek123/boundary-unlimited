@@ -7,11 +7,11 @@ import (
 	"context"
 	"time"
 
-	"github.com/hashicorp/boundary/internal/boundary"
-	"github.com/hashicorp/boundary/internal/errors"
-	"github.com/hashicorp/boundary/internal/listtoken"
-	"github.com/hashicorp/boundary/internal/pagination"
-	"github.com/hashicorp/boundary/internal/plugin"
+	"github.com/paktek123/hadd/internal/boundary"
+	"github.com/paktek123/hadd/internal/errors"
+	"github.com/paktek123/hadd/internal/listtoken"
+	"github.com/paktek123/hadd/internal/pagination"
+	"github.com/paktek123/hadd/internal/plugin"
 )
 
 // ListPluginFilterFunc is a callback used to filter out resources that don't match
@@ -362,6 +362,13 @@ func buildListResp[T boundary.Resource](
 		if err != nil {
 			return nil, err
 		}
+		// Postgres reports -1 rows for a table that was never vacuumed or
+		// analyzed. A negative estimate is meaningless, and clients that
+		// size a buffer from it as an unsigned number would try to allocate
+		// billions of entries, so treat it as zero.
+		if resp.EstimatedItemCount < 0 {
+			resp.EstimatedItemCount = 0
+		}
 	}
 	return resp, err
 }
@@ -387,6 +394,13 @@ func buildListPageResp[T boundary.Resource](
 	resp.EstimatedItemCount, err = estimatedCountFn(ctx)
 	if err != nil {
 		return nil, err
+	}
+	// Postgres reports -1 rows for a table that was never vacuumed or
+	// analyzed. A negative estimate is meaningless, and clients that
+	// size a buffer from it as an unsigned number would try to allocate
+	// billions of entries, so treat it as zero.
+	if resp.EstimatedItemCount < 0 {
+		resp.EstimatedItemCount = 0
 	}
 	var lastItem boundary.Resource
 	if len(items) > 0 {

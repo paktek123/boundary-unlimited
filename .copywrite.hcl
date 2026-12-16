@@ -25,7 +25,7 @@ project {
     "internal/proto/controller/api/**",
     "internal/proto/worker/proxy/v1/**",
 
-    # written for Boundary Unlimited and licensed under MIT (see NOTICE.md);
+    # written for hadd and licensed under MIT (see NOTICE.md);
     # copywrite would otherwise rewrite these headers to the upstream license.
     "internal/accessrequest/**",
     "internal/proto/controller/api/resources/accessrequests/**",

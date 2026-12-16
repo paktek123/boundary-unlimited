@@ -1,4 +1,4 @@
-// Copyright Boundary Unlimited contributors 2026
+// Copyright hadd contributors 2026
 // SPDX-License-Identifier: MIT
 
 package ssh
@@ -6,12 +6,12 @@ package ssh
 import (
 	"context"
 
-	"github.com/hashicorp/boundary/internal/errors"
-	services "github.com/hashicorp/boundary/internal/gen/controller/servers/services"
-	"github.com/hashicorp/boundary/internal/guardrails"
-	"github.com/hashicorp/boundary/internal/masking"
+	"github.com/paktek123/hadd/internal/errors"
+	services "github.com/paktek123/hadd/internal/gen/controller/servers/services"
+	"github.com/paktek123/hadd/internal/guardrails"
+	"github.com/paktek123/hadd/internal/masking"
 
-	"github.com/hashicorp/boundary/internal/daemon/worker/proxy/rulesets"
+	"github.com/paktek123/hadd/internal/daemon/worker/proxy/rulesets"
 )
 
 // recomputeRuleSetHash recomputes the hash of a delivered set from its wire
