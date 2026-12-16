@@ -34,6 +34,7 @@ func TestEmailDestinationValidate(t *testing.T) {
 		"no tls mode":       func(d *Destination) { d.Email.TLSMode = "" },
 		"plaintext":         func(d *Destination) { d.Email.TLSMode = "none" },
 		"inline password":   func(d *Destination) { d.Email.PasswordRef = "CANARYPASSWORD" },
+		"password no user":  func(d *Destination) { d.Email.Username = "" },
 		"bad kind":          func(d *Destination) { d.Kinds = []string{"bogus"} },
 	}
 	for name, mut := range cases {

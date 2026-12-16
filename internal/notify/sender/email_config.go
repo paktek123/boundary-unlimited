@@ -100,6 +100,11 @@ func (c EmailConfig) Validate() error {
 	if c.Username != "" && c.PasswordRef == "" {
 		return badEmail("password reference is required with a username")
 	}
+	if c.PasswordRef != "" && c.Username == "" {
+		// A password with no username would never be sent: refuse it rather
+		// than accept a setting that nothing enforces.
+		return badEmail("username is required with a password reference")
+	}
 	if c.PasswordRef != "" {
 		if err := validateEmailPasswordRef(c.PasswordRef); err != nil {
 			return err
