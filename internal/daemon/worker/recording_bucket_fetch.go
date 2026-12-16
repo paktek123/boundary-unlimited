@@ -1,4 +1,4 @@
-// Copyright Boundary Unlimited contributors 2026
+// Copyright Hadd contributors 2026
 // SPDX-License-Identifier: MIT
 
 package worker
