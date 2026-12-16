@@ -133,11 +133,14 @@ secret = "env://NOTIFY_SECRET"
 	assert.Empty(t, dests[0].Kinds, "no list means all kinds")
 
 	for name, ev := range map[string]string{
-		"unknown":   `events = ["bogus"]`,
-		"duplicate": `events = ["denied", "denied"]`,
-		"empty str": `events = [""]`,
-		"empty":     `events = []`,
-		"not list":  `events = "approved"`,
+		"unknown":    `events = ["bogus"]`,
+		"duplicate":  `events = ["denied", "denied"]`,
+		"empty str":  `events = [""]`,
+		"empty":      `events = []`,
+		"not list":   `events = "approved"`,
+		"number":     `events = 5`,
+		"wrong elem": `events = [1]`,
+		"mixed":      `events = ["approved", 1]`,
 	} {
 		t.Run(name, func(t *testing.T) {
 			_, err := parseNotifiersFrom(t, notifierHCL(base+ev))
