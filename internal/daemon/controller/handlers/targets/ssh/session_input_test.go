@@ -114,13 +114,6 @@ func TestSessionInputHasNoCredentialFields(t *testing.T) {
 	md := (&services.SshSessionInput{}).ProtoReflect().Descriptor()
 	sawEncrypted := false
 	for i := 0; i < md.Fields().Len(); i++ {
-		// injected_credential is the one allowed exception: it is an
-		// SshInjectedCredential encrypted to the assigned worker (class:"secret")
-		// and the builder in this package never sets it.
-		if md.Fields().Get(i).Name() == "injected_credential" {
-			continue
-		}
-		names = append(names, string(md.Fields().Get(i).Name()))
 		fd := md.Fields().Get(i)
 		name := string(fd.Name())
 		if name == encryptedField {
