@@ -14,9 +14,9 @@ import (
 
 // notifierKeys are the only keys a notifier block accepts. There is no TLS
 // option at all: every sender uses the guarded https dialer.
-var notifierKeys = map[string]bool{"type": true, "url": true, "secret": true}
+var notifierKeys = map[string]bool{"type": true, "url": true, "secret": true, "events": true}
 
-// parseNotifiers parses the `notifier "<name>" { type, url, secret }` blocks.
+// parseNotifiers parses the `notifier "<name>" { type, url, secret, events }` blocks.
 // Unknown keys fail the load (so skip_verify or TLS options cannot be set).
 // Errors never contain the url or secret values.
 func parseNotifiers(root *ast.ObjectList) ([]sender.Destination, error) {
@@ -48,11 +48,18 @@ func parseNotifiers(root *ast.ObjectList) ([]sender.Destination, error) {
 			Type   string `hcl:"type"`
 			URL    string `hcl:"url"`
 			Secret string `hcl:"secret"`
+			// Events is an optional allow-list of notification kinds. The
+			// fan-out enforces it per destination (notify.NewKindFilter).
+			Events []string `hcl:"events"`
 		}
 		if err := hcl.DecodeObject(&raw, item.Val); err != nil {
 			return nil, fmt.Errorf("notifier %q: invalid block", name)
 		}
-		d := sender.Destination{Name: name, Type: raw.Type, URL: raw.URL, SecretRef: raw.Secret}
+		if hasKey(obj, "events") && len(raw.Events) == 0 {
+			// An explicit empty list is ambiguous (none or all); refuse it.
+			return nil, fmt.Errorf("notifier %q: events must not be empty; omit it to receive all kinds", name)
+		}
+		d := sender.Destination{Name: name, Type: raw.Type, URL: raw.URL, SecretRef: raw.Secret, Kinds: raw.Events}
 		if err := d.Validate(); err != nil {
 			return nil, err
 		}
@@ -64,4 +71,13 @@ func parseNotifiers(root *ast.ObjectList) ([]sender.Destination, error) {
 		out = append(out, d)
 	}
 	return out, nil
+}
+
+func hasKey(obj *ast.ObjectType, key string) bool {
+	for _, kv := range obj.List.Items {
+		if len(kv.Keys) == 1 && fmt.Sprint(kv.Keys[0].Token.Value()) == key {
+			return true
+		}
+	}
+	return false
 }
