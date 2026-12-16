@@ -331,6 +331,22 @@ message SshTargetAttributes {
       that: "EnableSessionRecording"
     }
   ]; // @gotags: `class:"public" eventstream:"observation"`
+
+  // Pinned upstream host public keys in authorized_keys format, one per entry.
+  // Not yet supported: the handler refuses this attribute until validation
+  // and enforcement land.
+  repeated string host_key_policy_keys = 50 [
+    json_name = "host_key_policy_keys",
+    (custom_options.v1.generate_sdk_option) = true
+  ]; // @gotags: `class:"public"`
+
+  // Public keys of host certificate authorities in authorized_keys format.
+  // Not yet supported: the handler refuses this attribute until validation
+  // and enforcement land.
+  repeated string host_key_policy_cas = 60 [
+    json_name = "host_key_policy_cas",
+    (custom_options.v1.generate_sdk_option) = true
+  ]; // @gotags: `class:"public"`
 }
 
 // RdpTargetAttributes contains attributes relevant to Targets of type "rdp"

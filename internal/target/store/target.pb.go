@@ -88,8 +88,16 @@ type TargetView struct {
 	// target, one authorized_keys entry per line; empty for other target types.
 	// @inject_tag: `gorm:"default:null"`
 	HostKeyPolicyCas string `protobuf:"bytes,180,opt,name=host_key_policy_cas,json=hostKeyPolicyCas,proto3" json:"host_key_policy_cas,omitempty" gorm:"default:null"`
-	unknownFields    protoimpl.UnknownFields
-	sizeCache        protoimpl.SizeCache
+	// ca_certificate is the PEM bundle of public CA certificates of a
+	// kubernetes target; empty for other target types. Never a private key.
+	// @inject_tag: `gorm:"default:null"`
+	CaCertificate string `protobuf:"bytes,190,opt,name=ca_certificate,json=caCertificate,proto3" json:"ca_certificate,omitempty" gorm:"default:null"`
+	// tls_server_name is the DNS name the kubernetes API server certificate
+	// must be valid for; empty for other target types.
+	// @inject_tag: `gorm:"default:null"`
+	TlsServerName string `protobuf:"bytes,200,opt,name=tls_server_name,json=tlsServerName,proto3" json:"tls_server_name,omitempty" gorm:"default:null"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *TargetView) Reset() {
@@ -251,6 +259,20 @@ func (x *TargetView) GetHostKeyPolicyKeys() string {
 func (x *TargetView) GetHostKeyPolicyCas() string {
 	if x != nil {
 		return x.HostKeyPolicyCas
+	}
+	return ""
+}
+
+func (x *TargetView) GetCaCertificate() string {
+	if x != nil {
+		return x.CaCertificate
+	}
+	return ""
+}
+
+func (x *TargetView) GetTlsServerName() string {
+	if x != nil {
+		return x.TlsServerName
 	}
 	return ""
 }
@@ -977,7 +999,7 @@ var File_controller_storage_target_store_v1_target_proto protoreflect.FileDescri
 
 const file_controller_storage_target_store_v1_target_proto_rawDesc = "" +
 	"\n" +
-	"/controller/storage/target/store/v1/target.proto\x12\"controller.storage.target.store.v1\x1a*controller/custom_options/v1/options.proto\x1a/controller/storage/timestamp/v1/timestamp.proto\"\xda\x06\n" +
+	"/controller/storage/target/store/v1/target.proto\x12\"controller.storage.target.store.v1\x1a*controller/custom_options/v1/options.proto\x1a/controller/storage/timestamp/v1/timestamp.proto\"\xab\a\n" +
 	"\n" +
 	"TargetView\x12\x1b\n" +
 	"\tpublic_id\x18\n" +
@@ -1002,7 +1024,9 @@ const file_controller_storage_target_store_v1_target_proto_rawDesc = "" +
 	"\x18enable_session_recording\x18\x96\x01 \x01(\bR\x16enableSessionRecording\x12+\n" +
 	"\x11storage_bucket_id\x18\xa0\x01 \x01(\tR\x0fstorageBucketId\x120\n" +
 	"\x14host_key_policy_keys\x18\xaa\x01 \x01(\tR\x11hostKeyPolicyKeys\x12.\n" +
-	"\x13host_key_policy_cas\x18\xb4\x01 \x01(\tR\x10hostKeyPolicyCas\"\x99\x01\n" +
+	"\x13host_key_policy_cas\x18\xb4\x01 \x01(\tR\x10hostKeyPolicyCas\x12&\n" +
+	"\x0eca_certificate\x18\xbe\x01 \x01(\tR\rcaCertificate\x12'\n" +
+	"\x0ftls_server_name\x18\xc8\x01 \x01(\tR\rtlsServerName\"\x99\x01\n" +
 	"\rTargetHostSet\x12\x1b\n" +
 	"\ttarget_id\x18\n" +
 	" \x01(\tR\btargetId\x12\x1e\n" +
