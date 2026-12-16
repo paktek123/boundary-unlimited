@@ -52,6 +52,45 @@ func TestBuildNotifier(t *testing.T) {
 	}
 }
 
+// An email destination that cannot be built (unreadable password reference or
+// invalid settings) fails the build with the fixed message, so the controller
+// refuses to start instead of running without the configured notifications.
+func TestBuildNotifierEmailFailsClosed(t *testing.T) {
+	ctx := context.Background()
+	email := func() sender.Destination {
+		return sender.Destination{Name: "mail", Type: sender.TypeEmail, Email: &sender.EmailConfig{
+			Host: "smtp.example.com", Port: 465, TLSMode: sender.EmailTLSImplicit,
+			From: "boundary@example.com", To: []string{"ops@example.com"},
+			Username: "mailer", PasswordRef: "env://SMTP_PASSWORD", ControllerAddr: "https://boundary.example.com",
+		}}
+	}
+	ok := func(string) ([]byte, error) { return []byte("canary-smtp-password"), nil }
+
+	n, err := buildNotifier(ctx, []sender.Destination{email()}, sender.Deps{}, 0, ok)
+	require.NoError(t, err)
+	assert.NotNil(t, n)
+
+	bad := email()
+	bad.Email.TLSMode = ""
+	for name, tc := range map[string]struct {
+		d       sender.Destination
+		resolve sender.SecretResolver
+	}{
+		"unreadable password": {email(), func(string) ([]byte, error) { return nil, sender.ErrSecretUnavailable }},
+		"no tls mode":         {bad, ok},
+	} {
+		t.Run(name, func(t *testing.T) {
+			n, err := buildNotifier(ctx, []sender.Destination{tc.d}, sender.Deps{}, 0, tc.resolve)
+			require.Error(t, err)
+			assert.Contains(t, err.Error(), errNotifierBuildMsg)
+			assert.Nil(t, n)
+			assert.NotContains(t, err.Error(), "smtp.example.com")
+			assert.NotContains(t, err.Error(), "SMTP_PASSWORD")
+			assert.NotContains(t, err.Error(), "canary-smtp-password")
+		})
+	}
+}
+
 func TestBuildAccessRequestNotifier(t *testing.T) {
 	ctx := context.Background()
 	const canary = "canary-secret-value-0123456789"

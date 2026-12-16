@@ -33,8 +33,8 @@ const (
 var hostLabelRe = regexp.MustCompile(`^[A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?$`)
 
 // EmailConfig holds the operator settings of one email destination. It is
-// validated only; nothing sends mail yet and the notifier stanza still
-// rejects type "email". PasswordRef is a reference (env://NAME or
+// validated here and sent by the email destination built from the notifier stanza.
+// PasswordRef is a reference (env://NAME or
 // file:///abs/path), never the password. The formatting methods never print
 // any field.
 type EmailConfig struct {

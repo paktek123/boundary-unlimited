@@ -46,8 +46,12 @@ type Destination struct {
 	URL       string
 	SecretRef string
 	// Kinds is an optional allow-list of notification kinds. Empty means all
-	// kinds. It is not settable from configuration yet.
+	// kinds.
 	Kinds []string
+	// Email holds the settings of a TypeEmail destination. It must be nil for
+	// every other type and non-nil for TypeEmail; URL and SecretRef must be
+	// empty for TypeEmail (the password reference lives in Email).
+	Email *EmailConfig
 }
 
 func (Destination) String() string   { return "sender.Destination{redacted}" }
@@ -69,6 +73,20 @@ func (d Destination) Validate() error {
 	}
 	switch d.Type {
 	case TypeWebhook, TypeSlack, TypeTeams:
+		if d.Email != nil {
+			return invalid(d.Name, "email settings are only valid for type email")
+		}
+	case TypeEmail:
+		if d.URL != "" || d.SecretRef != "" || d.Email == nil {
+			return invalid(d.Name, "email destinations take only email settings")
+		}
+		if err := d.Email.Validate(); err != nil {
+			return invalid(d.Name, "email settings rejected")
+		}
+		if _, err := d.kinds(); err != nil {
+			return invalid(d.Name, "kinds must be known and unique")
+		}
+		return nil
 	default:
 		return invalid(d.Name, "unknown type")
 	}
@@ -155,7 +173,7 @@ func BuildFanOut(dests []Destination, deps Deps, timeout time.Duration, resolve 
 	}
 	seen := map[string]bool{}
 	var ns []notify.Notifier
-	for _, d := range dests {
+	for i, d := range dests {
 		if err := d.Validate(); err != nil {
 			return nil, err
 		}
@@ -163,6 +181,14 @@ func BuildFanOut(dests []Destination, deps Deps, timeout time.Duration, resolve 
 			return nil, invalid(d.Name, "duplicate name")
 		}
 		seen[d.Name] = true
+		if d.Type == TypeEmail {
+			n, err := buildEmailDestination(d, i, deps, resolve)
+			if err != nil {
+				return nil, err
+			}
+			ns = append(ns, n)
+			continue
+		}
 		secret, err := resolve(d.SecretRef)
 		if err != nil {
 			return nil, fmt.Errorf("%w for destination %q", ErrSecretUnavailable, d.Name)

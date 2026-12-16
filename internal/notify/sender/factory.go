@@ -23,6 +23,9 @@ const (
 	TypeWebhook = "webhook"
 	TypeSlack   = "slack"
 	TypeTeams   = "teams"
+	// TypeEmail is built by BuildFanOut from Destination.Email, not by
+	// NewSenderFromConfig.
+	TypeEmail = "email"
 )
 
 // SenderConfig is a plain struct, not an HCL or API field. Secret is passed as
@@ -58,6 +61,10 @@ type Deps struct {
 	Resolver notify.Resolver
 	// AllowedCIDRs is the explicit opt-in allowlist of the guarded dialer.
 	AllowedCIDRs []netip.Prefix
+	// OnEmailFailure receives the fixed-content failure events of email
+	// destinations (destination index and recipient count only). Nil drops
+	// them.
+	OnEmailFailure func(EmailFailureEvent)
 }
 
 // NewSenderFromConfig validates cfg and returns the matching Notifier. It
