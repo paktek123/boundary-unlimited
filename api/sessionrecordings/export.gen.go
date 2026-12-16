@@ -7,8 +7,8 @@ package sessionrecordings
 import (
 	"time"
 
-	"github.com/hashicorp/boundary/api"
-	"github.com/hashicorp/boundary/api/scopes"
+	"github.com/paktek123/hadd/api"
+	"github.com/paktek123/hadd/api/scopes"
 )
 
 type Export struct {

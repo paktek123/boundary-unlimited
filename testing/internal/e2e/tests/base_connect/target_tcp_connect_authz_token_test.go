@@ -11,12 +11,12 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/hashicorp/boundary/api/scopes"
-	"github.com/hashicorp/boundary/api/targets"
-	"github.com/hashicorp/boundary/internal/target"
-	"github.com/hashicorp/boundary/testing/internal/e2e"
-	"github.com/hashicorp/boundary/testing/internal/e2e/boundary"
 	"github.com/hashicorp/go-secure-stdlib/base62"
+	"github.com/paktek123/hadd/api/scopes"
+	"github.com/paktek123/hadd/api/targets"
+	"github.com/paktek123/hadd/internal/target"
+	"github.com/paktek123/hadd/testing/internal/e2e"
+	"github.com/paktek123/hadd/testing/internal/e2e/boundary"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )

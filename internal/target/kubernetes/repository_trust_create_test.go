@@ -1,4 +1,4 @@
-// Copyright Boundary Unlimited contributors 2026
+// Copyright hadd contributors 2026
 // SPDX-License-Identifier: MIT
 
 package kubernetes_test
@@ -15,12 +15,13 @@ import (
 	"testing"
 	"time"
 
-	"github.com/hashicorp/boundary/internal/db"
-	"github.com/hashicorp/boundary/internal/iam"
-	"github.com/hashicorp/boundary/internal/kms"
-	"github.com/hashicorp/boundary/internal/target"
-	"github.com/hashicorp/boundary/internal/target/kubernetes"
-	"github.com/hashicorp/boundary/internal/target/kubernetes/store"
+	"github.com/paktek123/hadd/internal/db"
+	"github.com/paktek123/hadd/internal/errors"
+	"github.com/paktek123/hadd/internal/iam"
+	"github.com/paktek123/hadd/internal/kms"
+	"github.com/paktek123/hadd/internal/target"
+	"github.com/paktek123/hadd/internal/target/kubernetes"
+	"github.com/paktek123/hadd/internal/target/kubernetes/store"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -89,11 +90,32 @@ func TestRepository_CreateTarget_TLSTrust(t *testing.T) {
 		assert.Empty(t, gotCA)
 		assert.Empty(t, gotName)
 	})
+	t.Run("ca only and server name only are stored independently", func(t *testing.T) {
+		ca := throwawayCAPEM(t)
+		caOnly := newTarget("trust-ca-only")
+		require.NoError(t, caOnly.SetTLSTrust(ctx, ca, ""))
+		created, err := repo.CreateTarget(ctx, caOnly)
+		require.NoError(t, err)
+		gotCA, gotName, err := readRow(created.GetPublicId()).TLSTrust(ctx)
+		require.NoError(t, err)
+		assert.Equal(t, ca, gotCA)
+		assert.Empty(t, gotName)
+
+		nameOnly := newTarget("trust-name-only")
+		require.NoError(t, nameOnly.SetTLSTrust(ctx, "", "kube.example.test"))
+		created, err = repo.CreateTarget(ctx, nameOnly)
+		require.NoError(t, err)
+		gotCA, gotName, err = readRow(created.GetPublicId()).TLSTrust(ctx)
+		require.NoError(t, err)
+		assert.Empty(t, gotCA)
+		assert.Equal(t, "kube.example.test", gotName)
+	})
 	t.Run("unvalidated trust is refused on write", func(t *testing.T) {
 		tar := newTarget("trust-invalid")
 		tar.SetStoredTLSTrust("not a certificate", "kube.example.test")
 		_, err := repo.CreateTarget(ctx, tar)
 		require.Error(t, err)
+		assert.True(t, errors.Match(errors.T(errors.InvalidParameter), err), "unexpected error code: %v", err)
 		assert.NotContains(t, err.Error(), "not a certificate")
 	})
 }

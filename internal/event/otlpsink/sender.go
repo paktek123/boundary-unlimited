@@ -1,4 +1,4 @@
-// Copyright Boundary Unlimited contributors 2026
+// Copyright hadd contributors 2026
 // SPDX-License-Identifier: MIT
 
 // Package otlpsink delivers batches of event JSON to an OTLP/HTTP JSON
@@ -25,9 +25,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/hashicorp/boundary/internal/event/otlpjson"
-	"github.com/hashicorp/boundary/internal/event/sinkqueue"
-	"github.com/hashicorp/boundary/internal/netguard"
+	"github.com/paktek123/hadd/internal/event/otlpjson"
+	"github.com/paktek123/hadd/internal/event/sinkqueue"
+	"github.com/paktek123/hadd/internal/netguard"
 )
 
 // Fixed errors. None of them echo the endpoint, a header value or an event.
