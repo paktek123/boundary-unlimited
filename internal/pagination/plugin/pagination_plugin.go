@@ -362,6 +362,13 @@ func buildListResp[T boundary.Resource](
 		if err != nil {
 			return nil, err
 		}
+		// Postgres reports -1 rows for a table that was never vacuumed or
+		// analyzed. A negative estimate is meaningless, and clients that
+		// size a buffer from it as an unsigned number would try to allocate
+		// billions of entries, so treat it as zero.
+		if resp.EstimatedItemCount < 0 {
+			resp.EstimatedItemCount = 0
+		}
 	}
 	return resp, err
 }
@@ -387,6 +394,13 @@ func buildListPageResp[T boundary.Resource](
 	resp.EstimatedItemCount, err = estimatedCountFn(ctx)
 	if err != nil {
 		return nil, err
+	}
+	// Postgres reports -1 rows for a table that was never vacuumed or
+	// analyzed. A negative estimate is meaningless, and clients that
+	// size a buffer from it as an unsigned number would try to allocate
+	// billions of entries, so treat it as zero.
+	if resp.EstimatedItemCount < 0 {
+		resp.EstimatedItemCount = 0
 	}
 	var lastItem boundary.Resource
 	if len(items) > 0 {
