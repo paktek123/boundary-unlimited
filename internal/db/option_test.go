@@ -7,8 +7,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/hashicorp/boundary/internal/oplog"
 	"github.com/hashicorp/go-hclog"
+	"github.com/paktek123/hadd/internal/oplog"
 	"github.com/stretchr/testify/assert"
 )
 

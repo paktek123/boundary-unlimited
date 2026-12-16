@@ -1,4 +1,4 @@
-// Copyright Boundary Unlimited contributors 2026
+// Copyright hadd contributors 2026
 // SPDX-License-Identifier: MIT
 
 package kube
@@ -15,7 +15,7 @@ import (
 	"testing"
 	"time"
 
-	services "github.com/hashicorp/boundary/internal/gen/controller/servers/services"
+	services "github.com/paktek123/hadd/internal/gen/controller/servers/services"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 	"google.golang.org/protobuf/types/known/anypb"

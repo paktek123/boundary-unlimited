@@ -1,4 +1,4 @@
-// Copyright Boundary Unlimited contributors 2026
+// Copyright hadd contributors 2026
 // SPDX-License-Identifier: MIT
 
 package slack
@@ -7,7 +7,7 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/hashicorp/boundary/internal/notify"
+	"github.com/paktek123/hadd/internal/notify"
 )
 
 // Sender delivers notify.Event values to a Slack webhook URL. It reuses the

@@ -10,10 +10,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/hashicorp/boundary/internal/cmd/base"
-	"github.com/hashicorp/boundary/internal/daemon/worker/common"
-	"github.com/hashicorp/boundary/internal/event"
 	"github.com/hashicorp/go-hclog"
+	"github.com/paktek123/hadd/internal/cmd/base"
+	"github.com/paktek123/hadd/internal/daemon/worker/common"
+	"github.com/paktek123/hadd/internal/event"
 	"github.com/stretchr/testify/require"
 )
 

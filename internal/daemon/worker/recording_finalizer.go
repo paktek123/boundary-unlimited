@@ -1,4 +1,4 @@
-// Copyright Boundary Unlimited contributors 2026
+// Copyright hadd contributors 2026
 // SPDX-License-Identifier: MIT
 
 package worker
@@ -13,11 +13,11 @@ import (
 	"path/filepath"
 	"reflect"
 
-	"github.com/hashicorp/boundary/internal/bsr"
-	"github.com/hashicorp/boundary/internal/bsr/kms"
-	"github.com/hashicorp/boundary/internal/daemon/worker/recording/finalize"
-	"github.com/hashicorp/boundary/internal/daemon/worker/recording/upload"
-	"github.com/hashicorp/boundary/internal/storage"
+	"github.com/paktek123/hadd/internal/bsr"
+	"github.com/paktek123/hadd/internal/bsr/kms"
+	"github.com/paktek123/hadd/internal/daemon/worker/recording/finalize"
+	"github.com/paktek123/hadd/internal/daemon/worker/recording/upload"
+	"github.com/paktek123/hadd/internal/storage"
 )
 
 // Errors of the recording finalizer. They are fixed classes: they never carry

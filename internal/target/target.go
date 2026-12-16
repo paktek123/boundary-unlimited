@@ -8,14 +8,14 @@ import (
 	goerrs "errors"
 	"fmt"
 
-	"github.com/hashicorp/boundary/globals"
-	"github.com/hashicorp/boundary/internal/alias/target"
-	"github.com/hashicorp/boundary/internal/boundary"
-	"github.com/hashicorp/boundary/internal/db/timestamp"
-	"github.com/hashicorp/boundary/internal/errors"
-	"github.com/hashicorp/boundary/internal/oplog"
-	"github.com/hashicorp/boundary/internal/target/store"
-	"github.com/hashicorp/boundary/internal/types/resource"
+	"github.com/paktek123/hadd/globals"
+	"github.com/paktek123/hadd/internal/alias/target"
+	"github.com/paktek123/hadd/internal/boundary"
+	"github.com/paktek123/hadd/internal/db/timestamp"
+	"github.com/paktek123/hadd/internal/errors"
+	"github.com/paktek123/hadd/internal/oplog"
+	"github.com/paktek123/hadd/internal/target/store"
+	"github.com/paktek123/hadd/internal/types/resource"
 )
 
 // ServerCertificate holds the PEM encoded certificate and key for a target

@@ -10,10 +10,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/hashicorp/boundary/internal/bsr/internal/checksum"
-	"github.com/hashicorp/boundary/internal/bsr/internal/fstest"
-	"github.com/hashicorp/boundary/internal/bsr/kms"
 	"github.com/hashicorp/go-kms-wrapping/v2/extras/crypto"
+	"github.com/paktek123/hadd/internal/bsr/internal/checksum"
+	"github.com/paktek123/hadd/internal/bsr/internal/fstest"
+	"github.com/paktek123/hadd/internal/bsr/kms"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )

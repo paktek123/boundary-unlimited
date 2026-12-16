@@ -1,4 +1,4 @@
-// Copyright Boundary Unlimited contributors 2026
+// Copyright hadd contributors 2026
 // SPDX-License-Identifier: MIT
 
 package controller
@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/hashicorp/boundary/internal/accessrequest"
+	"github.com/paktek123/hadd/internal/accessrequest"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )

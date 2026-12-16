@@ -10,8 +10,8 @@ import (
 	"sync"
 	"sync/atomic"
 
-	"github.com/hashicorp/boundary/internal/errors"
-	pbs "github.com/hashicorp/boundary/internal/gen/controller/servers/services"
+	"github.com/paktek123/hadd/internal/errors"
+	pbs "github.com/paktek123/hadd/internal/gen/controller/servers/services"
 )
 
 // CloseCallTimeout is a timeout value

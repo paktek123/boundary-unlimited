@@ -6,7 +6,7 @@ package schema_test
 import (
 	"testing"
 
-	"github.com/hashicorp/boundary/internal/db/schema"
+	"github.com/paktek123/hadd/internal/db/schema"
 	"github.com/stretchr/testify/assert"
 )
 

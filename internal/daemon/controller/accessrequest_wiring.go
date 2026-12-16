@@ -1,4 +1,4 @@
-// Copyright Boundary Unlimited contributors 2026
+// Copyright hadd contributors 2026
 // SPDX-License-Identifier: MIT
 
 package controller
@@ -8,11 +8,11 @@ import (
 	"errors"
 	"time"
 
-	"github.com/hashicorp/boundary/internal/accessrequest"
-	"github.com/hashicorp/boundary/internal/daemon/controller/handlers/targets"
-	"github.com/hashicorp/boundary/internal/db"
-	"github.com/hashicorp/boundary/internal/event"
-	"github.com/hashicorp/boundary/internal/kms"
+	"github.com/paktek123/hadd/internal/accessrequest"
+	"github.com/paktek123/hadd/internal/daemon/controller/handlers/targets"
+	"github.com/paktek123/hadd/internal/db"
+	"github.com/paktek123/hadd/internal/event"
+	"github.com/paktek123/hadd/internal/kms"
 )
 
 // accessRequestSysEmitter publishes access-request audit events as controller
