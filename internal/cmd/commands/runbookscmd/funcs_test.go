@@ -1,4 +1,4 @@
-// Copyright Boundary Unlimited contributors 2026
+// Copyright hadd contributors 2026
 // SPDX-License-Identifier: MIT
 
 package runbookscmd
@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/hashicorp/boundary/api/runbooks"
+	"github.com/paktek123/hadd/api/runbooks"
 	"github.com/stretchr/testify/assert"
 )
 

@@ -8,11 +8,11 @@ import (
 	"fmt"
 	"reflect"
 
-	"github.com/hashicorp/boundary/internal/errors"
-	"github.com/hashicorp/boundary/internal/oplog"
-	"github.com/hashicorp/boundary/internal/oplog/store"
 	"github.com/hashicorp/go-dbw"
 	wrapping "github.com/hashicorp/go-kms-wrapping/v2"
+	"github.com/paktek123/hadd/internal/errors"
+	"github.com/paktek123/hadd/internal/oplog"
+	"github.com/paktek123/hadd/internal/oplog/store"
 	"google.golang.org/protobuf/proto"
 )
 

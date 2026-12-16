@@ -1,4 +1,4 @@
-// Copyright Boundary Unlimited contributors 2026
+// Copyright hadd contributors 2026
 // SPDX-License-Identifier: MIT
 
 package finalize
@@ -8,8 +8,8 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/hashicorp/boundary/internal/daemon/worker/recording/scratch"
-	"github.com/hashicorp/boundary/internal/daemon/worker/recording/upload"
+	"github.com/paktek123/hadd/internal/daemon/worker/recording/scratch"
+	"github.com/paktek123/hadd/internal/daemon/worker/recording/upload"
 )
 
 // Recoverer lists recordings left behind by a previous process, typically a

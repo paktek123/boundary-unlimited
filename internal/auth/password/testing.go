@@ -8,10 +8,10 @@ import (
 	"fmt"
 	"testing"
 
-	"github.com/hashicorp/boundary/globals"
-	"github.com/hashicorp/boundary/internal/auth"
-	"github.com/hashicorp/boundary/internal/db"
 	"github.com/hashicorp/go-uuid"
+	"github.com/paktek123/hadd/globals"
+	"github.com/paktek123/hadd/internal/auth"
+	"github.com/paktek123/hadd/internal/db"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )

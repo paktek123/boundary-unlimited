@@ -13,7 +13,7 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/hashicorp/boundary/internal/errors"
+	"github.com/paktek123/hadd/internal/errors"
 	"golang.org/x/crypto/ssh"
 )
 

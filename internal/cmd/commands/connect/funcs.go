@@ -11,8 +11,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/hashicorp/boundary/api/targets"
-	"github.com/hashicorp/boundary/internal/cmd/base"
+	"github.com/paktek123/hadd/api/targets"
+	"github.com/paktek123/hadd/internal/cmd/base"
 )
 
 func generateSessionInfoTableOutput(in SessionInfo) string {

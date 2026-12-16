@@ -8,12 +8,12 @@ import (
 	"net/http"
 	"testing"
 
-	"github.com/hashicorp/boundary/api"
-	"github.com/hashicorp/boundary/api/groups"
-	"github.com/hashicorp/boundary/api/users"
-	"github.com/hashicorp/boundary/globals"
-	"github.com/hashicorp/boundary/internal/daemon/controller"
-	"github.com/hashicorp/boundary/internal/iam"
+	"github.com/paktek123/hadd/api"
+	"github.com/paktek123/hadd/api/groups"
+	"github.com/paktek123/hadd/api/users"
+	"github.com/paktek123/hadd/globals"
+	"github.com/paktek123/hadd/internal/daemon/controller"
+	"github.com/paktek123/hadd/internal/iam"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
