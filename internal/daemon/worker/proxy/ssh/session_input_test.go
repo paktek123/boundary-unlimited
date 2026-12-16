@@ -1,4 +1,4 @@
-// Copyright Boundary Unlimited contributors 2026
+// Copyright hadd contributors 2026
 // SPDX-License-Identifier: MIT
 
 package ssh
@@ -10,8 +10,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/hashicorp/boundary/internal/daemon/worker/proxy/ssh/hostkey"
-	"github.com/hashicorp/boundary/internal/gen/controller/servers/services"
+	"github.com/paktek123/hadd/internal/daemon/worker/proxy/ssh/hostkey"
+	"github.com/paktek123/hadd/internal/gen/controller/servers/services"
 	"github.com/stretchr/testify/require"
 	"google.golang.org/protobuf/types/known/anypb"
 	"google.golang.org/protobuf/types/known/timestamppb"

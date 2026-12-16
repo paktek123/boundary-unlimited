@@ -6,9 +6,9 @@ package auth
 import (
 	"testing"
 
-	"github.com/hashicorp/boundary/internal/kms"
-	"github.com/hashicorp/boundary/internal/perms"
-	"github.com/hashicorp/boundary/internal/types/action"
+	"github.com/paktek123/hadd/internal/kms"
+	"github.com/paktek123/hadd/internal/perms"
+	"github.com/paktek123/hadd/internal/types/action"
 	"github.com/stretchr/testify/assert"
 )
 

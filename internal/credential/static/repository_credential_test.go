@@ -11,16 +11,16 @@ import (
 
 	"github.com/google/go-cmp/cmp"
 	"github.com/google/go-cmp/cmp/cmpopts"
-	"github.com/hashicorp/boundary/globals"
-	"github.com/hashicorp/boundary/internal/credential"
-	"github.com/hashicorp/boundary/internal/credential/static/store"
-	"github.com/hashicorp/boundary/internal/db"
-	dbassert "github.com/hashicorp/boundary/internal/db/assert"
-	"github.com/hashicorp/boundary/internal/errors"
-	"github.com/hashicorp/boundary/internal/iam"
-	"github.com/hashicorp/boundary/internal/kms"
-	"github.com/hashicorp/boundary/internal/libs/crypto"
-	"github.com/hashicorp/boundary/internal/oplog"
+	"github.com/paktek123/hadd/globals"
+	"github.com/paktek123/hadd/internal/credential"
+	"github.com/paktek123/hadd/internal/credential/static/store"
+	"github.com/paktek123/hadd/internal/db"
+	dbassert "github.com/paktek123/hadd/internal/db/assert"
+	"github.com/paktek123/hadd/internal/errors"
+	"github.com/paktek123/hadd/internal/iam"
+	"github.com/paktek123/hadd/internal/kms"
+	"github.com/paktek123/hadd/internal/libs/crypto"
+	"github.com/paktek123/hadd/internal/oplog"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 	"golang.org/x/crypto/ssh/testdata"
@@ -4119,6 +4119,10 @@ func TestRepository_EstimatedCredentialCount(t *testing.T) {
 	require.NoError(err)
 	require.NotNil(repo)
 	staticRepo, err := NewRepository(ctx, rw, rw, kms)
+	require.NoError(err)
+
+	// A table that was never analyzed estimates -1 rows, so analyze first.
+	_, err = sqlDb.ExecContext(ctx, "analyze")
 	require.NoError(err)
 
 	// Check total entries at start, expect 0

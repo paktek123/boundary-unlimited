@@ -8,8 +8,8 @@ import (
 	"fmt"
 	"testing"
 
-	pbs "github.com/hashicorp/boundary/internal/gen/controller/servers/services"
-	"github.com/hashicorp/boundary/internal/session"
+	pbs "github.com/paktek123/hadd/internal/gen/controller/servers/services"
+	"github.com/paktek123/hadd/internal/session"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )

@@ -11,20 +11,20 @@ import (
 
 	"github.com/google/go-cmp/cmp"
 	"github.com/google/go-cmp/cmp/cmpopts"
-	"github.com/hashicorp/boundary/internal/db"
-	"github.com/hashicorp/boundary/internal/db/timestamp"
-	"github.com/hashicorp/boundary/internal/host"
-	hostplugin "github.com/hashicorp/boundary/internal/host/plugin"
-	pstore "github.com/hashicorp/boundary/internal/host/plugin/store"
-	"github.com/hashicorp/boundary/internal/host/static"
-	sstore "github.com/hashicorp/boundary/internal/host/static/store"
-	"github.com/hashicorp/boundary/internal/iam"
-	"github.com/hashicorp/boundary/internal/kms"
-	"github.com/hashicorp/boundary/internal/plugin"
-	"github.com/hashicorp/boundary/internal/plugin/loopback"
-	plstore "github.com/hashicorp/boundary/internal/plugin/store"
-	"github.com/hashicorp/boundary/internal/scheduler"
 	plgpb "github.com/hashicorp/boundary/sdk/pbs/plugin"
+	"github.com/paktek123/hadd/internal/db"
+	"github.com/paktek123/hadd/internal/db/timestamp"
+	"github.com/paktek123/hadd/internal/host"
+	hostplugin "github.com/paktek123/hadd/internal/host/plugin"
+	pstore "github.com/paktek123/hadd/internal/host/plugin/store"
+	"github.com/paktek123/hadd/internal/host/static"
+	sstore "github.com/paktek123/hadd/internal/host/static/store"
+	"github.com/paktek123/hadd/internal/iam"
+	"github.com/paktek123/hadd/internal/kms"
+	"github.com/paktek123/hadd/internal/plugin"
+	"github.com/paktek123/hadd/internal/plugin/loopback"
+	plstore "github.com/paktek123/hadd/internal/plugin/store"
+	"github.com/paktek123/hadd/internal/scheduler"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 	"google.golang.org/protobuf/types/known/timestamppb"
@@ -220,6 +220,10 @@ func TestCatalogRepository_EstimatedCount(t *testing.T) {
 	_, prj := iam.TestScopes(t, iam.TestRepo(t, conn, wrapper))
 
 	repo, err := host.NewCatalogRepository(ctx, rw, rw)
+	require.NoError(err)
+
+	// A table that was never analyzed estimates -1 rows, so analyze first.
+	_, err = sqlDb.ExecContext(ctx, "analyze")
 	require.NoError(err)
 
 	// Check total entries at start, expect 0

@@ -1,4 +1,4 @@
-// Copyright Boundary Unlimited contributors 2026
+// Copyright hadd contributors 2026
 // SPDX-License-Identifier: MIT
 
 package ssh
@@ -10,13 +10,13 @@ import (
 	"sync"
 	"time"
 
-	"github.com/hashicorp/boundary/internal/bsr"
-	"github.com/hashicorp/boundary/internal/bsr/kms"
-	"github.com/hashicorp/boundary/internal/bsr/ssh/recorder"
-	"github.com/hashicorp/boundary/internal/daemon/worker/proxy/ssh/recguard"
-	"github.com/hashicorp/boundary/internal/daemon/worker/recording/bsrfs"
-	"github.com/hashicorp/boundary/internal/daemon/worker/recording/upload"
-	berrors "github.com/hashicorp/boundary/internal/errors"
+	"github.com/paktek123/hadd/internal/bsr"
+	"github.com/paktek123/hadd/internal/bsr/kms"
+	"github.com/paktek123/hadd/internal/bsr/ssh/recorder"
+	"github.com/paktek123/hadd/internal/daemon/worker/proxy/ssh/recguard"
+	"github.com/paktek123/hadd/internal/daemon/worker/recording/bsrfs"
+	"github.com/paktek123/hadd/internal/daemon/worker/recording/upload"
+	berrors "github.com/paktek123/hadd/internal/errors"
 )
 
 // finalizeTimeout bounds finalisation (finish, upload, discard) of one

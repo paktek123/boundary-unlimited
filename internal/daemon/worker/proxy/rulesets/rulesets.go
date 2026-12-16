@@ -1,4 +1,4 @@
-// Copyright Boundary Unlimited contributors 2026
+// Copyright hadd contributors 2026
 // SPDX-License-Identifier: MIT
 
 // Package rulesets is the fail-closed worker side of the session rule sets: it
@@ -10,8 +10,8 @@ import (
 	"context"
 	"regexp"
 
-	"github.com/hashicorp/boundary/internal/errors"
-	services "github.com/hashicorp/boundary/internal/gen/controller/servers/services"
+	"github.com/paktek123/hadd/internal/errors"
+	services "github.com/paktek123/hadd/internal/gen/controller/servers/services"
 )
 
 const (

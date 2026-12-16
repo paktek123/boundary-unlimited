@@ -8,10 +8,10 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/hashicorp/boundary/internal/auth/oidc/request"
-	"github.com/hashicorp/boundary/internal/authtoken"
-	"github.com/hashicorp/boundary/internal/errors"
-	"github.com/hashicorp/boundary/internal/kms"
+	"github.com/paktek123/hadd/internal/auth/oidc/request"
+	"github.com/paktek123/hadd/internal/authtoken"
+	"github.com/paktek123/hadd/internal/errors"
+	"github.com/paktek123/hadd/internal/kms"
 	"google.golang.org/protobuf/proto"
 )
 
