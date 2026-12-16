@@ -9,9 +9,9 @@ import (
 	"net/http"
 	"sync"
 
-	"github.com/hashicorp/boundary/internal/daemon/controller/handlers"
-	pbs "github.com/hashicorp/boundary/internal/gen/ops/services"
-	pbhealth "github.com/hashicorp/boundary/internal/gen/worker/health"
+	"github.com/paktek123/hadd/internal/daemon/controller/handlers"
+	pbs "github.com/paktek123/hadd/internal/gen/ops/services"
+	pbhealth "github.com/paktek123/hadd/internal/gen/worker/health"
 )
 
 type Service struct {

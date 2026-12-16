@@ -1,4 +1,4 @@
-// Copyright Boundary Unlimited contributors 2026
+// Copyright hadd contributors 2026
 // SPDX-License-Identifier: MIT
 
 package runbooks
@@ -11,8 +11,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/hashicorp/boundary/internal/perms"
-	"github.com/hashicorp/boundary/internal/runbook"
+	"github.com/paktek123/hadd/internal/perms"
+	"github.com/paktek123/hadd/internal/runbook"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -232,8 +232,10 @@ func TestNewServiceRequiresDeps(t *testing.T) {
 }
 
 func pinned(name string) PinnedRequest {
-	return PinnedRequest{ScopeId: scopeA, Name: name, Interpreter: runbook.InterpreterPosixSh,
-		Selector: runbook.TargetSelector{AllTargets: true}, CommitSHA: sha40, ScriptPath: "ops/run.sh"}
+	return PinnedRequest{
+		ScopeId: scopeA, Name: name, Interpreter: runbook.InterpreterPosixSh,
+		Selector: runbook.TargetSelector{AllTargets: true}, CommitSHA: sha40, ScriptPath: "ops/run.sh",
+	}
 }
 
 func TestUpdatePinnedVerification(t *testing.T) {

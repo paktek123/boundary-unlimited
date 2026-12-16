@@ -1,4 +1,4 @@
-// Copyright Boundary Unlimited contributors 2026
+// Copyright hadd contributors 2026
 // SPDX-License-Identifier: MIT
 
 package connect
@@ -7,7 +7,7 @@ import (
 	"encoding/base64"
 	"errors"
 
-	"github.com/hashicorp/boundary/internal/cmd/commands/connect/kubecreds"
+	"github.com/paktek123/hadd/internal/cmd/commands/connect/kubecreds"
 )
 
 // kubeconfigFromCredential turns a brokered kubernetes credential into a
