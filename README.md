@@ -1,10 +1,10 @@
 <img alt="hadd" src="hadd.png" width="300px"/>
 
-# hadd (Boundary Unlimited)
+# hadd
 
 hadd is a community-maintained fork of Boundary Community Edition (CE). HashiCorp is no longer updating Boundary CE, and the upstream repository has been archived. For now, this fork is maintained by [@paktek123](https://github.com/paktek123) with the help of Claude.
 
-The project is called Boundary Unlimited, the command line program is `hadd`, and the Go module is `github.com/paktek123/hadd`.
+The project, the command line program and the Go module (`github.com/paktek123/hadd`) are all called hadd.
 
 The community is free to contribute. Issues and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
 

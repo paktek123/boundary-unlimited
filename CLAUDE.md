@@ -4,7 +4,7 @@ Guidance for Claude Code working in this repository.
 
 ## What this is
 
-Boundary Unlimited is a community-maintained fork of Boundary CE, the open-source edition of Boundary.
+hadd is a community-maintained fork of Boundary CE, the open-source edition of Boundary.
 Most of the code is upstream Boundary code under BUSL-1.1 or MPL-2.0. Code
 written for this fork is MIT. Read `NOTICE.md` before you add or edit a file
 header. It lists which packages are fork code.
@@ -23,7 +23,7 @@ header. It lists which packages are fork code.
 ## Rules for every change
 
 - **Headers.** A file written from scratch for this fork starts with
-  `// Copyright Boundary Unlimited contributors 2026` and
+  `// Copyright hadd contributors 2026` and
   `// SPDX-License-Identifier: MIT`. A file copied or adapted from upstream keeps
   its original header unchanged. Never add `BUSL-1.1` or `Copyright IBM Corp.`
   to a file you wrote.
@@ -33,7 +33,7 @@ header. It lists which packages are fork code.
 - **Migrations.** Add a new numbered directory under
   `internal/db/schema/migrations/oss/postgres`, with the next free number. Never
   edit a migration that has merged. Add the matching sqltest.
-- **Changelog.** Add an entry under `## Unreleased (Boundary Unlimited)` in
+- **Changelog.** Add an entry under `## Unreleased (hadd)` in
   `CHANGELOG.md`, appended after the existing entries.
 - **Errors.** Use `internal/errors` with an `op` string and an error code.
   Never return key material, tokens, command text or other secret values in an

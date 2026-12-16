@@ -2,9 +2,9 @@
 
 Canonical reference for changes, improvements, and bugfixes for Boundary.
 
-## Unreleased (Boundary Unlimited)
+## Unreleased (hadd)
 
-This section covers changes made in the community-maintained Boundary Unlimited
+This section covers changes made in the community-maintained hadd
 fork, which is independent of HashiCorp.
 * access requests: fix every approval being refused with "forbidden" because the approver's grants were never loaded. An approver needs the explicit approve grant and must hold what is requested, either as the same grant or through broader permissions on the named resources (Refs #322).
 * docs: `docs/event-sinks.md` describes the `otlp` sink (https only, secret-reference headers, batch size, timeout, best-effort delivery, `<url>/v1/logs`) with an example collector receiver and an example stanza. Documents only options that the code enforces (Refs #432).
@@ -12,7 +12,7 @@ fork, which is independent of HashiCorp.
 * **Breaking:** the CLI binary is now named `hadd` instead of `boundary`, in local builds, release zips and the dev Docker image, and the CLI help uses the new name. Update scripts, service files and shell completion that call `boundary`. Environment variables are renamed from `BOUNDARY_*` to `HADD_*`; old names are no longer read and the CLI warns when one is set. The saved token name changes, so authenticate again after upgrading, and the client cache directory is now `~/.hadd`. The command directory is `cmd/hadd`. Test and end-to-end variables are renamed the same way, and the UI nonce placeholder is `__HADD_CSP_NONCE__` (the upstream one is still accepted). Configuration file syntax is unchanged.
 * **Breaking:** the database table `boundary_schema_version` is now `hadd_schema_version`. A database initialized with the old name is not recognized: initialize a new database, or rename the table and re-create the `log_migration` function by hand. The Go test database helpers (`testing/dbtest`) now use the user, password and database `hadd` and the template `hadd_template`.
 * **Breaking for Go importers:** the Go module is now `github.com/paktek123/hadd`, and the API client module is `github.com/paktek123/hadd/api`. The `sdk` module keeps `github.com/hashicorp/boundary/sdk`, because the external host and storage plugin libraries import it.
-* docs: the README uses the `hadd` name, lists what differs from Boundary CE and links the pages for the added features, and uses a new logo, `hadd.png` (the README pointed at a file that did not exist). `NOTICE.md` names the project `hadd (Boundary Unlimited)` and gives `// Copyright hadd contributors 2026` as the header for new fork-written files; existing headers that say `Boundary Unlimited contributors` stay valid. Links to this repository's issues and pull requests in the changelog use the `paktek123/hadd` address.
+* docs: the README uses the `hadd` name, lists what differs from Boundary CE and links the pages for the added features, and uses a new logo, `hadd.png` (the README pointed at a file that did not exist). The project name is now `hadd` everywhere: the copyright header of fork-written files is `// Copyright hadd contributors 2026` (previously `Boundary Unlimited contributors`), as is the copyright line of `LICENSES/MIT.txt`, and the changelog section is `## Unreleased (hadd)`. Links to this repository's issues and pull requests in the changelog use the `paktek123/hadd` address.
 
 ## 0.22.0 (2026/12/10)
 
@@ -96,7 +96,7 @@ fork, which is independent of HashiCorp.
   `boundary connect kube` command (builds a TLS-verifying kubeconfig, writes it
   to a private 0600 temp file, and rejects exec-plugin kubeconfigs). No new
   target type or flag is enabled by this change.
-* Added Boundary Unlimited logo and updated `README.md` to describe the
+* Added hadd logo and updated `README.md` to describe the
   community-maintained fork and how to contribute.
 * Added an internal, not-yet-wired SSH channel recorder library that writes
   channel data and requests into BSR containers (`internal/bsr/ssh/recorder`).
@@ -311,7 +311,7 @@ fork, which is independent of HashiCorp.
 * runbook: Add `internal/runbook/approval`, a pure-Go approval binding (runbook ref, pinned commit SHA, script hash and parameter-name set) whose `Verify` fails closed on any mismatch; parameter values never appear in it. Library only, not wired. ([Issue #211](https://github.com/paktek123/hadd/issues/211))
 * notify: Add `internal/notify/teams`, a pure, not-yet-wired Microsoft Teams Adaptive Card formatter for `notify.Event` (markdown/mention-escaped, no actions or URLs). No behaviour change ([#210](https://github.com/paktek123/hadd/issues/210)).
 * notify: Add `internal/notify/slack`, a pure, not-yet-wired Slack Block Kit formatter for `notify.Event` (mrkdwn-escaped, mention-neutralised, rejects over-long content, no buttons or URLs). No behaviour change ([#209](https://github.com/paktek123/hadd/issues/209)).
-* licensing: Go files written from scratch for this fork (access requests, runbooks, masking, guardrails, notifications, event sink libraries, recording finalisation) now carry a `Copyright Boundary Unlimited contributors` / `SPDX-License-Identifier: MIT` header instead of the upstream IBM/BUSL one. Upstream and adapted files are unchanged. See `NOTICE.md`.
+* licensing: Go files written from scratch for this fork (access requests, runbooks, masking, guardrails, notifications, event sink libraries, recording finalisation) now carry a `Copyright hadd contributors` / `SPDX-License-Identifier: MIT` header instead of the upstream IBM/BUSL one. Upstream and adapted files are unchanged. See `NOTICE.md`.
 * licensing: the same MIT header now also covers the worker SSH proxy and Kubernetes proxy, BSR playback and SSH recorder, and the new `boundary connect` Kubernetes and SSH pinning files; `NOTICE.md` now lists the MIT-licensed files and points to the original BUSL text for upstream files.
 * notify: Add `slack.NewSender`, a Slack webhook `notify.Notifier` that reuses the `notify.WebhookNotifier` transport (https only, SSRF-safe dialer, no redirects, caps) with the `slack.Format` body; the webhook URL never appears in errors. Not wired to any runtime path.
 * notify: Add `teams.NewSender`, a Teams webhook `notify.Notifier` that reuses the `notify.WebhookNotifier` transport (https only, SSRF-safe dialer, no redirects, caps) with the `teams.Format` body; the webhook URL never appears in errors. Not wired to any runtime path.
