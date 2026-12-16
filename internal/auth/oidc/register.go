@@ -7,7 +7,7 @@ import (
 	"context"
 	"strings"
 
-	"github.com/hashicorp/boundary/internal/auth"
+	"github.com/paktek123/hadd/internal/auth"
 )
 
 func init() {

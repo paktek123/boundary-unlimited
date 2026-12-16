@@ -1,4 +1,4 @@
-// Copyright Boundary Unlimited contributors 2026
+// Copyright hadd contributors 2026
 // SPDX-License-Identifier: MIT
 
 // Package sinkqueue is a transport-agnostic, bounded batching queue with
@@ -24,7 +24,7 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/hashicorp/boundary/internal/event"
+	"github.com/paktek123/hadd/internal/event"
 )
 
 // Hard limits. Configuration above them is rejected, never clamped.

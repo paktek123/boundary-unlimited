@@ -6,11 +6,11 @@ package controller
 import (
 	"context"
 
-	"github.com/hashicorp/boundary/internal/cmd/config"
-	"github.com/hashicorp/boundary/internal/errors"
-	"github.com/hashicorp/boundary/internal/event"
-	"github.com/hashicorp/boundary/internal/ratelimit"
 	"github.com/hashicorp/go-rate"
+	"github.com/paktek123/hadd/internal/cmd/config"
+	"github.com/paktek123/hadd/internal/errors"
+	"github.com/paktek123/hadd/internal/event"
+	"github.com/paktek123/hadd/internal/ratelimit"
 )
 
 // limit is a representation of a rate.Limit that is used when emitting a sys

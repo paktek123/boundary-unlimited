@@ -8,9 +8,9 @@ import (
 	"sort"
 	"testing"
 
-	"github.com/hashicorp/boundary/internal/db"
-	"github.com/hashicorp/boundary/internal/db/timestamp"
-	"github.com/hashicorp/boundary/internal/kms"
+	"github.com/paktek123/hadd/internal/db"
+	"github.com/paktek123/hadd/internal/db/timestamp"
+	"github.com/paktek123/hadd/internal/kms"
 	"github.com/stretchr/testify/require"
 )
 

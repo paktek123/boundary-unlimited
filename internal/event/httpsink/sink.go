@@ -1,4 +1,4 @@
-// Copyright Boundary Unlimited contributors 2026
+// Copyright hadd contributors 2026
 // SPDX-License-Identifier: MIT
 
 // Package httpsink is the HTTPS transport for event sinks: Splunk HEC and a
@@ -33,7 +33,7 @@ import (
 	"net/url"
 	"time"
 
-	"github.com/hashicorp/boundary/internal/netguard"
+	"github.com/paktek123/hadd/internal/netguard"
 )
 
 // Format selects the request body format.
