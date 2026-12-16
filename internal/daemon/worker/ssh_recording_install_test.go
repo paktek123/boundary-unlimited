@@ -1,4 +1,4 @@
-// Copyright Boundary Unlimited contributors 2026
+// Copyright hadd contributors 2026
 // SPDX-License-Identifier: MIT
 
 package worker
@@ -8,10 +8,10 @@ import (
 	"errors"
 	"testing"
 
-	sshproxy "github.com/hashicorp/boundary/internal/daemon/worker/proxy/ssh"
-	"github.com/hashicorp/boundary/internal/daemon/worker/recording/scratch"
-	"github.com/hashicorp/boundary/internal/daemon/worker/recording/upload"
-	"github.com/hashicorp/boundary/internal/event"
+	sshproxy "github.com/paktek123/hadd/internal/daemon/worker/proxy/ssh"
+	"github.com/paktek123/hadd/internal/daemon/worker/recording/scratch"
+	"github.com/paktek123/hadd/internal/daemon/worker/recording/upload"
+	"github.com/paktek123/hadd/internal/event"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )

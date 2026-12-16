@@ -6,7 +6,7 @@ package main
 import (
 	"os"
 
-	"github.com/hashicorp/boundary/internal/cmd"
+	"github.com/paktek123/hadd/internal/cmd"
 )
 
 func main() {

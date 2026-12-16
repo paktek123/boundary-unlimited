@@ -1,4 +1,4 @@
-# Boundary Unlimited release process
+# hadd release process
 
 Releases are small, regular and mostly automatic, with a human approving each one by
 merging a release pull request.
@@ -35,7 +35,7 @@ Semantic versioning. A release that contains major changes bumps the **minor** n
 2. When both thresholds are met it opens a pull request `Release vX.Y.Z` from the branch
    `claude/release-vX.Y.Z`. That pull request only changes:
    * `version/VERSION` to `X.Y.Z`, and
-   * `CHANGELOG.md`: the `Unreleased (Boundary Unlimited)` section becomes
+   * `CHANGELOG.md`: the `Unreleased (hadd)` section becomes
      `## X.Y.Z (YYYY/MM/DD)`, grouped into major and minor changes, and a fresh empty
      `Unreleased` section is added above it.
 3. The normal code and security reviews and CI run on that pull request.

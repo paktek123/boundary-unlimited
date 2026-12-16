@@ -1,4 +1,4 @@
-// Copyright Boundary Unlimited contributors 2026
+// Copyright hadd contributors 2026
 // SPDX-License-Identifier: MIT
 
 package worker
@@ -8,7 +8,7 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/hashicorp/boundary/internal/gen/controller/servers/services"
+	"github.com/paktek123/hadd/internal/gen/controller/servers/services"
 	"github.com/stretchr/testify/require"
 	"google.golang.org/grpc"
 )
@@ -38,6 +38,9 @@ func TestNewSessionLookupFunc(t *testing.T) {
 	t.Run("fails closed without calling the controller", func(t *testing.T) {
 		f := &fakeSessionLookupClient{resp: &services.LookupSessionResponse{}}
 		_, err := NewSessionLookupFunc(nil, "w_1")(ctx, "s_1")
+		require.ErrorIs(t, err, ErrNoRecordingBucket)
+		var typedNil *fakeSessionLookupClient
+		_, err = NewSessionLookupFunc(typedNil, "w_1")(ctx, "s_1")
 		require.ErrorIs(t, err, ErrNoRecordingBucket)
 		_, err = NewSessionLookupFunc(f, "")(ctx, "s_1")
 		require.ErrorIs(t, err, ErrNoRecordingBucket)

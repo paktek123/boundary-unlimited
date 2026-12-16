@@ -1,4 +1,4 @@
-// Copyright Boundary Unlimited contributors 2026
+// Copyright hadd contributors 2026
 // SPDX-License-Identifier: MIT
 
 // Package hostkey builds an ssh.HostKeyCallback from a policy of pinned host
@@ -14,7 +14,7 @@ import (
 	"fmt"
 	"net"
 
-	"github.com/hashicorp/boundary/internal/errors"
+	"github.com/paktek123/hadd/internal/errors"
 	"golang.org/x/crypto/ssh"
 )
 

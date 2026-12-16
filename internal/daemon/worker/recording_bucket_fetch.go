@@ -5,8 +5,9 @@ package worker
 
 import (
 	"context"
+	"reflect"
 
-	"github.com/hashicorp/boundary/internal/gen/controller/servers/services"
+	"github.com/paktek123/hadd/internal/gen/controller/servers/services"
 	"google.golang.org/grpc"
 )
 
@@ -25,7 +26,7 @@ type sessionLookupClient interface {
 // reaches callers or logs. Nothing calls it yet.
 func NewSessionLookupFunc(client sessionLookupClient, workerId string) SessionLookupFunc {
 	return func(ctx context.Context, sessionId string) (*services.LookupSessionResponse, error) {
-		if client == nil || workerId == "" || sessionId == "" {
+		if isNilClient(client) || workerId == "" || sessionId == "" {
 			return nil, ErrNoRecordingBucket
 		}
 		resp, err := client.LookupSession(ctx, &services.LookupSessionRequest{SessionId: sessionId, WorkerId: workerId})
@@ -34,4 +35,18 @@ func NewSessionLookupFunc(client sessionLookupClient, workerId string) SessionLo
 		}
 		return resp, nil
 	}
+}
+
+// isNilClient reports whether the client is nil, including a typed nil
+// pointer stored in a non-nil interface value.
+func isNilClient(c sessionLookupClient) bool {
+	if c == nil {
+		return true
+	}
+	v := reflect.ValueOf(c)
+	switch v.Kind() {
+	case reflect.Ptr, reflect.Map, reflect.Slice, reflect.Func, reflect.Interface, reflect.Chan:
+		return v.IsNil()
+	}
+	return false
 }
