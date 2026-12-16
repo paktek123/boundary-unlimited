@@ -16,9 +16,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/hashicorp/boundary/internal/gen/controller/servers/services"
-	"github.com/hashicorp/boundary/internal/target/kubernetes"
-	kubeStore "github.com/hashicorp/boundary/internal/target/kubernetes/store"
+	"github.com/paktek123/hadd/internal/gen/controller/servers/services"
+	"github.com/paktek123/hadd/internal/target/kubernetes"
+	kubeStore "github.com/paktek123/hadd/internal/target/kubernetes/store"
 	"github.com/stretchr/testify/require"
 )
 

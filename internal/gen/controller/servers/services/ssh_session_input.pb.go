@@ -53,7 +53,7 @@ type SshSessionInput struct {
 	Expiration *timestamppb.Timestamp `protobuf:"bytes,80,opt,name=expiration,proto3" json:"expiration,omitempty"`
 	// injected_credential is an SshInjectedCredential encrypted to the assigned
 	// worker. It is never logged or echoed in errors.
-	InjectedCredential []byte `protobuf:"bytes,90,opt,name=injected_credential,json=injectedCredential,proto3" json:"injected_credential,omitempty" class:"secret"` // @gotags: `class:"secret"`
+	InjectedCredential []byte `protobuf:"bytes,90,opt,name=injected_credential,json=injectedCredential,proto3" json:"injected_credential,omitempty"` // @gotags: `class:"secret"`
 	unknownFields      protoimpl.UnknownFields
 	sizeCache          protoimpl.SizeCache
 }
@@ -155,12 +155,12 @@ func (x *SshSessionInput) GetInjectedCredential() []byte {
 // It is only decrypted inside the worker and must never be logged.
 type SshInjectedCredential struct {
 	state    protoimpl.MessageState `protogen:"open.v1"`
-	Username string                 `protobuf:"bytes,10,opt,name=username,proto3" json:"username,omitempty" class:"secret"` // @gotags: `class:"secret"`
-	Password string                 `protobuf:"bytes,20,opt,name=password,proto3" json:"password,omitempty" class:"secret"` // @gotags: `class:"secret"`
+	Username string                 `protobuf:"bytes,10,opt,name=username,proto3" json:"username,omitempty"` // @gotags: `class:"secret"`
+	Password string                 `protobuf:"bytes,20,opt,name=password,proto3" json:"password,omitempty"` // @gotags: `class:"secret"`
 	// private_key is a PEM or OpenSSH private key, used instead of password.
-	PrivateKey []byte `protobuf:"bytes,30,opt,name=private_key,json=privateKey,proto3" json:"private_key,omitempty" class:"secret"` // @gotags: `class:"secret"`
+	PrivateKey []byte `protobuf:"bytes,30,opt,name=private_key,json=privateKey,proto3" json:"private_key,omitempty"` // @gotags: `class:"secret"`
 	// passphrase decrypts private_key when it is encrypted.
-	Passphrase    []byte `protobuf:"bytes,40,opt,name=passphrase,proto3" json:"passphrase,omitempty" class:"secret"` // @gotags: `class:"secret"`
+	Passphrase    []byte `protobuf:"bytes,40,opt,name=passphrase,proto3" json:"passphrase,omitempty"` // @gotags: `class:"secret"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -250,8 +250,7 @@ const file_controller_servers_services_v1_ssh_session_input_proto_rawDesc = "" +
 	"privateKey\x12\x1e\n" +
 	"\n" +
 	"passphrase\x18( \x01(\fR\n" +
-	"passphraseBQZOgithub.com/hashicorp/boundary/internal/gen/controller/servers/services;servicesb\x06proto3"
-	"\bpassword\x18\x14 \x01(\tR\bpasswordBMZKgithub.com/paktek123/hadd/internal/gen/controller/servers/services;servicesb\x06proto3"
+	"passphraseBMZKgithub.com/paktek123/hadd/internal/gen/controller/servers/services;servicesb\x06proto3"
 
 var (
 	file_controller_servers_services_v1_ssh_session_input_proto_rawDescOnce sync.Once

@@ -6,10 +6,10 @@ package ssh
 import (
 	"context"
 
-	"github.com/hashicorp/boundary/internal/errors"
-	"github.com/hashicorp/boundary/internal/gen/controller/servers/services"
-	"github.com/hashicorp/boundary/internal/guardrails"
-	"github.com/hashicorp/boundary/internal/masking"
+	"github.com/paktek123/hadd/internal/errors"
+	"github.com/paktek123/hadd/internal/gen/controller/servers/services"
+	"github.com/paktek123/hadd/internal/guardrails"
+	"github.com/paktek123/hadd/internal/masking"
 )
 
 // applySessionRuleSets sets cfg.Masking and cfg.Guardrails from the rule sets

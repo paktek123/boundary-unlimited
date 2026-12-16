@@ -22,7 +22,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/hashicorp/boundary/internal/netguard"
+	"github.com/paktek123/hadd/internal/netguard"
 )
 
 const smtpTestHost = "smtp.example.com"

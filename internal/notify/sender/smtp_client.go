@@ -17,7 +17,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/hashicorp/boundary/internal/netguard"
+	"github.com/paktek123/hadd/internal/netguard"
 )
 
 // Errors returned by SMTPClient. Their text is fixed: it never contains an
