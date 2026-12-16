@@ -8,9 +8,9 @@ import (
 	"net"
 	"strconv"
 
-	"github.com/hashicorp/boundary/internal/errors"
-	"github.com/hashicorp/boundary/internal/gen/controller/servers/services"
-	"github.com/hashicorp/boundary/internal/target/kubernetes"
+	"github.com/paktek123/hadd/internal/errors"
+	"github.com/paktek123/hadd/internal/gen/controller/servers/services"
+	"github.com/paktek123/hadd/internal/target/kubernetes"
 	"google.golang.org/protobuf/types/known/anypb"
 )
 
