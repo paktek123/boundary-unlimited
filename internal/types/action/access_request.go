@@ -1,9 +1,9 @@
-// Copyright Boundary Unlimited contributors 2026
+// Copyright hadd contributors 2026
 // SPDX-License-Identifier: MIT
 
 package action
 
-import "github.com/hashicorp/boundary/internal/types/resource"
+import "github.com/paktek123/hadd/internal/types/resource"
 
 var (
 	// AccessRequestIdActions are the actions that can be granted on an

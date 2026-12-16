@@ -7,8 +7,8 @@ import (
 	"context"
 	"time"
 
-	"github.com/hashicorp/boundary/internal/errors"
-	"github.com/hashicorp/boundary/internal/pagination"
+	"github.com/paktek123/hadd/internal/errors"
+	"github.com/paktek123/hadd/internal/pagination"
 )
 
 // ListRoles lists up to page size roles, filtering out entries that

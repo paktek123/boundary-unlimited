@@ -8,7 +8,7 @@ package controller.storage.target.store.v1;
 import "controller/custom_options/v1/options.proto";
 import "controller/storage/timestamp/v1/timestamp.proto";
 
-option go_package = "github.com/hashicorp/boundary/internal/target/store;store";
+option go_package = "github.com/paktek123/hadd/internal/target/store;store";
 
 // TargetView is a view that contains all the target subtypes
 message TargetView {
@@ -89,6 +89,16 @@ message TargetView {
   // target, one authorized_keys entry per line; empty for other target types.
   // @inject_tag: `gorm:"default:null"`
   string host_key_policy_cas = 180;
+
+  // ca_certificate is the PEM bundle of public CA certificates of a
+  // kubernetes target; empty for other target types. Never a private key.
+  // @inject_tag: `gorm:"default:null"`
+  string ca_certificate = 190;
+
+  // tls_server_name is the DNS name the kubernetes API server certificate
+  // must be valid for; empty for other target types.
+  // @inject_tag: `gorm:"default:null"`
+  string tls_server_name = 200;
 }
 
 message TargetHostSet {

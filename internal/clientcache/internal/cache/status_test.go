@@ -10,11 +10,11 @@ import (
 	"testing"
 	"time"
 
-	"github.com/hashicorp/boundary/api/aliases"
-	"github.com/hashicorp/boundary/api/authtokens"
-	"github.com/hashicorp/boundary/api/sessions"
-	"github.com/hashicorp/boundary/api/targets"
-	cachedb "github.com/hashicorp/boundary/internal/clientcache/internal/db"
+	"github.com/paktek123/hadd/api/aliases"
+	"github.com/paktek123/hadd/api/authtokens"
+	"github.com/paktek123/hadd/api/sessions"
+	"github.com/paktek123/hadd/api/targets"
+	cachedb "github.com/paktek123/hadd/internal/clientcache/internal/db"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
