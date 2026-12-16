@@ -6,8 +6,8 @@ package schema
 import (
 	"context"
 
-	"github.com/hashicorp/boundary/internal/db/common"
-	"github.com/hashicorp/boundary/internal/errors"
+	"github.com/paktek123/hadd/internal/db/common"
+	"github.com/paktek123/hadd/internal/errors"
 )
 
 // MigrateStore executes the migrations needed to initialize the store. It

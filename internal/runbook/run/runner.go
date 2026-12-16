@@ -1,4 +1,4 @@
-// Copyright Boundary Unlimited contributors 2026
+// Copyright hadd contributors 2026
 // SPDX-License-Identifier: MIT
 
 package run
@@ -9,9 +9,9 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/hashicorp/boundary/internal/runbook"
-	"github.com/hashicorp/boundary/internal/runbook/approval"
-	"github.com/hashicorp/boundary/internal/runbook/source"
+	"github.com/paktek123/hadd/internal/runbook"
+	"github.com/paktek123/hadd/internal/runbook/approval"
+	"github.com/paktek123/hadd/internal/runbook/source"
 )
 
 // Errors returned by Run. None contains a parameter value or script text.

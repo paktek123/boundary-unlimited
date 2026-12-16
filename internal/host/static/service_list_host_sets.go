@@ -7,9 +7,9 @@ import (
 	"context"
 	"time"
 
-	"github.com/hashicorp/boundary/internal/errors"
-	"github.com/hashicorp/boundary/internal/host"
-	"github.com/hashicorp/boundary/internal/pagination"
+	"github.com/paktek123/hadd/internal/errors"
+	"github.com/paktek123/hadd/internal/host"
+	"github.com/paktek123/hadd/internal/pagination"
 )
 
 // ListHostSets lists up to page size host sets, filtering out entries that
