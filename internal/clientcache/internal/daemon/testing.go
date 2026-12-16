@@ -9,12 +9,12 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/hashicorp/boundary/api/aliases"
-	"github.com/hashicorp/boundary/api/authtokens"
-	"github.com/hashicorp/boundary/api/sessions"
-	"github.com/hashicorp/boundary/api/targets"
-	"github.com/hashicorp/boundary/internal/clientcache/internal/cache"
 	"github.com/hashicorp/go-hclog"
+	"github.com/paktek123/hadd/api/aliases"
+	"github.com/paktek123/hadd/api/authtokens"
+	"github.com/paktek123/hadd/api/sessions"
+	"github.com/paktek123/hadd/api/targets"
+	"github.com/paktek123/hadd/internal/clientcache/internal/cache"
 	"github.com/stretchr/testify/require"
 )
 

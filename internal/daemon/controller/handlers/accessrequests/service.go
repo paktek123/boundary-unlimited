@@ -1,4 +1,4 @@
-// Copyright Boundary Unlimited contributors 2026
+// Copyright hadd contributors 2026
 // SPDX-License-Identifier: MIT
 
 // Package accessrequests adapts accessrequest.Service to the generated
@@ -11,10 +11,10 @@ import (
 	"errors"
 	"time"
 
-	"github.com/hashicorp/boundary/internal/accessrequest"
-	pbs "github.com/hashicorp/boundary/internal/gen/controller/api/services"
-	"github.com/hashicorp/boundary/internal/types/action"
 	pb "github.com/hashicorp/boundary/sdk/pbs/controller/api/resources/accessrequests"
+	"github.com/paktek123/hadd/internal/accessrequest"
+	pbs "github.com/paktek123/hadd/internal/gen/controller/api/services"
+	"github.com/paktek123/hadd/internal/types/action"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 	"google.golang.org/protobuf/types/known/timestamppb"

@@ -9,13 +9,13 @@ import (
 	"testing"
 	"time"
 
-	"github.com/hashicorp/boundary/api"
-	"github.com/hashicorp/boundary/api/scopes"
-	"github.com/hashicorp/boundary/internal/cmd/config"
-	"github.com/hashicorp/boundary/internal/daemon/controller"
-	"github.com/hashicorp/boundary/internal/daemon/worker"
-	"github.com/hashicorp/boundary/internal/tests/helper"
 	"github.com/hashicorp/go-hclog"
+	"github.com/paktek123/hadd/api"
+	"github.com/paktek123/hadd/api/scopes"
+	"github.com/paktek123/hadd/internal/cmd/config"
+	"github.com/paktek123/hadd/internal/daemon/controller"
+	"github.com/paktek123/hadd/internal/daemon/worker"
+	"github.com/paktek123/hadd/internal/tests/helper"
 	"github.com/stretchr/testify/require"
 )
 

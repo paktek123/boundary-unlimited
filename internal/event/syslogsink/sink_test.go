@@ -1,4 +1,4 @@
-// Copyright Boundary Unlimited contributors 2026
+// Copyright hadd contributors 2026
 // SPDX-License-Identifier: MIT
 
 package syslogsink_test
@@ -21,9 +21,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/hashicorp/boundary/internal/event/sinkqueue"
-	"github.com/hashicorp/boundary/internal/event/syslogfmt"
-	"github.com/hashicorp/boundary/internal/event/syslogsink"
+	"github.com/paktek123/hadd/internal/event/sinkqueue"
+	"github.com/paktek123/hadd/internal/event/syslogfmt"
+	"github.com/paktek123/hadd/internal/event/syslogsink"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )

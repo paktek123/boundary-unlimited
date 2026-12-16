@@ -6,8 +6,8 @@ package base
 import (
 	"testing"
 
-	"github.com/hashicorp/boundary/internal/event"
-	"github.com/hashicorp/boundary/internal/iam"
+	"github.com/paktek123/hadd/internal/event"
+	"github.com/paktek123/hadd/internal/iam"
 	"github.com/stretchr/testify/assert"
 )
 

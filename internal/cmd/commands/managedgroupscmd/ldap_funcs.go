@@ -6,8 +6,8 @@ package managedgroupscmd
 import (
 	"fmt"
 
-	"github.com/hashicorp/boundary/api/managedgroups"
-	"github.com/hashicorp/boundary/internal/cmd/base"
+	"github.com/paktek123/hadd/api/managedgroups"
+	"github.com/paktek123/hadd/internal/cmd/base"
 )
 
 const (

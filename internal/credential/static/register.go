@@ -6,7 +6,7 @@ package static
 import (
 	"context"
 
-	"github.com/hashicorp/boundary/internal/credential"
+	"github.com/paktek123/hadd/internal/credential"
 )
 
 func init() {

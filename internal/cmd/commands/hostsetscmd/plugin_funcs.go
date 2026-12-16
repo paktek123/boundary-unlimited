@@ -6,10 +6,10 @@ package hostsetscmd
 import (
 	"fmt"
 
-	"github.com/hashicorp/boundary/api/hostsets"
-	"github.com/hashicorp/boundary/internal/cmd/base"
-	"github.com/hashicorp/boundary/internal/libs/endpoint"
 	"github.com/hashicorp/go-secure-stdlib/parseutil"
+	"github.com/paktek123/hadd/api/hostsets"
+	"github.com/paktek123/hadd/internal/cmd/base"
+	"github.com/paktek123/hadd/internal/libs/endpoint"
 )
 
 func init() {
