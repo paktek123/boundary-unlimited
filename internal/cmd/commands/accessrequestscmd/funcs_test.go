@@ -1,4 +1,4 @@
-// Copyright Boundary Unlimited contributors 2026
+// Copyright hadd contributors 2026
 // SPDX-License-Identifier: MIT
 
 package accessrequestscmd
@@ -7,7 +7,7 @@ import (
 	"math"
 	"testing"
 
-	"github.com/hashicorp/boundary/api/accessrequests"
+	"github.com/paktek123/hadd/api/accessrequests"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )

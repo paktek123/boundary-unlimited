@@ -10,9 +10,9 @@ import (
 	"runtime"
 	"strings"
 
-	"github.com/hashicorp/boundary/internal/event"
-	pberrors "github.com/hashicorp/boundary/internal/gen/errors"
 	"github.com/jackc/pgx/v5/pgconn"
+	"github.com/paktek123/hadd/internal/event"
+	pberrors "github.com/paktek123/hadd/internal/gen/errors"
 )
 
 // Op represents an operation (package.function).
@@ -94,8 +94,7 @@ func E(ctx context.Context, opt ...Option) error {
 			Msg:     err.Msg,
 		}
 		if eventErr.Op == "" {
-			const has = "github.com/hashicorp/boundary/internal/errors."
-			const trim = "github.com/hashicorp/boundary/"
+			const has = "github.com/paktek123/hadd/internal/errors."
 			for i := 0; i < 5; i++ {
 				pc, _, _, ok := runtime.Caller(i)
 				details := runtime.FuncForPC(pc)
@@ -103,7 +102,7 @@ func E(ctx context.Context, opt ...Option) error {
 					if strings.HasPrefix(details.Name(), has) {
 						continue
 					}
-					eventErr.Op = Op(strings.TrimPrefix(details.Name(), trim))
+					eventErr.Op = trimOp(details.Name())
 					break
 				}
 			}
@@ -322,4 +321,13 @@ func Is(err, target error) bool {
 // this package for the capability.
 func As(err error, target any) bool {
 	return errors.As(err, target)
+}
+
+// modulePrefix is the module path trimmed from call-stack function names when
+// an Op is derived from the stack.
+const modulePrefix = "github.com/paktek123/hadd/"
+
+// trimOp converts a fully qualified function name into an Op.
+func trimOp(name string) Op {
+	return Op(strings.TrimPrefix(name, modulePrefix))
 }

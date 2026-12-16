@@ -9,10 +9,10 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/hashicorp/boundary/internal/db"
-	"github.com/hashicorp/boundary/internal/errors"
-	"github.com/hashicorp/boundary/internal/scheduler"
-	"github.com/hashicorp/boundary/internal/util"
+	"github.com/paktek123/hadd/internal/db"
+	"github.com/paktek123/hadd/internal/errors"
+	"github.com/paktek123/hadd/internal/scheduler"
+	"github.com/paktek123/hadd/internal/util"
 )
 
 // RegisterJobs registers the purge job for each deletion table with the provided scheduler.

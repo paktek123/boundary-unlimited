@@ -1,4 +1,4 @@
-// Copyright Boundary Unlimited contributors 2026
+// Copyright hadd contributors 2026
 // SPDX-License-Identifier: MIT
 
 package hostkeypolicy
@@ -7,7 +7,7 @@ import (
 	stdctx "context"
 	"sort"
 
-	"github.com/hashicorp/boundary/internal/errors"
+	"github.com/paktek123/hadd/internal/errors"
 	"golang.org/x/crypto/ssh"
 )
 

@@ -1,4 +1,4 @@
-// Copyright Boundary Unlimited contributors 2026
+// Copyright hadd contributors 2026
 // SPDX-License-Identifier: MIT
 
 package runbookscmd
@@ -8,8 +8,8 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/hashicorp/boundary/api"
-	"github.com/hashicorp/boundary/api/runbooks"
+	"github.com/paktek123/hadd/api"
+	"github.com/paktek123/hadd/api/runbooks"
 )
 
 // printItemTable renders a runbook as a table. It prints only the pinned

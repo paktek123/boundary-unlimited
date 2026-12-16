@@ -8,14 +8,14 @@ import (
 	goerrs "errors"
 	"fmt"
 
-	"github.com/hashicorp/boundary/globals"
-	"github.com/hashicorp/boundary/internal/alias/target"
-	"github.com/hashicorp/boundary/internal/boundary"
-	"github.com/hashicorp/boundary/internal/db/timestamp"
-	"github.com/hashicorp/boundary/internal/errors"
-	"github.com/hashicorp/boundary/internal/oplog"
-	"github.com/hashicorp/boundary/internal/target/store"
-	"github.com/hashicorp/boundary/internal/types/resource"
+	"github.com/paktek123/hadd/globals"
+	"github.com/paktek123/hadd/internal/alias/target"
+	"github.com/paktek123/hadd/internal/boundary"
+	"github.com/paktek123/hadd/internal/db/timestamp"
+	"github.com/paktek123/hadd/internal/errors"
+	"github.com/paktek123/hadd/internal/oplog"
+	"github.com/paktek123/hadd/internal/target/store"
+	"github.com/paktek123/hadd/internal/types/resource"
 )
 
 // ServerCertificate holds the PEM encoded certificate and key for a target
@@ -78,6 +78,12 @@ type Target interface {
 // policy.
 type storedHostKeyPolicySetter interface {
 	SetStoredHostKeyPolicy(keys, cas string)
+}
+
+// storedTLSTrustSetter is implemented by subtypes that carry stored TLS trust
+// material (the kubernetes subtype).
+type storedTLSTrustSetter interface {
+	SetStoredTLSTrust(caCertificate, serverName string)
 }
 
 const (
@@ -209,6 +215,11 @@ func (t *targetView) targetSubtype(ctx context.Context, address string) (Target,
 	// policy would read back empty.
 	if p, ok := tt.(storedHostKeyPolicySetter); ok {
 		p.SetStoredHostKeyPolicy(t.HostKeyPolicyKeys, t.HostKeyPolicyCas)
+	}
+	// Only the kubernetes subtype carries TLS trust material. Without this a
+	// stored value would read back empty.
+	if p, ok := tt.(storedTLSTrustSetter); ok {
+		p.SetStoredTLSTrust(t.CaCertificate, t.TlsServerName)
 	}
 	return tt, nil
 }
