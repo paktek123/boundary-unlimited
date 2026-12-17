@@ -7,6 +7,8 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"net/netip"
+	"reflect"
 	"strings"
 	"testing"
 	"time"
@@ -130,4 +132,37 @@ func TestNewEmailDialerDefaultsResolver(t *testing.T) {
 	d := newEmailDialer(Deps{})
 	require.NotNil(t, d.Resolver, "a nil Deps.Resolver must fall back to the system resolver")
 	assert.Equal(t, emailSendTimeout, d.Timeout)
+}
+
+type loopbackResolver struct{ calls int }
+
+func (r *loopbackResolver) LookupNetIP(context.Context, string, string) ([]netip.Addr, error) {
+	r.calls++
+	return []netip.Addr{netip.MustParseAddr("127.0.0.1")}, nil
+}
+
+// A destination built through BuildFanOut with a host name reaches the
+// resolver stage of the guarded dialer, which then refuses the loopback
+// address: delivery fails closed, and the failure text carries no host.
+func TestBuildFanOutEmailGuardedDialerReachesResolver(t *testing.T) {
+	res := &loopbackResolver{}
+	fo, err := BuildFanOut([]Destination{validEmailDest()}, Deps{Resolver: res}, 0,
+		func(string) ([]byte, error) { return []byte("canary-smtp-password"), nil })
+	require.NoError(t, err)
+	require.NotNil(t, fo)
+	err = fo.Notify(context.Background(), notify.Event{Type: "access_request.approved", RequestID: "ar_1234567890", ScopeID: "p_1234567890", Summary: "approved", Timestamp: time.Now()})
+	require.Error(t, err)
+	assert.Equal(t, 1, res.calls, "the guarded dialer must call the configured resolver")
+	assert.NotContains(t, err.Error(), "smtp.example.com")
+	assert.NotContains(t, err.Error(), "canary-smtp-password")
+}
+
+// EmailFailureEvent, the only value handed to the failure sink, holds counts
+// and nothing else, so no address, host or credential can reach the event.
+func TestEmailFailureEventHoldsOnlyCounts(t *testing.T) {
+	typ := reflect.TypeOf(EmailFailureEvent{})
+	require.Equal(t, 3, typ.NumField())
+	for i := 0; i < typ.NumField(); i++ {
+		assert.Equal(t, reflect.Int, typ.Field(i).Type.Kind(), typ.Field(i).Name)
+	}
 }

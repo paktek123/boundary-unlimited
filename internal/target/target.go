@@ -80,6 +80,12 @@ type storedHostKeyPolicySetter interface {
 	SetStoredHostKeyPolicy(keys, cas string)
 }
 
+// storedTLSTrustSetter is implemented by subtypes that carry stored TLS trust
+// material (the kubernetes subtype).
+type storedTLSTrustSetter interface {
+	SetStoredTLSTrust(caCertificate, serverName string)
+}
+
 const (
 	targetsViewDefaultTable = "target_all_subtypes"
 )
@@ -209,6 +215,11 @@ func (t *targetView) targetSubtype(ctx context.Context, address string) (Target,
 	// policy would read back empty.
 	if p, ok := tt.(storedHostKeyPolicySetter); ok {
 		p.SetStoredHostKeyPolicy(t.HostKeyPolicyKeys, t.HostKeyPolicyCas)
+	}
+	// Only the kubernetes subtype carries TLS trust material. Without this a
+	// stored value would read back empty.
+	if p, ok := tt.(storedTLSTrustSetter); ok {
+		p.SetStoredTLSTrust(t.CaCertificate, t.TlsServerName)
 	}
 	return tt, nil
 }

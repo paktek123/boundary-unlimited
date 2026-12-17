@@ -20,6 +20,7 @@ Tracking: epic #87. Design: [docs/rfc/data-masking.md](rfc/data-masking.md).
 | Controller rule set holder and `SessionRuleSets` payload builder (`Holder.SessionRuleSets`); no controller code calls it yet | `internal/daemon/controller/rulesource` |
 | Optional `session_rule_sets` field on the worker `LookupSessionResponse` (proto only; the controller never fills it) | `session_service.proto` |
 | Worker verifier for delivered rule sets (size caps, recomputed hash; fail closed) | `internal/daemon/worker/proxy/rulesets` |
+| Builder that turns delivered rule sets into the masking input (`MaskingInputFromRuleSets`): verifies the hash, refuses when required and missing, oversized, undecodable or mismatched; nothing in the session input path calls it on `main` yet | `internal/daemon/worker/proxy/ssh/maskingrulesets.go` |
 
 The `masking_rules` / `guardrail_rules` controller stanzas are rejected at load
 with a "not yet supported" error (`internal/cmd/config/config.go`), so the holder
