@@ -14,6 +14,10 @@ import (
 const (
 	DefaultEmailRatePerMinute = 30
 	DefaultEmailBurst         = 10
+	// DefaultEmailGlobalRatePerMinute and DefaultEmailGlobalBurst bound all
+	// email destinations of one controller together.
+	DefaultEmailGlobalRatePerMinute = 60
+	DefaultEmailGlobalBurst         = 20
 	// EmailFailureThreshold is the number of consecutive delivery failures
 	// after which a failure event is reported.
 	EmailFailureThreshold = 3
@@ -45,8 +49,58 @@ type EmailFailureEvent struct {
 	ConsecutiveFails int
 }
 
+// EmailCap is a token bucket shared by every email destination built by one
+// BuildFanOut call. It bounds the total mail a controller can send through the
+// relay however many destinations are configured.
+type EmailCap struct {
+	mu     sync.Mutex
+	now    func() time.Time
+	rate   float64
+	burst  float64
+	tokens float64
+	last   time.Time
+}
+
+// NewEmailCap returns a shared cap. Zero rate and burst select the defaults;
+// now nil selects time.Now. A negative rate or burst is refused.
+func NewEmailCap(ratePerMinute, burst int, now func() time.Time) (*EmailCap, error) {
+	if ratePerMinute < 0 || burst < 0 {
+		return nil, ErrInvalidEmailLimiter
+	}
+	if ratePerMinute == 0 {
+		ratePerMinute = DefaultEmailGlobalRatePerMinute
+	}
+	if burst == 0 {
+		burst = DefaultEmailGlobalBurst
+	}
+	if now == nil {
+		now = time.Now
+	}
+	return &EmailCap{now: now, rate: float64(ratePerMinute), burst: float64(burst), tokens: float64(burst), last: now()}, nil
+}
+
+func (c *EmailCap) take() bool {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	now := c.now()
+	if d := now.Sub(c.last); d > 0 {
+		c.tokens += d.Minutes() * c.rate
+		if c.tokens > c.burst {
+			c.tokens = c.burst
+		}
+		c.last = now
+	}
+	if c.tokens < 1 {
+		return false
+	}
+	c.tokens--
+	return true
+}
+
 // EmailLimiterConfig configures NewEmailLimiter. Zero rate and burst select
-// the defaults. Now nil selects time.Now. OnFailure may be nil.
+// the defaults. Now nil selects time.Now. OnFailure may be nil. Cap, when set,
+// is shared by all destinations: a message must pass both the destination
+// bucket and the cap, otherwise it is dropped.
 type EmailLimiterConfig struct {
 	DestinationIndex int
 	RecipientCount   int
@@ -54,6 +108,7 @@ type EmailLimiterConfig struct {
 	Burst            int
 	Now              func() time.Time
 	OnFailure        func(EmailFailureEvent)
+	Cap              *EmailCap
 }
 
 // emailLimiter wraps an EmailSender with a per-destination token bucket and
@@ -133,6 +188,9 @@ func (l *emailLimiter) record(err error) {
 // Send implements EmailSender.
 func (l *emailLimiter) Send(ctx context.Context, msg []byte) error {
 	if !l.take() {
+		return ErrEmailRateLimited
+	}
+	if l.cfg.Cap != nil && !l.cfg.Cap.take() {
 		return ErrEmailRateLimited
 	}
 	err := l.next.Send(ctx, msg)

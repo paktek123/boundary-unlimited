@@ -50,11 +50,12 @@ func (n *emailNotifier) Notify(ctx context.Context, e notify.Event) error {
 }
 
 // newEmailNotifier wires the message builder, the limiter and the sender.
-func newEmailNotifier(params EmailMessageParams, send EmailSender, idx int, onFail func(EmailFailureEvent)) (notify.Notifier, error) {
+func newEmailNotifier(params EmailMessageParams, send EmailSender, idx int, onFail func(EmailFailureEvent), cap *EmailCap) (notify.Notifier, error) {
 	lim, err := NewEmailLimiter(send, EmailLimiterConfig{
 		DestinationIndex: idx,
 		RecipientCount:   len(params.To),
 		OnFailure:        onFail,
+		Cap:              cap,
 	})
 	if err != nil {
 		return nil, err
@@ -65,7 +66,7 @@ func newEmailNotifier(params EmailMessageParams, send EmailSender, idx int, onFa
 // buildEmailDestination resolves the password reference, builds the guarded
 // SMTP client and returns the kind-filtered notifier. Every failure is fixed
 // text without host, address, reference or secret.
-func buildEmailDestination(d Destination, idx int, deps Deps, resolve SecretResolver) (notify.Notifier, error) {
+func buildEmailDestination(d Destination, idx int, deps Deps, resolve SecretResolver, cap *EmailCap) (notify.Notifier, error) {
 	c := d.Email
 	var password string
 	if c.PasswordRef != "" {
@@ -83,7 +84,7 @@ func buildEmailDestination(d Destination, idx int, deps Deps, resolve SecretReso
 	if err != nil {
 		return nil, invalid(d.Name, "email sender rejected")
 	}
-	n, err := newEmailNotifier(EmailMessageParams{From: c.From, To: c.To, ControllerAddr: c.ControllerAddr}, client, idx, deps.OnEmailFailure)
+	n, err := newEmailNotifier(EmailMessageParams{From: c.From, To: c.To, ControllerAddr: c.ControllerAddr}, client, idx, deps.OnEmailFailure, cap)
 	if err != nil {
 		return nil, invalid(d.Name, "email sender rejected")
 	}

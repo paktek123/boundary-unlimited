@@ -172,6 +172,10 @@ func BuildFanOut(dests []Destination, deps Deps, timeout time.Duration, resolve 
 		resolve = DefaultSecretResolver
 	}
 	seen := map[string]bool{}
+	emailCap, err := NewEmailCap(0, 0, nil)
+	if err != nil {
+		return nil, err
+	}
 	var ns []notify.Notifier
 	for i, d := range dests {
 		if err := d.Validate(); err != nil {
@@ -182,7 +186,7 @@ func BuildFanOut(dests []Destination, deps Deps, timeout time.Duration, resolve 
 		}
 		seen[d.Name] = true
 		if d.Type == TypeEmail {
-			n, err := buildEmailDestination(d, i, deps, resolve)
+			n, err := buildEmailDestination(d, i, deps, resolve, emailCap)
 			if err != nil {
 				return nil, err
 			}

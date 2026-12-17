@@ -70,10 +70,12 @@ Operator checklist:
   use fixed templates and carry only the kind and the request id (no
   justification, user or target text).
 - Each destination has a rate limit (30 messages per minute, burst 10); excess
-  messages are dropped. Three consecutive failures write one fixed-reason
+  messages are dropped. All email destinations of a controller also share one cap
+  (60 messages per minute, burst 20); a message must pass both. Three consecutive failures write one fixed-reason
   system event (destination index and recipient count only), then at most one
   per 10 minutes.
 - If an email destination cannot be built (invalid settings, unreadable
   password reference), the controller does not register the access-request
-  API and writes a fixed-reason system event (fail closed).
+  API and writes a fixed-reason system event (fail closed). The controller
+  itself keeps running; it does not refuse to start.
 - Email is configured only here: there is no API, CLI or database setting.

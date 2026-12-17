@@ -90,7 +90,7 @@ func TestEmailNotifierDeliversFixedMessage(t *testing.T) {
 
 	var events []EmailFailureEvent
 	n, err := newEmailNotifier(EmailMessageParams{From: "boundary@example.com", To: []string{"ops@example.com", "sec@example.com"}, ControllerAddr: "https://boundary.example.com"},
-		client, 0, func(e EmailFailureEvent) { events = append(events, e) })
+		client, 0, func(e EmailFailureEvent) { events = append(events, e) }, nil)
 	require.NoError(t, err)
 
 	err = n.Notify(context.Background(), notify.Event{
@@ -114,7 +114,7 @@ func TestEmailNotifierDeliversFixedMessage(t *testing.T) {
 
 func TestEmailNotifierErrorsNeverLeak(t *testing.T) {
 	n, err := newEmailNotifier(EmailMessageParams{From: "boundary@example.com", To: []string{"ops@example.com"}, ControllerAddr: "https://boundary.example.com"},
-		failingEmailSender{}, 0, nil)
+		failingEmailSender{}, 0, nil, nil)
 	require.NoError(t, err)
 	err = n.Notify(context.Background(), notify.Event{Type: "access_request.approved", RequestID: "ar_1234567890"})
 	require.Error(t, err)
