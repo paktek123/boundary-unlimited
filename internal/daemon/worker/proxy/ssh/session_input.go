@@ -142,6 +142,12 @@ func decodeInjectedCredential(ctx context.Context, df proxy.DecryptFn, enc []byt
 		return injectauth.Input{}, errors.New(ctx, errors.InvalidParameter, "ssh.decodeInjectedCredential", "ssh session input injected credential cannot be decrypted: no decrypt function")
 	}
 	plain := &services.SshInjectedCredential{}
+	// Whatever the outcome, do not leave key material in the decoded message:
+	// the success path copies it into the returned Input first.
+	defer func() {
+		clear(plain.PrivateKey)
+		clear(plain.Passphrase)
+	}()
 	if err := df(ctx, enc, plain); err != nil {
 		return injectauth.Input{}, errors.New(ctx, errors.InvalidParameter, "ssh.decodeInjectedCredential", "ssh session input injected credential could not be decrypted")
 	}
@@ -162,11 +168,7 @@ func decodeInjectedCredential(ctx context.Context, df proxy.DecryptFn, enc []byt
 		return injectauth.Input{}, errors.New(ctx, errors.InvalidParameter, dcOp, "ssh session input injected credential field is too large")
 	}
 	if len(key) > 0 {
-		in := injectauth.Input{Username: u, PrivateKey: append([]byte(nil), key...), Passphrase: append([]byte(nil), pass...)}
-		// Do not leave a second copy of the key material in the decoded message.
-		clear(plain.PrivateKey)
-		clear(plain.Passphrase)
-		return in, nil
+		return injectauth.Input{Username: u, PrivateKey: append([]byte(nil), key...), Passphrase: append([]byte(nil), pass...)}, nil
 	}
 	return injectauth.Input{Username: u, Password: p}, nil
 }
