@@ -39,6 +39,8 @@ fork, which is independent of HashiCorp.
 * fix: the worker ssh rule set wiring (`internal/daemon/worker/proxy/ssh/session_rulesets.go`) and the kubernetes session input (`internal/daemon/controller/handlers/targets/kubernetes/session_input.go`) imported `github.com/hashicorp/boundary/internal/...` after the module rename, so those packages did not build. They now import `github.com/paktek123/hadd/internal/...` (Refs #497, #397).
 * cli: `boundary connect kube` refuses a session for a `kubernetes` target that carries no usable brokered json credential instead of falling back to bare `--server` flags (Refs #398)
 * kubernetes targets: test that `CreateTarget` stores validated `ca_certificate` and `tls_server_name` and refuses unvalidated trust material on write (test only, no behaviour change). Refs #405.
+* docs: a documentation site built with MkDocs Material from the pages under `docs/` (`mkdocs.yml`, `docs-site/`). The design documents under `docs/rfc` are not published: the build removes the links to them and fails if one is left. The GitHub Pages workflow is not part of this change because the push token cannot change workflow files; it is in the pull request description. The README links to the site.
+* docs: the release process has two trackers, `Release tracker: major` (3 major changes make a major release, `0.22.0` to `0.23.0`) and `Release tracker: minor` (5 minor changes or bug fixes make a minor release, `0.22.0` to `0.22.1`). If both thresholds are met the major release is made. The release manager routine follows this.
 
 ## 0.22.0 (2026/12/10)
 

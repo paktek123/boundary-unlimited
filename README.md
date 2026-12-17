@@ -8,6 +8,8 @@ The project, the command line program and the Go module (`github.com/paktek123/h
 
 The community is free to contribute. Issues and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
+Documentation: <https://paktek123.github.io/hadd/>
+
 ## Status
 
 - This fork is independent and is not affiliated with or supported by HashiCorp.
