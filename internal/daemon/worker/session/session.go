@@ -15,6 +15,7 @@ import (
 	"github.com/paktek123/hadd/internal/event"
 	pbs "github.com/paktek123/hadd/internal/gen/controller/servers/services"
 	"github.com/paktek123/hadd/internal/session"
+	"google.golang.org/protobuf/proto"
 )
 
 // ValidateSessionTimeout is the duration of the timeout when the worker queries the
@@ -65,6 +66,10 @@ type Session interface {
 	GetTofuToken() string
 	GetConnectionLimit() int32
 	GetEndpoint() string
+	// GetSessionRuleSets returns a copy of the masking and guardrails rule
+	// sets the controller delivered with LookupSession, or nil when none were
+	// delivered. The copy is a snapshot: a later session update never changes it.
+	GetSessionRuleSets() *pbs.SessionRuleSets
 	GetHostKeys() ([]crypto.Signer, error)
 	GetCredentials() []*pbs.Credential
 	GetExpiration() time.Time
@@ -237,6 +242,16 @@ func (s *sess) GetEndpoint() string {
 	s.lock.RLock()
 	defer s.lock.RUnlock()
 	return s.resp.GetEndpoint()
+}
+
+func (s *sess) GetSessionRuleSets() *pbs.SessionRuleSets {
+	s.lock.RLock()
+	defer s.lock.RUnlock()
+	rs := s.resp.GetSessionRuleSets()
+	if rs == nil {
+		return nil
+	}
+	return proto.Clone(rs).(*pbs.SessionRuleSets)
 }
 
 func (s *sess) GetHostKeys() ([]crypto.Signer, error) {
