@@ -33,8 +33,8 @@ const (
 var hostLabelRe = regexp.MustCompile(`^[A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?$`)
 
 // EmailConfig holds the operator settings of one email destination. It is
-// validated only; nothing sends mail yet and the notifier stanza still
-// rejects type "email". PasswordRef is a reference (env://NAME or
+// validated here and sent by the email destination built from the notifier stanza.
+// PasswordRef is a reference (env://NAME or
 // file:///abs/path), never the password. The formatting methods never print
 // any field.
 type EmailConfig struct {
@@ -99,6 +99,11 @@ func (c EmailConfig) Validate() error {
 	}
 	if c.Username != "" && c.PasswordRef == "" {
 		return badEmail("password reference is required with a username")
+	}
+	if c.PasswordRef != "" && c.Username == "" {
+		// A password with no username would never be sent: refuse it rather
+		// than accept a setting that nothing enforces.
+		return badEmail("username is required with a password reference")
 	}
 	if c.PasswordRef != "" {
 		if err := validateEmailPasswordRef(c.PasswordRef); err != nil {
