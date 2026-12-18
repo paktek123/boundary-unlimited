@@ -21,7 +21,7 @@ Tracking: epic #88. Design: [docs/rfc/guardrails.md](rfc/guardrails.md).
 | Controller rule set holder and `SessionRuleSets` payload builder (`Holder.SessionRuleSets`); no controller code calls it yet | `internal/daemon/controller/rulesource` |
 | Optional `session_rule_sets` field on the worker `LookupSessionResponse` (proto only; the controller never fills it) | `session_service.proto` |
 | Worker verifier for delivered rule sets (size caps, recomputed hash; fail closed) | `internal/daemon/worker/proxy/rulesets` |
-| Builder that turns delivered rule sets into the guardrails input (`GuardrailsInputFromRuleSets`): verifies the hash, refuses when required and missing, oversized, undecodable or mismatched; nothing in the session input path calls it on `main` yet | `internal/daemon/worker/proxy/ssh/guardrailsrulesets.go` |
+| Builder that turns delivered rule sets into the guardrails input (`GuardrailsInputFromRuleSets`): verifies the hash, refuses when required and missing, oversized, undecodable or mismatched; the ssh handler calls it through `applySessionRuleSets` (`register.go`, `required` is false for now) when the `WithSessionRuleSets` proxy option is set, and a bad delivered set refuses the session before any dial; the worker does not set that option and the controller delivers no set yet, so nothing is enforced today | `internal/daemon/worker/proxy/ssh/guardrailsrulesets.go` |
 
 A rule's action is `deny` or `require_review`; there is no `allow` action.
 
