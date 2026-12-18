@@ -1,12 +1,14 @@
 <img alt="hadd" src="hadd.png" width="300px"/>
 
-# hadd
+# hadd (حَدّ)
 
 hadd is a community-maintained fork of Boundary Community Edition (CE). HashiCorp is no longer updating Boundary CE, and the upstream repository has been archived. For now, this fork is maintained by [@paktek123](https://github.com/paktek123) with the help of Claude.
 
 The project, the command line program and the Go module (`github.com/paktek123/hadd`) are all called hadd.
 
 The community is free to contribute. Issues and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+Documentation: <https://paktek123.github.io/hadd/>
 
 ## Status
 
@@ -55,7 +57,3 @@ To run one package, use `go test -run TestName ./internal/pkg/...`. See [CLAUDE.
 ## Licensing
 
 Most of the code is upstream Boundary code under BUSL-1.1 or MPL-2.0. Code written for this fork is MIT. [NOTICE.md](NOTICE.md) lists which packages are which.
-
-## Looking for supported Boundary?
-
-For production-scale governance, compliance, session recording, enterprise support, and HashiCorp's ongoing Boundary development, see HCP Boundary or Boundary Enterprise.

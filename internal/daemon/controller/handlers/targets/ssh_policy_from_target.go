@@ -6,8 +6,8 @@ package targets
 import (
 	"context"
 
-	"github.com/hashicorp/boundary/internal/errors"
-	"github.com/hashicorp/boundary/internal/target"
+	"github.com/paktek123/hadd/internal/errors"
+	"github.com/paktek123/hadd/internal/target"
 )
 
 // SshPolicyState is what the controller knows about an ssh target when it

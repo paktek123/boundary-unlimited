@@ -286,6 +286,13 @@ func (w *Worker) handleProxy(listenerCfg *listenerutil.ListenerConfig, sessionMa
 			handlerOpts = append(handlerOpts, proxyHandlers.WithSshHostKeyCallback(*cb))
 		}
 
+		// Hand the handler the rule sets the controller delivered for this
+		// session. A nil value means none were delivered; handlers that
+		// enforce rule sets verify them themselves and refuse a bad set.
+		if rs := sess.GetSessionRuleSets(); rs != nil {
+			handlerOpts = append(handlerOpts, proxyHandlers.WithSessionRuleSets(rs))
+		}
+
 		runProxy, err := handleProxyFn(ctx, ctx, decryptFn, cc, pDialer, acResp.GetConnectionId(), protocolCtx, w.recorderManager, handlerOpts...)
 		if err != nil {
 			conn.Close(proxyHandlers.WebsocketStatusProtocolSetupError, "unable to setup proxying")
