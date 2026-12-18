@@ -261,6 +261,7 @@ protobuild:
 	@protoc-go-inject-tag -input=./sdk/pbs/controller/api/resources/aliases/alias.pb.go
 	@protoc-go-inject-tag -input=./internal/gen/controller/servers/services/server_coordination_service.pb.go
 	@protoc-go-inject-tag -input=./internal/gen/controller/servers/servers.pb.go
+	@protoc-go-inject-tag -input=./internal/gen/controller/servers/services/ssh_session_input.pb.go
 	@protoc-go-inject-tag -input=./sdk/pbs/controller/api/resources/policies/policy.pb.go
 	@protoc-go-inject-tag -input=./internal/gen/controller/api/services/policy_service.pb.go
 	@protoc-go-inject-tag -input=./sdk/pbs/controller/api/resources/billing/billing.pb.go

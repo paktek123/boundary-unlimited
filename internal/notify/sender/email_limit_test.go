@@ -117,3 +117,39 @@ func TestNewEmailLimiterRefusals(t *testing.T) {
 		}
 	}
 }
+
+func TestEmailCapSharedAcrossDestinations(t *testing.T) {
+	c := &fakeClock{t: time.Date(2026, 12, 17, 9, 0, 0, 0, time.UTC)}
+	shared, err := NewEmailCap(60, 3, c.now)
+	if err != nil {
+		t.Fatal(err)
+	}
+	f := &fakeEmailSender{}
+	var lims []EmailSender
+	for i := 0; i < 2; i++ {
+		l, err := NewEmailLimiter(f, EmailLimiterConfig{DestinationIndex: i, Now: c.now, Cap: shared})
+		if err != nil {
+			t.Fatal(err)
+		}
+		lims = append(lims, l)
+	}
+	// Each destination alone could send its burst of 10; the cap allows 3 in total.
+	sent := 0
+	for i := 0; i < 8; i++ {
+		if err := lims[i%2].Send(context.Background(), []byte("m")); err == nil {
+			sent++
+		} else if !errors.Is(err, ErrEmailRateLimited) {
+			t.Fatalf("unexpected error %v", err)
+		}
+	}
+	if sent != 3 || f.calls != 3 {
+		t.Fatalf("sent %d, calls %d, want 3", sent, f.calls)
+	}
+	c.t = c.t.Add(time.Second) // 60/min refills one token per second
+	if err := lims[0].Send(context.Background(), []byte("m")); err != nil {
+		t.Fatalf("after refill: %v", err)
+	}
+	if _, err := NewEmailCap(-1, 0, nil); err == nil {
+		t.Fatal("negative rate must be refused")
+	}
+}
