@@ -47,6 +47,7 @@ fork, which is independent of HashiCorp.
 * worker: the proxy handler now receives the `session_rule_sets` delivered in LookupSession (`Session.GetSessionRuleSets` returns a snapshot copy, passed with `proxy.WithSessionRuleSets`), so the ssh handler can apply them. The controller does not deliver any yet, so no behaviour changes. Refs #497.
 * worker: add `NewControllerBucketSource`, which composes the session lookup client, the LookupSession bucket lookup and an opener into a `RecordingBucketSource` (secret held in the redacting ref and zeroed after open, fail closed). Nothing installs it yet, so no behaviour changes. Refs #455.
 * controller: add `recordingBucketForWorker`, a fake-driven assembler that consults `RecordingBucketCredentialAllowed` first and reads the bucket secret from a source only when allowed, failing closed with fixed error text. Nothing calls it yet, so no behaviour changes. Refs #527, #365.
+* controller: add a descriptor test (`recording_bucket_canary_test.go`) that fails if the secret `RecordingBucket` or a `recording_bucket` field becomes reachable from the client-facing `AuthorizeSessionResponse`, `SessionAuthorization` or `SessionAuthorizationData` (Refs #528). Test only; `LookupSession` still does not fill the bucket.
 
 ## 0.22.0 (2026/12/10)
 
