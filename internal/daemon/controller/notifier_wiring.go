@@ -28,6 +28,17 @@ const errNotifierBuildMsg = "notifier could not be built"
 // result is handed to the access-request Service by buildAccessRequestServer.
 func buildNotifier(ctx context.Context, dests []sender.Destination, deps sender.Deps, timeout time.Duration, resolve sender.SecretResolver) (notify.Notifier, error) {
 	const op = "controller.buildNotifier"
+	if deps.OnEmailFailure == nil {
+		// Repeated email delivery failures become a fixed-reason system
+		// event carrying the destination index and recipient count only:
+		// never an address, host, credential or server reply text.
+		deps.OnEmailFailure = func(e sender.EmailFailureEvent) {
+			event.WriteSysEvent(ctx, op, "email notification delivery is failing",
+				"destination_index", fmt.Sprint(e.DestinationIndex),
+				"recipients", fmt.Sprint(e.RecipientCount),
+				"consecutive_failures", fmt.Sprint(e.ConsecutiveFails))
+		}
+	}
 	fo, err := sender.BuildFanOut(dests, deps, timeout, resolve)
 	if err != nil {
 		// Log a fixed reason with the destination count only: the wrapped

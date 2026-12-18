@@ -7,6 +7,7 @@ import (
 	"context"
 	"fmt"
 	"net/netip"
+	"strings"
 	"sync/atomic"
 	"testing"
 	"time"
@@ -190,6 +191,61 @@ secret = "env://NOTIFY_SECRET"`+tt.events))
 				require.NoError(t, err)
 				_ = f.Notify(context.Background(), ev(kind))
 				assert.Equal(t, want, res.calls.Load() > 0, "kind %s", kind)
+			}
+		})
+	}
+}
+
+const emailBase = `type = "email"
+host = "smtp.example.com"
+port = 465
+tls_mode = "implicit"
+from = "boundary@example.com"
+to = ["ops@example.com"]
+controller_address = "https://boundary.example.com"
+`
+
+func TestParseNotifier_Email(t *testing.T) {
+	dests, err := parseNotifiersFrom(t, notifierHCL(emailBase+`username = "mailer"
+password = "env://SMTP_PASSWORD"
+events = ["requested"]`))
+	require.NoError(t, err)
+	require.Len(t, dests, 1)
+	assert.Equal(t, sender.TypeEmail, dests[0].Type)
+	require.NotNil(t, dests[0].Email)
+	assert.Equal(t, "env://SMTP_PASSWORD", dests[0].Email.PasswordRef)
+	assert.Equal(t, []string{"requested"}, dests[0].Kinds)
+	assert.NotContains(t, fmt.Sprintf("%v %+v %#v", dests[0], dests, dests[0]), "smtp.example.com")
+
+	// Without credentials (no username, no password) is valid.
+	_, err = parseNotifiersFrom(t, notifierHCL(emailBase))
+	require.NoError(t, err)
+}
+
+func TestParseNotifier_EmailRejected(t *testing.T) {
+	cases := map[string]string{
+		"no tls_mode":      strings.Replace(emailBase, `tls_mode = "implicit"`, "", 1),
+		"plaintext":        strings.Replace(emailBase, `"implicit"`, `"none"`, 1),
+		"inline password":  emailBase + "username = \"u\"\npassword = \"CANARYPASSWORD\"",
+		"skip_verify":      emailBase + "skip_verify = true",
+		"insecure":         emailBase + "insecure = true",
+		"url key":          emailBase + `url = "https://hooks.example.com/x"`,
+		"unknown key":      emailBase + "bogus = 1",
+		"http controller":  strings.Replace(emailBase, "https://boundary", "http://boundary", 1),
+		"no recipients":    strings.Replace(emailBase, `to = ["ops@example.com"]`, "to = []", 1),
+		"display name":     strings.Replace(emailBase, `"boundary@example.com"`, `"Boundary <boundary@example.com>"`, 1),
+		"empty events":     emailBase + "events = []",
+		"events not list":  emailBase + `events = "requested"`,
+		"port too high":    strings.Replace(emailBase, "port = 465", "port = 70000", 1),
+		"no controller":    strings.Replace(emailBase, `controller_address = "https://boundary.example.com"`, "", 1),
+		"webhook key mail": `type = "email"` + "\n" + `secret = "env://X"`,
+	}
+	for name, body := range cases {
+		t.Run(name, func(t *testing.T) {
+			_, err := parseNotifiersFrom(t, notifierHCL(body))
+			require.Error(t, err)
+			for _, leak := range []string{"CANARYPASSWORD", "smtp.example.com", "ops@example.com"} {
+				assert.NotContains(t, err.Error(), leak)
 			}
 		})
 	}
