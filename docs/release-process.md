@@ -17,6 +17,10 @@ If both thresholds are met, the major release is made. A release always ships ev
 can contain one or two major changes that had not yet reached 3. They are listed under
 "Major changes" in the changelog. Every release resets both counters.
 
+Each tracker counts only its own kind: `Release tracker: major` counts only major changes and
+`Release tracker: minor` counts only minor changes and bug fixes. A change is in exactly one class, so a
+major change never adds to the minor count, and a minor change never adds to the major count.
+
 Pull requests are classified by reading what they actually change, not what they say about
 themselves:
 
