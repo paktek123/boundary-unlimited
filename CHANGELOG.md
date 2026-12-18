@@ -45,6 +45,7 @@ fork, which is independent of HashiCorp.
 * worker: add `NewControllerBucketSource`, which composes the session lookup client, the LookupSession bucket lookup and an opener into a `RecordingBucketSource` (secret held in the redacting ref and zeroed after open, fail closed). Nothing installs it yet, so no behaviour changes. Refs #455.
 * controller: add `recordingBucketForWorker`, a fake-driven assembler that consults `RecordingBucketCredentialAllowed` first and reads the bucket secret from a source only when allowed, failing closed with fixed error text. Nothing calls it yet, so no behaviour changes. Refs #527, #365.
 
+* docs: `docs/ssh-host-key-policy.md` lists the merged but unwired host key policy pieces (refused API attributes, `RequireForFeatures`, `EmitChange`, `SshPolicyFromTarget`, `NewSshProtocolContext`) so the status page matches main (Refs #364).
 ## 0.22.0 (2026/12/10)
 
 ### Major changes

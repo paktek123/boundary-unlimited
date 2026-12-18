@@ -68,6 +68,23 @@ This gate is only a refusal. The controller does not yet fill the worker's
 `SshSessionInput` from the policy, so the worker still refuses every injected or
 recorded session today.
 
+## Merged pieces that nothing calls yet
+
+These are libraries; none of them is wired into a running controller, so none
+changes behaviour today:
+
+* `host_key_policy_keys` and `host_key_policy_cas` exist on the API
+  `SshTargetAttributes` message, and the SSH target handler refuses both with
+  "Host key policy is not yet supported." on create and update
+  (`internal/daemon/controller/handlers/targets/ssh/ssh.go`).
+* `hostkeypolicy.RequireForFeatures` (policy mandatory with injection or
+  recording) and `hostkeypolicy.EmitChange` (audit event holding fingerprints
+  only) in `internal/target/ssh/hostkeypolicy`.
+* `SshPolicyFromTarget` (`handlers/targets/ssh_policy_from_target.go`) and
+  `NewSshProtocolContext` (`internal/daemon/cluster/handlers/ssh_protocol_context.go`),
+  which build the worker's `SshSessionInput` from a looked-up target. The
+  protocol context hook is not installed yet.
+
 ## Not yet available
 
 * The API attribute, create and update validation, and the audit event for
