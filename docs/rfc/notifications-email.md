@@ -41,7 +41,8 @@ implementation issue must carry all of them.
    state from the environment.
 3. Authentication only after TLS. Username is plain config; the password is only
    an `env://NAME` or absolute `file://` reference resolved at startup. Inline
-   passwords are rejected; the minimum secret length applies. PLAIN/LOGIN are
+   passwords are rejected. The webhook minimum secret length does not apply: the
+   relay authenticates the password and real SMTP app passwords can be short. PLAIN/LOGIN are
    allowed only because TLS is mandatory. The password never appears in
    String/GoString/Format output, logs, errors or events. Omitting `username`
    (a trusted relay that needs no authentication) is allowed, but TLS is still
@@ -71,8 +72,9 @@ implementation issue must carry all of them.
    server reply reads (line length and count).
 8. Failure: fixed-reason errors (`email: send failed`, `email: tls required`, ...)
    with no address, host, server reply or credential text. A non-2xx/3xx reply is
-   a failure. A destination that cannot be built at startup makes the controller
-   refuse to start with a fixed-reason message.
+   a failure. A destination that cannot be built at startup leaves the
+   access-request API unregistered (fail closed) and writes a fixed-reason system
+   event; the controller keeps running (security decision on #496).
 9. Audit: a fixed-reason system event on startup failure and on repeated delivery
    failure; never recipient addresses, host, credentials or reply text. A recipient
    count may be logged.
@@ -117,6 +119,7 @@ controller login and the approval grant, so a mail alone cannot approve anything
 
 ## Open questions for the security reviewer
 
-- Is a per-destination rate limit enough, or is a global cap across destinations
-  needed?
-- Should the controller public address be a new key or reuse an existing one?
+Decided on #496: a global cap across destinations is required (60 per minute,
+burst 20, shared by all email destinations); `controller_address` is a new
+required, operator-set, https-only key; an unbuildable destination keeps the
+API unregistered without stopping the controller; no SMTP password minimum.
