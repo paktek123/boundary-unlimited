@@ -41,6 +41,9 @@ fork, which is independent of HashiCorp.
 * docs: a documentation site built with MkDocs Material from the pages under `docs/` (`mkdocs.yml`, `docs-site/`). The design documents under `docs/rfc` are not published: the build removes the links to them and fails if one is left. The GitHub Pages workflow is not part of this change because the push token cannot change workflow files; it is in the pull request description. The README links to the site.
 * docs: the release process has two trackers, `Release tracker: major` (3 major changes make a major release, `0.22.0` to `0.23.0`) and `Release tracker: minor` (5 minor changes or bug fixes make a minor release, `0.22.0` to `0.22.1`). If both thresholds are met the major release is made. The release manager routine follows this.
 * docs: the delivery-status tables in `docs/data-masking.md` and `docs/guardrails.md` now say that the ssh handler applies delivered rule sets through `applySessionRuleSets` while nothing delivers or passes a set yet (documentation only). Refs #497.
+* worker: the proxy handler now receives the `session_rule_sets` delivered in LookupSession (`Session.GetSessionRuleSets` returns a snapshot copy, passed with `proxy.WithSessionRuleSets`), so the ssh handler can apply them. The controller does not deliver any yet, so no behaviour changes. Refs #497.
+* worker: add `NewControllerBucketSource`, which composes the session lookup client, the LookupSession bucket lookup and an opener into a `RecordingBucketSource` (secret held in the redacting ref and zeroed after open, fail closed). Nothing installs it yet, so no behaviour changes. Refs #455.
+* controller: add `recordingBucketForWorker`, a fake-driven assembler that consults `RecordingBucketCredentialAllowed` first and reads the bucket secret from a source only when allowed, failing closed with fixed error text. Nothing calls it yet, so no behaviour changes. Refs #527, #365.
 
 ## 0.22.0 (2026/12/10)
 
