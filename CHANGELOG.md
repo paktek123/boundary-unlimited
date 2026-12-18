@@ -49,6 +49,7 @@ fork, which is independent of HashiCorp.
 * controller: add `recordingBucketForWorker`, a fake-driven assembler that consults `RecordingBucketCredentialAllowed` first and reads the bucket secret from a source only when allowed, failing closed with fixed error text. Nothing calls it yet, so no behaviour changes. Refs #527, #365.
 * controller: add a descriptor test (`recording_bucket_canary_test.go`) that fails if the secret `RecordingBucket` or a `recording_bucket` field becomes reachable from the client-facing `AuthorizeSessionResponse`, `SessionAuthorization` or `SessionAuthorizationData` (Refs #528). Test only; `LookupSession` still does not fill the bucket.
 
+* docs: `docs/kubernetes-target.md` now lists `BuildSessionInput` (merged, not yet called from session authorization) and drops the stale and duplicated "not yet available" text (Refs #339).
 ## 0.22.0 (2026/12/10)
 
 ### Major changes
