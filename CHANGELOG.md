@@ -7,6 +7,7 @@ Canonical reference for changes, improvements, and bugfixes for Boundary.
 This section covers changes made in the community-maintained hadd
 fork, which is independent of HashiCorp.
 * docs: `docs/release-process.md` states that each release tracker counts only its own kind of change: the major tracker only major changes, the minor tracker only minor changes and bug fixes.
+* rule sets: `rulesource.WireCompiler` is a `Compiler` for the masking and guardrails wire encodings: bounded strict decode, refuses empty or invalid sources with a fixed error that carries no rule text, and returns the canonical bytes with the hash the worker recomputes. No config stanza feeds a holder yet, so nothing is enabled. (Refs #410)
 
 ## 0.22.1 (2026/12/18)
 
