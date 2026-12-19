@@ -44,6 +44,18 @@ func TestNewSshTargetLookup(t *testing.T) {
 		}
 	}
 
+	t.Run("typed nil ssh target is refused", func(t *testing.T) {
+		var tg *ssh.Target
+		_, err := NewSshTargetLookup(src(tg, nil, nil)).LookupSshTarget(ctx, "s_1")
+		require.Error(t, err)
+	})
+	t.Run("empty upstream address is refused", func(t *testing.T) {
+		empty := func(context.Context, string) (target.Target, []target.CredentialSource, string, time.Time, error) {
+			return lookupTarget(true, key), nil, "", exp, nil
+		}
+		_, err := NewSshTargetLookup(empty).LookupSshTarget(ctx, "s_1")
+		require.Error(t, err)
+	})
 	t.Run("recording target reports state from the stored target", func(t *testing.T) {
 		info, err := NewSshTargetLookup(src(lookupTarget(true, key), nil, nil)).LookupSshTarget(ctx, "s_1")
 		require.NoError(t, err)

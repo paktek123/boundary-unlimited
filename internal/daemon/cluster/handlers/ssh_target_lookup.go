@@ -10,6 +10,7 @@ import (
 	"github.com/paktek123/hadd/internal/daemon/controller/handlers/targets"
 	"github.com/paktek123/hadd/internal/errors"
 	"github.com/paktek123/hadd/internal/target"
+	"github.com/paktek123/hadd/internal/target/ssh"
 )
 
 // SshTargetSource fetches the stored target of a session, its credential
@@ -43,21 +44,29 @@ func (l *sshTargetLookup) LookupSshTarget(ctx context.Context, sessionId string)
 	if err != nil || t == nil {
 		return fail()
 	}
-	st, err := targets.SshPolicyFromTarget(ctx, t, sources)
+	if st, ok := t.(*ssh.Target); ok && st == nil {
+		// A typed nil in the interface is not a target.
+		return fail()
+	}
+	if addr == "" {
+		// Fail closed: a session without an upstream address is never relayed.
+		return fail()
+	}
+	pol, err := targets.SshPolicyFromTarget(ctx, t, sources)
 	if err != nil {
 		return fail()
 	}
 	features := SshFeaturesDisabled
-	if st.FeaturesEnabled {
+	if pol.FeaturesEnabled {
 		features = SshFeaturesEnabled
 	}
 	return SshTargetInfo{
 		TargetId:         t.GetPublicId(),
 		UpstreamAddress:  addr,
 		Features:         features,
-		RecordingEnabled: st.RecordingEnabled,
-		PinnedHostKeys:   st.PinnedHostKeys,
-		HostCAs:          st.HostCAs,
+		RecordingEnabled: pol.RecordingEnabled,
+		PinnedHostKeys:   pol.PinnedHostKeys,
+		HostCAs:          pol.HostCAs,
 		Expiration:       exp,
 	}, nil
 }
