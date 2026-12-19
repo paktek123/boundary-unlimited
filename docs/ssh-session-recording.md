@@ -14,17 +14,6 @@ Tracking: epic #2, issue #14. Design: [docs/rfc/ssh-session-recording.md](rfc/ss
 > properties the final feature must keep, so operators are not surprised by
 > them. It will be updated when recording can be enabled.
 
-## What is merged (libraries only)
-
-| Area | Package |
-|---|---|
-| BSR container format, checksums, signatures, `bsr.Validate` | `internal/bsr` |
-| SSH channel recorder | `internal/bsr/ssh/recorder` |
-| Recording factory and fail-closed guard around the SSH proxy | `internal/daemon/worker/proxy/ssh` (`recordingfactory.go`, `recguard`) |
-| Local scratch store with quota, recovery of orphaned recordings | `internal/daemon/worker/recording/scratch` |
-| Finalisation and verified upload | `internal/daemon/worker/recording/{finalize,upload}` |
-| Session storage bucket source: `NewSessionBucketSource` resolves the per-session bucket from controller-provided data; any missing lookup, opener or bucket refuses the session with the fixed `ErrRecordingBucketUnavailable`, and the bucket credential is redacted from formatting and JSON. Not installed: the production lookup `NewLookupSessionBucketLookup` (`internal/daemon/worker/recording_bucket_lookup.go`) exists but no production opener does, and nothing installs the source yet (issue #348) | `internal/daemon/worker/recording_bucket_source.go` |
-
 ## Properties the feature keeps
 
 * **Opt-in per target.** Recording is never on by default.
