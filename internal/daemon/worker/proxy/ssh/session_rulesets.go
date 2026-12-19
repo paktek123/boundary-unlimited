@@ -19,9 +19,9 @@ import (
 // every delivered set is verified and a bad one refuses the session before
 // anything is dialed. principalId is the user the controller reported for the
 // session (never client supplied); empty means unknown, and guardrails then
-// refuse a delivered guardrails set, as before. Errors are fixed reasons (no rule text, no hashes). The
-// rules are snapshotted into cfg, so a later delivery never affects a running
-// session.
+// refuse a delivered guardrails set, as before. Errors are fixed reasons (no
+// rule text, no hashes). The rules are snapshotted into cfg, so a later
+// delivery never affects a running session.
 func applySessionRuleSets(ctx context.Context, cfg *SessionConfig, sets *services.SessionRuleSets, principalId string) error {
 	const op = "ssh.applySessionRuleSets"
 	if sets == nil {
