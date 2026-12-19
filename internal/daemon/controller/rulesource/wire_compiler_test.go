@@ -78,3 +78,22 @@ func TestWireCompiler(t *testing.T) {
 		}
 	})
 }
+
+// WireCompiler defers semantic validity (the regex) to the per-session
+// Compile, as its doc comment states. This pins that the deferral is safe: a
+// source with an invalid regex passes the wire compiler but the per-session
+// compile refuses it, and the refusal never carries the rule text.
+func TestWireCompiler_InvalidRegexIsRefusedAtSessionCompile(t *testing.T) {
+	bad := []masking.Rule{
+		{ID: "m-bad", ScopeID: "global", Detector: masking.KindRegex, Regex: "(" + wireCanary, AppliesTo: masking.Selectors{AllTargets: true}, Enabled: true},
+	}
+	src, err := masking.EncodeRules(bad)
+	require.NoError(t, err)
+	compiled, _, err := WireCompiler(services.SessionRuleSet_KIND_MASKING, src)
+	require.NoError(t, err)
+	rules, err := masking.DecodeRules(compiled, masking.Limits{})
+	require.NoError(t, err)
+	_, err = masking.Compile(rules, masking.SessionInfo{TargetID: "tssh_1234567890"}, masking.Limits{})
+	require.Error(t, err)
+	assert.NotContains(t, err.Error(), wireCanary)
+}
