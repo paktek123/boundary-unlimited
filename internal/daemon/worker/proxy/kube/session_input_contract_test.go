@@ -52,6 +52,8 @@ func TestControllerInputIsAcceptedByWorkerDecoder(t *testing.T) {
 			pb, err := kubehandler.BuildSessionInput(ctx, tg, "s_1234567890", "sc_1234567890", "10.0.0.5:6443")
 			require.Error(t, err, name)
 			assert.Nil(t, pb, name)
+			// The builder returns a nil proto on refusal, so this pins the
+			// decoder's nil-safety (it must refuse, not panic), not the contract.
 			_, err = decodeKubernetesSessionInput(ctx, nil, pb)
 			assert.Error(t, err, name)
 		}
