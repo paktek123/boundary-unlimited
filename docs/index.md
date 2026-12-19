@@ -35,10 +35,6 @@ to contribute.
 |---|---|
 | Just-in-time access requests | [Access requests](access-requests.md) |
 | Runbooks | [Runbooks](runbooks.md) |
-| Kubernetes target | [Kubernetes target](kubernetes-target.md) |
-| SSH credential injection | [Credential injection](ssh-credential-injection.md) |
-| SSH host key policy | [Host key policy](ssh-host-key-policy.md) |
-| SSH session recording | [Session recording](ssh-session-recording.md) |
 | Notifier configuration | [Notifier](notifier.md) |
 | Policy engine configuration | [Policy engine](policy-engine.md) |
 | SIEM event sinks | [Event sinks](event-sinks.md) |

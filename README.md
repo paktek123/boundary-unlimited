@@ -26,10 +26,6 @@ Documentation: <https://paktek123.github.io/hadd/>
   | Feature | Page |
   |---|---|
   | Just-in-time access requests | [docs/access-requests.md](docs/access-requests.md) |
-  | SSH credential injection | [docs/ssh-credential-injection.md](docs/ssh-credential-injection.md) |
-  | SSH host key policy | [docs/ssh-host-key-policy.md](docs/ssh-host-key-policy.md) |
-  | SSH session recording | [docs/ssh-session-recording.md](docs/ssh-session-recording.md) |
-  | Kubernetes target | [docs/kubernetes-target.md](docs/kubernetes-target.md) |
   | Runbooks | [docs/runbooks.md](docs/runbooks.md) |
   | Notifier configuration | [docs/notifier.md](docs/notifier.md) |
   | Policy engine configuration | [docs/policy-engine.md](docs/policy-engine.md) |
