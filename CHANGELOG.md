@@ -16,6 +16,7 @@ fork, which is independent of HashiCorp.
 * kubernetes: `NewKubernetesProtocolContext` builds the `getProtocolContext` hook for kubernetes targets from a lookup of the stored target (CA, server name and address only from the stored target; fixed id-free refusal when trust material is missing or invalid). It is not wired into the worker service yet, so nothing is enabled. (Refs #397)
 * docs: removed the "What is merged" and "Rules the feature keeps" sections from the feature pages under `docs/`.
 * docs: removed `docs/data-masking.md` and `docs/guardrails.md`, which only said the features are not configurable yet. The designs stay in `docs/rfc/data-masking.md` and `docs/rfc/guardrails.md`; the pages come back when rules can be configured.
+* docs: removed the `kubernetes-target`, `ssh-credential-injection` and `ssh-session-recording` pages, which had no CLI, API, SDK or UI example (their designs are in `docs/rfc`), and moved `ssh-host-key-policy` to `docs/rfc/` (it had no RFC).
 
 ## 0.22.1 (2026/12/18)
 
