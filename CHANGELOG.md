@@ -7,6 +7,7 @@ Canonical reference for changes, improvements, and bugfixes for Boundary.
 This section covers changes made in the community-maintained hadd
 fork, which is independent of HashiCorp.
 * docs: `docs/release-process.md` states that each release tracker counts only its own kind of change: the major tracker only major changes, the minor tracker only minor changes and bug fixes.
+* kubernetes: `NewKubernetesProtocolContext` builds the `getProtocolContext` hook for kubernetes targets from a lookup of the stored target (CA, server name and address only from the stored target; fixed id-free refusal when trust material is missing or invalid). It is not wired into the worker service yet, so nothing is enabled. (Refs #397)
 
 ## 0.22.1 (2026/12/18)
 
