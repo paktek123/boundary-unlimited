@@ -9,14 +9,6 @@ Tracking: epic #1, issue #9. Design: [docs/rfc/ssh-credential-injection.md](rfc/
 > libraries only. This page records what exists and the properties the
 > feature must keep; it will be updated when injection can be enabled.
 
-## What is merged (libraries only)
-
-| Area | Package |
-|---|---|
-| Credential material to `x/crypto/ssh` auth methods (password, private key, certificate); strict parsing, errors never contain secrets | `internal/daemon/worker/proxy/ssh/injectauth` |
-| SSH proxy handler and upstream dialing | `internal/daemon/worker/proxy/ssh` |
-| Host key verification policy | `internal/daemon/worker/proxy/ssh/hostkey`, `internal/target/ssh/hostkeypolicy` |
-
 ## Worker session input
 
 The ssh worker handler argument is the `SshSessionInput` message

@@ -9,39 +9,6 @@ Tracking: epic #3, issue #18. Design: [docs/rfc/access-requests.md](rfc/access-r
 > Revoke is not supported. This page records what exists and the rules the
 > feature keeps.
 
-## What is merged
-
-| Area | Location |
-|---|---|
-| Request lifecycle and state machine (pending, approved, denied, cancelled, expired, revoked) | `internal/accessrequest` (`request.go`) |
-| Approval policy (max TTL, self-approval refused) | `internal/accessrequest` (`approval.go`) |
-| In-memory and database-backed repositories over the oplog (migrations 114 and 116); concurrent decisions end in exactly one terminal state | `internal/accessrequest` (`memrepo.go`, `dbrepo.go`) |
-| Service composing policy, audit events and notifications | `internal/accessrequest` (`service.go`) |
-| Grant overlay: approved, unexpired requests add exactly their approved grants for `authorize-session` | `internal/accessrequest/merge.go`, `internal/daemon/controller/handlers/targets/overlay_authorizer.go` |
-| Sweeper that audits and then expires overdue requests | `internal/accessrequest` (`sweeper.go`) |
-| `access-request` resource type and its explicit-only grants (`type=access-request;actions=create,list,read,cancel,approve,deny,revoke`); neither `type=*` nor `actions=*` ever covers it | `internal/types/resource`, `internal/perms` |
-| gRPC adapter for the generated `AccessRequestServiceServer` (requester from the authenticated actor, visibility limited to requester or scope approver, version required for decisions, revoke refused); registered by `buildAccessRequestServer` (`internal/daemon/controller/accessrequest_server.go`) only when the stanza is enabled and valid | `internal/daemon/controller/handlers/accessrequests` |
-| Go SDK client for the access-request API (create, read, list, approve, deny, cancel, revoke); the controller serves the API only when `access_requests` is enabled | `api/accessrequests` |
-| Notification fan-out and `notifier` config (the `notifier` stanza is accepted; see below) | `internal/notify`, [docs/notifier.md](notifier.md) |
-
-## Rules the feature keeps
-
-* **Fail closed.** If the overlay source, clock or audit sink fails, the user
-  keeps only their normal grants; an unauditable grant is never given.
-* **Narrow grants.** Overlay grants are limited to the request's scope and
-  wildcard grants are dropped. Approval is bound to the exact grants that were
-  reviewed (grant hash).
-* **Approvers cannot give more than they have.** Besides the explicit
-  `approve` grant, the approver needs every requested grant: the same string, or
-  broader permissions that allow each requested action on each requested id in
-  the request's scope. A request that names all ids or all actions, no id, a
-  child type under a parent id, output fields or a template is only accepted as
-  an exact string. The approver's own temporary access does not count.
-* **No self-approval**, and terminal requests are frozen.
-* **Audited.** Create, approve, deny, cancel, expire and every overlay grant
-  emit identifier-only events; justifications and secrets are never included.
-* Access ends at the approved `not_after` time even if nobody revokes it.
-
 ## CLI and Go SDK
 
 The `hadd access-requests` commands (`create`, `read`, `list`, `approve`,

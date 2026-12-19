@@ -11,21 +11,6 @@ Tracking: epic #22, issue #27. Design: [docs/rfc/kubernetes-target.md](rfc/kuber
 > refused before any byte is relayed. There are no recording or credential
 > injection options; credential sources are limited to the `brokered` purpose.
 
-## What is merged (not enabled)
-
-| Area | Location |
-|---|---|
-| Target subtype package (store, repository tests) | `internal/target/kubernetes` |
-| Inert `target_kubernetes` table (migration 113) | `internal/db/schema/migrations/oss/postgres` |
-| `KubernetesTargetAttributes` API proto message (`default_port`, `default_client_port` only: no recording or credential-injection options) and its regenerated SDK pb, used by the target handler | `internal/proto/controller/api/resources/targets`, `sdk/pbs` |
-| Worker relay to a Kubernetes API server over mandatory, verified TLS; registered as a proxy handler that refuses every session (fail closed) until a session input decoder is installed | `internal/daemon/worker/proxy/kube` |
-| Target handler for `kubernetes` targets (create/update with fail-closed port validation, `brokered`-only credential sources); linked into the controller binary by the #336 registration change; targets are creatable and updatable (no sessions) | `internal/daemon/controller/handlers/targets/kubernetes` |
-| Storage for the API server trust material: nullable `ca_certificate` (PEM of public CA certificates, at most 64 KiB) and `tls_server_name` (at most 253 characters, no whitespace) columns on `target_kubernetes` (migration 122), and the validators that accept only CERTIFICATE PEM blocks and a plain DNS name (`validateCACertificate`, `validateTLSServerName`). The target domain type exposes the stored values only through `Target.TLSTrust`, which re-validates on every read; no API attribute accepts them yet (issue #406) and no controller code reads them yet (issue #397), so nothing is enforced from them today | `internal/db/schema/migrations/oss/postgres/122`, `internal/target/kubernetes/tls_material.go` |
-| `KubernetesSessionInput` message (non-secret fields only) and its fail-closed worker decoder, installed as the proxy's input decoder. Nothing on the controller side builds the message yet | `internal/proto/controller/servers/services/v1/kubernetes_session_input.proto`, `internal/daemon/worker/proxy/kube/session_input.go` |
-| Kubeconfig builder: TLS-verifying, written to a private 0600 temp file, exec-plugin kubeconfigs rejected | `internal/cmd/commands/connect` (`kubeconfig.go`) |
-| `BuildSessionInput`: builds the `KubernetesSessionInput` from a target's stored trust only (no client-supplied CA or server name), failing closed on missing ids, a bad address or missing or invalid trust. Not called from session authorization yet | `internal/daemon/controller/handlers/targets/kubernetes/session_input.go` |
-| Parsing of a brokered Kubernetes credential for `hadd connect kube` | `internal/cmd/commands/connect/kubecreds` |
-
 ## Properties the feature keeps
 
 * **Verified TLS only.** The worker relay and the generated kubeconfig always
