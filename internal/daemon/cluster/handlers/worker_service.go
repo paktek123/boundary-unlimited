@@ -739,7 +739,17 @@ func (ws *workerServiceServer) LookupSession(ctx context.Context, req *pbs.Looku
 		workerCreds = append(workerCreds, m)
 	}
 
+	requiredRuleSets, err := sessionRuleSetsRequirementFn(ctx, sessionInfo.TargetId)
+	if err != nil {
+		return nil, status.Error(codes.Internal, "Error determining session rule set requirements.")
+	}
+	ruleSets, err := sessionRuleSetsForWorker(ctx, sessionRuleSetsSourceFn(), requiredRuleSets)
+	if err != nil {
+		return nil, status.Error(codes.Internal, "Error building session rule sets.")
+	}
+
 	resp := &pbs.LookupSessionResponse{
+		SessionRuleSets: ruleSets,
 		Authorization: &targets.SessionAuthorizationData{
 			SessionId:   sessionInfo.GetPublicId(),
 			Certificate: sessionInfo.Certificate,
