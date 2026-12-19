@@ -67,7 +67,7 @@ func handleProxy(controlCtx context.Context, dataCtx context.Context, df proxy.D
 		return refuse(errors.New(controlCtx, errors.InvalidParameter, op, "authorization does not match connection"))
 	}
 	opts = slices.Clone(opts)
-	if err := applySessionRuleSets(controlCtx, &cfg, proxy.GetOpts(popts...).WithSessionRuleSets); err != nil {
+	if err := applySessionRuleSets(controlCtx, &cfg, proxy.GetOpts(popts...).WithSessionRuleSets, proxy.GetOpts(popts...).WithSessionPrincipalId); err != nil {
 		return refuse(err)
 	}
 	if cfg.RecordingEnabled {

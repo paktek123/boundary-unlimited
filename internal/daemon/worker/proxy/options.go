@@ -36,6 +36,7 @@ type Options struct {
 	WithSshHostKeyCallback             ssh.HostKeyCallback
 	WithRandomReader                   io.Reader
 	WithSessionRuleSets                *serverpb.SessionRuleSets
+	WithSessionPrincipalId             string
 }
 
 func getDefaultOptions() Options {
@@ -116,5 +117,15 @@ func WithRandomReader(reader io.Reader) Option {
 func WithSessionRuleSets(sets *serverpb.SessionRuleSets) Option {
 	return func(o *Options) {
 		o.WithSessionRuleSets = sets
+	}
+}
+
+// WithSessionPrincipalId hands the handler the id of the user the session was
+// authorized for, as reported by the controller in LookupSession. Handlers use
+// it to attribute audit events (for example guardrails). An empty value means
+// unknown.
+func WithSessionPrincipalId(id string) Option {
+	return func(o *Options) {
+		o.WithSessionPrincipalId = id
 	}
 }

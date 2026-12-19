@@ -7,6 +7,7 @@ Canonical reference for changes, improvements, and bugfixes for Boundary.
 This section covers changes made in the community-maintained hadd
 fork, which is independent of HashiCorp.
 * docs: `docs/release-process.md` states that each release tracker counts only its own kind of change: the major tracker only major changes, the minor tracker only minor changes and bug fixes.
+* worker ssh: the user id the controller reports in LookupSession is handed to the ssh handler (`proxy.WithSessionPrincipalId`) and used as the guardrails principal for a delivered guardrails rule set; an unknown (empty) principal still refuses. Nothing delivers rule sets yet, so nothing is enabled. (Refs #497)
 
 ## 0.22.1 (2026/12/18)
 

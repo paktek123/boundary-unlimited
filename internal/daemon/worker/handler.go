@@ -293,6 +293,10 @@ func (w *Worker) handleProxy(listenerCfg *listenerutil.ListenerConfig, sessionMa
 			handlerOpts = append(handlerOpts, proxyHandlers.WithSessionRuleSets(rs))
 		}
 
+		if uid := sess.GetUserId(); uid != "" {
+			handlerOpts = append(handlerOpts, proxyHandlers.WithSessionPrincipalId(uid))
+		}
+
 		runProxy, err := handleProxyFn(ctx, ctx, decryptFn, cc, pDialer, acResp.GetConnectionId(), protocolCtx, w.recorderManager, handlerOpts...)
 		if err != nil {
 			conn.Close(proxyHandlers.WebsocketStatusProtocolSetupError, "unable to setup proxying")
