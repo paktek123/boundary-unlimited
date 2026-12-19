@@ -7,6 +7,7 @@ Canonical reference for changes, improvements, and bugfixes for Boundary.
 This section covers changes made in the community-maintained hadd
 fork, which is independent of HashiCorp.
 * docs: `docs/release-process.md` states that each release tracker counts only its own kind of change: the major tracker only major changes, the minor tracker only minor changes and bug fixes.
+* worker service: `NewProtocolContextDispatcher` picks the per-protocol `getProtocolContext` hook by the stored target subtype; tcp and rdp keep an empty context, and an unknown subtype, a lookup error or a missing lookup refuses with a fixed text (installing the ssh hook directly would refuse tcp sessions). Nothing installs it yet, so nothing is enabled. (Refs #347)
 
 ## 0.22.1 (2026/12/18)
 
