@@ -54,9 +54,6 @@ nav:
       - Credential injection: ssh-credential-injection.md
       - Host key policy: ssh-host-key-policy.md
       - Session recording: ssh-session-recording.md
-  - Session protection:
-      - Data masking: data-masking.md
-      - Guardrails: guardrails.md
   - Controller configuration:
       - Notifier: notifier.md
       - Policy engine: policy-engine.md

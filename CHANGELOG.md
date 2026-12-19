@@ -15,6 +15,7 @@ fork, which is independent of HashiCorp.
 * ssh: `NewSshTargetLookup` implements the ssh target lookup used by the `getProtocolContext` hook from a stored-target source: injection/recording state and the host key policy come only from the stored target, and any source error or non-ssh target refuses with a fixed text. Nothing installs it yet, so nothing is enabled. (Refs #347)
 * kubernetes: `NewKubernetesProtocolContext` builds the `getProtocolContext` hook for kubernetes targets from a lookup of the stored target (CA, server name and address only from the stored target; fixed id-free refusal when trust material is missing or invalid). It is not wired into the worker service yet, so nothing is enabled. (Refs #397)
 * docs: removed the "What is merged" and "Rules the feature keeps" sections from the feature pages under `docs/`.
+* docs: removed `docs/data-masking.md` and `docs/guardrails.md`, which only said the features are not configurable yet. The designs stay in `docs/rfc/data-masking.md` and `docs/rfc/guardrails.md`; the pages come back when rules can be configured.
 
 ## 0.22.1 (2026/12/18)
 

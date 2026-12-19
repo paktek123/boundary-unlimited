@@ -31,8 +31,6 @@ Documentation: <https://paktek123.github.io/hadd/>
   | SSH session recording | [docs/ssh-session-recording.md](docs/ssh-session-recording.md) |
   | Kubernetes target | [docs/kubernetes-target.md](docs/kubernetes-target.md) |
   | Runbooks | [docs/runbooks.md](docs/runbooks.md) |
-  | Data masking | [docs/data-masking.md](docs/data-masking.md) |
-  | Guardrails | [docs/guardrails.md](docs/guardrails.md) |
   | Notifier configuration | [docs/notifier.md](docs/notifier.md) |
   | Policy engine configuration | [docs/policy-engine.md](docs/policy-engine.md) |
   | SIEM event sinks | [docs/event-sinks.md](docs/event-sinks.md) |
