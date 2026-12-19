@@ -39,8 +39,6 @@ to contribute.
 | SSH credential injection | [Credential injection](ssh-credential-injection.md) |
 | SSH host key policy | [Host key policy](ssh-host-key-policy.md) |
 | SSH session recording | [Session recording](ssh-session-recording.md) |
-| Data masking | [Data masking](data-masking.md) |
-| Guardrails | [Guardrails](guardrails.md) |
 | Notifier configuration | [Notifier](notifier.md) |
 | Policy engine configuration | [Policy engine](policy-engine.md) |
 | SIEM event sinks | [Event sinks](event-sinks.md) |
