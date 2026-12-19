@@ -30,3 +30,9 @@ func TestSession_GetSessionRuleSets(t *testing.T) {
 		assert.Nil(t, s.GetSessionRuleSets())
 	})
 }
+
+func TestSession_GetUserId(t *testing.T) {
+	s := &sess{resp: &pbs.LookupSessionResponse{UserId: "u_1234567890"}}
+	assert.Equal(t, "u_1234567890", s.GetUserId())
+	assert.Empty(t, (&sess{resp: &pbs.LookupSessionResponse{}}).GetUserId())
+}
