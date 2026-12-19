@@ -8,6 +8,12 @@ This section covers changes made in the community-maintained hadd
 fork, which is independent of HashiCorp.
 * docs: `docs/release-process.md` states that each release tracker counts only its own kind of change: the major tracker only major changes, the minor tracker only minor changes and bug fixes.
 * worker ssh: tests that the masking and guardrails inputs built from a delivered rule set are a snapshot, unaffected by a later change to the delivered set (test only, no behaviour change). Refs #408, #409.
+* kubernetes: a contract test pins that the controller session input builder output is accepted by the worker decoder and `kube.New`, and that builder refusals never reach the decoder (test only, no behaviour change). (Refs #339, #397)
+* worker ssh: the user id the controller reports in LookupSession is handed to the ssh handler (`proxy.WithSessionPrincipalId`) and used as the guardrails principal for a delivered guardrails rule set; an unknown (empty) principal still refuses. Nothing delivers rule sets yet, so nothing is enabled. (Refs #497)
+* worker service: `NewProtocolContextDispatcher` picks the per-protocol `getProtocolContext` hook by the stored target subtype; tcp and rdp keep an empty context, and an unknown subtype, a lookup error or a missing lookup refuses with a fixed text (installing the ssh hook directly would refuse tcp sessions). Nothing installs it yet, so nothing is enabled. (Refs #347)
+* rule sets: `rulesource.WireCompiler` is a `Compiler` for the masking and guardrails wire encodings: bounded strict decode, refuses empty or invalid sources with a fixed error that carries no rule text, and returns the canonical bytes with the hash the worker recomputes. No config stanza feeds a holder yet, so nothing is enabled. (Refs #410)
+* ssh: `NewSshTargetLookup` implements the ssh target lookup used by the `getProtocolContext` hook from a stored-target source: injection/recording state and the host key policy come only from the stored target, and any source error or non-ssh target refuses with a fixed text. Nothing installs it yet, so nothing is enabled. (Refs #347)
+* kubernetes: `NewKubernetesProtocolContext` builds the `getProtocolContext` hook for kubernetes targets from a lookup of the stored target (CA, server name and address only from the stored target; fixed id-free refusal when trust material is missing or invalid). It is not wired into the worker service yet, so nothing is enabled. (Refs #397)
 
 ## 0.22.1 (2026/12/18)
 

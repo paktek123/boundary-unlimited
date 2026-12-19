@@ -70,6 +70,10 @@ type Session interface {
 	// sets the controller delivered with LookupSession, or nil when none were
 	// delivered. The copy is a snapshot: a later session update never changes it.
 	GetSessionRuleSets() *pbs.SessionRuleSets
+	// GetUserId returns the id of the user the session was authorized for, as
+	// reported by the controller in LookupSession. It is never read from a
+	// client request.
+	GetUserId() string
 	GetHostKeys() ([]crypto.Signer, error)
 	GetCredentials() []*pbs.Credential
 	GetExpiration() time.Time
@@ -242,6 +246,12 @@ func (s *sess) GetEndpoint() string {
 	s.lock.RLock()
 	defer s.lock.RUnlock()
 	return s.resp.GetEndpoint()
+}
+
+func (s *sess) GetUserId() string {
+	s.lock.RLock()
+	defer s.lock.RUnlock()
+	return s.resp.GetUserId()
 }
 
 func (s *sess) GetSessionRuleSets() *pbs.SessionRuleSets {
