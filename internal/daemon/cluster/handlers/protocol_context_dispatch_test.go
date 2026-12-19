@@ -69,10 +69,14 @@ func TestNewProtocolContextDispatcher(t *testing.T) {
 			r *pbs.AuthorizeConnectionRequest
 		}{
 			"unknown subtype": {sub("future", nil), req},
-			"lookup error":    {sub("", stderrors.New("db down tssh_1234567890")), req},
-			"nil lookup":      {nil, req},
-			"nil request":     {sub("tcp", nil), nil},
-			"empty session":   {sub("tcp", nil), &pbs.AuthorizeConnectionRequest{}},
+			// A real target subtype that has no hook and is not listed as
+			// needing no context must refuse, so a new target type cannot run
+			// without the context its worker handler requires.
+			"kubernetes without a hook": {sub(globals.Subtype("kubernetes"), nil), req},
+			"lookup error":              {sub("", stderrors.New("db down tssh_1234567890")), req},
+			"nil lookup":                {nil, req},
+			"nil request":               {sub("tcp", nil), nil},
+			"empty session":             {sub("tcp", nil), &pbs.AuthorizeConnectionRequest{}},
 		} {
 			got, err := run(tc.l, tc.r)
 			require.Error(t, err, name)
