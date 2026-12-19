@@ -7,6 +7,7 @@ Canonical reference for changes, improvements, and bugfixes for Boundary.
 This section covers changes made in the community-maintained hadd
 fork, which is independent of HashiCorp.
 * docs: `docs/release-process.md` states that each release tracker counts only its own kind of change: the major tracker only major changes, the minor tracker only minor changes and bug fixes.
+* worker ssh: tests that the masking and guardrails inputs built from a delivered rule set are a snapshot, unaffected by a later change to the delivered set (test only, no behaviour change). Refs #408, #409.
 
 ## 0.22.1 (2026/12/18)
 
